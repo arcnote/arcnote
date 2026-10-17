@@ -5,6 +5,7 @@
 - 入口：`index.html`
 - 浄土三部経：`daikyo.html`（仏説無量寿経）、`kangyo.html`（仏説観無量寿経）、`amida.html`（仏説阿弥陀経）
 - 学習ノート：`notes/`
+- 見つからないページ：`404.html`（Cloudflare Pages が存在しないURLに対して返す）
 
 ## ライセンス
 CC BY-NC-SA 4.0（https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja）
