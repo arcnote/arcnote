@@ -197,6 +197,7 @@ def footer_html(date):
             '.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}'
             '.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}'
             '.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}'
+            '.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}'
             '.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}'
             '@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}'
             '@media print{.sitefoot nav{display:none}}'
@@ -205,10 +206,10 @@ def footer_html(date):
             '<nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a>'
             '<a href="/log">開発ログ</a><a href="/about">このノートについて</a>'
             '<a href="' + FORM + '" target="_blank" rel="noopener">ご指摘・ご意見</a></nav>'
-            '<p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p>'
+            '<div class="fbox"><p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p>'
             '<p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は '
             '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。'
-            '　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p>'
+            '　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div>'
             '<p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 ' + date + '</span></p>'
             '</footer>')
 
