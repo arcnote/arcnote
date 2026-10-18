@@ -71,6 +71,11 @@ ol.log p{font-size:14.5px;line-height:1.75}
 footer{font-size:13px;line-height:1.7}
 .body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
 @media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
+/* 提案の反映（2026-10-18）：一覧は行全体を押せることを下地で示す */
+.go{display:none}
+ol.sutras a{padding:18px 10px;margin-inline:-10px;border-radius:4px;transition:background .15s}
+ol.sutras a:hover,ol.sutras a:focus-visible{background:var(--soft)}
+ol.sutras a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 </style>
 <meta name="description" content="浄土真宗の聖教を、流布本の本文・書き下し・本文の異同・各派の読みの違い・メモを重ねて読むノート。">
 </head>

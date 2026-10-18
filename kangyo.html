@@ -129,6 +129,35 @@ ul.list .note{font-size:13.5px}
 footer{font-size:13px;line-height:1.7}
 .lab,.w dt,.w .note,ul.list,.dh .kamon,.controls,.foot,footer,details.about,.crumb{font-feature-settings:"palt"}
 @media (max-width:520px){body{font-size:15.5px}.w,ul.list{font-size:14px}.w .note,ul.list .note{font-size:13px}}
+/* 提案の反映（2026-10-18）：目次をたためる・段番号を札に・「この書き下し」の行に薄い下地・印刷用 */
+details.tocd{border-bottom:1px solid var(--rule)}
+details.tocd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding-block:12px;font-size:13px;color:var(--muted);letter-spacing:.06em;user-select:none}
+details.tocd summary::-webkit-details-marker{display:none}
+details.tocd summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
+details.tocd[open] summary::before{transform:rotate(90deg)}
+details.tocd summary:hover{color:var(--accent)}
+details.tocd summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.tocd nav.toc{border-bottom:0;padding-top:0}
+[data-mode="all"] details.tocd{display:none}
+.dh .no{display:inline-block;font-size:12px;line-height:1.6;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 7px;letter-spacing:.04em;transform:translateY(-2px)}
+.w dl dt:first-of-type,.w dl dd:first-of-type{background:var(--soft);padding-block:2px}
+.w dl dt:first-of-type{padding-left:6px;border-radius:3px 0 0 3px}
+.w dl dd:first-of-type{padding-right:6px;border-radius:0 3px 3px 0}
+@media print{
+  body{font-size:11pt;padding:0;background:#fff;color:#000}
+  .site,.crumb,.controls,details.tocd,nav.toc,.foot,.rel,.totop,.tcard,details.about,.lab .tag{display:none!important}
+  .wrap{max-width:none}
+  header.sutra{padding-block:0 8pt}
+  section.dan{padding-block:12pt;border-bottom:.5pt solid #999}
+  .dh{break-after:avoid}
+  .layer{break-inside:avoid-page}
+  .term{border-bottom:0}
+  a{color:inherit;text-decoration:none}
+  .kan{font-size:12.5pt;line-height:1.9}
+  .yomi{font-size:12pt;line-height:2.2}
+  .w,ul.list{font-size:9.5pt}
+  footer{font-size:9pt}
+}
 </style>
 <meta name="description" content="仏説観無量寿経の本文・書き下し・本文の異同・各派の読みの違い。">
 </head>
@@ -156,7 +185,10 @@ footer{font-size:13px;line-height:1.7}
     <label class="chk"><input type="checkbox" id="c-g" checked>用語</label>
     <select id="jump" class="only-dan" aria-label="段へ移動"><option value="">段へ移動…</option></select>
   </div>
+  <details class="tocd" id="tocd"><summary>段の目次</summary>
   <nav class="toc" aria-label="段の目次"><ol id="toc"></ol></nav>
+  </details>
+<script>(()=>{const d=document.getElementById('tocd');try{if(matchMedia('(min-width:721px)').matches)d.open=true}catch(_){}})();</script>
   <main class="dans" id="dans"></main>
   <div class="all" id="all">
     <div class="Lk"><h3>本文（流布本）</h3><div class="kan" id="all-k"></div></div>
