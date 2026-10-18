@@ -7,7 +7,7 @@
 
 正本は data/ の JSON。HTML は正本から作る「見た目」なので、HTML を直接直さない。
   data/<経>/sutra.json   経ごとの情報（経名・大正蔵番号・分の切れ目・段IDの並び）
-  data/<経>/NN.json      一段一ファイル（段ID・番地・本文・書き下し・異同・各派の読み・メモ・検証段階・作成記録）
+  data/<経>/NN.json      一段一ファイル（段ID・番地・本文・書き下し・異同・大正蔵の脚注の梵語と明本の註・各派の読み・メモ・検証段階・作成記録）
   data/glossary.json     用語集（語・読み・別表記・説明・確認の状態）
   tools/templates/*.tpl  ページのひな形（__DATA__ / __GLOSSARY__ などの所に中身を入れる）
 """
@@ -53,6 +53,8 @@ def to_page_data(r, gl):
                'ot': w['otani']['text'], 'op': w['otani']['page'], 'note': w['note']} for w in r['readings']],
         'c': r['memo'],
     }
+    if r.get('footnotes'):
+        d['fn'] = [[x['kind'], x['text'], x.get('gloss', '')] for x in r['footnotes']]
     if gl is not None:
         kt = gl.mark(r['text'], kanbun=True)
         yt = gl.mark(r['yomi'], kanbun=False)
@@ -165,13 +167,13 @@ def glossary_page_data(gl, sutras):
         for (sid, n) in gl.hits.get(t['id'], []):
             refs.append({'p': sutras[sid]['page'], 's': sutras[sid]['short'], 'n': n})
         terms.append({'id': t['id'], 'term': t['term'], 'reading': t.get('reading', ''),
-                      'variants': t.get('variants', []), 'body': t['body'],
+                      'variants': t.get('variants', []), 'body': t['body'], 'sanskrit': t.get('sanskrit', ''),
                       'status': t['status'], 'refs': refs})
     return terms
 
 
 def card_data(gl):
-    return {t['id']: {'term': t['term'], 'reading': t.get('reading', ''), 'body': t['body'],
+    return {t['id']: {'term': t['term'], 'reading': t.get('reading', ''), 'body': t['body'], 'sanskrit': t.get('sanskrit', ''),
                       'status': t['status']} for t in gl.terms}
 
 

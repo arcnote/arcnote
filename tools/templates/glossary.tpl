@@ -96,6 +96,7 @@ T.forEach(t=>{const row=rowOf(t.reading);const anchor=!seen[row]?' data-row="'+r
   const refs=Object.keys(by).map(s=>'<div><b>'+esc(s)+'</b>'+by[s].n.map(n=>'<a href="'+by[s].p+'#dan'+String(n).padStart(2,'0')+'">段'+n+'</a>').join('')+'</div>').join('');
   h+='<div class="entry" id="'+t.id+'"'+anchor+'><dt>'+esc(t.term)+'<small>'+esc(t.reading)+'</small></dt>'+
      '<dd class="body">'+esc(t.body)+'</dd>'+
+     (t.sanskrit?'<dd class="meta">梵語：'+esc(t.sanskrit)+'（大正蔵の脚注による）</dd>':'')+
      (t.variants.length?'<dd class="meta">別の書き方：'+t.variants.map(esc).join('・')+'</dd>':'')+
      '<dd class="meta">説明：AI（Claude）による生成'+(t.status==='確認済み'?'・編者確認済み':'')+'</dd>'+
      '<dd class="refs">'+(refs||'<span class="meta">いま収録している段には出てきません。</span>')+'</dd></div>';});

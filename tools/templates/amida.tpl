@@ -207,6 +207,11 @@ section.dan .Lk .kan{padding-left:2.3em}
 .cb span{font-size:11px}
 .cb.ok{color:var(--accent)}
 .lab .cpy,.all h3 .cpy{gap:14px}
+/* 大正蔵の脚注の梵語・明本の註（2026-10-18）：異同とは分けて小さく */
+.fnl{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px;line-height:1.7;display:grid;gap:2px;color:var(--muted);font-feature-settings:"palt"}
+.fnl b{font-weight:500;margin-right:.5em}
+.fnl i{font-style:normal;font-family:"Times New Roman",serif;font-size:1.05em;color:var(--ink);letter-spacing:.01em}
+.tcard .tw .sk{font-family:"Times New Roman",serif;font-size:13px;font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:.01em}
 </style>
 <meta name="description" content="仏説阿弥陀経の本文・書き下し・本文の異同・各派の読みの違い。">
 </head>
@@ -276,7 +281,7 @@ D.forEach(d=>{
    '<section class="dan" id="'+id+'"><div class="dh"><span class="no">段 '+d.n+'</span><h2>'+d.t+'</h2><span class="kamon">科文：'+esc(d.kamon)+'　／　大正蔵 <a href="'+sat(d.tref)+'" target="_blank" rel="noopener" title="SAT大蔵経テキストデータベースで開く">'+d.tref+'</a>（<a href="'+cb(d.tref)+'" target="_blank" rel="noopener" title="CBETAで開く">CBETA</a>）　／　註釈版 '+d.hp+'頁・真宗聖典 <a href="https://shinshuseiten.higashihonganji.or.jp/contents.html?id=2&amp;page='+parseInt(d.op)+'" target="_blank" rel="noopener" title="真宗聖典検索（東本願寺）で開く">'+d.op+'頁</a></span></div>'+
    '<div class="layer Lk"><div class="lab">本文<span class="tag">流布本</span><span class="cpy"><button type="button" class="cb" data-t="k" data-n="'+d.n+'" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="'+d.n+'" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></div><div class="kan">'+kl(tm(esc(d.kt||d.k)))+'</div></div>'+
    '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+(d.n===3?'編者確認済み':'校閲中')+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.n+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div><div class="yomi">'+paras(d.yt||d.y)+'</div></div>'+
-   '<div class="layer Lv"><div class="lab">本文の異同<span class="tag">大正蔵 校勘記</span></div>'+v+'</div>'+
+   '<div class="layer Lv"><div class="lab">本文の異同<span class="tag">大正蔵 校勘記</span></div>'+v+(d.fn?'<ul class="fnl">'+d.fn.map(x=>'<li><b>'+esc(x[0])+'</b>'+(x[0]==='梵語'?'<i>'+esc(x[1])+'</i>'+(x[2]?'（'+esc(x[2])+'）':''):esc(x[1]))+'</li>').join('')+'</ul>':'')+'</div>'+
    '<div class="layer Lw"><div class="lab">各派の読み</div>'+w+'</div>'+
    '<div class="layer Lc"><div class="lab">メモ</div>'+(d.c?'<p class="com">'+esc(d.c)+'<br><span class="src">— 編者</span></p>':'<p class="com empty">まだありません。</p>')+'</div>'+
    '<div class="foot">'+pn(d.n)+'<span class="r"><button type="button" class="cp" data-id="'+id+'">この段へのリンクをコピー</button><a class="report" target="_blank" rel="noopener" href="'+REPORT+encodeURIComponent('仏説阿弥陀経 段'+d.n+'（'+d.t+'）')+'">この段の誤りを報告</a></span></div></section>');
@@ -321,7 +326,7 @@ try{await navigator.clipboard.writeText(u);b.textContent='コピーしました'
 (()=>{const c=document.getElementById('tcard');let cur=null;
 const hide=()=>{c.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur=null}};
 const show=b=>{const g=G[b.dataset.t];if(!g)return;if(cur===b){hide();return}if(cur)cur.setAttribute('aria-expanded','false');cur=b;b.setAttribute('aria-expanded','true');
- c.querySelector('.tw').innerHTML=esc(g.term)+(g.reading?'<small>'+esc(g.reading)+'</small>':'');
+ c.querySelector('.tw').innerHTML=esc(g.term)+(g.reading?'<small>'+esc(g.reading)+'</small>':'')+(g.sanskrit?'<span class="sk">'+esc(g.sanskrit)+'</span>':'');
  c.querySelector('.tb').textContent=g.body;
  c.querySelector('.ts').textContent=g.status==='確認済み'?'説明：AI（Claude）による生成・編者確認済み':'説明：AI（Claude）による生成';
  c.querySelector('.tl').href='glossary.html#'+b.dataset.t;

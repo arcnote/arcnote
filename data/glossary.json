@@ -95,7 +95,8 @@
         "body": "AI（Claude）による生成（2026-10-18）",
         "basis": "AI（Claude）が、このサイトに収録した経の本文と仏教についての一般的な知識をもとに生成。特定の辞典・註釈書は参照・引用していない。",
         "checked": null
-      }
+      },
+      "sanskrit": "Dharmākara"
     },
     {
       "id": "sejizaio",
@@ -111,7 +112,8 @@
         "body": "AI（Claude）による生成（2026-10-18）",
         "basis": "AI（Claude）が、このサイトに収録した経の本文と仏教についての一般的な知識をもとに生成。特定の辞典・註釈書は参照・引用していない。",
         "checked": null
-      }
+      },
+      "sanskrit": "Lokeśvararāja"
     },
     {
       "id": "nenbutsu",
