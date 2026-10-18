@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>凡例｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+.body li[id]{scroll-margin-top:12px}
+.body li:target{background:var(--soft)}
+/* 凡例：入口ページと同じ白地のノート。実際にやっていることだけを、仕組みが整った分から書き足す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px;gap:12px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.top{padding-block:44px 28px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--f-text);font-size:clamp(26px,5.6vw,36px);font-weight:700;margin:0;letter-spacing:.1em;line-height:1.35}
+.lead{font-size:14px;margin:0;max-width:40em}
+section{padding-block:28px 24px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+h2{font-family:var(--f-text);font-size:18px;font-weight:700;letter-spacing:.06em;margin:0}
+.body{font-size:14px;display:grid;gap:8px;max-width:40em}
+.body p,.body ul{margin:0}
+.body ul{padding-left:1.2em;display:grid;gap:4px}
+code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:3px}
+footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+footer p{margin:0}
+</style>
+<meta name="description" content="浄土真宗聖教ノートの凡例。本文・書き下し・各派の読み・用語の扱いと、誰が何を使ってどこまで確かめて作っているか。">
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>校閲中</span></div>
+
+  <header class="top">
+    <h1>凡例</h1>
+    <p class="lead">このノートの本文・書き下し・各派の読み・用語の扱いと、何を使って、どのように作り、どこまで確かめているかを書いておきます。実際にやっていることだけを書き、作り方が変わったり、仕組みが整ったりしたら書き足します。これまでの歩みは「<a href="log.html">開発ログ</a>」にあります。</p>
+  </header>
+
+  <section aria-labelledby="h-who">
+    <h2 id="h-who">誰が何をしているか</h2>
+    <div class="body">
+      <p>書き下しや各派の読みの比較、用語の説明は、AI（Claude）を用いて作っています。何を作るか、どう直すかの判断と、公開するかどうかの判断は編者がしています。</p>
+      <ul>
+        <li>本文：『大正新脩大藏經』（CBETA版）に、同書の校勘記が記録する流布本の読みを当てたものです。句読点は便宜上付しています。</li>
+        <li>書き下し：AI（Claude）が下書きしました。本願寺派・大谷派の書き下しを見る前に起こし、そのあと両派の読みと照らして整えています。</li>
+        <li>各派の読み：AI（Claude）が『浄土真宗聖典（註釈版）第二版』『真宗聖典 第二版』と突き合わせ、読みが分かれる箇所だけを短く引いています。</li>
+        <li>メモ・学習ノート：編者が書いたものです。編者個人の理解であり、確かめる対象には含めていません。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-books">
+    <h2 id="h-books">各経について</h2>
+    <div class="body">
+      <p>どの経も、流布本の本文に、書き下し・本文の異同・各派の読みの違い・メモを重ねています。段の分け方は『浄土真宗聖典（註釈版）』の段番号によります。各経のページの冒頭にある経の説明は、AI（Claude）による生成です。</p>
+      <ul>
+        <li id="daikyo"><a href="daikyo.html">仏説無量寿経</a>：全48段（巻上21段・巻下27段）。段の見出しはAI（Claude）が付けました。</li>
+        <li id="kangyo"><a href="kangyo.html">仏説観無量寿経</a>：全33段。科文は善導大師の『観経疏』の分け方によります。</li>
+        <li id="amida"><a href="amida.html">仏説阿弥陀経</a>：全14段。段の分け方は註釈版の段番号と伝統的な科文によります。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rule">
+    <h2 id="h-rule">書き下しの決まり</h2>
+    <div class="body">
+      <p>書き下しは、次の決まりで書いています。各段の「各派の読み」の注で「〜の決まりにより」とあるのは、これを指します。</p>
+      <ul>
+        <li>漢文は、大谷派『真宗聖典』所載の漢文に従って読みます。本文（流布本の再構成）とこの漢文とで字が違う所は、本文を改めず、「本文の異同」に注を付けています。</li>
+        <li>敬語（「たまふ」など）は、仏（化仏を含む）が主語のとき、または仏を含む一行が主語のときに付けます。菩薩だけが主語のときには付けません。</li>
+        <li>「まします」は、仏が「いる」ことを言う「有」「在」だけに用います。仏が何かを「持っている」ことを言う「有」は「あり」とし、敬語にしません。</li>
+        <li>仏像の動作・存在には敬語を付けません。</li>
+        <li>観の名や経の名は、開かずに漢語のまま残します。</li>
+        <li>読みに迷う所は、両派が同じ読みならそれに合わせます。両派で読みが分かれるときは本願寺派に合わせ、大谷派の読みを注に残します。ただし、上の敬語などの決まりのほうを先にします。</li>
+        <li>書き下しは、両派の書き下しを見る前に起こし、そのあとで両派と比べました。比べたあとで改めた所は、注に「各派と比べたあとで改めた」と記しています。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-check">
+    <h2 id="h-check">どこまで確かめたか</h2>
+    <div class="body">
+      <p>浄土三部経は、編者が全段を通読して確かめたうえで公開しています。原典との一字ずつの照合はこれから進めるところで、誤りが残っている場合があります。照合が進んだら、ここに書き足します。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-term">
+    <h2 id="h-term">用語の点線と説明</h2>
+    <div class="body">
+      <p>各経のページで、本文・書き下しの語に点線が付いているものは、タップすると説明が出ます。語の一覧と、その語が出てくる段は<a href="glossary.html">用語集</a>にまとめています。</p>
+      <ul>
+        <li>点線は、各段の本文と書き下しのそれぞれで、語ごとに最初の一回だけ付けています。同じ段の中で二回目からは付きません。全部に付けると読みにくくなるためです。</li>
+        <li>旧字・別の書き方（たとえば「阿彌陀佛」「無量壽佛」）にも、同じ語として点線を付けています。一字の語には付けていません。</li>
+        <li>ルビが語のまとまり全体に付いているとき（たとえば「八功徳水」）は、その一部だけ（「功徳」）には付けていません。</li>
+        <li>用語の説明は、AI（Claude）が、このサイトに収録した経の本文と仏教についての一般的な知識をもとに生成したものです。特定の辞典や註釈書を参照・引用したものではありません。編者が確認したものには、その旨を示します。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-data">
+    <h2 id="h-data">データとページ</h2>
+    <div class="body">
+      <p>正本は、一段を一つのファイルにした素のテキスト（JSON）です。経のページと用語集のページは、そこからプログラムで作っています。データはそのまま読むこともできます（例：<a href="data/amida/01.json">仏説阿弥陀経 段1</a>、<a href="data/glossary.json">用語集</a>）。</p>
+      <ul>
+        <li>段には「amida-01」のような番号（段ID）を付け、大正蔵の巻・頁・段・行と、註釈版・真宗聖典の頁を文字で残しています。段IDは一度公開したら変えません。</li>
+        <li>段の切り方は『浄土真宗聖典（註釈版）』の段に合わせています。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-fix">
+    <h2 id="h-fix">誤りの報告と修正</h2>
+    <div class="body">
+      <p>誤りのお知らせは、各段の「この段の誤りを報告」ボタン、または「<a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a>」フォームで受けています。お名前やメールアドレスは要りません。いただいた報告をもとに直したときは、更新の記録にその旨を残しています。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tool">
+    <h2 id="h-tool">使っている道具</h2>
+    <div class="body">
+      <ul>
+        <li>AI：Claude（Anthropic）</li>
+        <li>更新の記録：GitHub（いまは非公開）</li>
+        <li>公開：Cloudflare Pages</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="log.html">開発ログ</a>　／　<a href="index.html">サイトトップに戻る</a></p>
+    <p>このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。</p>
+  </footer>
+</div>
+</body>
+</html>

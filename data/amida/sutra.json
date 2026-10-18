@@ -1,0 +1,34 @@
+{
+  "id": "amida",
+  "title": "仏説阿弥陀経",
+  "short": "小経",
+  "translator": "姚秦 三蔵法師 鳩摩羅什 奉詔訳",
+  "taisho": {
+    "vol": "12",
+    "no": "0366"
+  },
+  "page": "amida.html",
+  "dan_count": 14,
+  "bun": {
+    "1": "序分",
+    "2": "正宗分",
+    "13": "流通分"
+  },
+  "dan_ids": [
+    "amida-01",
+    "amida-02",
+    "amida-03",
+    "amida-04",
+    "amida-05",
+    "amida-06",
+    "amida-07",
+    "amida-08",
+    "amida-09",
+    "amida-10",
+    "amida-11",
+    "amida-12",
+    "amida-13",
+    "amida-14"
+  ],
+  "note": "段番号は『浄土真宗聖典（註釈版）』の段に合わせる。段IDは一度公開したら変えない。"
+}

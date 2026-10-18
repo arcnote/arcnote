@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>開発ログ｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+/* 開発ログ：フェーズごとに、どう作っていったかを残す。新しい出来事は各フェーズの末尾に足す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px;gap:12px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.top{padding-block:44px 28px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--f-text);font-size:clamp(26px,5.6vw,36px);font-weight:700;margin:0;letter-spacing:.1em;line-height:1.35}
+.lead{font-size:14px;margin:0;max-width:40em}
+section{padding-block:28px 24px;border-bottom:1px solid var(--rule);display:grid;gap:12px}
+h2{font-family:var(--f-text);font-size:19px;font-weight:700;letter-spacing:.06em;margin:0}
+h2 small{font-family:var(--f-ui);font-size:12.5px;font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:0}
+.phase{font-size:14px;margin:0;max-width:40em}
+.now{display:inline-block;font-size:11.5px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 6px;margin-left:.6em;vertical-align:middle;font-family:var(--f-ui);font-weight:400;letter-spacing:0}
+ol.log{list-style:none;margin:0;padding:0;display:grid}
+ol.log li{border-top:1px solid var(--rule);padding:14px 0 12px;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 14px}
+ol.log .d{grid-row:span 2;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+ol.log b{font-family:var(--f-text);font-size:15.5px;letter-spacing:.04em}
+ol.log p{margin:0;font-size:14px}
+@media (max-width:520px){ol.log li{grid-template-columns:minmax(0,1fr)}ol.log .d{grid-row:auto}}
+footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+footer p{margin:0}
+</style>
+<meta name="description" content="浄土真宗聖教ノートの開発ログ。フェーズごとに、どう作っていったか。">
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>校閲中</span></div>
+
+  <header class="top">
+    <h1>開発ログ</h1>
+    <p class="lead">このノートをどのように作っていったかを、フェーズに分けて残しておきます。いまの作り方や確かめた範囲は「<a href="hanrei.html">凡例</a>」にあります。</p>
+  </header>
+
+  <section aria-labelledby="h-p0">
+    <h2 id="h-p0">フェーズ0<small>テスト開発</small><span class="now">いまここ</span></h2>
+    <p class="phase">AIを用いて聖教ノートのサイトが作れるかどうかを確かめる段階です。三部経・教行信証・御文章がそろい、一般に公開したところでフェーズ1に移ります。</p>
+    <ol class="log">
+<li><span class="d">2026年10月上旬</span><b>構想</b><p>浄土真宗の聖教を、人とAIが読める形でまとめるノートを作ることにした。まず浄土三部経から始める。本文は『大正新脩大藏經』（CBETA版）に校勘記の流布本の読みを当てて作り、一段に「本文・書き下し・本文の異同・各派の読み・メモ」を重ねる形に決めた。</p></li>
+<li><span class="d">2026年10月上旬</span><b>AIの分担を試す</b><p>別のAI（Gemini）に巻ごとの書き下しを任せる分担を試したが、内容の抜けがあったため取りやめ、書き下しはAI（Claude）で行うことにした。</p></li>
+<li><span class="d">〜2026-10-10</span><b>仏説阿弥陀経</b><p>全14段の書き下し・本文の異同・各派の読み（34か所）ができた。書き下しは、本願寺派・大谷派の書き下しを見る前に起こし、そのあとで両派と照らして整える手順にした。誤り報告のフォームを作り、各段に報告ボタンを付けた。</p></li>
+<li><span class="d">2026-10-10</span><b>仏説観無量寿経</b><p>全33段の書き下しと、読みの分かれ目（103か所）ができた。引用と頁は、元のデータと機械的に照合した。</p></li>
+<li><span class="d">2026-10-11</span><b>仏説無量寿経</b><p>全48段の書き下しと、読みの分かれ目（162か所）ができた。公開用の本文と大谷派の漢文とで字が違う所は、本文を改めずに注に記すことにした。</p></li>
+<li><span class="d">2026-10-11</span><b>ページの形</b><p>三経のページと入口ページを整えた。段ごとの前後の移動、段へのリンクのコピー、原典（SAT・CBETA・真宗聖典検索）へのリンクを付けた。各段の第五層を「メモ」、テーマごとの文章を「学習ノート」と呼ぶことにし、学習ノートの第1号を試しに載せた。</p></li>
+<li><span class="d">2026年10月中旬</span><b>正確さと透明さ</b><p>別のAI（ChatGPT）に見てもらったところ、掲載内容の正確さが担保されていないと指摘を受けた。正確さを保証することはできないので、何をAIが作り、何を人が確かめたか、どこまで確かめたかを外から見えるようにすることを最も大事にすると決めた（2026-10-14）。</p></li>
+<li><span class="d">2026年10月中旬</span><b>編者の通読</b><p>編者が浄土三部経の全段を通読した。原典との一字ずつの照合はまだしていない。</p></li>
+<li><span class="d">〜2026-10-17</span><b>ひっそり公開</b><p>arcnote.org を取得し、三部経をリンクを知っている人だけが見られる形で公開した（検索エンジンには載らない設定）。更新はGitHubに記録し、そこから自動で公開される仕組みにした。</p></li>
+<li><span class="d">2026-10-17</span><b>最初の修正</b><p>大経 第1段 本文の読点抜けを直した。この修正で、直して記録して公開する流れを一通り確かめた。大正蔵のテキストデータベース（SAT）に、教行信証・御文章の本文を使わせていただけるよう願い出た。</p></li>
+<li><span class="d">2026-10-17</span><b>トップの注記</b><p>トップに、AIを用いてまとめていること、通読はしたが原典との照合はこれからであること、誤りのお知らせのお願いを載せた。</p></li>
+<li><span class="d">2026-10-18</span><b>段のデータ化と用語集</b><p>正本をページ（HTML）から、一段を一つのファイルにしたデータ（JSON、三部経で95段）に移し、ページはそこから作るようにした。移したあとのページが元と一字違わないことを確かめた。段ID（例：amida-01）を付けた。用語集の仕組み（語意カード・用語集のページ・出てくる段の逆引き）を作り、17語の説明を載せた。見つからないページ（404）と、この凡例・開発ログを作った。</p></li>
+    </ol>
+  </section>
+
+  <footer>
+    <p><a href="hanrei.html">凡例</a>　／　<a href="index.html">サイトトップに戻る</a></p>
+    <p>このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。</p>
+  </footer>
+</div>
+</body>
+</html>
