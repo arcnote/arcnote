@@ -158,6 +158,26 @@ details.tocd nav.toc{border-bottom:0;padding-top:0}
   .w,ul.list{font-size:9.5pt}
   footer{font-size:9pt}
 }
+/* 層の下地（2026-10-18）：本文・書き下し・異同・各派の読み・メモを、それぞれごく薄い色の上に載せて区切りを見やすく */
+:root{--l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-w:#f3f6f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}}
+:root[data-theme="dark"]{--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}
+section.dan .layer{padding:14px 16px 16px;border-radius:6px;border:1px solid var(--l-line)}
+section.dan .Lk{background:var(--l-k)}
+section.dan .Ly{background:var(--l-y)}
+section.dan .Lv{background:var(--l-v)}
+section.dan .Lw{background:var(--l-w)}
+section.dan .Lc{background:var(--l-c)}
+section.dan{gap:14px}
+.lab{border-left-color:rgba(0,0,0,.12);margin-bottom:2px}
+.com{background:none;padding:0;border-radius:0}
+.w dl dt:first-of-type,.w dl dd:first-of-type{background:var(--paper)}
+.w .item{border-left-color:rgba(0,0,0,.1)}
+.all .Lk,.all .Ly{padding:16px 18px;border-radius:6px;border:1px solid var(--l-line)}
+.all .Lk{background:var(--l-k)}
+.all .Ly{background:var(--l-y)}
+@media (max-width:520px){section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
+@media print{section.dan .layer,.all .Lk,.all .Ly{background:none!important;border:0;padding:0}}
 </style>
 <meta name="description" content="仏説観無量寿経の本文・書き下し・本文の異同・各派の読みの違い。">
 </head>
