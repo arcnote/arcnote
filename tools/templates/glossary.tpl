@@ -79,10 +79,7 @@ footer{font-size:13px;line-height:1.7}
   <nav class="kana" id="kana" aria-label="五十音"></nav>
   <dl class="terms" id="terms"></dl>
 
-  <footer>
-    <p>誤りや、説明について検討が必要と思われる箇所がありましたら、「<a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a>」フォームからお知らせください。</p>
-    <p>このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。</p>
-  </footer>
+<!--SITEFOOT--><!--/SITEFOOT-->
 </div>
 <script>
 const T = __TERMS__;

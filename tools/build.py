@@ -9,7 +9,9 @@
   data/<経>/sutra.json   経ごとの情報（経名・大正蔵番号・分の切れ目・段IDの並び）
   data/<経>/NN.json      一段一ファイル（段ID・番地・本文・書き下し・異同・大正蔵の脚注の梵語と明本の註・各派の読み・メモ・検証段階・作成記録）
   data/glossary.json     用語集（語・読み・別表記・説明・確認の状態）
+  data/updated.json      ページごとの最終更新日（フッターを除いた中身が変わったときだけ日付を改める）
   tools/templates/*.tpl  ページのひな形（__DATA__ / __GLOSSARY__ などの所に中身を入れる）
+  共通のフッターは、どのページにも <!--SITEFOOT--><!--/SITEFOOT--> を置いておけば、ここで入れる
 """
 import json, os, sys, re, html
 
@@ -177,6 +179,53 @@ def card_data(gl):
                       'status': t['status']} for t in gl.terms}
 
 
+# ---------------- 共通のフッター ----------------
+# どのページにも <!--SITEFOOT--><!--/SITEFOOT--> の差し込み口を置き、ここで同じフッターを入れる。
+# 最終更新日は、フッターを除いた中身が前回と変わったページだけ、その日の日付にする（data/updated.json に記録）。
+STATIC_PAGES = ['index.html', 'hanrei.html', 'log.html', 'about.html', '404.html', 'notes/negai.html']
+FOOT_RE = re.compile(r'<!--SITEFOOT-->.*?<!--/SITEFOOT-->', re.S)
+FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform'
+
+
+def footer_html(date):
+    return ('<style>'
+            '.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);'
+            'font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}'
+            '.sitefoot p{margin:0}'
+            '.sitefoot nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin-bottom:4px}'
+            '.sitefoot a{color:inherit;text-underline-offset:3px}'
+            '.sitefoot nav a{text-decoration:none}.sitefoot nav a:hover{color:var(--accent,#284a8a);text-decoration:underline}'
+            '@media print{.sitefoot nav{display:none}}'
+            '</style>'
+            '<footer class="sitefoot">'
+            '<nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a>'
+            '<a href="/log">開発ログ</a><a href="/about">このノートについて</a>'
+            '<a href="' + FORM + '" target="_blank" rel="noopener">ご指摘・ご意見</a></nav>'
+            '<p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p>'
+            '<p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は '
+            '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。'
+            '　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p>'
+            '<p>© 2026 浄土真宗聖教ノート　／　このページの最終更新 ' + date + '</p>'
+            '</footer>')
+
+
+def today():
+    from datetime import datetime, timezone, timedelta
+    return datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d')
+
+
+def apply_footer(path, page, upd):
+    import hashlib
+    assert FOOT_RE.search(page), path + ' にフッターの差し込み口がない'
+    bare = FOOT_RE.sub('<!--SITEFOOT--><!--/SITEFOOT-->', page)
+    h = hashlib.sha256(bare.encode('utf-8')).hexdigest()
+    rec = upd.get(path)
+    if not rec or rec['sha256'] != h:
+        rec = {'sha256': h, 'date': today()}
+        upd[path] = rec
+    return FOOT_RE.sub(lambda m: '<!--SITEFOOT-->' + footer_html(rec['date']) + '<!--/SITEFOOT-->', page)
+
+
 def main():
     check = '--check' in sys.argv
     plain = '--no-glossary' in sys.argv  # 用語の印を付けずに作る（移し替えの確認用）
@@ -184,6 +233,9 @@ def main():
     gl = Glossary(load('data/glossary.json')) if (os.path.exists(gpath) and not plain) else None
     results = []
     sutras = {}
+    upath = os.path.join(ROOT, 'data', 'updated.json')
+    upd = json.load(open(upath, encoding='utf-8')) if os.path.exists(upath) else {}
+    upd_before = json.dumps(upd, sort_keys=True)
     for sid in SUTRAS:
         sut, recs = dan_records(sid)
         sutras[sid] = sut
@@ -197,11 +249,16 @@ def main():
             page = page.replace('__GLOSSARY__', json.dumps(card_data(gl), ensure_ascii=False))
         else:
             page = page.replace('__GLOSSARY__', '{}')
-        write(sut['page'], page, check, results)
+        write(sut['page'], apply_footer(sut['page'], page, upd), check, results)
     if gl is not None:
         tpl = open(os.path.join(ROOT, 'tools', 'templates', 'glossary.tpl'), encoding='utf-8').read()
         page = tpl.replace('__TERMS__', json.dumps(glossary_page_data(gl, sutras), ensure_ascii=False))
-        write('glossary.html', page, check, results)
+        write('glossary.html', apply_footer('glossary.html', page, upd), check, results)
+    for p in STATIC_PAGES:
+        page = open(os.path.join(ROOT, p), encoding='utf-8').read()
+        write(p, apply_footer(p, page, upd), check, results)
+    utext = json.dumps(dict(sorted(upd.items())), ensure_ascii=False, indent=2) + '\n'
+    write('data/updated.json', utext, check, results)
     bad = [p for p, same in results if not same]
     for p, same in results:
         print(('同じ　' if same else ('違う　' if check else '更新　')) + p)

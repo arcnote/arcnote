@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>このノートについて｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+.body li[id]{scroll-margin-top:12px}
+.body li:target{background:var(--soft)}
+/* このノートについて：誰が・なぜ作っているか。作り方は凡例へ。入口ページと同じ白地のノート。実際にやっていることだけを、仕組みが整った分から書き足す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px;gap:12px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.top{padding-block:44px 28px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--f-text);font-size:clamp(26px,5.6vw,36px);font-weight:700;margin:0;letter-spacing:.1em;line-height:1.35}
+.lead{font-size:14px;margin:0;max-width:40em}
+section{padding-block:28px 24px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+h2{font-family:var(--f-text);font-size:18px;font-weight:700;letter-spacing:.06em;margin:0}
+.body{font-size:14px;display:grid;gap:8px;max-width:40em}
+.body p,.body ul{margin:0}
+.body ul{padding-left:1.2em;display:grid;gap:4px}
+code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:3px}
+footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+footer p{margin:0}
+/* 体裁の調整（2026-10-18）：説明・注記も本文と同じ幅に。文字を少し大きく、注の行間は詰める */
+body{font-size:16px}
+.lead,.body,.phase,.entry .body,.lead p{max-width:none}
+.body{font-size:15px;line-height:1.8}
+.note{font-size:13.5px;line-height:1.7}
+.ai-note{max-width:none;font-size:13.5px;line-height:1.75}
+dl.layers dd{font-size:14.5px;line-height:1.75}
+.meta,.count,.go{font-size:13px}
+.entry .meta{font-size:13px;line-height:1.65}
+.refs{font-size:13.5px;line-height:1.7}
+ol.log p{font-size:14.5px;line-height:1.75}
+.body li{line-height:1.75}
+footer{font-size:13px;line-height:1.7}
+.body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
+.voice{font-family:var(--f-text);font-size:16px;line-height:2;display:grid;gap:10px;padding:16px 18px;background:var(--soft);border-radius:6px}
+.voice p{margin:0}
+.who{font-family:var(--f-text);font-size:17px;letter-spacing:.06em}
+.who small{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin-left:.8em;letter-spacing:.02em}
+</style>
+<meta name="description" content="浄土真宗聖教ノートは何か、なぜ公開し、なぜ作り方を明かすのか。編者について。">
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>校閲中</span></div>
+
+  <header class="top">
+    <h1>このノートについて</h1>
+    <p class="lead">このノートが何であり、誰が、なぜ作っているのかを書いておきます。どのように作っているかは「<a href="hanrei.html">凡例</a>」に、これまでの歩みは「<a href="log.html">開発ログ</a>」にあります。</p>
+  </header>
+
+  <section aria-labelledby="h-what">
+    <h2 id="h-what">このノートは何か</h2>
+    <div class="body">
+      <p>浄土真宗の聖教を、人とAIが読み、学びや研究の土台にできる形でまとめるノートです。本文とその書き下しを中心に、本文の異同と、本願寺派・大谷派の読みの違いを並べ、一つの派に閉じずに読めるようにしています。あわせて、編者が聖教を読みながら学んでいることを、メモや学習ノートとして公開しています。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-why">
+    <h2 id="h-why">なぜ公開するのか</h2>
+    <div class="body">
+      <p>仏教の典籍も、それについての学びや研究も、多くの人に開かれているべきだと考えているからです。また、AIが浄土真宗の聖教を正しく読み込めるようにしておくことも、これからの時代には大切だと考えています。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-open">
+    <h2 id="h-open">なぜ作り方を明かすのか</h2>
+    <div class="body">
+      <p>このノートは、AIを用いて作っています。正確さを保証することはできません。だからこそ、何をAIが作り、何を人が確かめ、どこまで確かめたのかを、外から見えるようにしています。</p>
+      <p>また、編者が関われなくなった後も、誰かがこのノートを引き継げるようにしたいと考えています。中身と作り方が見えていることが、信頼にも、引き継ぎにもつながると考えています。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-who">
+    <h2 id="h-who">編者</h2>
+    <div class="body">
+      <p class="who">釋慈海<small>浄土真宗僧侶</small></p>
+      <p>このノートの中では「編者」と書いています。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-voice">
+    <h2 id="h-voice">編者のことば</h2>
+    <div class="body">
+      <div class="voice">
+        <p>お聖教をもっと手軽に開きたい。学習メモを残しておきたい。お聖教に関することはパブリックであるべき。</p>
+        <p>自分の念仏・聞法にとって、これは、あそび。勉強のためではない。賢くなるためではない。だから、遊び。</p>
+        <p>届いてほしいのは、お念仏に触れた人。触れてない人。かっこつけて言えば、20年前の自分と、20年後のあなた。</p>
+        <p>20年後にこれを開くあなたへ。お念仏の話はおもしろいだろ？　すんごいだろ？　たのしいだろ？　わくわくするだろ？</p>
+      </div>
+      <p class="note">この欄は編者のことばです。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-contact">
+    <h2 id="h-contact">ご連絡</h2>
+    <div class="body">
+      <p>誤りのお知らせや、読み・解釈についてのご意見は、各段の「この段の誤りを報告」ボタン、または「<a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a>」フォームからお寄せください。</p>
+    </div>
+  </section>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin-bottom:4px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none}.sitefoot nav a:hover{color:var(--accent,#284a8a);text-decoration:underline}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p><p>© 2026 浄土真宗聖教ノート　／　このページの最終更新 2026-10-18</p></footer><!--/SITEFOOT-->
+</div>
+</body>
+</html>

@@ -256,6 +256,7 @@ section.dan .Lk .kan{padding-left:2.3em}
     <p>各派の読み：読みが分かれる箇所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）第二版』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>
     <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>
   </footer>
+<!--SITEFOOT--><!--/SITEFOOT-->
 </div>
 <script>
 const TNO='0365',TVOL='12';const tl=r=>{const m=r.match(/^(\d+)([abc]\d\d)/);return m[1].padStart(4,'0')+m[2]};const sat=r=>'https://21dzk.l.u-tokyo.ac.jp/SAT2018/T'+TNO+'_.'+TVOL+'.'+tl(r)+'.html';const cb=r=>'https://cbetaonline.dila.edu.tw/zh/T'+TVOL+'n'+TNO+'_p'+tl(r);

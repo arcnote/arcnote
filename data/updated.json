@@ -1,0 +1,42 @@
+{
+  "404.html": {
+    "sha256": "2fb6662eb6e22995937f9fd67397e1f84106f53bd1cc8473db3fea185630c20d",
+    "date": "2026-10-18"
+  },
+  "about.html": {
+    "sha256": "a9a0e04320ed458942c1bde7f58ff344f9b8bb78305e449eab47a66ecbac1e13",
+    "date": "2026-10-18"
+  },
+  "amida.html": {
+    "sha256": "0e93e26393d33f5c2f953501480e71c9d32583d850e5c2d9834215ecfaf4ad0e",
+    "date": "2026-10-18"
+  },
+  "daikyo.html": {
+    "sha256": "f9753855f56990132fd7bdb7dea5698df8d6afd0596f78900f2928e512dea02f",
+    "date": "2026-10-18"
+  },
+  "glossary.html": {
+    "sha256": "fc0bbcb9614b27ffec01136630a4fedfa8166104bcd8593590053a76e8edd934",
+    "date": "2026-10-18"
+  },
+  "hanrei.html": {
+    "sha256": "3824e13f2c9c8ff509666a5ef4de6931d0a02409baf0f9b25021bfa2707c56e5",
+    "date": "2026-10-18"
+  },
+  "index.html": {
+    "sha256": "10e6c41444f6a9ca5a775ee25f13b135cc10d74abedf814353c63c0a715f0e38",
+    "date": "2026-10-18"
+  },
+  "kangyo.html": {
+    "sha256": "afd3d865f56e17fe485f555a36f7f516cd1b172f54015457ce1df51c2a9f438f",
+    "date": "2026-10-18"
+  },
+  "log.html": {
+    "sha256": "01893ac5e4089c0f40f4e791dd78f865e021c97519f558ba1f5f85ea03982c7c",
+    "date": "2026-10-18"
+  },
+  "notes/negai.html": {
+    "sha256": "1df13a46ee3c4338dc4eb24a5373d9ead146cdf126ff6205b3025de8ead4126e",
+    "date": "2026-10-18"
+  }
+}
