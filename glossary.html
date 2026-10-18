@@ -45,6 +45,21 @@ dl.terms{margin:0}
 .refs a{margin-right:.55em;white-space:nowrap}
 footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
 footer p{margin:0}
+/* 体裁の調整（2026-10-18）：説明・注記も本文と同じ幅に。文字を少し大きく、注の行間は詰める */
+body{font-size:16px}
+.lead,.body,.phase,.entry .body,.lead p{max-width:none}
+.body{font-size:15px;line-height:1.8}
+.note{font-size:13.5px;line-height:1.7}
+.ai-note{max-width:none;font-size:13.5px;line-height:1.75}
+dl.layers dd{font-size:14.5px;line-height:1.75}
+.meta,.count,.go{font-size:13px}
+.entry .meta{font-size:13px;line-height:1.65}
+.refs{font-size:13.5px;line-height:1.7}
+ol.log p{font-size:14.5px;line-height:1.75}
+.body li{line-height:1.75}
+footer{font-size:13px;line-height:1.7}
+.body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
 </style>
 <meta name="description" content="浄土真宗聖教ノートの用語集。本文・書き下しに出てくる語の説明と、その語が出てくる段。">
 </head>

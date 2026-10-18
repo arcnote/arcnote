@@ -98,6 +98,37 @@ footer p{margin:0}
 .tcard .x{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
 .tcard .x:hover{color:var(--ink)}
 .lead-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+/* 体裁の調整（2026-10-18）：注も本文と同じ幅に。文字を少し大きく、注の行間は詰める。装飾は細い罫だけ */
+body{font-size:16px}
+.lead{max-width:none}
+details.about{margin-top:10px}
+details.about summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);letter-spacing:.06em;padding:2px 0;user-select:none}
+details.about summary::-webkit-details-marker{display:none}
+details.about summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
+details.about[open] summary::before{transform:rotate(90deg)}
+details.about summary:hover{color:var(--accent)}
+details.about summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.about .lead{font-size:14.5px;line-height:1.75;color:var(--ink);margin:8px 0 0}
+details.about .lead-note{margin-top:6px}
+section.dan{padding-block:36px 30px;gap:20px}
+.dh .no{font-size:12.5px}
+.dh h2{font-size:20px}
+.dh .kamon{font-size:12.5px;line-height:1.7}
+.layer{gap:8px}
+.lab{font-size:12px;border-left:3px solid var(--rule);padding-left:8px;line-height:1.4}
+ul.list{font-size:14.5px;line-height:1.7;gap:4px}
+ul.list .note{font-size:13.5px}
+.w{font-size:14.5px;line-height:1.7;gap:14px}
+.w .item{padding-left:12px;border-left:1px solid var(--rule);gap:3px}
+.w .h{font-weight:700;letter-spacing:.04em}
+.w dl{gap:2px 12px}
+.w dt{font-size:12px}
+.w .note{font-size:13.5px;line-height:1.65;margin-top:2px}
+.com{font-size:15.5px;line-height:1.85}
+.com.empty{font-size:13.5px}
+footer{font-size:13px;line-height:1.7}
+.lab,.w dt,.w .note,ul.list,.dh .kamon,.controls,.foot,footer,details.about,.crumb{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.w,ul.list{font-size:14px}.w .note,ul.list .note{font-size:13px}}
 </style>
 <meta name="description" content="仏説無量寿経の本文・書き下し・本文の異同・各派の読みの違い。">
 </head>
@@ -108,8 +139,11 @@ footer p{margin:0}
     <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-sutras">浄土三部経</a><span class="sep">›</span><span aria-current="page">仏説無量寿経</span></nav>
     <h1>仏説無量寿経</h1>
     <p class="by">曹魏 天竺三蔵 康僧鎧 訳</p>
-    <p class="lead">浄土三部経の一つで、上下二巻からなります。釈尊が王舎城の耆闍崛山で説かれた経で、阿弥陀仏がかつて法蔵菩薩であったときに四十八の願をおこし、長い修行を経てその願を成就して仏となったこと、その仏の国である極楽のありさま、そしてそこに生まれる道が説かれます。親鸞聖人は『教行信証』でこの経を「真実の教」とされ、なかでも第十八願をその中心に据えられました。漢訳は伝統的に曹魏の康僧鎧の訳とされますが、訳者については異説もあります。</p>
-    <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#daikyo">凡例</a>へ</p>
+    <details class="about">
+      <summary>この経について</summary>
+      <p class="lead">浄土三部経の一つで、上下二巻からなります。釈尊が王舎城の耆闍崛山で説かれた経で、阿弥陀仏がかつて法蔵菩薩であったときに四十八の願をおこし、長い修行を経てその願を成就して仏となったこと、その仏の国である極楽のありさま、そしてそこに生まれる道が説かれます。親鸞聖人は『教行信証』でこの経を「真実の教」とされ、なかでも第十八願をその中心に据えられました。漢訳は伝統的に曹魏の康僧鎧の訳とされますが、訳者については異説もあります。</p>
+      <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#daikyo">凡例</a>へ</p>
+    </details>
   </header>
   <div class="controls" role="group" aria-label="表示の切り替え">
     <span class="seg"><button type="button" id="b-dan" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" id="b-all" data-mode="all" aria-pressed="false">通して読む</button></span>

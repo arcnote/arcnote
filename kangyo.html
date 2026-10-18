@@ -98,6 +98,37 @@ footer p{margin:0}
 .tcard .x{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
 .tcard .x:hover{color:var(--ink)}
 .lead-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+/* 体裁の調整（2026-10-18）：注も本文と同じ幅に。文字を少し大きく、注の行間は詰める。装飾は細い罫だけ */
+body{font-size:16px}
+.lead{max-width:none}
+details.about{margin-top:10px}
+details.about summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);letter-spacing:.06em;padding:2px 0;user-select:none}
+details.about summary::-webkit-details-marker{display:none}
+details.about summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
+details.about[open] summary::before{transform:rotate(90deg)}
+details.about summary:hover{color:var(--accent)}
+details.about summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.about .lead{font-size:14.5px;line-height:1.75;color:var(--ink);margin:8px 0 0}
+details.about .lead-note{margin-top:6px}
+section.dan{padding-block:36px 30px;gap:20px}
+.dh .no{font-size:12.5px}
+.dh h2{font-size:20px}
+.dh .kamon{font-size:12.5px;line-height:1.7}
+.layer{gap:8px}
+.lab{font-size:12px;border-left:3px solid var(--rule);padding-left:8px;line-height:1.4}
+ul.list{font-size:14.5px;line-height:1.7;gap:4px}
+ul.list .note{font-size:13.5px}
+.w{font-size:14.5px;line-height:1.7;gap:14px}
+.w .item{padding-left:12px;border-left:1px solid var(--rule);gap:3px}
+.w .h{font-weight:700;letter-spacing:.04em}
+.w dl{gap:2px 12px}
+.w dt{font-size:12px}
+.w .note{font-size:13.5px;line-height:1.65;margin-top:2px}
+.com{font-size:15.5px;line-height:1.85}
+.com.empty{font-size:13.5px}
+footer{font-size:13px;line-height:1.7}
+.lab,.w dt,.w .note,ul.list,.dh .kamon,.controls,.foot,footer,details.about,.crumb{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.w,ul.list{font-size:14px}.w .note,ul.list .note{font-size:13px}}
 </style>
 <meta name="description" content="仏説観無量寿経の本文・書き下し・本文の異同・各派の読みの違い。">
 </head>
@@ -108,8 +139,11 @@ footer p{margin:0}
     <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-sutras">浄土三部経</a><span class="sep">›</span><span aria-current="page">仏説観無量寿経</span></nav>
     <h1>仏説観無量寿経</h1>
     <p class="by">宋 畺良耶舎 訳</p>
-    <p class="lead">浄土三部経の一つで、一巻からなります。王舎城で、阿闍世が父の頻婆娑羅王を幽閉し、母の韋提希夫人をも閉じこめたことをきっかけに、苦しみのない世界を願う韋提希に応えて、釈尊が阿弥陀仏とその浄土を観る道を説かれます。心を静めて浄土を観る十三の観（定善）と、人の行いに応じた九品の往生（散善）が説かれ、最後に釈尊は阿難に、無量寿仏の名を持つよう託されます。善導大師はこの経の要を念仏にあると読まれ、法然聖人・親鸞聖人はその読みを受け継がれました。</p>
-    <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#kangyo">凡例</a>へ</p>
+    <details class="about">
+      <summary>この経について</summary>
+      <p class="lead">浄土三部経の一つで、一巻からなります。王舎城で、阿闍世が父の頻婆娑羅王を幽閉し、母の韋提希夫人をも閉じこめたことをきっかけに、苦しみのない世界を願う韋提希に応えて、釈尊が阿弥陀仏とその浄土を観る道を説かれます。心を静めて浄土を観る十三の観（定善）と、人の行いに応じた九品の往生（散善）が説かれ、最後に釈尊は阿難に、無量寿仏の名を持つよう託されます。善導大師はこの経の要を念仏にあると読まれ、法然聖人・親鸞聖人はその読みを受け継がれました。</p>
+      <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#kangyo">凡例</a>へ</p>
+    </details>
   </header>
   <div class="controls" role="group" aria-label="表示の切り替え">
     <span class="seg"><button type="button" id="b-dan" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" id="b-all" data-mode="all" aria-pressed="false">通して読む</button></span>
