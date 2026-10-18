@@ -200,6 +200,13 @@ section.dan .Lk .kan{padding-left:2.3em}
 .cb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .all h3{display:flex;align-items:baseline;gap:8px}
 @media print{.cpy{display:none!important}}
+/* コピーのボタンをアイコンに（2026-10-18） */
+.cb{display:inline-flex;align-items:center;gap:3px;text-decoration:none;padding:2px 4px;margin:-2px -4px;border-radius:4px;line-height:1}
+.cb:hover{background:var(--soft)}
+.cb svg{display:block}
+.cb span{font-size:11px}
+.cb.ok{color:var(--accent)}
+.lab .cpy,.all h3 .cpy{gap:14px}
 </style>
 <meta name="description" content="仏説無量寿経の本文・書き下し・本文の異同・各派の読みの違い。">
 </head>
@@ -233,8 +240,8 @@ section.dan .Lk .kan{padding-left:2.3em}
 <script>(()=>{const d=document.getElementById('tocd');try{if(matchMedia('(min-width:721px)').matches)d.open=true}catch(_){}})();</script>
   <main class="dans" id="dans"></main>
   <div class="all" id="all">
-    <div class="Lk"><h3>本文（流布本）<span class="cpy"><button type="button" class="cb" data-t="k" data-n="all">そのままコピー</button><button type="button" class="cb" data-t="h" data-n="all">白文でコピー</button></span></h3><div class="kan" id="all-k"></div></div>
-    <div class="Ly"><h3>書き下し<span class="cpy"><button type="button" class="cb" data-t="y" data-n="all">コピー（ルビなし）</button></span></h3><div class="yomi" id="all-y"></div></div>
+    <div class="Lk"><h3>本文（流布本）<span class="cpy"><button type="button" class="cb" data-t="k" data-n="all" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="all" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></h3><div class="kan" id="all-k"></div></div>
+    <div class="Ly"><h3>書き下し<span class="cpy"><button type="button" class="cb" data-t="y" data-n="all" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></h3><div class="yomi" id="all-y"></div></div>
   </div>
 <!--REL--><section class="rel" aria-labelledby="h-rel"><h3 id="h-rel">関連</h3><ul><li><a href="kangyo.html">仏説観無量寿経</a><span class="k">浄土三部経</span></li><li><a href="amida.html">仏説阿弥陀経</a><span class="k">浄土三部経</span></li><li><a href="notes/negai.html">願いは一方通行</a><span class="k">学習ノート・第十八願の至心信楽にふれる</span></li></ul></section><!--/REL-->
   <footer>
@@ -267,8 +274,8 @@ D.forEach(d=>{
   const w=d.w.length?'<div class="w">'+d.w.map(x=>'<div class="item"><div class="h">'+esc(x.h)+'</div><dl><dt>この書き下し</dt><dd>「'+esc(x.ai)+'」</dd><dt>本願寺派</dt><dd>「'+esc(x.hk)+'」<span class="src">　註釈版 '+x.hp+'頁</span></dd><dt>大谷派</dt><dd>「'+esc(x.ot)+'」<span class="src">　真宗聖典 '+x.op+'頁</span></dd></dl>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'</div>').join('')+'</div>':'<p class="com empty">'+'目立った分かれ目なし。'+'</p>';
   dans.insertAdjacentHTML('beforeend',
    '<section class="dan" id="'+id+'"><div class="dh"><span class="no">段 '+d.n+'</span><h2>'+d.t+'</h2><span class="kamon">科文：'+esc(d.kamon)+'　／　大正蔵 <a href="'+sat(d.tref)+'" target="_blank" rel="noopener" title="SAT大蔵経テキストデータベースで開く">'+d.tref+'</a>（<a href="'+cb(d.tref)+'" target="_blank" rel="noopener" title="CBETAで開く">CBETA</a>）　／　註釈版 '+d.hp+'頁・真宗聖典 <a href="https://shinshuseiten.higashihonganji.or.jp/contents.html?id=2&amp;page='+parseInt(d.op)+'" target="_blank" rel="noopener" title="真宗聖典検索（東本願寺）で開く">'+d.op+'頁</a></span></div>'+
-   '<div class="layer Lk"><div class="lab">本文<span class="tag">流布本</span><span class="cpy"><button type="button" class="cb" data-t="k" data-n="'+d.n+'">そのままコピー</button><button type="button" class="cb" data-t="h" data-n="'+d.n+'">白文でコピー</button></span></div><div class="kan">'+kl(tm(esc(d.kt||d.k)))+'</div></div>'+
-   '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+'校閲中'+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.n+'">コピー（ルビなし）</button></span></div><div class="yomi">'+paras(d.yt||d.y)+'</div></div>'+
+   '<div class="layer Lk"><div class="lab">本文<span class="tag">流布本</span><span class="cpy"><button type="button" class="cb" data-t="k" data-n="'+d.n+'" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="'+d.n+'" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></div><div class="kan">'+kl(tm(esc(d.kt||d.k)))+'</div></div>'+
+   '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+'校閲中'+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.n+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div><div class="yomi">'+paras(d.yt||d.y)+'</div></div>'+
    '<div class="layer Lv"><div class="lab">本文の異同<span class="tag">大正蔵 校勘記</span></div>'+v+'</div>'+
    '<div class="layer Lw"><div class="lab">各派の読み</div>'+w+'</div>'+
    '<div class="layer Lc"><div class="lab">メモ</div>'+(d.c?'<p class="com">'+esc(d.c)+'<br><span class="src">— 編者</span></p>':'<p class="com empty">まだありません。</p>')+'</div>'+
@@ -332,8 +339,8 @@ gb.addEventListener('change',()=>{root.dataset.terms=gb.checked?'on':'off';if(!g
 (()=>{const plainY=s=>s.replace(/《[^》]*》/g,'').replace(/｜/g,'');
 const haku=s=>s.replace(/[、。，．・：；！？「」『』（）〈〉\s]/g,'');
 const txt=(t,n)=>{const ds=n==='all'?D:D.filter(x=>x.n===+n);if(t==='y')return ds.map(d=>plainY(d.y)).join('\n\n');const k=ds.map(d=>d.k).join('\n');return t==='h'?haku(k):k};
-document.addEventListener('click',async e=>{const b=e.target.closest('.cb');if(!b)return;const o=b.textContent;
-try{await navigator.clipboard.writeText(txt(b.dataset.t,b.dataset.n));b.textContent='コピーしました'}catch(_){b.textContent='コピーできませんでした'}setTimeout(()=>b.textContent=o,1600);});})();
+document.addEventListener('click',async e=>{const b=e.target.closest('.cb');if(!b)return;const o=b.innerHTML,ti=b.title;
+try{await navigator.clipboard.writeText(txt(b.dataset.t,b.dataset.n));b.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(b.querySelector('span')?'<span>コピーしました</span>':'');b.classList.add('ok');b.title='コピーしました'}catch(_){b.title='コピーできませんでした'}setTimeout(()=>{b.innerHTML=o;b.classList.remove('ok');b.title=ti},1600);});})();
 </script>
 </body>
 </html>
