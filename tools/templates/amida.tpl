@@ -183,6 +183,16 @@ section.dan{gap:14px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--l-c:#1e1d1a}}
 :root[data-theme="dark"]{--l-c:#1e1d1a}
 section.dan .Lk,.all .Lk{background:none;border-color:var(--rule)}
+/* 本文の段落頭の括弧（2026-10-18 試し）：段落の頭で繰り返す開き括弧を薄くし、左の余白にぶら下げて字の頭をそろえる */
+.kan .kl{display:block}
+section.dan .Lk .kan{padding-left:2.3em}
+.kan .q{color:var(--muted);opacity:.55}
+.kan .hq1{text-indent:-1.08em}
+.kan .hq2{text-indent:-2.16em}
+.kan .hq3{text-indent:-3.24em}
+.all .kan p{padding-left:2.3em}
+.all .kan p.hq1{text-indent:-1.08em}.all .kan p.hq2{text-indent:-2.16em}
+@media (max-width:520px){section.dan .Lk .kan,.all .kan p{padding-left:1.7em}}
 </style>
 <meta name="description" content="仏説阿弥陀経の本文・書き下し・本文の異同・各派の読みの違い。">
 </head>
@@ -238,6 +248,8 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const ruby=s=>esc(s).replace(/(?:｜([^《｜]+)|([一-鿿㐀-䶿\u{20000}-\u{2a6df}々]+))《([^》]+)》/gu,(m,a,b,r)=>'<ruby>'+(a||b)+'<rt>'+r+'</rt></ruby>').replace(/｜/g,'');
 const paras=s=>s.split('\n').map(p=>'<p>'+tm(ruby(p))+'</p>').join('');
 const BUN={1:'序分',2:'正宗分',13:'流通分'};
+const qh=l=>{const m=l.match(/^([「『]+)/);return m?[' hq hq'+m[1].length,'<span class="q">'+m[1]+'</span>'+l.slice(m[1].length)]:['',l]};
+const kl=s=>s.split('\n').map(l=>{const [c,h]=qh(l);return '<span class="kl'+c+'">'+h+'</span>'}).join('');
 const toc=document.getElementById('toc'), dans=document.getElementById('dans');
 const N=D.map(x=>x.n),pad=n=>String(n).padStart(2,'0');
 const pn=n=>{const i=N.indexOf(n);return '<span class="pnw">'+(i>0?'<a class="pn" href="#dan'+pad(N[i-1])+'">‹ 段'+N[i-1]+'</a>':'')+(i<N.length-1?'<a class="pn" href="#dan'+pad(N[i+1])+'">段'+N[i+1]+' ›</a>':'')+'</span>'};
@@ -248,7 +260,7 @@ D.forEach(d=>{
   const w=d.w.length?'<div class="w">'+d.w.map(x=>'<div class="item"><div class="h">'+esc(x.h)+'</div><dl><dt>この書き下し</dt><dd>「'+esc(x.ai)+'」</dd><dt>本願寺派</dt><dd>「'+esc(x.hk)+'」<span class="src">　註釈版 '+x.hp+'頁</span></dd><dt>大谷派</dt><dd>「'+esc(x.ot)+'」<span class="src">　真宗聖典 '+x.op+'頁</span></dd></dl>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'</div>').join('')+'</div>':'<p class="com empty">'+(d.n>=7&&d.n<=11?'段6と同じ定型。分かれ目も段6と同じ。':'目立った分かれ目なし。')+'</p>';
   dans.insertAdjacentHTML('beforeend',
    '<section class="dan" id="'+id+'"><div class="dh"><span class="no">段 '+d.n+'</span><h2>'+d.t+'</h2><span class="kamon">科文：'+esc(d.kamon)+'　／　大正蔵 <a href="'+sat(d.tref)+'" target="_blank" rel="noopener" title="SAT大蔵経テキストデータベースで開く">'+d.tref+'</a>（<a href="'+cb(d.tref)+'" target="_blank" rel="noopener" title="CBETAで開く">CBETA</a>）　／　註釈版 '+d.hp+'頁・真宗聖典 <a href="https://shinshuseiten.higashihonganji.or.jp/contents.html?id=2&amp;page='+parseInt(d.op)+'" target="_blank" rel="noopener" title="真宗聖典検索（東本願寺）で開く">'+d.op+'頁</a></span></div>'+
-   '<div class="layer Lk"><div class="lab">本文<span class="tag">流布本</span></div><p class="kan">'+tm(esc(d.kt||d.k)).replace(/\n/g,'<br>')+'</p></div>'+
+   '<div class="layer Lk"><div class="lab">本文<span class="tag">流布本</span></div><div class="kan">'+kl(tm(esc(d.kt||d.k)))+'</div></div>'+
    '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+(d.n===3?'編者確認済み':'校閲中')+'</span></div><div class="yomi">'+paras(d.yt||d.y)+'</div></div>'+
    '<div class="layer Lv"><div class="lab">本文の異同<span class="tag">大正蔵 校勘記</span></div>'+v+'</div>'+
    '<div class="layer Lw"><div class="lab">各派の読み</div>'+w+'</div>'+
@@ -256,7 +268,7 @@ D.forEach(d=>{
    '<div class="foot">'+pn(d.n)+'<span class="r"><button type="button" class="cp" data-id="'+id+'">この段へのリンクをコピー</button><a class="report" target="_blank" rel="noopener" href="'+REPORT+encodeURIComponent('仏説阿弥陀経 段'+d.n+'（'+d.t+'）')+'">この段の誤りを報告</a></span></div></section>');
   document.getElementById('jump').insertAdjacentHTML('beforeend','<option value="'+id+'">段'+d.n+'　'+esc(d.t)+'</option>');
 });
-const num=(n,s)=>s.split('\n').map((p,j)=>'<p>'+(j===0?'<sup>'+n+'</sup>':'')+p+'</p>').join('');
+const num=(n,s)=>s.split('\n').map((p,j)=>{const [c,h]=qh(p);return '<p class="'+c.trim()+'">'+(j===0?'<sup>'+n+'</sup>':'')+h+'</p>'}).join('');
 document.getElementById('all-k').innerHTML=D.map(d=>num(d.n,tm(esc(d.kt||d.k)))).join('');
 document.getElementById('all-y').innerHTML=D.map(d=>(d.yt||d.y).split('\n').map((p,j)=>'<p>'+(j===0?'<sup>'+d.n+'</sup>':'')+tm(ruby(p))+'</p>').join('')).join('');
 const root=document.getElementById('root');
