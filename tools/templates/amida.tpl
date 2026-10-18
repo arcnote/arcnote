@@ -178,6 +178,11 @@ section.dan{gap:14px}
 .all .Ly{background:var(--l-y)}
 @media (max-width:520px){section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
 @media print{section.dan .layer,.all .Lk,.all .Ly{background:none!important;border:0;padding:0}}
+/* 層の下地の調整（2026-10-18）：本文は枠だけ（段の区別をつけやすく）、メモは生成り（ノートらしく） */
+:root{--l-c:#f9f7f1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--l-c:#1e1d1a}}
+:root[data-theme="dark"]{--l-c:#1e1d1a}
+section.dan .Lk,.all .Lk{background:none;border-color:var(--rule)}
 </style>
 <meta name="description" content="仏説阿弥陀経の本文・書き下し・本文の異同・各派の読みの違い。">
 </head>
