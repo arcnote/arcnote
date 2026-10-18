@@ -192,9 +192,13 @@ def footer_html(date):
             '.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);'
             'font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}'
             '.sitefoot p{margin:0}'
-            '.sitefoot nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin-bottom:4px}'
+            '.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}'
             '.sitefoot a{color:inherit;text-underline-offset:3px}'
-            '.sitefoot nav a{text-decoration:none}.sitefoot nav a:hover{color:var(--accent,#284a8a);text-decoration:underline}'
+            '.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}'
+            '.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}'
+            '.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}'
+            '.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}'
+            '@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}'
             '@media print{.sitefoot nav{display:none}}'
             '</style>'
             '<footer class="sitefoot">'
@@ -205,7 +209,7 @@ def footer_html(date):
             '<p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は '
             '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。'
             '　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p>'
-            '<p>© 2026 浄土真宗聖教ノート　／　このページの最終更新 ' + date + '</p>'
+            '<p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 ' + date + '</span></p>'
             '</footer>')
 
 
