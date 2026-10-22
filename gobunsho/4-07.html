@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>御文章 帖内 4-7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4; --doubt:#c8102e; --doubt-bg:#fdecee;
+  --l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05);
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.sutra{padding-block:36px 20px;display:grid;gap:6px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px}
+h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);font-weight:700;margin:0;letter-spacing:.08em}
+.by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
+.legend{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.legend .dq{color:var(--doubt);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-block:1px solid var(--rule);margin-top:18px;font-size:13px;position:sticky;top:0;background:var(--paper);z-index:2;font-feature-settings:"palt"}
+.chk{display:inline-flex;gap:5px;align-items:center;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--accent);margin:0}
+section.tsu{padding-block:30px 26px;display:grid;gap:14px}
+section.tsu .layer{padding:14px 16px 16px;border-radius:6px;border:1px solid var(--l-line)}
+section.tsu .Lk{background:none;border-color:var(--rule)}
+section.tsu .Ly{background:var(--l-y)}
+section.tsu .Lb{background:var(--l-k)}
+section.tsu .Ln{background:var(--l-v)}
+section.tsu .Lc{background:var(--l-c)}
+ul.bans{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}
+ul.bans a{text-decoration:none;color:var(--ink);display:inline-flex;gap:8px;align-items:baseline}
+ul.bans .b{font-size:12px;color:var(--mark);border:1px solid currentColor;border-radius:3px;padding:0 4px;line-height:1.4}
+ul.bans .k{color:var(--muted);font-size:12.5px}
+ul.bans a:hover .k{color:var(--accent);text-decoration:underline}
+.com{font-family:var(--f-text);font-size:15.5px;line-height:1.85;margin:0}
+.com p{margin:0 0 .5em}
+.com.empty{font-family:var(--f-ui);font-size:13.5px;color:var(--muted)}
+.lab{border-left-color:rgba(0,0,0,.12)!important;margin-bottom:2px}
+@media (max-width:520px){section.tsu .layer{padding:12px 12px 14px;margin-inline:-4px}}
+@media print{section.tsu .layer{background:none!important;border:0;padding:0}}
+.dh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dh .no{display:inline-block;font-size:12px;line-height:1.6;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 7px;letter-spacing:.04em;transform:translateY(-2px)}
+.dh h2{font-family:var(--f-text);font-size:20px;margin:0;font-weight:700}
+.layer{display:grid;gap:8px}
+.lab{font-size:12px;color:var(--muted);letter-spacing:.08em;border-left:3px solid var(--rule);padding-left:8px;line-height:1.4;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-feature-settings:"palt"}
+.tag{font-size:10.5px;border:1px solid var(--rule);border-radius:3px;padding:0 6px;letter-spacing:0}
+.yomi{font-family:var(--f-text);font-size:17.5px;line-height:2.4;margin:0}
+.yomi p,.kan p{margin:0 0 .7em}
+.kan{font-family:var(--f-text);font-size:17px;line-height:2.4;letter-spacing:.04em;overflow-wrap:anywhere}
+rt{font-family:var(--f-ui);font-size:.5em;color:var(--muted);letter-spacing:0}
+[data-ruby="off"] rt{display:none}
+a.nref{font-family:var(--f-ui);font-size:10px;color:var(--accent);text-decoration:none;vertical-align:.9em;margin:0 1px;line-height:1;padding:0 1px}
+a.ban{font-family:var(--f-ui);font-size:10.5px;color:var(--mark);text-decoration:none;border:1px solid currentColor;border-radius:3px;padding:0 3px;margin:0 3px;vertical-align:.25em;line-height:1.3;white-space:nowrap;letter-spacing:0}
+a.ban:hover{background:var(--soft)}
+[data-notes="off"] a.nref:not(.dq){display:none}
+.dq,.dq rt{color:var(--doubt)}
+span.dq{background:var(--doubt-bg);border-radius:2px}
+a.nref.dq{font-weight:700}
+ol.notes{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.7}
+ol.notes li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px;padding-left:4px;border-left:1px solid rgba(0,0,0,.1)}
+ol.notes li.dq{border-left-color:var(--doubt)}
+ol.notes .back{font-size:12px;color:var(--muted);text-decoration:none;font-variant-numeric:tabular-nums;text-align:right;padding-right:6px}
+ol.notes li.dq .back{color:var(--doubt);font-weight:700}
+ol.notes .w{font-size:11.5px;color:var(--mark);margin-right:8px}
+ol.notes .cx{font-family:var(--f-text);color:var(--muted);margin-right:8px}
+ol.notes .t{font-family:var(--f-text)}
+ol.notes .t b{font-family:var(--f-ui);font-weight:500;font-size:12.5px;margin-right:4px}
+ol.notes .why{display:block;color:var(--doubt);font-size:13px}
+ol.notes li.none{display:block;color:var(--muted);border:0}
+ol.notes li,a.nref{scroll-margin-top:35vh}
+ol.notes li.hit{background:var(--paper);outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;animation:hl 2.4s ease-out}
+a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline:3px solid var(--accent);animation:hl 2.4s ease-out}
+@keyframes hl{0%,30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){ol.notes li:target,a.nref.hit{animation:none}}
+[data-hide-y] .Ly,[data-hide-k] .Lk,[data-hide-n] .Ln,[data-hide-b] .Lb,[data-hide-b] a.ban,[data-hide-c] .Lc{display:none}
+nav.pn{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding-top:8px}nav.pn a{text-decoration:none}
+.kt{font-family:var(--f-ui);font-size:.55em;color:var(--muted);vertical-align:-.2em;margin:0 1px}
+footer{padding-top:28px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);display:grid;gap:8px;line-height:1.7}
+footer h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
+footer p{margin:0}
+@media (max-width:520px){.yomi{font-size:16.5px}.kan{font-size:16px}body{font-size:15.5px}}
+/* 2026-10-22 ルビで親字の間を空けない・通称・年紀・報告 */
+ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
+rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px}
+.dh h2 .ts{font-size:14px;font-weight:400;color:var(--muted);margin-left:.8em;letter-spacing:.04em}
+.dh .nk{font-size:12.5px;color:var(--muted);flex-basis:100%}
+.foot{display:flex;justify-content:flex-end;font-size:12.5px}.foot .report{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="root">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>試作</span></div>
+  <header class="sutra">
+    <nav class="crumb"><a href="/" style="color:inherit">トップ</a><span>›</span><span>蓮如上人</span><span>›</span><a href="index.html" style="color:inherit">御文章</a></nav>
+    <h1>御文章</h1>
+    <p class="by">蓮如上人　／　帖内　第四帖　第七通</p>
+    <p class="legend"><span class="dq">赤字</span>は要確認（版面の読みに自信がない所・編者の判断で読んだ所）。この通では 3 か所。小さな数字は下の注、枠つきの「一ノ一」などは定本の欄番号（押すと国会図書館の画像が開きます）。</p>
+  </header>
+  <div class="controls" role="group" aria-label="表示の切り替え">
+    <label class="chk"><input type="checkbox" id="c-ruby" checked>ルビ</label>
+    <label class="chk"><input type="checkbox" data-l="k" checked>本文</label>
+    <label class="chk"><input type="checkbox" data-l="b" checked>欄番号</label>
+    <label class="chk"><input type="checkbox" data-l="n" checked>注</label>
+    <label class="chk"><input type="checkbox" data-l="y" checked>現代仮名</label>
+    <label class="chk"><input type="checkbox" data-l="c" checked>メモ</label>
+  </div>
+  <main>
+  <section class="tsu" id="t-4-7">
+    <div class="dh"><span class="no">帖内 4-7</span><h2>第四帖　第七通</h2><span class="nk">年紀：文明十六年十一月廿一日</span></div>
+    <div class="layer Lk">
+      <div class="lab">本文（定本どおり）<span class="tag">實如證判本・片仮名・旧字</span></div>
+      <div class="kan">
+<p><a class="ban" href="https://dl.ndl.go.jp/pid/1174310/1/54" target="_blank" rel="noopener" title="定本 コマ54右下・後半　国立国会図書館デジタルコレクションで見る">四ノ二四</a><ruby>抑<rt>ソモ〳〵</rt></ruby><ruby>今月<rt>コムクワチ</rt></ruby><ruby>報恩講<rt>ホウヲンカウ</rt></ruby>ノ<ruby>事<rt>コト</rt></ruby><ruby>例年<rt>レイネン</rt></ruby>ノ<ruby>舊義<rt>キウキ</rt></ruby><a class="nref" href="#n1" id="r1">1</a>トシテ<ruby>七日<rt>シチニチ</rt></ruby>ノ<ruby>勤行<rt>コンキヤウ</rt></ruby>ヲイタストコロイマニソノ<ruby>退轉<rt>タイテン</rt></ruby>ナシシカルアヒタコノ<ruby>時節<rt>シセチ</rt></ruby>ニ<a class="ban" href="https://dl.ndl.go.jp/pid/1174310/1/54" target="_blank" rel="noopener" title="定本 コマ54左上　国立国会図書館デジタルコレクションで見る">四ノ二五</a>アヒアタリテ<ruby>諸國<rt>シヨコク</rt></ruby><ruby>門葉<rt>モンエフ</rt></ruby>ノタクヒ<ruby>報恩謝德<rt>ホウヲンシヤトク</rt></ruby>ノ<ruby>懇志<rt>コムシ</rt></ruby>ヲハコヒ<ruby>稱名念佛<rt>シヨウミヤウネムフチ</rt></ruby>ノ<ruby>本行<rt>ホンキヤウ</rt></ruby>ヲツクスマコトニコレ<ruby>專修專念<rt>センシユセンネム</rt></ruby><ruby>決定往生<rt>クエチチヤウワウシヤウ</rt></ruby>ノ<ruby>德<rt>トク</rt></ruby>ナリコノユヘニ<ruby>諸國<rt>シヨコク</rt></ruby><ruby>參詣<rt>サムケイ</rt></ruby>ノトモカラニヲ<a class="nref" href="#n2" id="r2">2</a>ヒテ<ruby>一味<rt>イチミ</rt></ruby>ノ<ruby>安心<rt>アンシム</rt></ruby>ニ<ruby>住<rt>チユ</rt></ruby>スル<ruby>人<rt>ヒト</rt></ruby>マレナルヘシトミエタリソノユヘハ<ruby>眞實<rt>シンシチ</rt></ruby>ニ<ruby>佛法<rt>フチホフ</rt></ruby>ニコヽロサシハナクシテタヽ<ruby>人<rt>ヒト</rt></ruby>マ子ハカリアルヒハ<ruby>仁義<rt>シンキ</rt></ruby>マテノ<ruby>風情<rt>フセイ</rt></ruby>ナラハマコトニモテナケカシキ<ruby>次弟<rt>シ</rt></ruby><a class="nref" href="#n3" id="r3">3</a>ナリソノイハレイカントイフニ<ruby>未安心<rt>ミアンシム</rt></ruby>ノトモカラハ<ruby>不審<rt>フシン</rt></ruby>ノ<ruby>次弟<rt>シ</rt></ruby><a class="nref" href="#n4" id="r4">4</a>ヲモ<ruby>沙汰<rt>サタ</rt></ruby>セサルトキハ<ruby>不信<rt>フシン</rt></ruby>ノイタリトモオホエハンヘレサレハハル〳〵ト<ruby>万里<rt>ハンリ</rt></ruby>ノ<ruby>遠路<rt>エンロ</rt></ruby>ヲシノキ<ruby>又<rt>マタ</rt></ruby><ruby>莫太<rt>ハクタイ</rt></ruby>ノ<ruby>苦勞<rt>クラウ</rt></ruby>ヲイタシテ<ruby>上洛<rt>シヤウラク</rt></ruby>セシムル<a class="ban" href="https://dl.ndl.go.jp/pid/1174310/1/54" target="_blank" rel="noopener" title="定本 コマ54左下　国立国会図書館デジタルコレクションで見る">四ノ二六</a>トコロサラニモテソノ<ruby>所詮<rt>シヨセン</rt></ruby>ナシカナシムヘシ〳〵タヽシ<ruby>不宿善<rt>フシフセン</rt></ruby>ノ<ruby>機<rt>キ</rt></ruby>ナラハ<ruby>无用<rt>ムヨウ</rt></ruby>トイヒツヘキモノ<ruby>歟<rt>カ</rt></ruby></p>
+<p><ruby>一<rt>ヒトツ</rt></ruby><ruby>近年<rt>キンネン</rt></ruby>ハ<ruby>佛法<rt>フチホフ</rt></ruby><ruby>繁昌<rt>ハンシヤウ</rt></ruby>トモミエタレトモマコトニモテ<ruby>坊主分<rt>ハウスフン</rt></ruby>ノ<ruby>人<rt>ヒト</rt></ruby>ニカキリテ<ruby>信心<rt>シンシム</rt></ruby>ノスカタ<ruby>一向<rt>イチカウ</rt></ruby><ruby>无沙汰<rt>フサタ</rt></ruby>ナリトキコエタリモテノホカナケカシキ<ruby>次弟<rt>シ</rt></ruby><a class="nref" href="#n5" id="r5">5</a>ナリ</p>
+<p><ruby>一<rt>ヒトツ</rt></ruby>スヱ〳〵ノ<ruby>門下<rt>モンカ</rt></ruby>ノタクヒハ<ruby>他力<rt>タリキ</rt></ruby>ノ<ruby>信心<rt>シンシム</rt></ruby>ノトホリ<a class="nref" href="#n6" id="r6">6</a><ruby>聽聞<rt>チヤウモン</rt></ruby>ノトモカラコレオホキトコロニ<a class="nref" href="#n7" id="r7">7</a><ruby>坊主<rt>ハウス</rt></ruby>ヨリ<a class="nref dq" href="#n8" id="r8">8</a>コレヲ<ruby>腹立<rt>フクリフ</rt></ruby>セシムルヨシキコエハンヘリ<ruby>言語道斷<rt>コンコタウタン</rt></ruby>ノ<ruby>次弟<rt>シ</rt></ruby><a class="nref" href="#n9" id="r9">9</a>ナリ</p>
+<p><ruby>一<rt>ヒトツ</rt></ruby><ruby>田舍<rt>ヰナカ</rt></ruby>ヨリ<ruby>參詣<rt>サムケイ</rt></ruby>ノ<ruby>面々<rt>メン〳〵</rt></ruby>ノ<ruby>身上<rt>シンシヤウ</rt></ruby>ニヲ<a class="nref" href="#n10" id="r10">10</a>ヒテコヽロウヘキ<ruby>旨<rt>ムネ</rt></ruby>アリソノユヘハ<ruby>他人<rt>タニン</rt></ruby>ノ<ruby>中<rt>ナカ</rt></ruby>トモイハスマタ<ruby>大道<rt>タイタウ</rt></ruby><ruby>路次<rt>ロシ</rt></ruby>ナントニテモ<a class="ban" href="https://dl.ndl.go.jp/pid/1174310/1/55" target="_blank" rel="noopener" title="定本 コマ55右上　国立国会図書館デジタルコレクションで見る">四ノ二七</a><ruby>關屋<rt>セキヤ</rt></ruby><ruby>船中<rt>センチウ</rt></ruby>ヲモハヽカラス<ruby>佛法方<rt>フチホフカタ</rt></ruby>ノ<ruby>讃嘆<rt>サンタン</rt></ruby>ヲスルコト<ruby>勿躰<rt>モチタイ</rt></ruby>ナキ<ruby>次弟<rt>シ</rt></ruby><a class="nref" href="#n11" id="r11">11</a>ナリカタク<ruby>停止<rt>チヤウシ</rt></ruby>スヘキナリ</p>
+<p><ruby>一<rt>ヒトツ</rt></ruby><ruby>當流<rt>タウリウ</rt></ruby>ノ<ruby>念佛者<rt>ネムフチシヤ</rt></ruby>ヲアルヒハ<ruby>人<rt>ヒト</rt></ruby>アリテナニ<ruby>宗<rt>シユ</rt></ruby>ソトアヒタツヌルコトタトヒアリトモシカト<ruby>當宗<rt>タウシユ</rt></ruby><ruby>念佛者<rt>ネムフチシヤ</rt></ruby>トコタフ<a class="nref" href="#n12" id="r12">12</a>ヘカラスタヽナニ<ruby>宗<rt>シユ</rt></ruby>トモナキ<ruby>念佛者<rt>ネムフチシヤ</rt></ruby>ナリ<a class="nref" href="#n13" id="r13">13</a>トコタフヘシコレスナハチ<ruby>我<rt>ワカ</rt></ruby><ruby>聖人<rt>シヤウニン</rt></ruby>ノ<span class="dq">オホセチカルヽ</span><a class="nref dq" href="#n14" id="r14">14</a>トコロノ<ruby>佛法者<rt>フチホフシヤ</rt></ruby><ruby>氣色<rt>キソク</rt></ruby>ミエヌフルマヒナルヘシコノヲモムキヲヨク〳〵<ruby>存知<rt>ソンチ</rt></ruby>シテ<ruby>外相<rt>クエサウ</rt></ruby>ニソノイロヲハタラクヘカラスマコトニコレ<ruby>當流<rt>タウリウ</rt></ruby>ノ<ruby>念佛者<rt>ネムフチシヤ</rt></ruby>ノフルマヒノ<ruby>正義<rt>シヤウキ</rt></ruby>タルヘキモノナリ</p>
+<p><ruby>一<rt>ヒトツ</rt></ruby><ruby>佛法<rt>フチホフ</rt></ruby>ノ<ruby>由來<rt>ユライ</rt></ruby>ヲ<ruby>障子<rt>シヤウシ</rt></ruby>カキコシニ<ruby>聽聞<rt>チヤウモン</rt></ruby>シテ<a class="ban" href="https://dl.ndl.go.jp/pid/1174310/1/55" target="_blank" rel="noopener" title="定本 コマ55右下　国立国会図書館デジタルコレクションで見る">四ノ二八</a><ruby>内心<rt>ナイシム</rt></ruby>ニサソトタトヒ<ruby>領解<rt>リヤウケ</rt></ruby>ストイフトモカサ子テ<ruby>人<rt>ヒト</rt></ruby>ニソノヲモムキヲヨク〳〵アヒタツ子テ<ruby>信心<rt>シンシム</rt></ruby>ノカタヲハ<ruby>治定<rt>チチヤウ</rt></ruby>スヘシソノマヽ<ruby>我心<rt>ワカコヽロ</rt></ruby>ニマカセハカナラス〳〵アヤマリナルヘシチカコロコレラノ<ruby>子細<rt>シサイ</rt></ruby><ruby>當時<rt>タウシ</rt></ruby>サカンナリト<ruby>云<rt>ウン〳〵</rt></ruby></p>
+<p><ruby>一<rt>ヒトツ</rt></ruby><ruby>信心<rt>シンシム</rt></ruby>ヲエタルトホリ<a class="nref" href="#n15" id="r15">15</a>ヲハイクタヒモ〳〵<ruby>人<rt>ヒト</rt></ruby>ニタツ子テ<ruby>他力<rt>タリキ</rt></ruby>ノ<ruby>安心<rt>アンシム</rt></ruby>ヲハ<ruby>治定<rt>チチヤウ</rt></ruby>スヘシ<ruby>一往<rt>イチワウ</rt></ruby><ruby>聽聞<rt>チヤウモン</rt></ruby>シテハカナラスアヤマリアルヘキナリ</p>
+<p><ruby>右<rt>ミキ</rt></ruby><ruby>此<rt>コノ</rt></ruby><ruby>六ケ条<rt>ロクカテウ</rt></ruby><a class="nref" href="#n16" id="r16">16</a>ノヲモムキヨク〳〵<ruby>存知<rt>ソンチ</rt></ruby>スヘキモノナリ<ruby>近年<rt>キンネン</rt></ruby><ruby>佛法<rt>フチホフ</rt></ruby>ハ<ruby>人<rt>ヒト</rt></ruby>ミナ<ruby>聽聞<rt>チヤウモン</rt></ruby>ストハイヘトモ<ruby>一往<rt>イチワウ</rt></ruby>ノ<ruby>義<rt>キ</rt></ruby><a class="nref" href="#n17" id="r17">17</a>ヲキヽテ<ruby>眞實<rt>シンシチ</rt></ruby>ニ<ruby>信心決定<rt>シンシムクエチチヤウ</rt></ruby>ノ<ruby>人<rt>ヒト</rt></ruby>コレナキアヒタ<a class="ban" href="https://dl.ndl.go.jp/pid/1174310/1/55" target="_blank" rel="noopener" title="定本 コマ55左上　国立国会図書館デジタルコレクションで見る">四ノ二九</a><ruby>安心<rt>アンシム</rt></ruby>モウト〳〵シキカユヘナリアナカシコ〳〵</p>
+<p>文明十六年十一月廿一日</p>
+      </div>
+    </div>
+    <div class="layer Ln">
+      <div class="lab">本文の異同・注</div>
+      <ol class="notes">
+<li id="n1"><a class="back" href="#r1" aria-label="本文へ戻る">1</a><div><span class="w">四ノ二四</span><span class="cx">…講の事例年の舊義</span><span class="t"><b>證如開版本</b> 「儀」</span></div></li>
+<li id="n2"><a class="back" href="#r2" aria-label="本文へ戻る">2</a><div><span class="w">四ノ二五</span><span class="cx">…詣のともからにを</span><span class="t"><b>後の版（第3段）</b> 「イ」</span></div></li>
+<li id="n3"><a class="back" href="#r3" aria-label="本文へ戻る">3</a><div><span class="w">四ノ二五</span><span class="cx">…てなけかしき次弟</span><span class="t"><b>後の版（第3段）</b> 「第」</span></div></li>
+<li id="n4"><a class="back" href="#r4" aria-label="本文へ戻る">4</a><div><span class="w">四ノ二五</span><span class="cx">…からは不審の次弟</span><span class="t"><b>後の版（第3段）</b> 「第」</span></div></li>
+<li id="n5"><a class="back" href="#r5" aria-label="本文へ戻る">5</a><div><span class="w">四ノ二六</span><span class="cx">…かなけかしき次弟</span><span class="t"><b>後の版（第3段）</b> 「第」</span></div></li>
+<li id="n6"><a class="back" href="#r6" aria-label="本文へ戻る">6</a><div><span class="w">四ノ二六</span><span class="cx">…力の信心のとほり</span><span class="t"><b>後の版（第3段）</b> 「ヲ」</span></div></li>
+<li id="n7"><a class="back" href="#r7" aria-label="本文へ戻る">7</a><div><span class="w">四ノ二六</span><span class="cx">…れおほきところに</span><span class="t"><b>後の版（第2段）</b> 印のみ（違いの字は版面に見えない）</span></div></li>
+<li id="n8" class="dq"><a class="back" href="#r8" aria-label="本文へ戻る">8</a><div><span class="w">四ノ二六</span><span class="cx">…ところに坊主より</span><span class="t"><b>後の版（第2段）</b> 「上ヘ」</span><span class="why">要確認：小さな○と「(Ⅱ)」「上ヘ」の傍記が入り組んでいて読み切れない</span></div></li>
+<li id="n9"><a class="back" href="#r9" aria-label="本文へ戻る">9</a><div><span class="w">四ノ二六</span><span class="cx">…り言語道斷の次弟</span><span class="t"><b>後の版（第3段）</b> 「第」</span></div></li>
+<li id="n10"><a class="back" href="#r10" aria-label="本文へ戻る">10</a><div><span class="w">四ノ二六</span><span class="cx">…の面々の身上にを</span><span class="t"><b>後の版（第3段）</b> 「イ」</span></div></li>
+<li id="n11"><a class="back" href="#r11" aria-label="本文へ戻る">11</a><div><span class="w">四ノ二七</span><span class="cx">…こと勿躰なき次弟</span><span class="t"><b>後の版（第3段）</b> 「第」</span></div></li>
+<li id="n12"><a class="back" href="#r12" aria-label="本文へ戻る">12</a><div><span class="w">四ノ二七</span><span class="cx">…宗念佛者とこたふ</span><span class="t"><b>後の版（第3段）</b> 印のみ（違いの字は版面に見えない）</span></div></li>
+<li id="n13"><a class="back" href="#r13" aria-label="本文へ戻る">13</a><div><span class="w">四ノ二七</span><span class="cx">…もなき念佛者なり</span><span class="t"><b>後の版（第3段）</b> 印のみ（違いの字は版面に見えない）</span></div></li>
+<li id="n14" class="dq"><a class="back" href="#r14" aria-label="本文へ戻る">14</a><div><span class="w">四ノ二七</span><span class="cx">…のおほせちかるゝ</span><span class="t"><b>要確認</b></span><span class="why">要確認：語の形が落ち着かない。版面で確かめる</span></div></li>
+<li id="n15"><a class="back" href="#r15" aria-label="本文へ戻る">15</a><div><span class="w">四ノ二八</span><span class="cx">…心をえたるとほり</span><span class="t"><b>後の版（第3段）</b> 「ヲ」</span></div></li>
+<li id="n16"><a class="back" href="#r16" aria-label="本文へ戻る">16</a><div><span class="w">四ノ二八</span><span class="cx">…きなり右此六け条</span><span class="t"><b>證如開版本</b> 「條」</span></div></li>
+<li id="n17"><a class="back" href="#r17" aria-label="本文へ戻る">17</a><div><span class="w">四ノ二八</span><span class="cx">…いへとも一往の義</span><span class="t"><b>證如開版本</b> 「儀」</span></div></li>
+      </ol>
+      <div class="lab" style="margin-top:10px">現代仮名の要確認</div>
+      <ol class="notes">
+<li id="n18" class="dq"><a class="back" href="#r18" aria-label="本文へ戻る">18</a><div><span class="cx">…のおおせちかるる</span><span class="t"><b>要確認</b></span><span class="why">要確認：本文は「オホセチカルヽ」と読んだ。語の形が落ち着かない。版面で確かめる</span></div></li>
+      </ol>
+    </div>
+    <div class="layer Ly">
+      <div class="lab">現代仮名<span class="tag">ひらがな・現代仮名づかい・句読点は編者</span></div>
+      <div class="yomi">
+<p><ruby>抑<rt>そもそも</rt></ruby>、<ruby>今月<rt>こんがつ</rt></ruby><ruby>報恩講<rt>ほうおんこう</rt></ruby>の<ruby>事<rt>こと</rt></ruby>、<ruby>例年<rt>れいねん</rt></ruby>の<ruby>舊義<rt>きゅうぎ</rt></ruby>として、<ruby>七日<rt>しちにち</rt></ruby>の<ruby>勤行<rt>ごんぎょう</rt></ruby>をいたすところ、いまにその<ruby>退轉<rt>たいてん</rt></ruby>なし。しかるあいだ、この<ruby>時節<rt>じせつ</rt></ruby>にあいあたりて、<ruby>諸國<rt>しょこく</rt></ruby><ruby>門葉<rt>もんよう</rt></ruby>のたぐい、<ruby>報恩謝德<rt>ほうおんしゃとく</rt></ruby>の<ruby>懇志<rt>こんし</rt></ruby>をはこび、<ruby>稱名念佛<rt>しょうみょうねんぶつ</rt></ruby>の<ruby>本行<rt>ほんぎょう</rt></ruby>をつくす。まことにこれ<ruby>專修專念<rt>せんじゅせんねん</rt></ruby><ruby>決定往生<rt>けつじょうおうじょう</rt></ruby>の<ruby>德<rt>とく</rt></ruby>なり。このゆえに、<ruby>諸國<rt>しょこく</rt></ruby><ruby>參詣<rt>さんけい</rt></ruby>のともがらにおいて、<ruby>一味<rt>いちみ</rt></ruby>の<ruby>安心<rt>あんじん</rt></ruby>に<ruby>住<rt>じゅう</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>まれなるべしとみえたり。そのゆえは、<ruby>眞實<rt>しんじつ</rt></ruby>に<ruby>佛法<rt>ぶっぽう</rt></ruby>にこころざしはなくして、ただ<ruby>人<rt>ひと</rt></ruby>まねばかり、あるいは<ruby>仁義<rt>じんぎ</rt></ruby>までの<ruby>風情<rt>ふぜい</rt></ruby>ならば、まことにもってなげかしき<ruby>次弟<rt>しだい</rt></ruby>なり。そのいわれいかんというに、<ruby>未安心<rt>みあんじん</rt></ruby>のともがらは、<ruby>不審<rt>ふしん</rt></ruby>の<ruby>次弟<rt>しだい</rt></ruby>をも<ruby>沙汰<rt>さた</rt></ruby>せざるときは、<ruby>不信<rt>ふしん</rt></ruby>のいたりともおぼえはんべれ。されば、はるばると<ruby>万里<rt>ばんり</rt></ruby>の<ruby>遠路<rt>えんろ</rt></ruby>をしのぎ、<ruby>又<rt>また</rt></ruby><ruby>莫太<rt>ばくたい</rt></ruby>の<ruby>苦勞<rt>くろう</rt></ruby>をいたして<ruby>上洛<rt>しょうらく</rt></ruby>せしむるところ、さらにもってその<ruby>所詮<rt>しょせん</rt></ruby>なし。かなしむべし、かなしむべし。ただし<ruby>不宿善<rt>ふしゅくぜん</rt></ruby>の<ruby>機<rt>き</rt></ruby>ならば、<ruby>无用<rt>むよう</rt></ruby>といいつべきもの<ruby>歟<rt>か</rt></ruby>。</p>
+<p><ruby>一<rt>ひとつ</rt></ruby>　<ruby>近年<rt>きんねん</rt></ruby>は<ruby>佛法<rt>ぶっぽう</rt></ruby><ruby>繁昌<rt>はんじょう</rt></ruby>ともみえたれども、まことにもって<ruby>坊主分<rt>ぼうずぶん</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>にかぎりて、<ruby>信心<rt>しんじん</rt></ruby>のすがた<ruby>一向<rt>いっこう</rt></ruby><ruby>无沙汰<rt>ぶさた</rt></ruby>なりときこえたり。もってのほか、なげかしき<ruby>次弟<rt>しだい</rt></ruby>なり。</p>
+<p><ruby>一<rt>ひとつ</rt></ruby>　すえずえの<ruby>門下<rt>もんか</rt></ruby>のたぐいは、<ruby>他力<rt>たりき</rt></ruby>の<ruby>信心<rt>しんじん</rt></ruby>のとおり<ruby>聽聞<rt>ちょうもん</rt></ruby>のともがら、これおおきところに、<ruby>坊主<rt>ぼうず</rt></ruby>よりこれを<ruby>腹立<rt>ふくりゅう</rt></ruby>せしむるよしきこえはんべり。<ruby>言語道斷<rt>ごんごどうだん</rt></ruby>の<ruby>次弟<rt>しだい</rt></ruby>なり。</p>
+<p><ruby>一<rt>ひとつ</rt></ruby>　<ruby>田舍<rt>いなか</rt></ruby>より<ruby>參詣<rt>さんけい</rt></ruby>の<ruby>面々<rt>めんめん</rt></ruby>の<ruby>身上<rt>しんじょう</rt></ruby>において、こころうべき<ruby>旨<rt>むね</rt></ruby>あり。そのゆえは、<ruby>他人<rt>たにん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>ともいわず、また<ruby>大道<rt>だいどう</rt></ruby>・<ruby>路次<rt>ろし</rt></ruby>なんどにても、<ruby>關屋<rt>せきや</rt></ruby>・<ruby>船中<rt>せんちゅう</rt></ruby>をもはばからず、<ruby>佛法方<rt>ぶっぽうがた</rt></ruby>の<ruby>讃嘆<rt>さんだん</rt></ruby>をすること、<ruby>勿躰<rt>もったい</rt></ruby>なき<ruby>次弟<rt>しだい</rt></ruby>なり。かたく<ruby>停止<rt>ちょうじ</rt></ruby>すべきなり。</p>
+<p><ruby>一<rt>ひとつ</rt></ruby>　<ruby>當流<rt>とうりゅう</rt></ruby>の<ruby>念佛者<rt>ねんぶつしゃ</rt></ruby>を、あるいは<ruby>人<rt>ひと</rt></ruby>ありて「なに<ruby>宗<rt>しゅう</rt></ruby>ぞ」とあいたずぬること、たといありとも、しかと<ruby>當宗<rt>とうしゅう</rt></ruby><ruby>念佛者<rt>ねんぶつしゃ</rt></ruby>とこたうべからず。ただ「なに<ruby>宗<rt>しゅう</rt></ruby>ともなき<ruby>念佛者<rt>ねんぶつしゃ</rt></ruby>なり」とこたうべし。これすなわち、<ruby>我<rt>わが</rt></ruby><ruby>聖人<rt>しょうにん</rt></ruby>の<span class="dq">おおせちかるる</span><a class="nref dq" href="#n18" id="r18">18</a>ところの、<ruby>佛法者<rt>ぶっぽうしゃ</rt></ruby><ruby>氣色<rt>けしき</rt></ruby>みえぬふるまいなるべし。このおもむきをよくよく<ruby>存知<rt>ぞんち</rt></ruby>して、<ruby>外相<rt>げそう</rt></ruby>にそのいろをはたらくべからず。まことにこれ、<ruby>當流<rt>とうりゅう</rt></ruby>の<ruby>念佛者<rt>ねんぶつしゃ</rt></ruby>のふるまいの<ruby>正義<rt>しょうぎ</rt></ruby>たるべきものなり。</p>
+<p><ruby>一<rt>ひとつ</rt></ruby>　<ruby>佛法<rt>ぶっぽう</rt></ruby>の<ruby>由來<rt>ゆらい</rt></ruby>を<ruby>障子<rt>しょうじ</rt></ruby>がきごしに<ruby>聽聞<rt>ちょうもん</rt></ruby>して、<ruby>内心<rt>ないしん</rt></ruby>にさぞとたとい<ruby>領解<rt>りょうげ</rt></ruby>すというとも、かさねて<ruby>人<rt>ひと</rt></ruby>にそのおもむきをよくよくあいたずねて、<ruby>信心<rt>しんじん</rt></ruby>のかたをば<ruby>治定<rt>じじょう</rt></ruby>すべし。そのまま<ruby>我心<rt>わがこころ</rt></ruby>にまかせば、かならずかならずあやまりなるべし。ちかごろ、これらの<ruby>子細<rt>しさい</rt></ruby>、<ruby>當時<rt>とうじ</rt></ruby>さかんなりと<ruby>云<rt>うんぬん</rt></ruby>。</p>
+<p><ruby>一<rt>ひとつ</rt></ruby>　<ruby>信心<rt>しんじん</rt></ruby>をえたるとおりをば、いくたびもいくたびも<ruby>人<rt>ひと</rt></ruby>にたずねて、<ruby>他力<rt>たりき</rt></ruby>の<ruby>安心<rt>あんじん</rt></ruby>をば<ruby>治定<rt>じじょう</rt></ruby>すべし。<ruby>一往<rt>いちおう</rt></ruby><ruby>聽聞<rt>ちょうもん</rt></ruby>しては、かならずあやまりあるべきなり。</p>
+<p><ruby>右<rt>みぎ</rt></ruby>、<ruby>此<rt>この</rt></ruby><ruby>六ケ条<rt>ろくかじょう</rt></ruby>のおもむき、よくよく<ruby>存知<rt>ぞんち</rt></ruby>すべきものなり。<ruby>近年<rt>きんねん</rt></ruby>、<ruby>佛法<rt>ぶっぽう</rt></ruby>は<ruby>人<rt>ひと</rt></ruby>みな<ruby>聽聞<rt>ちょうもん</rt></ruby>すとはいえども、<ruby>一往<rt>いちおう</rt></ruby>の<ruby>義<rt>ぎ</rt></ruby>をききて、<ruby>眞實<rt>しんじつ</rt></ruby>に<ruby>信心決定<rt>しんじんけつじょう</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>これなきあいだ、<ruby>安心<rt>あんじん</rt></ruby>もうとうとしきがゆえなり。あなかしこ、あなかしこ。</p>
+<p>文明十六年十一月廿一日</p>
+      </div>
+    </div>
+    <div class="layer Lc">
+      <div class="lab">メモ</div>
+      <p class="com empty">メモはまだありません。</p>
+    </div>
+    <div class="foot"><a class="report" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform?usp=pp_url&entry.798515969=%E5%BE%A1%E6%96%87%E7%AB%A0%20%E5%B8%96%E5%86%85%204-7">この通の誤りを報告</a></div>
+    <nav class="pn"><a href="4-06.html">‹ 4-6</a><a href="index.html">一覧</a><a href="4-08.html">› 4-8</a></nav>
+  </section>
+  </main>
+  <footer>
+    <h3>出典と状態</h3>
+    <p>本文：稲葉昌丸編『諸版対校 五帖御文定本』（1933）。国立国会図書館デジタルコレクション（<a href="https://dl.ndl.go.jp/pid/1174310" target="_blank" rel="noopener">pid 1174310</a>）コマ54右下〜。定本の本文は實如證判本、配字は證如開版本による。</p>
+    <p>注：「證如開版本」は定本の囲みの傍記、「後の版」は證如以後の改版の違い（定本の番号つきの注）。定本の凡例による。</p>
+    <p>読み取りと現代仮名：AI（Claude）による下書き。編者の確認前。</p>
+    <p>表記：本文は定本どおり（片仮名・旧字）。現代仮名は、ひらがな・現代仮名づかいに改め句読点を補ったもので、漢字は本文どおり（旧字のまま）とした。</p>
+  </footer>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は稲葉昌丸編『諸版対校 五帖御文定本』（国立国会図書館デジタルコレクション）によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-22</span></p></footer><!--/SITEFOOT-->
+</div>
+<script>
+(()=>{const r=document.getElementById('root');
+document.getElementById('c-ruby').addEventListener('change',e=>{r.dataset.ruby=e.target.checked?'on':'off'});
+let tm;const clear=()=>{clearTimeout(tm);document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'))};
+document.addEventListener('click',e=>{clear();const a=e.target.closest('a.nref,a.back');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t){t.classList.add('hit');tm=setTimeout(clear,2500)}});
+document.querySelectorAll('input[data-l]').forEach(i=>i.addEventListener('change',e=>{const k='hide'+e.target.dataset.l.toUpperCase();const a='data-hide-'+e.target.dataset.l;if(e.target.checked)r.removeAttribute(a);else r.setAttribute(a,'')}));
+})();
+</script>
+</body>
+</html>

@@ -215,6 +215,28 @@ section.dan .Lk .kan{padding-left:2.3em}
 </style>
 <meta name="description" content="仏説観無量寿経の本文・書き下し・本文の異同・各派の読みの違い。">
 <style>/* 表示の切り替え欄：下へスクロールで隠れ、上へスクロールで出る（2026-10-18） */.controls{transition:transform .25s ease,box-shadow .25s ease}.controls.ctl-hide{transform:translateY(calc(-100% - 2px))}.controls.ctl-float{box-shadow:0 2px 8px rgba(0,0,0,.06)}@media (prefers-reduced-motion: reduce){.controls{transition:none}}</style>
+<style>/* 2026-10-22 */
+ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
+rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px}
+a.nref{font-family:var(--f-ui);font-size:10px;color:var(--accent);text-decoration:none;vertical-align:.9em;margin:0 1px;line-height:1;padding:0 1px;letter-spacing:0}
+ul.list.vn{list-style:none;padding-left:0}
+ul.list.vn li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:2px}
+ul.list.vn .back,ul.list.vn .nn{font-family:var(--f-ui);font-size:12px;color:var(--muted);text-decoration:none;font-variant-numeric:tabular-nums;text-align:right;padding-right:8px;line-height:inherit}
+ul.list.vn a.back{color:var(--accent)}
+ul.list.vn li.kcn{color:#b3261e}
+ul.list.vn li.kcn .back{color:#b3261e;font-weight:700}
+.qk{color:#b3261e;background:rgba(179,38,30,.07);border-radius:2px}
+a.nref.qkn{color:#b3261e;font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) ul.list.vn li.kcn,:root:not([data-theme="light"]) ul.list.vn li.kcn .back,:root:not([data-theme="light"]) .qk,:root:not([data-theme="light"]) a.nref.qkn{color:#ff8a80}}
+:root[data-theme="dark"] ul.list.vn li.kcn,:root[data-theme="dark"] ul.list.vn li.kcn .back,:root[data-theme="dark"] .qk,:root[data-theme="dark"] a.nref.qkn{color:#ff8a80}
+ul.list.vn li,a.nref{scroll-margin-top:35vh}
+ul.list.vn li.hit{background:var(--paper);outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;animation:hl 2.4s ease-out}
+a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline:3px solid var(--accent);animation:hl 2.4s ease-out}
+@keyframes hl{0%,30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){ul.list.vn li.hit,a.nref.hit{animation:none}}
+.controls .more{display:none;font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:2px 10px;cursor:pointer}
+@media (max-width:520px){.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
+</style>
 </head>
 <body>
 <div class="wrap" id="root" data-mode="dan">
@@ -233,12 +255,13 @@ section.dan .Lk .kan{padding-left:2.3em}
     <span class="seg"><button type="button" id="b-dan" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" id="b-all" data-mode="all" aria-pressed="false">通して読む</button></span>
     <label class="chk"><input type="checkbox" id="c-ruby" checked>ルビ</label>
     <label class="chk"><input type="checkbox" id="c-k" data-l="k" checked>本文</label>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-v" data-l="v" checked>異同</label>
     <label class="chk"><input type="checkbox" id="c-y" data-l="y" checked>書き下し</label>
-    <label class="chk only-dan"><input type="checkbox" id="c-v" data-l="v" checked>異同</label>
-    <label class="chk only-dan"><input type="checkbox" id="c-w" data-l="w" checked>各派の読み</label>
-    <label class="chk only-dan"><input type="checkbox" id="c-c" data-l="c" checked>メモ</label>
-    <label class="chk"><input type="checkbox" id="c-g" checked>用語</label>
-    <select id="jump" class="only-dan" aria-label="段へ移動"><option value="">段へ移動…</option></select>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-w" data-l="w" checked>各派の読み</label>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-c" data-l="c" checked>メモ</label>
+    <label class="chk opt"><input type="checkbox" id="c-g" checked>用語</label>
+    <select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option></select>
+    <button type="button" class="more" aria-expanded="false">その他</button>
   </div>
   <details class="tocd" id="tocd"><summary>段の目次</summary>
   <nav class="toc" aria-label="段の目次"><ol id="toc"></ol></nav>
@@ -267,6 +290,8 @@ const G = __GLOSSARY__;
 const tm=s=>s.replace(/\ue000([^\ue001]+)\ue001([\s\S]*?)\ue002/g,(m,i,t)=>G[i]?'<button type="button" class="term" data-t="'+i+'" aria-expanded="false">'+t+'</button>':t);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const ruby=s=>esc(s).replace(/(?:｜([^《｜]+)|([一-鿿㐀-䶿\u{20000}-\u{2a6df}々]+))《([^》]+)》/gu,(m,a,b,r)=>'<ruby>'+(a||b)+'<rt>'+r+'</rt></ruby>').replace(/｜/g,'');
+const nr=(s,id)=>{const seen=new Set();return s.replace(/(\d+)(q?)/g,(m,n,q)=>{const f=!seen.has(n);seen.add(n);return '<a class="nref'+(q?' qkn':'')+'"'+(f?' id="'+id+'-r'+n+'"':'')+' href="#'+id+'-n'+n+'" title="本文の異同 '+n+'へ">'+n+'</a>'}).replace(//g,'<span class="qk">').replace(//g,'</span>')};
+const vli=(x,i,id,d)=>{const n=i+1,has=(d.vr||[]).includes(n),kc=d.vk===n;return '<li id="'+id+'-n'+n+'"'+(kc?' class="kcn"':'')+'>'+(has?'<a class="back" href="#'+id+'-r'+n+'" title="本文の該当箇所へ">'+n+'</a>':'<span class="nn">'+n+'</span>')+'<span>'+esc(x)+'</span></li>'};
 const paras=s=>s.split('\n').map(p=>'<p>'+tm(ruby(p))+'</p>').join('');
 const BUN={1:'序分',9:'正宗分',31:'得益分',32:'流通分',33:'耆闍分'};
 const qh=l=>{const m=l.match(/^([「『]+)/);return m?[' hq hq'+m[1].length,'<span class="q">'+m[1]+'</span>'+l.slice(m[1].length)]:['',l]};
@@ -277,13 +302,13 @@ const pn=n=>{const i=N.indexOf(n);return '<span class="pnw">'+(i>0?'<a class="pn
 D.forEach(d=>{
   const id='dan'+String(d.n).padStart(2,'0');
   toc.insertAdjacentHTML('beforeend',(BUN[d.n]?'<li><span class="bun">'+BUN[d.n]+'</span></li>':'')+'<li><a href="#'+id+'"><span>'+d.n+'</span>'+d.t+'</a></li>');
-  const v=d.v.length?'<ul class="list">'+d.v.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="com empty">大正蔵と流布本で異同なし。</p>';
+  const v=d.v.length?'<ul class="list vn">'+d.v.map((x,i)=>vli(x,i,id,d)).join('')+'</ul>':'<p class="com empty">大正蔵と流布本で異同なし。</p>';
   const w=d.w.length?'<div class="w">'+d.w.map(x=>'<div class="item"><div class="h">'+esc(x.h)+'</div><dl><dt>この書き下し</dt><dd>「'+esc(x.ai)+'」</dd><dt>本願寺派</dt><dd>「'+esc(x.hk)+'」<span class="src">　註釈版 '+x.hp+'頁</span></dd><dt>大谷派</dt><dd>「'+esc(x.ot)+'」<span class="src">　真宗聖典 '+x.op+'頁</span></dd></dl>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'</div>').join('')+'</div>':'<p class="com empty">'+'目立った分かれ目なし。'+'</p>';
   dans.insertAdjacentHTML('beforeend',
    '<section class="dan" id="'+id+'"><div class="dh"><span class="no">段 '+d.n+'</span><h2>'+d.t+'</h2><span class="kamon">科文：'+esc(d.kamon)+'　／　大正蔵 <a href="'+sat(d.tref)+'" target="_blank" rel="noopener" title="SAT大蔵経テキストデータベースで開く">'+d.tref+'</a>（<a href="'+cb(d.tref)+'" target="_blank" rel="noopener" title="CBETAで開く">CBETA</a>）　／　註釈版 '+d.hp+'頁・真宗聖典 <a href="https://shinshuseiten.higashihonganji.or.jp/contents.html?id=2&amp;page='+parseInt(d.op)+'" target="_blank" rel="noopener" title="真宗聖典検索（東本願寺）で開く">'+d.op+'頁</a></span></div>'+
-   '<div class="layer Lk"><div class="lab">本文<span class="tag">流布本</span><span class="cpy"><button type="button" class="cb" data-t="k" data-n="'+d.n+'" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="'+d.n+'" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></div><div class="kan">'+kl(tm(esc(d.kt||d.k)))+'</div></div>'+
-   '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+'校閲中'+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.n+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div><div class="yomi">'+paras(d.yt||d.y)+'</div></div>'+
+   '<div class="layer Lk"><div class="lab">本文<span class="tag">流布本</span><span class="cpy"><button type="button" class="cb" data-t="k" data-n="'+d.n+'" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="'+d.n+'" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></div><div class="kan">'+nr(kl(tm(esc(d.kd||d.kt||d.k))),id)+'</div></div>'+
    '<div class="layer Lv"><div class="lab">本文の異同<span class="tag">大正蔵 校勘記</span></div>'+v+(d.fn?'<ul class="fnl">'+d.fn.map(x=>'<li><b>'+esc(x[0])+'</b>'+(x[0]==='梵語'?'<i>'+esc(x[1])+'</i>'+(x[2]?'（'+esc(x[2])+'）':''):esc(x[1]))+'</li>').join('')+'</ul>':'')+'</div>'+
+   '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+'校閲中'+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.n+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div><div class="yomi">'+paras(d.yt||d.y)+'</div></div>'+
    '<div class="layer Lw"><div class="lab">各派の読み</div>'+w+'</div>'+
    '<div class="layer Lc"><div class="lab">メモ</div>'+(d.c?'<p class="com">'+esc(d.c)+'<br><span class="src">— 編者</span></p>':'<p class="com empty">まだありません。</p>')+'</div>'+
    '<div class="foot">'+pn(d.n)+'<span class="r"><button type="button" class="cp" data-id="'+id+'">この段へのリンクをコピー</button><a class="report" target="_blank" rel="noopener" href="'+REPORT+encodeURIComponent('仏説観無量寿経 段'+d.n+'（'+d.t+'）')+'">この段の誤りを報告</a></span></div></section>');
@@ -350,5 +375,8 @@ const txt=(t,n)=>{const ds=n==='all'?D:D.filter(x=>x.n===+n);if(t==='y')return d
 document.addEventListener('click',async e=>{const b=e.target.closest('.cb');if(!b)return;const o=b.innerHTML,ti=b.title;
 try{await navigator.clipboard.writeText(txt(b.dataset.t,b.dataset.n));b.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(b.querySelector('span')?'<span>コピーしました</span>':'');b.classList.add('ok');b.title='コピーしました'}catch(_){b.title='コピーできませんでした'}setTimeout(()=>{b.innerHTML=o;b.classList.remove('ok');b.title=ti},1600);});})();
 </script>
+<script>/* 2026-10-22 注のリンクの印・切り替え欄の「その他」 */(()=>{let ht;const hc=()=>{clearTimeout(ht);document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'))};
+document.addEventListener('click',e=>{hc();const a=e.target.closest('a.nref,a.back');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t){t.classList.add('hit');ht=setTimeout(hc,2500)}});
+const m=document.querySelector('.controls .more');if(m)m.addEventListener('click',()=>{const c=m.closest('.controls');const o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他'});})();</script>
 </body>
 </html>
