@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-jo-53",
+  "sutra": "nyoraie",
+  "n": 53,
+  "no": 53,
+  "juan": 17,
+  "title": "「『若我成佛、周遍十方無有等…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "94b21–b23"
+  },
+  "text": "「『若我成佛、周遍十方無有等量諸佛剎中所有菩薩、聞我名已五體投地、以清淨心修菩薩行。若諸天人不禮敬者、不取正覺。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

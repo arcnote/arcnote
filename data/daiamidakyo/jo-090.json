@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-090",
+  "sutra": "daiamidakyo",
+  "n": 90,
+  "no": 90,
+  "juan": 1,
+  "title": "阿逸菩薩聞佛言大歡喜、長跪叉…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "309a11–a14"
+  },
+  "text": "阿逸菩薩聞佛言大歡喜、長跪叉手言、「佛說阿彌陀佛壽命甚長、威神尊大、智慧光明巍巍快善、乃獨如是。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

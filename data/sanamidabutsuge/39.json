@@ -1,0 +1,27 @@
+{
+  "id": "sanamidabutsuge-39",
+  "sutra": "sanamidabutsuge",
+  "n": 39,
+  "no": 39,
+  "juan": 1,
+  "title": "從世帝王至六天、音樂轉妙有八…",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1978",
+    "ref": "423b08–b13"
+  },
+  "text": "從世帝王至六天、音樂轉妙有八重、\n展轉勝前億萬倍、寶樹音麗倍亦然、\n復有自然妙伎樂、法音清和悅心神、\n哀婉雅亮超十方、故我稽首清淨樂。\n願共諸眾生往生安樂國。\n南無至心歸命禮西方阿彌陀佛。",
+  "pages": {
+    "chushakuban_shichiso": "173"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

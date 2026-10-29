@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-jo-63",
+  "sutra": "nyoraie",
+  "n": 63,
+  "no": 63,
+  "juan": 17,
+  "title": "「『若我證得無上菩提、餘佛剎…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "94c21–c23"
+  },
+  "text": "「『若我證得無上菩提、餘佛剎中所有菩薩聞我名已、於阿耨多羅三藐三菩提有退轉者、不取正覺。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

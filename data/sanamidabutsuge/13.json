@@ -1,0 +1,27 @@
+{
+  "id": "sanamidabutsuge-13",
+  "sutra": "sanamidabutsuge",
+  "n": 13,
+  "no": 13,
+  "juan": 1,
+  "title": "神光離相不可名、故佛又號無稱…",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1978",
+    "ref": "421b08–b11"
+  },
+  "text": "神光離相不可名、故佛又號無稱光、\n因光成佛光赫然、諸佛所歎故頂禮。\n願共諸眾生往生安樂國。\n南無至心歸命禮西方阿彌陀佛。",
+  "pages": {
+    "chushakuban_shichiso": "163-164"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

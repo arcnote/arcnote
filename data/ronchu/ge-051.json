@@ -1,0 +1,27 @@
+{
+  "id": "ronchu-ge-051",
+  "sutra": "ronchu",
+  "n": 51,
+  "no": 51,
+  "juan": 2,
+  "title": "云何讚歎。口業讚歎。",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "40",
+    "no": "1819",
+    "ref": "835b11–b12"
+  },
+  "text": "云何讚歎。口業讚歎。\n讚者讚揚也、歎者歌歎也。讚歎非口不宣、故曰口業也。",
+  "pages": {
+    "chushakuban_shichiso": "102-103"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

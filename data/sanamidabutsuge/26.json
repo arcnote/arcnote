@@ -1,0 +1,27 @@
+{
+  "id": "sanamidabutsuge-26",
+  "sutra": "sanamidabutsuge",
+  "n": 26,
+  "no": 26,
+  "juan": 1,
+  "title": "天人一切有所須、無不稱欲應念…",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1978",
+    "ref": "422b13–b17"
+  },
+  "text": "天人一切有所須、無不稱欲應念至、\n一寶二寶無量寶、隨心化造受用具、\n堂宇飲食悉如此、故我稽首無稱佛。\n願共諸眾生往生安樂國。\n南無至心歸命禮西方阿彌陀佛。",
+  "pages": {
+    "chushakuban_shichiso": "168"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

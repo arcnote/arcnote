@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-4-41",
+  "sutra": "byodogakukyo",
+  "n": 269,
+  "no": 41,
+  "juan": 4,
+  "title": "佛告阿難、阿逸菩薩等、「我說…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "299a01–a02"
+  },
+  "text": "佛告阿難、阿逸菩薩等、「我說無量清淨佛及諸菩薩、阿羅漢、國土自然七寶、當無有異乎。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

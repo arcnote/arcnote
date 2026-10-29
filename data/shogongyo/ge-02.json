@@ -1,0 +1,24 @@
+{
+  "id": "shogongyo-ge-02",
+  "sutra": "shogongyo",
+  "n": 79,
+  "no": 2,
+  "juan": 3,
+  "title": "爾時、世尊即說頌曰、",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0363",
+    "ref": "323c25–c26"
+  },
+  "text": "爾時、世尊即說頌曰、",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

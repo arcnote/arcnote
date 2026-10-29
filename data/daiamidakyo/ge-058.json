@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-058",
+  "sutra": "daiamidakyo",
+  "n": 158,
+  "no": 58,
+  "juan": 2,
+  "title": "佛說是經時、即萬二千億諸天人…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "317c16–c20"
+  },
+  "text": "佛說是經時、即萬二千億諸天人民、皆得天眼徹視、悉一心皆為菩薩道。即二百億諸天人民、皆得阿那含道。即八百沙門、皆得阿羅漢道。即四十億菩薩、皆得阿惟越致。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

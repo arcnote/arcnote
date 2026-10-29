@@ -1,0 +1,27 @@
+{
+  "id": "ronchu-ge-057",
+  "sutra": "ronchu",
+  "n": 57,
+  "no": 57,
+  "juan": 2,
+  "title": "觀察體相者、此分中有二體、一…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "40",
+    "no": "1819",
+    "ref": "836a28–b01"
+  },
+  "text": "觀察體相者、此分中有二體、一者器體、二者眾生體。器分中又有三重、一者國土體相、二者示現自利利他、三者入第一義諦。",
+  "pages": {
+    "chushakuban_shichiso": "108"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

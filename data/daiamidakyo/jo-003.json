@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-003",
+  "sutra": "daiamidakyo",
+  "n": 3,
+  "no": 3,
+  "juan": 1,
+  "title": "佛言、「賢者阿難。有諸天神教…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "300a28–b01"
+  },
+  "text": "佛言、「賢者阿難。有諸天神教汝、若諸佛教汝、今問我者耶。汝自從善意出問佛耶。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

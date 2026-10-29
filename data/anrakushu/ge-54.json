@@ -1,0 +1,27 @@
+{
+  "id": "anrakushu-ge-54",
+  "sutra": "anrakushu",
+  "n": 54,
+  "no": 54,
+  "juan": 2,
+  "title": "第十一大門中、略作兩番料簡、…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1958",
+    "ref": "20c20–c22"
+  },
+  "text": "第十一大門中、略作兩番料簡、第一、勸一切眾生、託善知識、作向西意、第二、死後辨生緣勝、劣。",
+  "pages": {
+    "chushakuban_shichiso": "286"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

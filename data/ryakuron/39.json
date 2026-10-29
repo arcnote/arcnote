@@ -1,0 +1,24 @@
+{
+  "id": "ryakuron-39",
+  "sutra": "ryakuron",
+  "n": 39,
+  "no": 39,
+  "juan": 1,
+  "title": "「答曰、『說夢為世間、若夢息…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1957",
+    "ref": "3b15–b18"
+  },
+  "text": "「答曰、『說夢為世間、若夢息、則無夢者。若無夢者、亦不說度者。如是知世間即是出世間、雖度無量眾生、則不墮顛倒。』",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

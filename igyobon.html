@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>十住毘婆沙論 易行品</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+/* 本文先行（2026-10-25）：本文だけのページ。三部経のページと同じ体裁で、層は本文のみ */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.sutra{padding-block:36px 20px;display:grid;gap:6px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline}.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--accent);text-decoration:underline}.crumb .sep{opacity:.6}
+h1{font-family:var(--f-text);font-size:clamp(28px,6vw,38px);font-weight:700;margin:0;letter-spacing:.08em}
+.full{font-family:var(--f-text);margin:0;letter-spacing:.04em}
+.by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
+.only{margin:14px 0 0;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:4px;font-size:13.5px;color:var(--ink);display:grid;gap:4px}
+.only b{font-weight:500;color:var(--accent)}
+.only p{margin:0}.only ul{margin:0;padding-left:1.2em}
+details.about{margin-top:10px;font-size:14px}details.about summary{cursor:pointer;color:var(--accent);font-size:13px}details.about .lead{font-family:var(--f-text);line-height:2;margin:10px 0 6px}details.about .lead-note{font-size:12px;color:var(--muted);margin:0}
+.dnote{margin:0;font-size:12.5px;color:var(--muted);border-left:2px solid var(--rule);padding-left:10px}
+.kan.empty{font-family:var(--f-ui);font-size:13px;color:var(--muted);letter-spacing:0}
+.colo{margin-top:28px;font-size:13px;color:var(--muted)}.colo h3{font-size:12px;color:var(--ink);letter-spacing:.1em;margin:0 0 6px}.colo p{margin:0 0 6px}.colo .kan{font-size:15px;line-height:1.9;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-block:1px solid var(--rule);margin-top:18px;font-size:13px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);z-index:2}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;border:0;background:transparent;color:var(--muted);padding:4px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,#jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#jump{font:inherit;font-size:13px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:3px 6px;max-width:14em}
+.tocd summary{cursor:pointer;font-size:13px;color:var(--muted);padding-block:12px}
+nav.toc{font-size:13px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+nav.toc li{break-inside:avoid}
+nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
+nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+nav.toc .bun{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;margin-top:8px}
+.jh{font-family:var(--f-text);font-size:15px;color:var(--muted);letter-spacing:.1em;margin:36px 0 0;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+section.dan{padding-block:26px 22px;border-bottom:1px solid var(--rule);scroll-margin-top:90px;display:grid;gap:12px}
+.dh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dh .no{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.dh h2{font-family:var(--f-text);font-size:18px;margin:0;font-weight:700}
+.dh h2.auto{font-weight:400;color:var(--muted);font-size:15px}
+.dh .ref{width:100%;font-size:12px;color:var(--muted)}.dh .ref a{color:inherit;text-underline-offset:2px}.dh .ref a:hover{color:var(--accent)}
+.kan{font-family:var(--f-text);font-size:18px;line-height:2.1;letter-spacing:.08em;margin:0;overflow-wrap:anywhere}
+.kan{white-space:pre-line}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:12.5px}
+.foot .st{color:var(--muted)}
+a.report{font-size:12px;color:var(--muted);text-underline-offset:3px}
+.all{display:none;padding-block:20px}
+[data-mode="all"] .all{display:block}
+[data-mode="all"] .dans,[data-mode="all"] .tocd,[data-mode="all"] #jump{display:none}
+.all .kan p{margin:0 0 1em}
+.all sup{font-family:var(--f-ui);font-size:10px;color:var(--accent);margin-right:4px;vertical-align:.6em;letter-spacing:0}
+footer.src{padding-top:32px;font-size:12.5px;color:var(--muted);display:grid;gap:8px}
+footer.src h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
+footer.src p{margin:0}
+@media (max-width:520px){nav.toc ol{columns:1}.kan{font-size:17px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root" data-mode="dan">
+  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>本文のみ</span></div>
+  <header class="sutra">
+    <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-honbun">本文のみの聖教</a><span class="sep">›</span><span aria-current="page">十住毘婆沙論 易行品</span></nav>
+    <h1>十住毘婆沙論 易行品</h1>
+    <p class="full" id="full"></p>
+    <p class="by" id="by"></p>
+    <details class="about" id="about" hidden><summary>この聖教について</summary><p class="lead" id="lead"></p><p class="lead-note">説明：AI（Claude）による生成　／　本文・段の分け方などは<a href="hanrei.html#h-honbun">凡例</a>へ</p></details>
+    <div class="only" role="note"><p><b>本文のみ・書き下し準備中</b></p><ul id="notes"></ul></div>
+  </header>
+  <div class="controls" role="group" aria-label="表示の切り替え">
+    <span class="seg"><button type="button" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" data-mode="all" aria-pressed="false">通して読む</button></span>
+    <select id="jump" aria-label="段へ移動"><option value="">段へ移動…</option></select>
+  </div>
+  <details class="tocd" id="tocd"><summary>段の目次</summary><nav class="toc" aria-label="段の目次"><ol id="toc"></ol></nav></details>
+  <main class="dans" id="dans"></main>
+  <div class="all" id="all"><div class="kan" id="all-k"></div></div>
+  <section class="colo" id="colo" hidden><h3>底本の奥書・刊記など（本文には入れていないもの）</h3><div id="colo-b"></div></section>
+  <footer class="src">
+    <h3>出典と状態</h3>
+    <p id="srcline"></p>
+    <p>状態：全段 検証段階0（下書き）。本文は CBETA 版のままで、編者による原典との照合はこれからです。</p>
+    <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>
+  </footer>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-27</span></p></footer><!--/SITEFOOT-->
+</div>
+<script>
+const S = {"id": "igyobon", "title": "十住毘婆沙論 易行品", "full_title": "十住毘婆沙論", "translator": "聖者龍樹造 後秦 鳩摩羅什譯", "taisho": {"vol": "26", "no": "1521"}, "juans": {"5": {"first": 1, "title": ""}}, "juans_label": " 巻五（易行品第九）", "about": "龍樹菩薩の『十住毘婆沙論』（鳩摩羅什訳、十七巻）のうち、巻五の「易行品第九」です。菩薩が不退転の位に至る道に、陸路を歩むような難行道と、水路を船に乗るような易行道があることを示し、信を方便とする易行として、諸仏・諸菩薩、とりわけ阿弥陀仏の名を称え憶念することを説かれます。七高僧の第一祖の聖教として、浄土真宗で大切にされてきました。", "notices": ["段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切りました。CBETA の段落どおりではありません。段の番号は註釈版の段の番号です。", "本文は CBETA 版『大正新脩大藏經』のままです。句読点も CBETA 版によりますが、書き下しを添えるので、新式の記号（？！：；——《》など）は除き、句点・読点に改めました。", "大谷派の『真宗聖典』にはこの聖教が収められていません。書き下しを加えるとき、各派の読みは本願寺派（註釈版七祖篇）との比較だけになります。", "書き下し・本文の異同・各派の読みは、これから一本ずつ加えます。"]};
+const D = [{"id": "igyobon-01", "n": 1, "no": 1, "title": "易行品第九", "heading": false, "juan": 5, "verse": false, "taisho": {"ref": "40c28–41a14"}, "text": "易行品第九\n問曰、\n是阿惟越致菩薩、初事如先說。\n至阿惟越致地者、行諸難行、久乃可得、或墮聲聞、辟支佛地、若爾者是大衰患。\n如助道法中說、\n若墮聲聞地、及辟支佛地、\n是名菩薩死、則失一切利。\n若墮於地獄、不生如是畏、\n若墮二乘地、則為大怖畏。\n墮於地獄中、畢竟得至佛、\n若墮二乘地、畢竟遮佛道。\n佛自於經中、解說如是事、\n如人貪壽者、斬首則大畏、\n菩薩亦如是、若於聲聞地、\n及辟支佛地、應生大怖畏。\n是故、若諸佛所說、有易行道疾得至阿惟越致地方便者、願為說之。", "hp": "3-4"}, {"id": "igyobon-02", "n": 2, "no": 2, "title": "答曰、", "heading": false, "juan": 5, "verse": false, "taisho": {"ref": "41a14–b02"}, "text": "答曰、\n如汝所說、是儜弱怯劣、無有大心、非是丈夫志幹之言也。\n何以故。若人發願欲求阿耨多羅三藐三菩提、未得阿惟越致、於其中間應不惜身命、晝夜精進如救頭燃。\n如助道中說、\n菩薩未得至、阿惟越致地、\n應常勤精進、猶如救頭燃、\n荷負於重擔、為求菩提故、\n常應勤精進、不生懈怠心。\n若求聲聞乘、辟支佛乘者、\n但為成己利、常應勤精進、\n何況於菩薩、自度亦度彼、\n於此二乘人、億倍應精進。\n行大乘者、佛如是說、「發願求佛道、重於舉三千大千世界。」汝言、「阿惟越致地、是法甚難、久乃可得、若有易行道、疾得至阿惟越致地」者、是乃怯弱下劣之言、非是大人志幹之說。\n汝若必欲聞此方便、今當說之。", "hp": "4-5"}, {"id": "igyobon-03", "n": 3, "no": 3, "title": "佛法有無量門、如世間道、有難…", "heading": false, "juan": 5, "verse": false, "taisho": {"ref": "41b02–b06"}, "text": "佛法有無量門、如世間道、有難、有易、陸道步行則苦、水道乘船則樂。菩薩道亦如是、或有勤行精進、或有以信方便易行疾至阿惟越致者。", "hp": "5-6"}, {"id": "igyobon-04", "n": 4, "no": 4, "title": "如偈說、", "heading": false, "juan": 5, "verse": true, "taisho": {"ref": "41b06–b14"}, "text": "如偈說、\n東方善德佛、南栴檀德佛、\n西無量明佛、北方相德佛、\n東南無憂德、西南寶施佛、\n西北華德佛、東北三行佛、\n下方明德佛、上方廣眾德、\n如是諸世尊、今現在十方。\n若人疾欲至、不退轉地者、\n應以恭敬心、執持稱名號。", "hp": "6"}, {"id": "igyobon-05", "n": 5, "no": 5, "title": "若菩薩欲於此身、得至阿惟越致…", "heading": false, "juan": 5, "verse": false, "taisho": {"ref": "41b15–42a14"}, "text": "若菩薩欲於此身、得至阿惟越致地、成就阿耨多羅三藐三菩提者、應當念是十方諸佛、稱其名號。\n如寶月童子所問經阿惟越致品中說、\n佛告寶月、東方去此、過無量無邊不可思議恒河沙等佛土、有世界名無憂。其地平坦、七寶合成、紫磨金縷、交絡其界、寶樹羅列、以為莊嚴。無有地獄、畜生、餓鬼、阿修羅道、及諸難處。清淨無穢、無有沙礫、瓦石、山陵、垖阜、深坑、幽壑。天常雨華、以布其地。\n時世有佛、號曰善德如來、應供、正遍知、明行足、善逝、世間解、無上士、調御丈夫、天人師、佛、世尊。大菩薩眾恭敬圍繞、身相光色、如燃大金山、如大珍寶聚。為諸大眾、廣說正法。初、中、後善、有辭、有義、所說不雜。具足清淨、如實不失。何謂不失。不失地、水、火、風、不失欲界、色界、無色界、不失色、受、想、行、識。\n寶月。是佛成道已來、過六十億劫。又其佛國、晝夜無異、但以此間閻浮提日月歲數、說彼劫壽。其佛光明、常照世界。於一說法、令無量無邊千萬億阿僧祇眾生、住無生法忍、倍此人數得住初忍、第二、第三忍。\n寶月。其佛本願力故。若有他方眾生、於先佛所、種諸善根、是佛但以光明觸身、即得無生法忍。寶月。若善男子、善女人聞是佛名能信受者、即不退阿耨多羅三藐三菩提。\n餘九佛事、皆亦如是。\n今當解說「諸佛名號」及「國土名號」。\n善德者、其德淳善、但有安樂。非如諸天、龍神福德惑惱眾生。\n栴檀德者、南方去此無量無邊恒河沙等佛土、有世界名歡喜、佛號栴檀德、今現在說法。譬如栴檀香而清涼、彼佛名稱遠聞、如香流布。滅除眾生三毒火熱、令得清涼。\n無量明佛者、西方去此無量無邊恒河沙等佛土、有世界名善、佛號無量明、今現在說法。其佛身光及智慧、明炤無量無邊。\n相德佛者、北方去此無量無邊恒河沙等佛土、有世界名不可動、佛名相德、今現在說法。其佛福德高顯猶如幢相。\n無憂德者、東南方去此無量無邊恒河沙等佛土、有世界名月明、佛號無憂德、今現在說法。其佛神德令諸天人無有憂愁。\n寶施佛者、西南方去此無量無邊恒河沙等佛土、有世界名眾相、佛號寶施、今現在說法。其佛以諸無漏根、力、覺、道等寶、常施眾生。\n華德佛者、西北方去此無量無邊恒河沙等佛土、有世界名眾音、佛號華德、今現在說法。其佛色身猶如妙華、其德無量。\n三乘行佛者、東北方去此無量無邊恒河沙等佛土、有世界名安隱、佛號三乘行、今現在說法。其佛常說、聲聞行、辟支佛行、諸菩薩行。有人言、說上、中、下精進故、號為三乘行。\n明德佛者、下方去此無量無邊恒河沙等佛土、有世界名廣大、佛號明德、今現在說法。明、名身明、智慧明、寶樹光明、是三種明、常照世間。\n廣眾德者、上方去此無量無邊恒河沙等佛土、有世界名眾月、佛號廣眾德、今現在說法。其佛弟子福德廣大故、號廣眾德。\n今是十方佛、善德為初、廣眾德為後。若人一心稱其名號、即得不退於阿耨多羅三藐三菩提。", "hp": "6-10"}, {"id": "igyobon-06", "n": 6, "no": 6, "title": "如偈說、", "heading": false, "juan": 5, "verse": true, "taisho": {"ref": "42a15–c07"}, "text": "如偈說、\n若有人得聞、說是諸佛名、\n即得無量德、如為寶月說。\n我禮是諸佛、今現在十方、\n其有稱名者、即得不退轉。\n東方無憂界、其佛號善德、\n色相如金山、名聞無邊際、\n若人聞名者、即得不退轉、\n我今合掌禮、願悉除憂惱。\n南方歡喜界、佛號栴檀德、\n面淨如滿月、光明無有量。\n能滅諸眾生、三毒之熱惱、\n聞名得不退、是故稽首禮。\n西方善世界、佛號無量明、\n身光智慧明、所照無邊際、\n其有聞名者、即得不退轉、\n我今稽首禮、願盡生死際。\n北方無動界、佛號為相德、\n身具眾相好、而以自莊嚴、\n摧破魔怨眾、善化諸人天、\n聞名得不退、是故稽首禮。\n東南月明界、有佛號無憂、\n光明踰日月、遇者滅煩惱、\n常為眾說法、除諸內外苦、\n十方佛稱讚、是故稽首禮。\n西南眾相界、佛號為寶施、\n常以諸法寶、廣施於一切、\n諸天頭面禮、寶冠在足下、\n我今以五體、歸命寶施尊。\n西北眾音界、佛號為華德、\n世界眾寶樹、演出妙法音、\n常以七覺華、莊嚴於眾生、\n白毫相如月、我今頭面禮。\n東北安隱界、諸寶所合成、\n佛號三乘行、無量相嚴身、\n智慧光無量、能破無明闇、\n眾生無憂惱、是故稽首禮。\n上方眾月界、眾寶所莊嚴、\n大德聲聞眾、菩薩無有量、\n諸聖中師子、號曰廣眾德、\n諸魔所怖畏、是故稽首禮。\n下方廣世界、佛號為明德、\n身相妙超絕、閻浮檀金山、\n常以智慧日、開諸善根華、\n寶土甚廣大、我遙稽首禮。\n過去無數劫、有佛號海德、\n是諸現在佛、皆從彼發願、\n壽命無有量、光明照無極、\n國土甚清淨、聞名定作佛。\n今現在十方、具足成十力、\n是故稽首禮、人天中最尊。", "hp": "10-13"}, {"id": "igyobon-07", "n": 7, "no": 7, "title": "問曰、", "heading": false, "juan": 5, "verse": false, "taisho": {"ref": "42c08–c10"}, "text": "問曰、\n但聞是十佛名號、執持在心、便得不退阿耨多羅三藐三菩提。為更有餘佛、餘菩薩名得至阿惟越致耶。", "hp": "13-14"}, {"id": "igyobon-08", "n": 8, "no": 8, "title": "答曰、", "heading": false, "juan": 5, "verse": true, "taisho": {"ref": "42c10–c14"}, "text": "答曰、\n阿彌陀等佛、及諸大菩薩、\n稱名一心念、亦得不退轉。\n更有阿彌陀等諸佛、亦應恭敬、禮拜、稱其名號。", "hp": "14"}, {"id": "igyobon-09", "n": 9, "no": 9, "title": "今當具說、", "heading": false, "juan": 5, "verse": false, "taisho": {"ref": "42c14–43a10"}, "text": "今當具說、\n無量壽佛、世自在王佛、師子意佛、法意佛、梵相佛、世相佛、世妙佛、慈悲佛、世王佛、人王佛、月德佛、寶德佛、相德佛、大相佛、珠蓋佛、師子鬘佛、破無明佛、智華佛、多摩羅跋栴檀香佛、持大功德佛、雨七寶佛、超勇佛、離瞋恨佛、大莊嚴佛、無相佛、寶藏佛、德頂佛、多伽羅香佛、栴檀香佛、蓮華香佛、莊嚴道路佛、龍蓋佛、雨華佛、散華佛、華光明佛、日音聲佛、蔽日月佛、琉璃藏佛、梵音佛、淨明佛、金藏佛、須彌頂佛、山王佛、音聲自在佛、淨眼佛、月明佛、如須彌山佛、日月佛、得眾佛、華生佛、梵音說佛、世主佛、師子行佛、妙法意師子吼佛、珠寶蓋珊瑚色佛、破癡愛闇佛、水月佛、眾華佛、開智慧佛、持雜寶佛、菩提佛、華超出佛、真琉璃明佛、蔽日明佛、持大功德佛、得正慧佛、勇健佛、離諂曲佛、除惡根栽佛、大香佛、道映佛、水光佛、海雲慧遊佛、德頂華佛、華莊嚴佛、日音聲佛、月勝佛、琉璃佛、梵聲佛、光明佛、金藏佛、山頂佛、山王佛、音王佛、龍勝佛、無染佛、淨面佛、月面佛、如須彌佛、栴檀香佛、威勢佛、燃燈佛、難勝佛、寶德佛、喜音佛、光明佛、龍勝佛離垢明佛、師子佛、王王佛、力勝佛、華齒佛、無畏明佛、香頂佛、普賢佛、普華佛、寶相佛。\n是諸佛世尊、現在十方清淨世界、皆稱名憶念。", "hp": "14-15"}, {"id": "igyobon-10", "n": 10, "no": 10, "title": "阿彌陀佛本願如是、「若人念我…", "heading": false, "juan": 5, "verse": false, "taisho": {"ref": "43a10–a12"}, "text": "阿彌陀佛本願如是、「若人念我、稱名、自歸、即入必定、得阿耨多羅三藐三菩提。」是故常應憶念。", "hp": "15"}, {"id": "igyobon-11", "n": 11, "no": 11, "title": "以偈稱讚、", "heading": false, "juan": 5, "verse": true, "taisho": {"ref": "43a12–c18"}, "text": "以偈稱讚、\n無量光明慧、身如真金山、\n我今身口意、合掌稽首禮、\n金色妙光明、普流諸世界、\n隨物增其色、是故稽首禮。\n若人命終時、得生彼國者、\n即具無量德、是故我歸命。\n人能念是佛、無量力威德、\n即時入必定、是故我常念。\n彼國人命終、設應受諸苦、\n不墮惡地獄、是故歸命禮。\n若人生彼國、終不墮三趣、\n及與阿修羅、我今歸命禮。\n人天身相同、猶如金山頂、\n諸勝所歸處、是故頭面禮。\n其有生彼國、具天眼耳通、\n十方普無礙、稽首聖中尊、\n其國諸眾生、神變及心通、\n亦具宿命智、是故歸命禮。\n生彼國土者、無我無我所、\n不生彼此心、是故稽首禮。\n超出三界獄、目如蓮華葉、\n聲聞眾無量、是故稽首禮。\n彼國諸眾生、其性皆柔和、\n自然行十善、稽首眾聖王。\n從善生淨明、無量無邊數、\n二足中第一、是故我歸命。\n若人願作佛、心念阿彌陀、\n應時為現身、是故我歸命。\n彼佛本願力、十方諸菩薩、\n來供養聽法、是故我稽首。\n彼土諸菩薩、具足諸相好、\n以自莊嚴身、我今歸命禮。\n彼諸大菩薩、日日於三時、\n供養十方佛、是故稽首禮。\n若人種善根、疑則華不開、\n信心清淨者、華開則見佛。\n十方現在佛、以種種因緣、\n歎彼佛功德、我今歸命禮。\n其土甚嚴飾、殊彼諸天宮、\n功德甚深厚、是故禮佛足。\n佛足千輻輪、柔軟蓮華色、\n見者皆歡喜、頭面禮佛足、\n眉間白毫光、猶如清淨月、\n增益面光色、頭面禮佛足。\n本求佛道時、行諸奇妙事、\n如諸經所說、頭面稽首禮。\n彼佛所言說、破除諸罪根、\n美言多所益、我今稽首禮、\n以此美言說、救諸著樂病、\n已度今猶度、是故稽首禮。\n人天中最尊、諸天頭面禮、\n七寶冠摩尼、是故我歸命。\n一切賢聖眾、及諸人天眾、\n咸皆共歸命、是故我亦禮。\n乘彼八道船、能度難度海、\n自度亦度彼、我禮自在者。\n諸佛無量劫、讚揚其功德、\n猶尚不能盡、歸命清淨人、\n我今亦如是、稱讚無量德、\n以是福因緣、願佛常念我。\n我於今先世、福德若大小、\n願我於佛所、心常得清淨、\n以此福因緣、所獲上妙德、\n願諸眾生類、皆亦悉當得。", "hp": "15-19"}, {"id": "igyobon-12", "n": 12, "no": 12, "title": "又亦應念、毘婆尸佛、尸棄佛、…", "heading": false, "juan": 5, "verse": false, "taisho": {"ref": "43c19–44a25"}, "text": "又亦應念、毘婆尸佛、尸棄佛、毘首婆伏佛、拘樓珊提佛、迦那迦牟尼佛、迦葉佛、釋迦牟尼佛、及未來世彌勒佛。皆應憶念、禮拜、以偈稱讚、\n毘婆尸世尊、無憂道樹下、\n成就一切智、微妙諸功德、\n正觀於世間、其心得解脫、\n我今以五體、歸命無上尊。\n尸棄佛世尊、在於邠他利、\n道場樹下坐、成就於菩提、\n身色無有比、如然紫金山、\n我今自歸命、三界無上尊。\n毘首婆世尊、坐娑羅樹下、\n自然得通達、一切妙智慧、\n於諸人天中、第一無有比、\n是故我歸命、一切最勝尊。\n迦求村大佛、得阿耨多羅\n三藐三菩提、尸利沙樹下、\n成就大智慧、永脫於生死、\n我今歸命禮、第一無比尊。\n迦那含牟尼、大聖無上尊、\n優曇鉢樹下、成就得佛道、\n通達一切法、無量無有邊、\n是故我歸命、第一無上尊。\n迦葉佛世尊、眼如雙蓮華、\n弱拘樓陀樹、於下成佛道、\n三界無所畏、行步如象王、\n我今自歸命、稽首無極尊。\n釋迦牟尼佛、阿輸陀樹下、\n降伏魔怨敵、成就無上道、\n面貌如滿月、清淨無瑕塵、\n我今稽首禮、勇猛第一尊。\n當來彌勒佛、那伽樹下坐、\n成就廣大心、自然得佛道、\n功德甚堅牢、莫能有勝者、\n是故我自歸、無比妙法王。", "hp": "19-22"}, {"id": "igyobon-13", "n": 13, "no": 13, "title": "復有、德勝佛、普明佛、勝敵佛…", "heading": false, "juan": 5, "verse": false, "taisho": {"ref": "44a26–b20"}, "text": "復有、德勝佛、普明佛、勝敵佛、王相佛、相王佛、無量功德明自在王佛、藥王無閡佛、寶遊行佛、寶華佛、安住佛、山王佛、亦應憶念恭敬禮拜、以偈稱讚、\n無勝世界中、有佛號德勝、\n我今稽首禮、及法寶僧寶。\n隨意喜世界、有佛號普明、\n我今自歸命、及法寶僧寶。\n普賢世界中、有佛號勝敵、\n我今歸命禮、及法寶僧寶。\n善淨集世界、佛號王幢相、\n我今稽首禮、及法寶僧寶。\n離垢集世界、無量功德明、\n自在於十方、是故稽首禮。\n不誑世界中、無礙藥王佛、\n我今頭面禮、及法寶僧寶。\n金集世界中、佛號寶遊行、\n我今頭面禮、及法寶僧寶。\n美音界寶花、安立山王佛、\n我今頭面禮、及法寶僧寶。\n今是諸如來、住在東方界、\n我以恭敬心、稱揚歸命禮。\n唯願諸如來、深加以慈愍、\n現身在我前、皆令目得見。", "hp": "22-23"}, {"id": "igyobon-14", "n": 14, "no": 14, "title": "復次、過去、未來、現在諸佛、…", "heading": false, "juan": 5, "verse": false, "taisho": {"ref": "44b21–c05"}, "text": "復次、過去、未來、現在諸佛、盡應總念、恭敬、禮拜、以偈稱讚、\n過去世諸佛、降伏眾魔怨、\n以大智慧力、廣利於眾生、\n彼時諸眾生、盡心皆供養、\n恭敬而稱揚、是故頭面禮。\n現在十方界、不可計諸佛、\n其數過恒沙、無量無有邊、\n慈愍諸眾生、常轉妙法輪、\n是故我恭敬、歸命稽首禮。\n未來世諸佛、身色如金山、\n光明無有量、眾相自莊嚴、\n出世度眾生、當入於涅槃、\n如是諸世尊、我今頭面禮。", "hp": "23-24"}, {"id": "igyobon-15", "n": 15, "no": 15, "title": "復應憶念諸大菩薩、", "heading": false, "juan": 5, "verse": false, "taisho": {"ref": "44c06–45a17"}, "text": "復應憶念諸大菩薩、\n善意菩薩、善眼菩薩、聞月菩薩、尸毘王菩薩、一切勝菩薩、知大地菩薩、大藥菩薩、鳩舍菩薩、阿離念彌菩薩、頂生王菩薩、喜見菩薩、欝多羅菩薩、薩和檀菩薩、長壽王菩薩、羼提菩薩、韋藍菩薩、睒菩薩、月蓋菩薩、明首菩薩、法首菩薩、成利菩薩、彌勒菩薩。\n復有、\n金剛藏菩薩、金剛首菩薩、無垢藏菩薩、無垢稱菩薩、除疑菩薩、無垢德菩薩、網明菩薩、無量明菩薩、大明菩薩、無盡意菩薩、意王菩薩、無邊意菩薩、日音菩薩、月音菩薩、美音菩薩、美音聲菩薩、大音聲菩薩、堅精進菩薩、常堅菩薩、堅發菩薩、莊嚴王菩薩、常悲菩薩、常不輕菩薩、法上菩薩、法意菩薩、法喜菩薩、法首菩薩、法積菩薩、發精進菩薩、智慧菩薩、淨威德菩薩、那羅延菩薩、善思惟菩薩、法思惟菩薩、跋陀婆羅菩薩、法益菩薩、高德菩薩、師子遊行菩薩、喜根菩薩、上寶月菩薩、不虛德菩薩、龍德菩薩、文殊師利菩薩、妙音菩薩、雲音菩薩、勝意菩薩、照明菩薩、勇眾菩薩、勝眾菩薩、威儀菩薩、師子意菩薩、上意菩薩、益意菩薩、增意菩薩、寶明菩薩、慧頂菩薩、樂說頂菩薩、有德菩薩、觀世自在王菩薩、陀羅尼自在王菩薩、大自在王菩薩、無憂德菩薩、不虛見菩薩、離惡道菩薩、一切勇健菩薩、破闇菩薩、功德寶菩薩、花威德菩薩、金瓔珞明德菩薩、離諸陰蓋菩薩、心無閡菩薩、一切行淨菩薩、等見菩薩、不等見菩薩、三昧遊戲菩薩、法自在菩薩、法相菩薩、明莊嚴菩薩、大莊嚴菩薩、寶頂菩薩、寶印手菩薩、常舉手菩薩、常下手菩薩、常慘菩薩、常喜菩薩、喜王菩薩、得辯才音聲菩薩、虛空雷音菩薩、持寶炬菩薩、勇施菩薩、帝網菩薩、馬光菩薩、空無閡菩薩、寶勝菩薩、天王菩薩、破魔菩薩、電德菩薩、自在菩薩、頂相菩薩、出過菩薩、師子吼菩薩、雲蔭菩薩、能勝菩薩、山相幢王菩薩、香象菩薩、大香象菩薩、白香象菩薩、常精進菩薩、不休息菩薩、妙生菩薩、華莊嚴菩薩、觀世音菩薩、得大勢菩薩、水王菩薩、山王菩薩、帝網菩薩、寶施菩薩、破魔菩薩、莊嚴國土菩薩、金髻菩薩、珠髻菩薩。\n如是等諸大菩薩、皆應憶念、恭敬、禮拜、求阿惟越致地。", "hp": "24-26"}];
+const REPORT='https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform?usp=pp_url&entry.798515969=';
+const TNO=S.taisho.no, TVOL=S.taisho.vol;
+const tl=r=>{const m=r.match(/^(\d+)([abc]\d\d)/);return m[1].padStart(4,'0')+m[2]};
+const sat=r=>'https://21dzk.l.u-tokyo.ac.jp/SAT2018/T'+TNO+'_.'+TVOL+'.'+tl(r)+'.html';
+const cb=r=>'https://cbetaonline.dila.edu.tw/zh/T'+TVOL+'n'+TNO+'_p'+tl(r);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const J=Object.keys(S.juans).length>1;
+document.getElementById('full').textContent=S.full_title;
+document.getElementById('by').textContent=S.translator;
+document.getElementById('srcline').textContent='本文：『大正新脩大藏經』第'+(+TVOL)+'巻 No.'+(+TNO)+' '+S.full_title+(S.juans_label||'')+'（CBETA 版、CC BY-NC-SA 4.0）。句読点は CBETA 版により、新式の記号（？！：；——《》など）は除いて句点・読点に改めた。';
+if(S.about){document.getElementById('lead').textContent=S.about;document.getElementById('about').hidden=false}
+document.getElementById('notes').innerHTML=(S.notices||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+if(S.colophon&&S.colophon.length){document.getElementById('colo-b').innerHTML=S.colophon.map(c=>'<p>'+esc(c.note)+'（大正蔵 '+esc(c.ref)+'）</p><p class="kan verse">'+esc(c.text)+'</p>').join('');document.getElementById('colo').hidden=false}
+const toc=document.getElementById('toc'),dans=document.getElementById('dans'),jump=document.getElementById('jump'),allk=document.getElementById('all-k');
+let lastJ=null,th='',dh='',ah='',jh='';
+const jname=j=>(S.juans[j]&&S.juans[j].title)||('巻'+j);
+for(const d of D){
+  const id=d.id;
+  if(J&&d.juan!==lastJ){th+='<li><span class="bun">'+esc(jname(d.juan))+'</span></li>';dh+='<h3 class="jh">'+esc(jname(d.juan))+'</h3>';ah+='<h3 class="jh">'+esc(jname(d.juan))+'</h3>';jh+='<optgroup label="'+esc(jname(d.juan))+'">';lastJ=d.juan}
+  th+='<li><a href="#'+id+'"><span>'+d.no+'</span>'+esc(d.title)+'</a></li>';
+  jh+='<option value="'+id+'">'+d.no+'　'+esc(d.title)+'</option>';
+  dh+='<section class="dan" id="'+id+'"><div class="dh"><span class="no">段'+d.no+'</span><h2'+(d.heading?'':' class="auto"')+'>'+esc(d.title)+'</h2>'
+    +'<span class="ref">'+(d.taisho.ref?'大正蔵 第'+(+TVOL)+'巻 '+esc(d.taisho.ref)+'　<a href="'+sat(d.taisho.ref)+'" target="_blank" rel="noopener">SAT</a>　<a href="'+cb(d.taisho.ref)+'" target="_blank" rel="noopener">CBETA</a>':'')+(d.hp?'　／　註釈版七祖篇 '+esc(d.hp)+'頁':'')+'</span></div>'
+    +(d.dn?'<p class="dnote">'+esc(d.dn)+'</p>':'')
+    +(d.text?'<p class="kan'+(d.verse?' verse':'')+'">'+esc(d.text)+'</p>':'<p class="kan empty">（大正蔵の本文にこの段に当たる文はありません）</p>')
+    +'<div class="foot"><span class="st">本文のみ　検証段階0（下書き）</span><a class="report" href="'+REPORT+encodeURIComponent(id)+'" target="_blank" rel="noopener">この段の誤りを報告</a></div></section>';
+  if(d.text)ah+='<p style="white-space:pre-line"><sup>'+d.no+'</sup>'+esc(d.text)+'</p>';
+}
+toc.innerHTML=th;dans.innerHTML=dh;allk.innerHTML=ah;jump.insertAdjacentHTML('beforeend',jh);
+jump.addEventListener('change',()=>{if(jump.value){location.hash=jump.value;jump.value=''}});
+const root=document.getElementById('root');
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{root.dataset.mode=b.dataset.mode;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));try{localStorage.setItem('hb-mode',b.dataset.mode)}catch(_){}}));
+try{const m=localStorage.getItem('hb-mode');if(m==='all'&&!location.hash)document.querySelector('.seg button[data-mode="all"]').click()}catch(_){}
+try{if(matchMedia('(min-width:721px)').matches&&D.length<=80)document.getElementById('tocd').open=true}catch(_){}
+</script>
+</body>
+</html>

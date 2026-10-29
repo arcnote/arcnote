@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-2-10",
+  "sutra": "byodogakukyo",
+  "n": 98,
+  "no": 10,
+  "juan": 2,
+  "title": "「是七寶樹轉共相成、種種各自…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "285a22–a25"
+  },
+  "text": "「是七寶樹轉共相成、種種各自異行、行行自相值、莖莖自相准、枝枝自相值、葉葉自相向、華華自相望、極自軟好、實實自相當。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

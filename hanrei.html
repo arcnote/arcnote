@@ -93,6 +93,24 @@ footer{font-size:13px;line-height:1.7}
     </div>
   </section>
 
+  <section aria-labelledby="h-honbun">
+    <h2 id="h-honbun">七高僧・お経の異訳</h2>
+    <div class="body">
+      <p>お経の異訳と七高僧（インド・中国）の論釈は、まず原典の本文を載せ、書き下し・本文の異同・各派の読みを一本ずつ加えています。いまは浄土論に書き下し（試作）があり、ほかは本文だけです。各ページの冒頭にある説明は、AI（Claude）による生成です。</p>
+      <ul>
+        <li>本文：CBETA 版『大正新脩大藏經』の本文そのままです（三部経のように流布本の読みを当てることはしていません）。首題・尾題は載せていません。</li>
+        <li>句読点：CBETA 版によります。ただし書き下しを添えるので、新式の記号（「？」「！」「：」「；」「——」「《》」など）は除き、句点・読点に改めました（「？」は「。」に、「：」「；」「——」は「、」に、書名の「《》」は外す）。CBETA 版のもとの記号は、各ページの CBETA へのリンクから見られます。</li>
+        <li>段（七高僧）：『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切り、段の番号も註釈版の段の番号にしています。CBETA の段落どおりではありません。註釈版の本文と大正蔵の本文が違うため、段の切れ目が文の途中の読点に来る所があります。註釈版の段にあたる文が大正蔵にない所（浄土論の段25）は、番号だけを残しました。</li>
+        <li>段（お経の異訳・略論安楽浄土義）：註釈版にも『真宗聖典』にも収められていないため、CBETA の段落（偈はひとまとまり）を一段としています。</li>
+        <li>底本の末尾の奥書など：大正蔵の底本の末尾にある、後の時代の奥書・刊記・注記（往生論註・安楽集・浄土論）は本文に入れず、各ページの終わりに分けて載せました。</li>
+        <li>各派の読み：大谷派の『真宗聖典』に収められているのは、この中では浄土論と、観経疏の初めの帰三宝偈だけです。そのほかは、本願寺派（註釈版七祖篇）との比較だけになります。お経の異訳と略論安楽浄土義は、どちらにも収められていないので、書き下しだけを加えます。</li>
+        <li>書き下しの字：大正蔵（CBETA 版）の字で読みます。両派の書き下しは、大正蔵の底本（高麗本）と字の違う本文（宋・元・明本などに近いもの）によっていることが多く、その違いは『浄土真宗聖典全書』（本願寺出版社）の本文を巻-頁を付けて短く示して「本文の異同」に、同じ字の読み分けは「各派の読み」に書きます。聖典全書は刊本として該当の頁を見て確かめたもので、テキストを機械で照合してはいません。</li>
+        <li>『十住毘婆沙論』は巻五の易行品第九だけを載せています。『無量寿如来会』は『大宝積経』巻十七・十八です。</li>
+        <li>状態：すべての段が検証段階0（下書き）です。本文は CBETA の元の巻と、句読点も含めて一字ずつ機械で突き合わせ、上の決まりのほかに違いがないことを確かめています。編者による原典との照合はこれからです。</li>
+      </ul>
+    </div>
+  </section>
+
   <section aria-labelledby="h-rule">
     <h2 id="h-rule">書き下しの決まり</h2>
     <div class="body">
@@ -136,8 +154,8 @@ footer{font-size:13px;line-height:1.7}
     <div class="body">
       <p>正本は、一段を一つのファイルにした素のテキスト（JSON）です。経のページと用語集のページは、そこからプログラムで作っています。データはそのまま読むこともできます（例：<a href="data/amida/01.json">仏説阿弥陀経 段1</a>、<a href="data/glossary.json">用語集</a>）。</p>
       <ul>
-        <li>段には「amida-01」のような番号（段ID）を付け、大正蔵の巻・頁・段・行と、註釈版・真宗聖典の頁を文字で残しています。段IDは一度公開したら変えません。</li>
-        <li>段の切り方は『浄土真宗聖典（註釈版）』の段に合わせています。</li>
+        <li>段には「amida-01」のような番号（段ID）を付け、大正蔵の巻・頁・段・行と、註釈版・真宗聖典の頁を文字で残しています。段IDは一度公開したら変えません。巻や分のある聖教は「ronchu-jo-001」（往生論註 巻上 段1）、「kangyosho-gengi-01」（観経疏 玄義分 段1）のように巻の名を入れます。</li>
+        <li>段の切り方は『浄土真宗聖典（註釈版）』の段に合わせています（七高僧は七祖篇の段。お経の異訳など註釈版にないものは CBETA の段落）。</li>
       </ul>
     </div>
   </section>
@@ -146,6 +164,7 @@ footer{font-size:13px;line-height:1.7}
     <h2 id="h-fix">誤りの報告と修正</h2>
     <div class="body">
       <p>誤りのお知らせは、各段の「この段の誤りを報告」ボタン、または「<a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a>」フォームで受けています。お名前やメールアドレスは要りません。いただいた報告をもとに直したときは、更新の記録にその旨を残しています。</p>
+      <p>このノートで使っている資料の権利をお持ちの方から、使い方についてご指摘をいただいたときは、速やかに直すか、該当する部分を取り下げます。</p>
     </div>
   </section>
 
@@ -160,7 +179,7 @@ footer{font-size:13px;line-height:1.7}
     </div>
   </section>
 
-<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-22</span></p></footer><!--/SITEFOOT-->
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-27</span></p></footer><!--/SITEFOOT-->
 </div>
 </body>
 </html>

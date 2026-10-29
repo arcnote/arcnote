@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-19",
+  "sutra": "byodogakukyo",
+  "n": 19,
+  "no": 19,
+  "juan": 1,
+  "title": "「法寶藏比丘說此唱讚世饒王如…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "280c14–c17"
+  },
+  "text": "「法寶藏比丘說此唱讚世饒王如來、至真、等正覺已、發意欲求無上正真道最正覺、『我立是願、如多陀竭佛所有者、願悉得之、拔人勤苦生死根本、悉令如佛。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ojoraisan-21",
+  "sutra": "ojoraisan",
+  "n": 21,
+  "no": 21,
+  "juan": 1,
+  "title": "日中偈云、",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1980",
+    "ref": "441a09–a13"
+  },
+  "text": "日中偈云、\n人生不精進、喻若樹無根、\n採華置日中、能得幾時鮮。\n人命亦如是、無常須臾間、\n勸諸行道眾、勤修乃至真。",
+  "pages": {
+    "chushakuban_shichiso": "671"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

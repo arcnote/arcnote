@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-044",
+  "sutra": "daiamidakyo",
+  "n": 144,
+  "no": 44,
+  "juan": 2,
+  "title": "佛告阿難、阿逸菩薩等、「我說…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "316c28–317a01"
+  },
+  "text": "佛告阿難、阿逸菩薩等、「我說阿彌陀佛及諸菩薩、阿羅漢國土自然七寶、儻無有異乎。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

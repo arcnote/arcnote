@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-028",
+  "sutra": "daiamidakyo",
+  "n": 128,
+  "no": 28,
+  "juan": 2,
+  "title": "佛語阿逸菩薩等、「若世有是佛…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "315b22–b26"
+  },
+  "text": "佛語阿逸菩薩等、「若世有是佛、皆慈愍哀之、威神摧動、眾惡諸事皆消化之、令得去惡就善棄捐所思。奉持經戒莫不承受、施行經法不敢違失。度世無為泥洹之道、快善極樂。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

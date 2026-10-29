@@ -1,0 +1,74 @@
+{
+  "id": "hanjusan",
+  "kind": "honbun",
+  "title": "般舟讃",
+  "short": "般舟讃",
+  "full_title": "依觀經等明般舟三昧行道往生讚",
+  "translator": "唐 善導撰",
+  "taisho": {
+    "vol": "47",
+    "no": "1981"
+  },
+  "page": "hanjusan.html",
+  "dan_count": 37,
+  "juans": {
+    "1": {
+      "first": 1,
+      "title": ""
+    }
+  },
+  "dan_ids": [
+    "hanjusan-01",
+    "hanjusan-02",
+    "hanjusan-03",
+    "hanjusan-04",
+    "hanjusan-05",
+    "hanjusan-06",
+    "hanjusan-07",
+    "hanjusan-08",
+    "hanjusan-09",
+    "hanjusan-10",
+    "hanjusan-11",
+    "hanjusan-12",
+    "hanjusan-13",
+    "hanjusan-14",
+    "hanjusan-15",
+    "hanjusan-16",
+    "hanjusan-17",
+    "hanjusan-18",
+    "hanjusan-19",
+    "hanjusan-20",
+    "hanjusan-21",
+    "hanjusan-22",
+    "hanjusan-23",
+    "hanjusan-24",
+    "hanjusan-25",
+    "hanjusan-26",
+    "hanjusan-27",
+    "hanjusan-28",
+    "hanjusan-29",
+    "hanjusan-30",
+    "hanjusan-31",
+    "hanjusan-32",
+    "hanjusan-33",
+    "hanjusan-34",
+    "hanjusan-35",
+    "hanjusan-36",
+    "hanjusan-37"
+  ],
+  "about": "善導大師が、『観無量寿経』などによって、仏のまわりを巡りながら唱える讃を作られた書で、正しくは『依観経等明般舟三昧行道往生讃』といいます。浄土の荘厳や九品の往生などが讃えられ、句ごとに「願往生」「無量楽」の和声が添えられています。",
+  "notices": [
+    "段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切りました。CBETA の段落どおりではありません。段の番号は註釈版の段の番号です。",
+    "本文は CBETA 版『大正新脩大藏經』のままです。句読点も CBETA 版によりますが、書き下しを添えるので、新式の記号（？！：；——《》など）は除き、句点・読点に改めました。",
+    "大谷派の『真宗聖典』にはこの聖教が収められていません。書き下しを加えるとき、各派の読みは本願寺派（註釈版七祖篇）との比較だけになります。",
+    "書き下し・本文の異同・各派の読みは、これから一本ずつ加えます。"
+  ],
+  "colophon": [],
+  "old_id": "hanjusan",
+  "note": "本文先行（2026-10-25、2026-10-27 作り直し）。段は註釈版七祖篇の段を参考にした。",
+  "made": {
+    "by": "AI（Claude）が books/_common/honbun2.py で作成",
+    "date": "2026-10-27",
+    "source": "CBETA API（cbdata.dila.edu.tw/stable/juans, edition=CBETA）"
+  }
+}

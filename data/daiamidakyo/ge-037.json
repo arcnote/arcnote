@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-037",
+  "sutra": "daiamidakyo",
+  "n": 137,
+  "no": 37,
+  "juan": 2,
+  "title": "阿逸菩薩長跪叉手言、「佛道記…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "316b19–b22"
+  },
+  "text": "阿逸菩薩長跪叉手言、「佛道記甚苦痛。世人為惡、甚劇如是。佛皆慈哀悉度脫之、皆言受佛重教、請展轉相教、不敢違犯。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

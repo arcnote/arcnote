@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-jo-50",
+  "sutra": "nyoraie",
+  "n": 50,
+  "no": 50,
+  "juan": 17,
+  "title": "「『若我成佛、無量不可思議無…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "94b11–b13"
+  },
+  "text": "「『若我成佛、無量不可思議無等界諸佛剎中菩薩之輩聞我名已、若不證得離生、獲陀羅尼者、不取正覺。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

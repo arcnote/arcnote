@@ -1,0 +1,24 @@
+{
+  "id": "ryakuron-44",
+  "sutra": "ryakuron",
+  "n": 44,
+  "no": 44,
+  "juan": 1,
+  "title": "問曰、「下輩生中、云『十念相…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1957",
+    "ref": "3c08–c09"
+  },
+  "text": "問曰、「下輩生中、云『十念相續、便得往生』。云何名為十念相續。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

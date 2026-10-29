@@ -1,0 +1,27 @@
+{
+  "id": "hojisan-jo-015",
+  "sutra": "hojisan",
+  "n": 15,
+  "no": 15,
+  "juan": 1,
+  "title": "高接下讚云、",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1979",
+    "ref": "426b22–b26"
+  },
+  "text": "高接下讚云、\n願往生願往生、龍宮經藏如恒沙、十方佛法復過是、我今標心普皆請、放大神光入道場、證明功德復除罪、增長施主菩提芽。眾等各各齊心念、手執香華常供養。",
+  "pages": {
+    "chushakuban_shichiso": "521"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

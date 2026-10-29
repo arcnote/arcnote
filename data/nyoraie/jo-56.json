@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-jo-56",
+  "sutra": "nyoraie",
+  "n": 56,
+  "no": 56,
+  "juan": 17,
+  "title": "「『若我成佛、國中群生隨心欲…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "94c01–c03"
+  },
+  "text": "「『若我成佛、國中群生隨心欲見諸佛淨國殊勝莊嚴、於寶樹間悉皆出現、猶如明鏡見其面像。若不爾者、不取菩提。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

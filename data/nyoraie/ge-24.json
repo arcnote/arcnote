@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-ge-24",
+  "sutra": "nyoraie",
+  "n": 104,
+  "no": 24,
+  "juan": 18,
+  "title": "「復次阿難。極樂世界所有菩薩…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "98b20–b22"
+  },
+  "text": "「復次阿難。極樂世界所有菩薩、於無上菩提皆悉安住一生補處、唯除大願能師子吼擐大甲冑摩訶薩眾為度群生修大涅槃者。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

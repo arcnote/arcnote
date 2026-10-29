@@ -1,0 +1,24 @@
+{
+  "id": "shogongyo-chu-07",
+  "sutra": "shogongyo",
+  "n": 46,
+  "no": 7,
+  "juan": 2,
+  "title": "「爾時作法苾芻、向彼佛前發如…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0363",
+    "ref": "320c28–c29"
+  },
+  "text": "「爾時作法苾芻、向彼佛前發如是願已、承佛威神、即說頌曰、",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

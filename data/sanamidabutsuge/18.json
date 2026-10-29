@@ -1,0 +1,27 @@
+{
+  "id": "sanamidabutsuge-18",
+  "sutra": "sanamidabutsuge",
+  "n": 18,
+  "no": 18,
+  "juan": 1,
+  "title": "又觀世音大勢至、於諸聖眾最第…",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1978",
+    "ref": "421c14–c19"
+  },
+  "text": "又觀世音大勢至、於諸聖眾最第一、\n慈光照曜大千界、侍佛左右顯神儀、\n度諸有緣不暫息、如大海潮不失時、\n如是大悲大勢至、一心稽首頭面禮。\n願共諸眾生往生安樂國。\n南無至心歸命禮西方阿彌陀佛。",
+  "pages": {
+    "chushakuban_shichiso": "164-165"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

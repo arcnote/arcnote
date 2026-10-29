@@ -1,0 +1,27 @@
+{
+  "id": "ronchu-ge-083",
+  "sutra": "ronchu",
+  "n": 83,
+  "no": 83,
+  "juan": 2,
+  "title": "眾生體者、此分中有二重、一者…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "40",
+    "no": "1819",
+    "ref": "839b08–b09"
+  },
+  "text": "眾生體者、此分中有二重、一者觀佛、二者觀菩薩。",
+  "pages": {
+    "chushakuban_shichiso": "126"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

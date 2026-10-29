@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-085",
+  "sutra": "daiamidakyo",
+  "n": 85,
+  "no": 85,
+  "juan": 1,
+  "title": "佛言、「世間人民、若善男子、…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "308b19–b22"
+  },
+  "text": "佛言、「世間人民、若善男子、善女人、若有急恐怖縣官事者、但自歸命是蓋樓亘菩薩、摩訶那鉢菩薩所、無不得解脫者。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

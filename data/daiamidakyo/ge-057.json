@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-057",
+  "sutra": "daiamidakyo",
+  "n": 157,
+  "no": 57,
+  "juan": 2,
+  "title": "佛言、「天下有佛者甚難值、若…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "317c14–c16"
+  },
+  "text": "佛言、「天下有佛者甚難值、若有沙門、若師為人說經者甚難值。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

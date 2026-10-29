@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-064",
+  "sutra": "daiamidakyo",
+  "n": 64,
+  "no": 64,
+  "juan": 1,
+  "title": "佛言、「所以諸佛以恒水邊流沙…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "307b19–b21"
+  },
+  "text": "佛言、「所以諸佛以恒水邊流沙為數者、八方、上下無央數佛、甚大眾多、都各不可復計、故以恒水邊流沙為數耳。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

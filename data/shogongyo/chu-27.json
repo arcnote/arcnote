@@ -1,0 +1,24 @@
+{
+  "id": "shogongyo-chu-27",
+  "sutra": "shogongyo",
+  "n": 66,
+  "no": 27,
+  "juan": 2,
+  "title": "爾時、阿難聞是語已、白世尊言…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0363",
+    "ref": "322b29–c01"
+  },
+  "text": "爾時、阿難聞是語已、白世尊言、「四大王天、忉利天、依須彌山王住、夜摩天等當依何住。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

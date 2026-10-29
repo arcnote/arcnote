@@ -1,0 +1,27 @@
+{
+  "id": "kangyosho-jozen-19",
+  "sutra": "kangyosho",
+  "n": 57,
+  "no": 19,
+  "juan": 3,
+  "title": "又就前請中、初、從日觀下、至…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "37",
+    "no": "1753",
+    "ref": "270b03–b06"
+  },
+  "text": "又就前請中、初、從日觀下、至華座觀已來、總明依報。二、從像觀下、至雜想觀已來、總明正報。上來雖有依正二報不同。廣明定善一門義竟。",
+  "pages": {
+    "chushakuban_shichiso": "451"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

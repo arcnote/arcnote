@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-jo-30",
+  "sutra": "nyoraie",
+  "n": 30,
+  "no": 30,
+  "juan": 17,
+  "title": "「『若我成佛、國中聲聞無有知…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "93c13–c15"
+  },
+  "text": "「『若我成佛、國中聲聞無有知其數者、假使三千大千世界滿中有情及諸緣覺、於百千歲盡其智算亦不能知、若有知者、不取正覺。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

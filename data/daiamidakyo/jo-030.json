@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-030",
+  "sutra": "daiamidakyo",
+  "n": 30,
+  "no": 30,
+  "juan": 1,
+  "title": "「第十七願、使某作佛時、令我…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "302a10–a12"
+  },
+  "text": "「第十七願、使某作佛時、令我洞視徹聽、飛行十倍、勝於諸佛。得是願乃作佛、不得是願終不作佛。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

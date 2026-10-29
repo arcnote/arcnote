@@ -1,0 +1,24 @@
+{
+  "id": "shogongyo-jo-04",
+  "sutra": "shogongyo",
+  "n": 4,
+  "no": 4,
+  "juan": 1,
+  "title": "佛告阿難、「善哉、善哉。汝為…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0363",
+    "ref": "318a25–a28"
+  },
+  "text": "佛告阿難、「善哉、善哉。汝為利益一切眾生、懷慈愍心、能問如來微妙之義。汝今諦聽。善思念之。如來、應供、正遍知今為汝說。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

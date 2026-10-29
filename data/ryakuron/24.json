@@ -1,0 +1,24 @@
+{
+  "id": "ryakuron-24",
+  "sutra": "ryakuron",
+  "n": 24,
+  "no": 24,
+  "juan": 1,
+  "title": "「又如劣夫以己身力、擲驢不上…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1957",
+    "ref": "2b21–b23"
+  },
+  "text": "「又如劣夫以己身力、擲驢不上、從轉輪王行、便乘虛空飛騰自然。復可以擲驢之劣夫、言必不能乘空耶。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

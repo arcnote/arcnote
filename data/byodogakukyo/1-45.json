@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-45",
+  "sutra": "byodogakukyo",
+  "n": 45,
+  "no": 45,
+  "juan": 1,
+  "title": "「十九、我作佛時、他方佛國人…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "281c06–c09"
+  },
+  "text": "「十九、我作佛時、他方佛國人民前世為惡、聞我名字及正為道欲來生我國、壽終皆令不復更三惡道、則生我國在心所願、不爾者、我不作佛。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

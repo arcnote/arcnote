@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-021",
+  "sutra": "daiamidakyo",
+  "n": 21,
+  "no": 21,
+  "juan": 1,
+  "title": "「第八願、使某作佛時、令我國…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "301c06–c09"
+  },
+  "text": "「第八願、使某作佛時、令我國中諸菩薩、欲到他方佛國生、皆令不更泥犁、禽獸、薜荔、皆令得佛道。得是願乃作佛、不得是願終不作佛。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

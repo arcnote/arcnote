@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-jo-74",
+  "sutra": "nyoraie",
+  "n": 74,
+  "no": 74,
+  "juan": 17,
+  "title": "「阿難。彼佛壽命無量無邊、不…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "96a18–a20"
+  },
+  "text": "「阿難。彼佛壽命無量無邊、不可知其劫數多少、聲聞、菩薩及諸天人、壽量亦爾。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

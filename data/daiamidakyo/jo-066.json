@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-066",
+  "sutra": "daiamidakyo",
+  "n": 66,
+  "no": 66,
+  "juan": 1,
+  "title": "阿逸菩薩、即起前長跪叉手、問…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "307c15–c17"
+  },
+  "text": "阿逸菩薩、即起前長跪叉手、問佛言、「阿彌陀佛國中、諸阿羅漢、寧頗有般泥洹去者無。願欲聞之。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

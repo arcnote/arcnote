@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-045",
+  "sutra": "daiamidakyo",
+  "n": 145,
+  "no": 45,
+  "juan": 2,
+  "title": "阿難長跪叉手言、「佛說阿彌陀…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "317a01–a02"
+  },
+  "text": "阿難長跪叉手言、「佛說阿彌陀佛國土快善、如佛所言無有一異。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

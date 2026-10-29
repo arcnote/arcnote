@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-61",
+  "sutra": "byodogakukyo",
+  "n": 61,
+  "no": 61,
+  "juan": 1,
+  "title": "佛說無量清淨為菩薩、求索得是…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "282c14–c17"
+  },
+  "text": "佛說無量清淨為菩薩、求索得是二十四願。時阿闍世王太子與五百大長者迦羅越子、各持一金華蓋、前上佛已、悉却坐一面聽經。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

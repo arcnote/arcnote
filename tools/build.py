@@ -45,6 +45,95 @@ def dan_records(sid):
     return sut, recs
 
 
+def honbun_ids(kinds=('honbun',)):
+    """本文だけの作品（2026-10-25）。data/ の中で sutra.json の kind が honbun のもの（並びは HONBUN_ORDER）。
+    2026-10-27：本文先行の作品に書き下しなどを足したものは kind が full（ひな形 full.tpl）。"""
+    ids = []
+    for d in sorted(os.listdir(os.path.join(ROOT, 'data'))):
+        p = os.path.join(ROOT, 'data', d, 'sutra.json')
+        if os.path.exists(p) and load(f'data/{d}/sutra.json').get('kind') in kinds:
+            ids.append(d)
+    return sorted(ids, key=lambda x: HONBUN_ORDER.index(x) if x in HONBUN_ORDER else 999)
+
+
+IYAKU = ['daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo']
+
+
+def honbun_index_html():
+    """トップの「七高僧・お経の異訳」の一覧（2026-10-27 から自動で作る）"""
+    def li(sid):
+        sut = load(f'data/{sid}/sutra.json')
+        jn = len(sut['juans'])
+        st = '書き下し試作' if sut.get('kind') == 'full' else '本文のみ'
+        return ('      <li><a href="' + sut['page'] + '">\n'
+                '        <span class="name">' + html.escape(sut['title']) + '<small>' + html.escape(sut['full_title']) + '</small></span>\n'
+                '        <span class="count">' + (f'{jn}巻　' if jn > 1 else '') + f'全{sut["dan_count"]}段（{st}）</span>\n'
+                '        <span class="meta">' + html.escape(sut['translator']) + '　／　大正蔵 第' + str(int(sut['taisho']['vol'])) + '巻 No.' + str(int(sut['taisho']['no'])) + '</span>\n'
+                '        <span class="go">読む</span>\n      </a></li>\n')
+    ids = honbun_ids(('honbun', 'full'))
+    out = ('\n    <h2 id="h-honbun" style="margin-top:40px">七高僧・お経の異訳（準備中）</h2>\n'
+           '    <p class="note" style="margin-top:0">原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下し・本文の異同・各派の読みを一本ずつ加えています。いまは浄土論に書き下し（試作）があります。</p>\n'
+           '    <p class="group">七高僧（インド・中国）</p>\n    <ol class="sutras">\n' + ''.join(li(x) for x in ids if x not in IYAKU) + '    </ol>\n'
+           '    <p class="group">お経の異訳</p>\n    <ol class="sutras">\n' + ''.join(li(x) for x in ids if x in IYAKU) + '    </ol>\n    ')
+    return out
+
+
+def full_page(sid, gl, tpl):
+    """本文先行の作品に書き下しなどを足したもの（kind: full）のページ（2026-10-27）"""
+    sut, recs = dan_records3(sid)
+    D = []
+    for r in recs:
+        d = to_page_data(r, gl)
+        d['id'] = r['id']; d['no'] = r['no']
+        if r.get('dn'): d['dn'] = r['dn']
+        D.append(d)
+    bun, last = {}, None
+    for r in recs:
+        if len(sut['juans']) > 1 and r['juan'] != last:
+            bun[r['id']] = sut['juans'][str(r['juan'])]['title']
+        last = r['juan']
+    k = None
+    for r in recs:  # 科文（偈頌・長行など）の切れ目も目次の見出しにする
+        if r.get('kamon') != k:
+            bun[r['id']] = ((bun.get(r['id']) + '・') if r['id'] in bun else '') + r['kamon']
+            k = r.get('kamon')
+    meta = {'id': sid, 'title': sut['title'], 'taisho': sut['taisho'], 'bun': bun, 'k_tag': 'CBETA版',
+            'v_empty': '大正蔵の校勘記に異同なし。', 'v_tag': '校勘記・各派の本文', 'y_tag': sut.get('state', '試作'), 'w_empty': '目立った分かれ目なし。', 'hk_book': '註釈版七祖篇'}
+    e = html.escape
+    header = ('<nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-honbun">七高僧・お経の異訳</a><span class="sep">›</span><span aria-current="page">' + e(sut['title']) + '</span></nav>\n'
+              '    <h1>' + e(sut['title']) + '</h1>\n    <p class="full">' + e(sut['full_title']) + '</p>\n    <p class="by">' + e(sut['translator']) + '</p>\n'
+              '    <details class="about">\n      <summary>この聖教について</summary>\n      <p class="lead">' + e(sut.get('about', '')) + '</p>\n'
+              '      <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#h-honbun">凡例</a>へ</p>\n    </details>\n'
+              '    <div class="only" role="note"><p><b>' + e(sut.get('state', '試作')) + '</b></p><ul>' + ''.join('<li>' + e(x) + '</li>' for x in sut.get('notices', [])) + '</ul></div>')
+    colo = ''.join('<p>' + e(c['note']) + '（大正蔵 ' + e(c['ref']) + '）</p><p>' + e(c['text']).replace('\n', '<br>') + '</p>' for c in sut.get('colophon', []))
+    if colo:
+        colo = '<section class="colo"><h3>底本の奥書・刊記など（本文には入れていないもの）</h3>' + colo + '</section>'
+    src = ('<p>本文：『大正新脩大藏經』第' + str(int(sut['taisho']['vol'])) + '巻 No.' + str(int(sut['taisho']['no'])) + ' ' + e(sut['full_title']) + '（CBETA 版、CC BY-NC-SA 4.0）。句読点は CBETA 版により、新式の記号（？！：；——《》など）は除いて句点・読点に改めた。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にした。</p>\n'
+           '    <p>書き下し：AI（Claude）による下書き（試作）。各派の書き下しを見る前に起こし、比較のあとで直した所は原稿に記録した。</p>\n'
+           '    <p>本文の異同：大正蔵の校勘記（宋・元・明本など）による違いと、『浄土真宗聖典全書』（本願寺出版社）の本文との違い（巻-頁を付けて短く示す）。</p>\n'
+           '    <p>各派の読み：読みが分かれる箇所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）七祖篇』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>\n'
+           '    <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>')
+    page = (tpl.replace('__TITLE__', e(sut['title'])).replace('__HEADER__', header).replace('__REL__', colo).replace('__SRC__', src)
+            .replace('__STATE__', e(sut.get('state', '試作'))).replace('__META__', json.dumps(meta, ensure_ascii=False))
+            .replace('__DATA__', json.dumps(D, ensure_ascii=False)))
+    page = page.replace('__GLOSSARY__', json.dumps(card_data(gl), ensure_ascii=False) if gl is not None else '{}')
+    return sut, page
+
+
+HONBUN_ORDER = ['daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo', 'igyobon', 'junirai', 'joron', 'ronchu',
+                'sanamidabutsuge', 'ryakuron', 'anrakushu', 'kangyosho', 'hojisan', 'kannenbomon', 'ojoraisan', 'hanjusan']
+
+
+def dan_records3(sid):
+    sut = load(f'data/{sid}/sutra.json')
+    recs = []
+    for did in sut['dan_ids']:
+        r = load(f'data/{sid}/{did[len(sid) + 1:]}.json')  # 2026-10-27 段IDから作品IDを除いたもの（巻のある作品は jo-001 など）
+        assert r['id'] == did, (did, r['id'])
+        recs.append(r)
+    return sut, recs
+
+
 def to_page_data(r, gl):
     """段データをページ内のJS用の形（短い名前）に直す。順番も今のページに合わせる。"""
     d = {
@@ -383,12 +472,38 @@ def main():
         else:
             page = page.replace('__GLOSSARY__', '{}')
         write(sut['page'], apply_footer(sut['page'], page, upd), check, results)
+    # 本文先行（2026-10-25）：本文だけの作品。data/<ID>/sutra.json の kind が honbun のもの。ひな形は honbun.tpl
+    htpl = open(os.path.join(ROOT, 'tools', 'templates', 'honbun.tpl'), encoding='utf-8').read()
+    for sid in honbun_ids():
+        sut, recs = dan_records3(sid)
+        D = []
+        for r in recs:
+            x = {'id': r['id'], 'n': r['n'], 'no': r.get('no', r['n']), 'title': r['title'], 'heading': r.get('heading', False), 'juan': r['juan'],
+                 'verse': r.get('verse', False), 'taisho': {'ref': r['taisho']['ref']}, 'text': r['text']}
+            if r.get('pages', {}).get('chushakuban_shichiso'):
+                x['hp'] = r['pages']['chushakuban_shichiso']
+            if r.get('dn'):
+                x['dn'] = r['dn']
+            D.append(x)
+        meta = {k: sut[k] for k in ('id', 'title', 'full_title', 'translator', 'taisho', 'juans')}
+        for k in ('juans_label', 'about', 'notices', 'colophon'):
+            if sut.get(k):
+                meta[k] = sut[k]
+        page = htpl.replace('__TITLE__', html.escape(sut['title'])).replace('__META__', json.dumps(meta, ensure_ascii=False)).replace('__DATA__', json.dumps(D, ensure_ascii=False))
+        write(sut['page'], apply_footer(sut['page'], page, upd), check, results)
+    # 2026-10-27：本文先行の作品に書き下しなどを足したもの（kind: full）。ひな形は full.tpl
+    ftpl = open(os.path.join(ROOT, 'tools', 'templates', 'full.tpl'), encoding='utf-8').read()
+    for sid in honbun_ids(('full',)):
+        sut, page = full_page(sid, gl, ftpl)
+        write(sut['page'], apply_footer(sut['page'], page, upd), check, results)
     if gl is not None:
         tpl = open(os.path.join(ROOT, 'tools', 'templates', 'glossary.tpl'), encoding='utf-8').read()
         page = tpl.replace('__TERMS__', json.dumps(glossary_page_data(gl, sutras), ensure_ascii=False))
         write('glossary.html', apply_footer('glossary.html', page, upd), check, results)
     for p in STATIC_PAGES:
         page = open(os.path.join(ROOT, p), encoding='utf-8').read()
+        if p == 'index.html':  # 2026-10-27 七高僧・お経の異訳の一覧は sutra.json から作る
+            page = re.sub(r'<!--HONBUN-->.*?<!--/HONBUN-->', lambda m: '<!--HONBUN-->' + honbun_index_html() + '<!--/HONBUN-->', page, flags=re.S)
         write(p, apply_footer(p, page, upd), check, results)
     import glob
     gfoot = lambda d: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', GOBUNSHO_SRC)

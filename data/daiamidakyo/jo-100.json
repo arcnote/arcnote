@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-100",
+  "sutra": "daiamidakyo",
+  "n": 100,
+  "no": 100,
+  "juan": 1,
+  "title": "阿難聞佛言、即大歡喜、長跪叉…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "309c14–c17"
+  },
+  "text": "阿難聞佛言、即大歡喜、長跪叉手言、「佛智慧知八方、上下、去來現在之事、無窮無極、無有邊幅、甚高大妙絕快善、極明好甚無比、威神尊重不可當。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

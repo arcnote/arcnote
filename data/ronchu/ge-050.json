@@ -1,0 +1,27 @@
+{
+  "id": "ronchu-ge-050",
+  "sutra": "ronchu",
+  "n": 50,
+  "no": 50,
+  "juan": 2,
+  "title": "為生彼國意故。",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "40",
+    "no": "1819",
+    "ref": "835b07–b10"
+  },
+  "text": "為生彼國意故。\n何故言此。菩薩之法、常以晝三時夜三時禮十方一切諸佛、不必有願生意、今應常作願生意、故禮阿彌陀如來也。",
+  "pages": {
+    "chushakuban_shichiso": "102"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

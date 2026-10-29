@@ -1,0 +1,27 @@
+{
+  "id": "sanamidabutsuge-34",
+  "sutra": "sanamidabutsuge",
+  "n": 34,
+  "no": 34,
+  "juan": 1,
+  "title": "世界光曜妙殊絕、適悅宴安無四…",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1978",
+    "ref": "423a07–a12"
+  },
+  "text": "世界光曜妙殊絕、適悅宴安無四時、\n自利利他力圓滿、歸命方便巧莊嚴、\n寶地澄靜平如掌、無有山川陵谷阻、\n若佛神力須則見、稽首不可思議尊。\n願共諸眾生往生安樂國。\n南無至心歸命禮西方阿彌陀佛。",
+  "pages": {
+    "chushakuban_shichiso": "171-172"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-jo-40",
+  "sutra": "nyoraie",
+  "n": 40,
+  "no": 40,
+  "juan": 17,
+  "title": "「『若我成佛、於彼剎中諸菩薩…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "94a14–a16"
+  },
+  "text": "「『若我成佛、於彼剎中諸菩薩眾所須種種供具、於諸佛所殖諸善根、如是色類不圓滿者、不取菩提。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

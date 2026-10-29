@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-038",
+  "sutra": "daiamidakyo",
+  "n": 138,
+  "no": 38,
+  "juan": 2,
+  "title": "佛告阿難、「我哀若曹、令悉見…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "316b23–b24"
+  },
+  "text": "佛告阿難、「我哀若曹、令悉見阿彌陀佛、及諸菩薩、阿羅漢所居國土。若欲見之不。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

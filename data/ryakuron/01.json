@@ -1,0 +1,24 @@
+{
+  "id": "ryakuron-01",
+  "sutra": "ryakuron",
+  "n": 1,
+  "no": 1,
+  "juan": 1,
+  "title": "問曰、「安樂國於三界中、何界…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1957",
+    "ref": "1a05"
+  },
+  "text": "問曰、「安樂國於三界中、何界所攝。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

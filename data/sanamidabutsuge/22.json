@@ -1,0 +1,27 @@
+{
+  "id": "sanamidabutsuge-22",
+  "sutra": "sanamidabutsuge",
+  "n": 22,
+  "no": 22,
+  "juan": 1,
+  "title": "安樂聲聞菩薩眾、人天智慧咸洞…",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1978",
+    "ref": "422a19–a24"
+  },
+  "text": "安樂聲聞菩薩眾、人天智慧咸洞達、\n身相莊嚴無殊異、但順他方故列名、\n顏容端正無可比、精微妙軀非人天、\n虛無之身無極體、是故頂禮平等力。\n願共諸眾生往生安樂國。\n南無至心歸命禮西方阿彌陀佛。",
+  "pages": {
+    "chushakuban_shichiso": "167"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

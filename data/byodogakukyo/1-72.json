@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-72",
+  "sutra": "byodogakukyo",
+  "n": 72,
+  "no": 72,
+  "juan": 1,
+  "title": "「皆有萬種自然之物、百味飲食…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "283a16–a19"
+  },
+  "text": "「皆有萬種自然之物、百味飲食、意欲有所得則自然在前、意不用者則自然化去。比如第六天上自然之物、恣若自然則皆隨意。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

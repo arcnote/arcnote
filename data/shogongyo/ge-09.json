@@ -1,0 +1,24 @@
+{
+  "id": "shogongyo-ge-09",
+  "sutra": "shogongyo",
+  "n": 86,
+  "no": 9,
+  "juan": 3,
+  "title": "「復次、阿難。彼佛剎中所有現…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0363",
+    "ref": "324b25–b28"
+  },
+  "text": "「復次、阿難。彼佛剎中所有現在及未來生一切菩薩摩訶薩、一生令得阿耨多羅三藐三菩提。若有菩薩、以宿願故入生死界作師子吼利益有情、我令隨意而作佛事。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

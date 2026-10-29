@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-70",
+  "sutra": "byodogakukyo",
+  "n": 70,
+  "no": 70,
+  "juan": 1,
+  "title": "「其國七寶地皆平正、無有泥犁…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "283a13–a14"
+  },
+  "text": "「其國七寶地皆平正、無有泥犁、禽獸、餓鬼、蜎飛蠕動之類也、無阿須倫、諸龍、鬼神也。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>略論安楽浄土義</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+/* 本文先行（2026-10-25）：本文だけのページ。三部経のページと同じ体裁で、層は本文のみ */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.sutra{padding-block:36px 20px;display:grid;gap:6px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline}.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--accent);text-decoration:underline}.crumb .sep{opacity:.6}
+h1{font-family:var(--f-text);font-size:clamp(28px,6vw,38px);font-weight:700;margin:0;letter-spacing:.08em}
+.full{font-family:var(--f-text);margin:0;letter-spacing:.04em}
+.by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
+.only{margin:14px 0 0;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:4px;font-size:13.5px;color:var(--ink);display:grid;gap:4px}
+.only b{font-weight:500;color:var(--accent)}
+.only p{margin:0}.only ul{margin:0;padding-left:1.2em}
+details.about{margin-top:10px;font-size:14px}details.about summary{cursor:pointer;color:var(--accent);font-size:13px}details.about .lead{font-family:var(--f-text);line-height:2;margin:10px 0 6px}details.about .lead-note{font-size:12px;color:var(--muted);margin:0}
+.dnote{margin:0;font-size:12.5px;color:var(--muted);border-left:2px solid var(--rule);padding-left:10px}
+.kan.empty{font-family:var(--f-ui);font-size:13px;color:var(--muted);letter-spacing:0}
+.colo{margin-top:28px;font-size:13px;color:var(--muted)}.colo h3{font-size:12px;color:var(--ink);letter-spacing:.1em;margin:0 0 6px}.colo p{margin:0 0 6px}.colo .kan{font-size:15px;line-height:1.9;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-block:1px solid var(--rule);margin-top:18px;font-size:13px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);z-index:2}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;border:0;background:transparent;color:var(--muted);padding:4px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,#jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#jump{font:inherit;font-size:13px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:3px 6px;max-width:14em}
+.tocd summary{cursor:pointer;font-size:13px;color:var(--muted);padding-block:12px}
+nav.toc{font-size:13px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+nav.toc li{break-inside:avoid}
+nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
+nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+nav.toc .bun{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;margin-top:8px}
+.jh{font-family:var(--f-text);font-size:15px;color:var(--muted);letter-spacing:.1em;margin:36px 0 0;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+section.dan{padding-block:26px 22px;border-bottom:1px solid var(--rule);scroll-margin-top:90px;display:grid;gap:12px}
+.dh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dh .no{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.dh h2{font-family:var(--f-text);font-size:18px;margin:0;font-weight:700}
+.dh h2.auto{font-weight:400;color:var(--muted);font-size:15px}
+.dh .ref{width:100%;font-size:12px;color:var(--muted)}.dh .ref a{color:inherit;text-underline-offset:2px}.dh .ref a:hover{color:var(--accent)}
+.kan{font-family:var(--f-text);font-size:18px;line-height:2.1;letter-spacing:.08em;margin:0;overflow-wrap:anywhere}
+.kan{white-space:pre-line}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:12.5px}
+.foot .st{color:var(--muted)}
+a.report{font-size:12px;color:var(--muted);text-underline-offset:3px}
+.all{display:none;padding-block:20px}
+[data-mode="all"] .all{display:block}
+[data-mode="all"] .dans,[data-mode="all"] .tocd,[data-mode="all"] #jump{display:none}
+.all .kan p{margin:0 0 1em}
+.all sup{font-family:var(--f-ui);font-size:10px;color:var(--accent);margin-right:4px;vertical-align:.6em;letter-spacing:0}
+footer.src{padding-top:32px;font-size:12.5px;color:var(--muted);display:grid;gap:8px}
+footer.src h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
+footer.src p{margin:0}
+@media (max-width:520px){nav.toc ol{columns:1}.kan{font-size:17px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root" data-mode="dan">
+  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>本文のみ</span></div>
+  <header class="sutra">
+    <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-honbun">本文のみの聖教</a><span class="sep">›</span><span aria-current="page">略論安楽浄土義</span></nav>
+    <h1>略論安楽浄土義</h1>
+    <p class="full" id="full"></p>
+    <p class="by" id="by"></p>
+    <details class="about" id="about" hidden><summary>この聖教について</summary><p class="lead" id="lead"></p><p class="lead-note">説明：AI（Claude）による生成　／　本文・段の分け方などは<a href="hanrei.html#h-honbun">凡例</a>へ</p></details>
+    <div class="only" role="note"><p><b>本文のみ・書き下し準備中</b></p><ul id="notes"></ul></div>
+  </header>
+  <div class="controls" role="group" aria-label="表示の切り替え">
+    <span class="seg"><button type="button" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" data-mode="all" aria-pressed="false">通して読む</button></span>
+    <select id="jump" aria-label="段へ移動"><option value="">段へ移動…</option></select>
+  </div>
+  <details class="tocd" id="tocd"><summary>段の目次</summary><nav class="toc" aria-label="段の目次"><ol id="toc"></ol></nav></details>
+  <main class="dans" id="dans"></main>
+  <div class="all" id="all"><div class="kan" id="all-k"></div></div>
+  <section class="colo" id="colo" hidden><h3>底本の奥書・刊記など（本文には入れていないもの）</h3><div id="colo-b"></div></section>
+  <footer class="src">
+    <h3>出典と状態</h3>
+    <p id="srcline"></p>
+    <p>状態：全段 検証段階0（下書き）。本文は CBETA 版のままで、編者による原典との照合はこれからです。</p>
+    <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>
+  </footer>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-27</span></p></footer><!--/SITEFOOT-->
+</div>
+<script>
+const S = {"id": "ryakuron", "title": "略論安楽浄土義", "full_title": "略論安樂淨土義", "translator": "後魏 曇鸞撰", "taisho": {"vol": "47", "no": "1957"}, "juans": {"1": {"first": 1, "title": ""}}, "about": "曇鸞大師の作と伝えられる書で、安楽浄土のありさま、浄土に生まれる因、三輩の往生、仏智を疑う者の往生、十念の念仏などを、問答の形で略して論じています。作者については異説もあります。『浄土真宗聖典（註釈版）七祖篇』には収められていません。", "notices": ["この書は『浄土真宗聖典（註釈版）七祖篇』に収められていないため、段は CBETA の段落によります。書き下しは加えますが、各派の読みの比較はありません。", "本文は CBETA 版『大正新脩大藏經』のままです。句読点も CBETA 版によりますが、書き下しを添えるので、新式の記号（？！：；——《》など）は除き、句点・読点に改めました。", "書き下し・本文の異同・各派の読みは、これから一本ずつ加えます。"]};
+const D = [{"id": "ryakuron-01", "n": 1, "no": 1, "title": "問曰、「安樂國於三界中、何界…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1a05"}, "text": "問曰、「安樂國於三界中、何界所攝。」"}, {"id": "ryakuron-02", "n": 2, "no": 2, "title": "答曰、「如釋論言、『如斯淨土…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1a06–a14"}, "text": "答曰、「如釋論言、『如斯淨土、非三界所攝。』何以故。無欲故、非欲界、地居故、非色界、有形色故、非無色界。經曰、『阿彌陀佛本行菩薩道時、作比丘、名曰法藏。於世自在王佛所、請問諸佛淨土之行、時佛為說二百一十億諸佛剎土、天人善惡、國土精麁、悉現與之。于時法藏菩薩、即於佛前、發弘誓大願、取諸佛土。』於無量阿僧祇劫、如所發願、行諸波羅蜜、萬善圓滿、成無上道。別業所得、非三界也。」"}, {"id": "ryakuron-03", "n": 3, "no": 3, "title": "問曰、「安樂國有幾種莊嚴、名…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1a15"}, "text": "問曰、「安樂國有幾種莊嚴、名為淨土。」"}, {"id": "ryakuron-04", "n": 4, "no": 4, "title": "答曰、「若依經據義、法藏菩薩…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1a16–a19"}, "text": "答曰、「若依經據義、法藏菩薩四十八願即是其事、尋讚可知、不復重序。若依無量壽論、以二種清淨、攝二十九種莊嚴成就。二種清淨者、一器世間清淨、二是眾生世間清淨。"}, {"id": "ryakuron-05", "n": 5, "no": 5, "title": "「器世間清淨、有十七種莊嚴成…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1a20–b07"}, "text": "「器世間清淨、有十七種莊嚴成就、一者、國土相勝過三界道。二者、其國廣大、量如虛空、無有齊限。三者、從菩薩正道大慈悲出世善根所起。四者、清淨光明圓滿莊嚴。五者、備具第一珍寶性、出奇妙寶物。六者、潔淨光明常照世間。七者、其國寶物柔軟、觸者適悅、生於勝樂。八者、千萬寶華、莊嚴池沼、寶殿、寶樓閣種種寶樹、雜色光明影納世界、無量寶網覆虛空、四面懸鈴、常吐法音。九者、於虛空中、自然常雨天華、天衣、天香、莊嚴普熏。十者、佛慧光明、照除癡闇。十一者、梵聲開悟、遠聞十方。十二者、阿彌陀佛無上法王、善力住持。十三者、從如來淨華所化生。十四者、愛樂佛法味、禪三昧為食。十五者、永離身心諸苦、受樂無間。十六者、乃至不聞二乘、女人、根缺之名。十七者、眾生有所欲樂、隨心稱意、無不滿足。如是等十七種、是名器世間清淨。"}, {"id": "ryakuron-06", "n": 6, "no": 6, "title": "「眾生世間清淨、有十二種莊嚴…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1b07–c02"}, "text": "「眾生世間清淨、有十二種莊嚴成就、一者、無量大珍寶王微妙華臺、以為佛座。二者、無量相好、無量光明、莊嚴佛身。三者、佛無量辯才、應機說法、具足清白、令人樂聞、聞者必悟解、言不虛說。四者、佛真如智慧、猶如虛空、照了諸法總相別相、心無分別。五者、天人不動眾、廣大莊嚴。譬如須彌山、映顯四大海、法王相具足。六者、成就無上果、尚無能及、況復過者。七者、為天人丈夫、調御師、大眾恭敬圍遶。如師子王、師子圍遶。八者、佛本願力莊嚴、住持諸功德、遇者無空過、能令速滿足一切功德海。未證淨心菩薩、畢竟得證平等法身、與淨心菩薩、與上地菩薩、畢竟同得寂滅平等。九者、安樂國諸菩薩眾、身不動搖而遍至十方、種種應化、如實修行、常作佛事。十者、如是菩薩應化身、一切時不前、不後、一心、一念放大光明、悉能遍至十方世界、教化眾生、種種方便、修行所成、滅除一切眾生苦惱。十一者、是等菩薩於一切世界無餘、照諸佛大會無餘、廣大無量供養、恭敬、讚歎諸佛如來功德。十二者、是諸菩薩於十方一切世界無三寶處、住持、莊嚴佛、法、僧寶功德大海、遍示令解、如實修行。如是等法王八種莊嚴功德成就、如是菩薩四種莊嚴功德成就、是名眾生世間清淨。"}, {"id": "ryakuron-07", "n": 7, "no": 7, "title": "「安樂國土具如是等二十九種莊…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1c02–c03"}, "text": "「安樂國土具如是等二十九種莊嚴功德成就、故名淨土。」"}, {"id": "ryakuron-08", "n": 8, "no": 8, "title": "問曰、「生安樂土者、凡有幾品…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1c04"}, "text": "問曰、「生安樂土者、凡有幾品輩。有幾因緣。」"}, {"id": "ryakuron-09", "n": 9, "no": 9, "title": "答曰、「無量壽經中、唯有三輩…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1c05–c08"}, "text": "答曰、「無量壽經中、唯有三輩、上、中、下、無量壽觀經中、一品又分為上、中、下、三三而九、合為九品。今依傍無量壽經為讚、且據此經作三品論之。"}, {"id": "ryakuron-10", "n": 10, "no": 10, "title": "「上輩生者、有五因緣、一者、…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1c08–c14"}, "text": "「上輩生者、有五因緣、一者、捨家離欲、而作沙門。二者、發無上菩提心。三者、一向專念無量壽佛。四者、修諸功德。五者、願生安樂國。具此因緣、臨命終時、無量壽佛與諸大眾現其人前、即便隨佛、往生安樂、於七寶華中、自然化生、住不退轉、智慧勇猛、神通自在。"}, {"id": "ryakuron-11", "n": 11, "no": 11, "title": "「中輩生者、有七因緣、一者、…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1c14–c21"}, "text": "「中輩生者、有七因緣、一者、發無上菩提心。二者、一向專念無量壽佛。三者、多少修善、奉持齋戒。四者、起立塔像。五者、飯食沙門。六者、懸繒然燈、散華燒香。七者、以此迴向願生安樂。臨命終時、無量壽佛化現其身、光明相好具如真佛、與諸大眾現其人前、即隨化佛往生安樂、住不退轉、功德智慧次如上輩。"}, {"id": "ryakuron-12", "n": 12, "no": 12, "title": "「下輩生者、有三因緣、一者、…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1c21–c25"}, "text": "「下輩生者、有三因緣、一者、假使不能作諸功德、當發無上菩提心。二者、一向專意乃至十念、念無量壽佛。三者、以至誠心願生安樂。臨命終時、夢見無量壽佛、亦得往生、功德智慧次如中輩。"}, {"id": "ryakuron-13", "n": 13, "no": 13, "title": "「又有一種往生安樂、不入三輩…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "1c25–2a14"}, "text": "「又有一種往生安樂、不入三輩中、謂以疑惑心、修諸功德、願生安樂。不了佛智、不思議智、不可稱智、大乘廣智、無等無倫最上勝智、於此諸智疑惑不信、然猶信罪福、修習善本、生安樂。生安樂國七寶宮殿、或百由旬、或五百由旬、各於其中受諸快樂、如忉利天、亦皆自然。於五百歲中、常不見佛、不聞經法、不見菩薩、聲聞聖眾。安樂國土謂之邊地、亦曰胎生。邊地者、言其五百歲中不見聞三寶、義同邊地之難、或亦於安樂國土最在其邊。胎生者、譬如胎生人初生之時、人法未成。邊言其難、胎言其闇、此二名皆借此況彼耳、非是八難中邊地、亦非胞胎中胎生。何以知之。安樂國土一向化生故、故知非實胎生、五百年後還得見聞三寶故、故知非八難中邊地也。」"}, {"id": "ryakuron-14", "n": 14, "no": 14, "title": "問曰、「彼胎生者、處七寶宮殿…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2a15–a16"}, "text": "問曰、「彼胎生者、處七寶宮殿中、受快樂否。復何所憶念。」"}, {"id": "ryakuron-15", "n": 15, "no": 15, "title": "答曰、「經喻云、『譬如轉輪王…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2a17–a25"}, "text": "答曰、「經喻云、『譬如轉輪王子、得罪於王、內於後宮、繫以金鎖、一切供具無所乏少、猶如王。王子于時、雖有好妙種種自娛樂具、心不受樂、但念設諸方便、求免悕出。』彼胎生者亦復如是、雖處七寶宮殿、有好色、香、味、觸、不以為樂、但不見三寶、不得供養、修諸善本、以之為苦。識其本罪、深自責悔、求離彼處、即得如意。還同三輩生者、當是五百年末、方識罪悔耳。」"}, {"id": "ryakuron-16", "n": 16, "no": 16, "title": "問曰、「以疑惑心往生安樂、名…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2a26–a27"}, "text": "問曰、「以疑惑心往生安樂、名曰胎生者。云何起疑。」"}, {"id": "ryakuron-17", "n": 17, "no": 17, "title": "答曰、", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2a28"}, "text": "答曰、"}, {"id": "ryakuron-18", "n": 18, "no": 18, "title": "「經中但云、『疑惑不信』、不…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2a28–b01"}, "text": "「經中但云、『疑惑不信』、不出所以疑意。尋不了五句、敢以對治言之。不了佛智者、謂不能信了佛一切種智、不了故故起疑。此一句、總辨所疑、下四句、一一對治所疑。"}, {"id": "ryakuron-19", "n": 19, "no": 19, "title": "「疑有四意、一者、疑但憶念阿…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2b01–b10"}, "text": "「疑有四意、一者、疑但憶念阿彌陀佛、不必得往生安樂。何以故。經言、『業道如秤、重者先牽。』云何一生或百年、或十年或一月、無惡不造、但以十念相續、便得往生、即入正定聚、畢竟不退、與三途諸苦永隔乎。若爾、先牽之義、何以所信。又曠劫已來、俱造諸行有漏之法、繫屬三界、云何不斷三界結惑、直以少時念阿彌陀佛、便出三界乎。繫業之義、復欲云何。對治此疑、故言不思議智。"}, {"id": "ryakuron-20", "n": 20, "no": 20, "title": "「不思議智者、謂佛智力能以少…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2b10–b13"}, "text": "「不思議智者、謂佛智力能以少作多、以多作少、以近為遠、以遠為近、以輕為重、以重為輕、以長為短、以短為長。如是等佛智、無量、無邊不可思議。"}, {"id": "ryakuron-21", "n": 21, "no": 21, "title": "「譬如百夫、百年聚薪、積高千…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2b13–b15"}, "text": "「譬如百夫、百年聚薪、積高千仞、豆許火焚、半日便盡。豈可得言、百年之薪積、半日不盡乎。"}, {"id": "ryakuron-22", "n": 22, "no": 22, "title": "「又如躄者寄載他船、因風帆勢…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2b15–b17"}, "text": "「又如躄者寄載他船、因風帆勢、一日至千里。豈可得言、躄者云何一日至千里乎。"}, {"id": "ryakuron-23", "n": 23, "no": 23, "title": "「又如下賤貧人獲一瑞物而以貢…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2b17–b21"}, "text": "「又如下賤貧人獲一瑞物而以貢主。主慶所得加諸重賞、斯須之頃、富貴盈溢。豈可得言、以可有數十年仕備盡辛懃、上下尚不達歸者、言彼富貴無此事乎。"}, {"id": "ryakuron-24", "n": 24, "no": 24, "title": "「又如劣夫以己身力、擲驢不上…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2b21–b23"}, "text": "「又如劣夫以己身力、擲驢不上、從轉輪王行、便乘虛空飛騰自然。復可以擲驢之劣夫、言必不能乘空耶。"}, {"id": "ryakuron-25", "n": 25, "no": 25, "title": "「又如十圍之索、千夫不制、童…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2b23–b25"}, "text": "「又如十圍之索、千夫不制、童子揮劍、瞬頃兩分。豈可得言、一小兒力、不能斷索乎。"}, {"id": "ryakuron-26", "n": 26, "no": 26, "title": "「又如鴆鳥入水、魚蜯斯斃、犀…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2b25–b27"}, "text": "「又如鴆鳥入水、魚蜯斯斃、犀角觸泥、死者咸起。豈可得言、性命一斷、無可生乎。"}, {"id": "ryakuron-27", "n": 27, "no": 27, "title": "「又如黃鵠呼子安、子安還活。…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2b27–b28"}, "text": "「又如黃鵠呼子安、子安還活。豈可得言、墳下千歲齡、決無可甦乎。"}, {"id": "ryakuron-28", "n": 28, "no": 28, "title": "「一切萬法、皆有自力、他力、…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2b28–b30"}, "text": "「一切萬法、皆有自力、他力、自攝、他攝、千開萬閉、無量無邊。安得以有礙之識、疑彼無礙之法乎。"}, {"id": "ryakuron-29", "n": 29, "no": 29, "title": "「又五不思議中、佛法最不可思…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2b30–c03"}, "text": "「又五不思議中、佛法最不可思議。而以百年之惡為重、疑十念念佛為輕、不得往生安樂、入正定聚者、是事不然。"}, {"id": "ryakuron-30", "n": 30, "no": 30, "title": "「二者、疑佛智於人不為玄絕。…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2c03–c09"}, "text": "「二者、疑佛智於人不為玄絕。何以故。夫一切名字從相待生、覺智從不覺生、如是迷方從記方生。若便迷絕不迷、迷卒不解、迷若可解、必迷者解亦可云解者迷。迷解、解迷猶手反覆耳、乃可明、昧為異、亦安得超然哉。起此疑故、於佛智慧生疑不信。對治此疑、故言不可稱智。"}, {"id": "ryakuron-31", "n": 31, "no": 31, "title": "「不可稱智者、言佛智絕稱謂、…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2c09–c23"}, "text": "「不可稱智者、言佛智絕稱謂、非相形待。何以言之。法若是有、必應有知有之智、法若是無、亦應有知無之智。諸法離於有、無、故佛冥諸法、則智絕相待。汝引解、迷為喻、猶是一迷耳、不成迷解。亦如夢中與他解夢、雖云解夢、非是不夢。以知取佛、不曰知佛、以不知取佛、非知佛、以非知、非不知取佛、亦非知佛、以非非知、非非不知取佛、亦非知佛。佛智離此四句、緣之者心行滅、損之者言語斷。以是義故、釋論云、『若人見般若、是則為被縛、若不見般若、是亦為被縛。若人見般若、是則為解脫、若不見般若、是亦為解脫。』此偈中說、不離四句者為縛、離四句者為解脫。汝疑佛智與人不玄絕者、是事不然。"}, {"id": "ryakuron-32", "n": 32, "no": 32, "title": "「三者、疑佛實不能度一切眾生…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "2c23–3a06"}, "text": "「三者、疑佛實不能度一切眾生。何以故。過去世有無量阿僧祇恒沙諸佛、現在十方世界亦有無量、無邊阿僧祇恒沙諸佛、若使佛實能度一切眾生、則應久無三界。第二佛則不應復為眾生發菩提心、具修淨土、攝受眾生。而實有第二佛、攝受眾生、乃至實有三世、十方無量諸佛、攝受眾生。故知、佛實不能度一切眾生。起此疑故、於阿彌陀佛作有量想。對治此疑、故言大乘廣智。"}, {"id": "ryakuron-33", "n": 33, "no": 33, "title": "「大乘廣智者、言佛無法不知、…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3a06–a27"}, "text": "「大乘廣智者、言佛無法不知、無煩惱不斷、無善不備、無眾生不度。所以有三世、十方者、有五義、一者、若便無第二佛、乃至無阿僧祇恒沙諸佛者、佛便不能度一切眾生。以實能度一切眾生故、則有十方無量諸佛、無量諸佛即是前佛所度眾生。二者、若一佛度一切眾生盡者、復亦不應後有佛。何以故。無覺他義故、復依何義、說有三世佛乎。依覺他義故、說佛佛皆度一切眾生。三者、後佛能度、猶是前佛之能。何以故。由前佛有後佛故。譬如帝王之甲、得相紹襲、後王即是前王之能故。四者、佛力雖能度一切眾生、要須有因緣、若眾生與前佛無因緣、復須後佛。如是無緣眾生、動逕百千萬佛、不聞、不見、非佛力劣也。譬如日、月周四天下、破諸闇冥、而盲者不見、非日不明也、雷震裂耳、而聾者不聞、非聲不勵也。覺諸緣理、號之曰佛。若情強違緣理、非正覺也。是故眾生無量、佛亦無量。徵佛莫問有緣、無緣、何不盡度一切眾生者、非理言也。五、眾生若盡、世間即墮有邊。以是義故、則有無量佛、度一切眾生。"}, {"id": "ryakuron-34", "n": 34, "no": 34, "title": "「問曰、『若眾生不可盡、世間…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3a27–a29"}, "text": "「問曰、『若眾生不可盡、世間復須墮無邊、無邊故、佛則實不能度一切眾生。』"}, {"id": "ryakuron-35", "n": 35, "no": 35, "title": "「答曰、『世間非有邊、非無邊…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3a29–b04"}, "text": "「答曰、『世間非有邊、非無邊、亦絕四句。佛令眾生離此四句、名之為度。其實非度、非不度、非盡、非不盡。譬如夢渡大海、值濤波諸難、其人畏怖叫聲徹外、外人喚覺、坦然無憂、但為渡夢、不為渡河。』"}, {"id": "ryakuron-36", "n": 36, "no": 36, "title": "「問曰、『言渡與不渡皆墮邊見…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3b04–b06"}, "text": "「問曰、『言渡與不渡皆墮邊見、何以但說渡一切眾生為大乘廣智、不說不渡眾生為大乘廣智。』"}, {"id": "ryakuron-37", "n": 37, "no": 37, "title": "「答曰、『眾生莫不厭苦求樂、…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3b06–b14"}, "text": "「答曰、『眾生莫不厭苦求樂、畏縛求解。聞渡則歸向、聞不渡不知所以不渡、便謂佛非大慈悲、則不歸向。不歸向故、長寢久夢、無由可息。為是人故、多說渡、不說不渡。復次、諸法無行經亦言、「佛不得佛道、亦不渡眾生、凡夫強分別、作佛渡眾生。」言、「度眾生」、是對治悉檀、言、「不度眾生」、是第一義悉檀。二言各有所以、不相違背。』"}, {"id": "ryakuron-38", "n": 38, "no": 38, "title": "「問曰、『如夢得息、豈不是度…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3b14–b15"}, "text": "「問曰、『如夢得息、豈不是度耶。若一切眾生、所夢皆息、世間豈不盡乎。』"}, {"id": "ryakuron-39", "n": 39, "no": 39, "title": "「答曰、『說夢為世間、若夢息…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3b15–b18"}, "text": "「答曰、『說夢為世間、若夢息、則無夢者。若無夢者、亦不說度者。如是知世間即是出世間、雖度無量眾生、則不墮顛倒。』"}, {"id": "ryakuron-40", "n": 40, "no": 40, "title": "「四者、疑佛不得一切種智。何…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3b18–b21"}, "text": "「四者、疑佛不得一切種智。何以故。若能遍知諸法、諸法墮有邊故、若不能遍知、則非一切種智故。對治此疑故、言無等、無倫最上勝智。"}, {"id": "ryakuron-41", "n": 41, "no": 41, "title": "「無等、無倫最上勝智者、凡夫…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3b21–b29"}, "text": "「無等、無倫最上勝智者、凡夫智虛妄、佛智如實、虛實玄殊、理無得等、故言無等。聲聞、辟支佛欲有所知、入定方知、出定不知、又知亦有限、佛得如實三昧、常在深定、而遍知照萬法二與無二、深法非倫、故言無倫。八地已上菩薩、雖得報生三昧用無出入、而習氣微熏三昧不極明淨、形待佛智、猶為有上。佛智、斷具足、如法而照、法無量故、照亦無量。譬如函大、蓋亦大、故言最上。"}, {"id": "ryakuron-42", "n": 42, "no": 42, "title": "「此三句亦可展轉相成、以佛智…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3b29–c06"}, "text": "「此三句亦可展轉相成、以佛智無與等者故所以無倫、以無倫故最上勝、亦可最上勝故無等、無等故無倫。但言無等便足、復何以須下二句者。如須陀洹智、不與阿羅漢等、而是其類、初地至十地亦如是、智雖不等、非不其倫。何以故。非最上故。"}, {"id": "ryakuron-43", "n": 43, "no": 43, "title": "「汝以知有邊為難、疑佛非一切…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3c06–c07"}, "text": "「汝以知有邊為難、疑佛非一切智者、是事不然。」"}, {"id": "ryakuron-44", "n": 44, "no": 44, "title": "問曰、「下輩生中、云『十念相…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3c08–c09"}, "text": "問曰、「下輩生中、云『十念相續、便得往生』。云何名為十念相續。」"}, {"id": "ryakuron-45", "n": 45, "no": 45, "title": "答曰、「譬如有人、空曠迴處、…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3c10–c20"}, "text": "答曰、「譬如有人、空曠迴處、值遇怨賊、拔刃奮勇、直來欲殺。其人勁走、視渡一河、若得渡河、首領可全。爾時但念渡河方便、『我至河岸、為著衣渡。為脫衣渡。若著衣納、恐不得過、若脫衣納、恐無得暇。』但有此念、更無他緣、一念何當渡河、即是一念。如是不雜心、名為十念相續。行者亦爾、念阿彌陀佛、如彼念渡、逕于十念、若念佛名字、若念佛相好、若念佛光明、若念佛神力、若念佛功德、若念佛智慧、若念佛本願。無他心間雜、心心相次乃至十念、名為十念相續。"}, {"id": "ryakuron-46", "n": 46, "no": 46, "title": "「一往言十念相續、似若不難。…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3c20–c26"}, "text": "「一往言十念相續、似若不難。然凡夫心猶野馬、識劇猿猴、馳騁六塵、不暫停息。宜至信心、預自剋念、便積習成性、善根堅固也。如佛告頻婆娑羅王、『人積善行、死無惡念。如樹西傾、必倒隨曲。』若便刀風一至、百苦湊身、若習前不在懷、念何可辨。"}, {"id": "ryakuron-47", "n": 47, "no": 47, "title": "「又宜同志五、三共結言要、垂…", "heading": false, "juan": 1, "verse": false, "taisho": {"ref": "3c26–4a01"}, "text": "「又宜同志五、三共結言要、垂命終時、迭相開曉、為稱阿彌陀佛名號、願生安樂、聲聲相次、使成十念也。譬如蠟印印泥、印壞文成、此命斷時、即是生安樂時。一入正定聚、更何所憂也。」"}];
+const REPORT='https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform?usp=pp_url&entry.798515969=';
+const TNO=S.taisho.no, TVOL=S.taisho.vol;
+const tl=r=>{const m=r.match(/^(\d+)([abc]\d\d)/);return m[1].padStart(4,'0')+m[2]};
+const sat=r=>'https://21dzk.l.u-tokyo.ac.jp/SAT2018/T'+TNO+'_.'+TVOL+'.'+tl(r)+'.html';
+const cb=r=>'https://cbetaonline.dila.edu.tw/zh/T'+TVOL+'n'+TNO+'_p'+tl(r);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const J=Object.keys(S.juans).length>1;
+document.getElementById('full').textContent=S.full_title;
+document.getElementById('by').textContent=S.translator;
+document.getElementById('srcline').textContent='本文：『大正新脩大藏經』第'+(+TVOL)+'巻 No.'+(+TNO)+' '+S.full_title+(S.juans_label||'')+'（CBETA 版、CC BY-NC-SA 4.0）。句読点は CBETA 版により、新式の記号（？！：；——《》など）は除いて句点・読点に改めた。';
+if(S.about){document.getElementById('lead').textContent=S.about;document.getElementById('about').hidden=false}
+document.getElementById('notes').innerHTML=(S.notices||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+if(S.colophon&&S.colophon.length){document.getElementById('colo-b').innerHTML=S.colophon.map(c=>'<p>'+esc(c.note)+'（大正蔵 '+esc(c.ref)+'）</p><p class="kan verse">'+esc(c.text)+'</p>').join('');document.getElementById('colo').hidden=false}
+const toc=document.getElementById('toc'),dans=document.getElementById('dans'),jump=document.getElementById('jump'),allk=document.getElementById('all-k');
+let lastJ=null,th='',dh='',ah='',jh='';
+const jname=j=>(S.juans[j]&&S.juans[j].title)||('巻'+j);
+for(const d of D){
+  const id=d.id;
+  if(J&&d.juan!==lastJ){th+='<li><span class="bun">'+esc(jname(d.juan))+'</span></li>';dh+='<h3 class="jh">'+esc(jname(d.juan))+'</h3>';ah+='<h3 class="jh">'+esc(jname(d.juan))+'</h3>';jh+='<optgroup label="'+esc(jname(d.juan))+'">';lastJ=d.juan}
+  th+='<li><a href="#'+id+'"><span>'+d.no+'</span>'+esc(d.title)+'</a></li>';
+  jh+='<option value="'+id+'">'+d.no+'　'+esc(d.title)+'</option>';
+  dh+='<section class="dan" id="'+id+'"><div class="dh"><span class="no">段'+d.no+'</span><h2'+(d.heading?'':' class="auto"')+'>'+esc(d.title)+'</h2>'
+    +'<span class="ref">'+(d.taisho.ref?'大正蔵 第'+(+TVOL)+'巻 '+esc(d.taisho.ref)+'　<a href="'+sat(d.taisho.ref)+'" target="_blank" rel="noopener">SAT</a>　<a href="'+cb(d.taisho.ref)+'" target="_blank" rel="noopener">CBETA</a>':'')+(d.hp?'　／　註釈版七祖篇 '+esc(d.hp)+'頁':'')+'</span></div>'
+    +(d.dn?'<p class="dnote">'+esc(d.dn)+'</p>':'')
+    +(d.text?'<p class="kan'+(d.verse?' verse':'')+'">'+esc(d.text)+'</p>':'<p class="kan empty">（大正蔵の本文にこの段に当たる文はありません）</p>')
+    +'<div class="foot"><span class="st">本文のみ　検証段階0（下書き）</span><a class="report" href="'+REPORT+encodeURIComponent(id)+'" target="_blank" rel="noopener">この段の誤りを報告</a></div></section>';
+  if(d.text)ah+='<p style="white-space:pre-line"><sup>'+d.no+'</sup>'+esc(d.text)+'</p>';
+}
+toc.innerHTML=th;dans.innerHTML=dh;allk.innerHTML=ah;jump.insertAdjacentHTML('beforeend',jh);
+jump.addEventListener('change',()=>{if(jump.value){location.hash=jump.value;jump.value=''}});
+const root=document.getElementById('root');
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{root.dataset.mode=b.dataset.mode;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));try{localStorage.setItem('hb-mode',b.dataset.mode)}catch(_){}}));
+try{const m=localStorage.getItem('hb-mode');if(m==='all'&&!location.hash)document.querySelector('.seg button[data-mode="all"]').click()}catch(_){}
+try{if(matchMedia('(min-width:721px)').matches&&D.length<=80)document.getElementById('tocd').open=true}catch(_){}
+</script>
+</body>
+</html>

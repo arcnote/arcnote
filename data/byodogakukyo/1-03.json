@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-03",
+  "sutra": "byodogakukyo",
+  "n": 3,
+  "no": 3,
+  "juan": 1,
+  "title": "其女弟子、名曰、大欽姓比丘尼…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "279b21–b25"
+  },
+  "text": "其女弟子、名曰、大欽姓比丘尼、幻者比丘尼、蓮華色比丘尼、生地動比丘尼、生地擔比丘尼、生則侍者頭痛比丘尼、安豐殖比丘尼、體柔軟比丘尼、勇生行比丘尼、自淨比丘尼。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

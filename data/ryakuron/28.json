@@ -1,0 +1,24 @@
+{
+  "id": "ryakuron-28",
+  "sutra": "ryakuron",
+  "n": 28,
+  "no": 28,
+  "juan": 1,
+  "title": "「一切萬法、皆有自力、他力、…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1957",
+    "ref": "2b28–b30"
+  },
+  "text": "「一切萬法、皆有自力、他力、自攝、他攝、千開萬閉、無量無邊。安得以有礙之識、疑彼無礙之法乎。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

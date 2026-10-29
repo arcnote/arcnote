@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-040",
+  "sutra": "daiamidakyo",
+  "n": 140,
+  "no": 40,
+  "juan": 2,
+  "title": "佛言、「若起、更被袈裟西向拜…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "316b25–b28"
+  },
+  "text": "佛言、「若起、更被袈裟西向拜、當日所沒處、為阿彌陀佛作禮、以頭腦著地言、『南無阿彌陀三耶三佛檀。』」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

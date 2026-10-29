@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-059",
+  "sutra": "daiamidakyo",
+  "n": 159,
+  "no": 59,
+  "juan": 2,
+  "title": "佛說經已、諸菩薩、阿羅漢、諸…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "317c20–c22"
+  },
+  "text": "佛說經已、諸菩薩、阿羅漢、諸天、帝王、人民、皆大歡喜、起為佛作禮遶三匝、前以頭面著佛足而去。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

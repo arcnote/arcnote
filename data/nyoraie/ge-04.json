@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-ge-04",
+  "sutra": "nyoraie",
+  "n": 84,
+  "no": 4,
+  "juan": 18,
+  "title": "阿難白佛言、「世尊。不可思議…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "96c20–c21"
+  },
+  "text": "阿難白佛言、「世尊。不可思議業力所致。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

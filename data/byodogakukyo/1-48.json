@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-48",
+  "sutra": "byodogakukyo",
+  "n": 48,
+  "no": 48,
+  "juan": 1,
+  "title": "「二十二、我作佛時、我國諸菩…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "281c14–c17"
+  },
+  "text": "「二十二、我作佛時、我國諸菩薩欲共供養八方上下無數諸佛、皆令飛行、欲得萬種自然之物、則皆在前、持用供養諸佛悉遍已、後日未中則還我國、不爾者、我不作佛。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "sanamidabutsuge-08",
+  "sutra": "sanamidabutsuge",
+  "n": 8,
+  "no": 8,
+  "juan": 1,
+  "title": "道光明朗色超絕、故佛又號清淨…",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1978",
+    "ref": "421a17–a20"
+  },
+  "text": "道光明朗色超絕、故佛又號清淨光、\n一蒙光照罪垢除、皆得解脫故頂禮。\n願共諸眾生往生安樂國。\n南無至心歸命禮西方阿彌陀佛。",
+  "pages": {
+    "chushakuban_shichiso": "162"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

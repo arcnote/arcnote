@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-4-14",
+  "sutra": "byodogakukyo",
+  "n": 242,
+  "no": 14,
+  "juan": 4,
+  "title": "「天道自然、不得蹉跌、故有泥…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "296c17–c20"
+  },
+  "text": "「天道自然、不得蹉跌、故有泥犁、禽獸、薜荔、蜎飛蠕動之屬、展轉其中、世世累劫、無有出期、難得解脫、痛不可言、是為四大惡、四痛、四燒。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

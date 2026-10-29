@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-047",
+  "sutra": "daiamidakyo",
+  "n": 147,
+  "no": 47,
+  "juan": 2,
+  "title": "阿逸菩薩即長跪叉手問佛言、「…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "317a04–a07"
+  },
+  "text": "阿逸菩薩即長跪叉手問佛言、「今佛國土、從是間當有幾何阿惟越致菩薩、往生阿彌陀佛國。願欲聞之。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ryakuron-27",
+  "sutra": "ryakuron",
+  "n": 27,
+  "no": 27,
+  "juan": 1,
+  "title": "「又如黃鵠呼子安、子安還活。…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1957",
+    "ref": "2b27–b28"
+  },
+  "text": "「又如黃鵠呼子安、子安還活。豈可得言、墳下千歲齡、決無可甦乎。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

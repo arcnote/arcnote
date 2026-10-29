@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-3-26",
+  "sutra": "byodogakukyo",
+  "n": 197,
+  "no": 26,
+  "juan": 3,
+  "title": "佛告阿逸菩薩、「其世間人民、…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "291c14–c16"
+  },
+  "text": "佛告阿逸菩薩、「其世間人民、若善男子、善女人、欲願往生無量清淨佛國者有三輩、作功德有大小、轉不能相及。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

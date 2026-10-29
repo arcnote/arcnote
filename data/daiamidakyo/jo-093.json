@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-093",
+  "sutra": "daiamidakyo",
+  "n": 93,
+  "no": 93,
+  "juan": 1,
+  "title": "佛告阿難、「若有疑意於佛所耶…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "309a27–b01"
+  },
+  "text": "佛告阿難、「若有疑意於佛所耶。八方、上下、無窮無極、無邊無量、諸天下大海水、一人斗量之、尚可枯盡得其底泥、佛智不如是。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

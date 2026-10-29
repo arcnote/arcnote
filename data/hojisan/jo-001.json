@@ -1,0 +1,27 @@
+{
+  "id": "hojisan-jo-001",
+  "sutra": "hojisan",
+  "n": 1,
+  "no": 1,
+  "juan": 1,
+  "title": "奉請四天王、直入道場中、",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1979",
+    "ref": "424b28–c02"
+  },
+  "text": "奉請四天王、直入道場中、\n奉請師子王、師子亦難逢、\n奮迅身毛衣、眾魔退散去、\n回頭請法師、直取涅槃城。",
+  "pages": {
+    "chushakuban_shichiso": "507"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

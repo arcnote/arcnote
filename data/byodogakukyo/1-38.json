@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-38",
+  "sutra": "byodogakukyo",
+  "n": 38,
+  "no": 38,
+  "juan": 1,
+  "title": "「十二、我作佛時、我國諸弟子…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "281b10–b13"
+  },
+  "text": "「十二、我作佛時、我國諸弟子、令八方上下各千億佛國中諸天、人民、蠕動之類作緣一覺大弟子、皆禪一心、共數我國中諸弟子、住至百億劫無能數者、不爾者、我不作佛。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

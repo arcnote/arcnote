@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-62",
+  "sutra": "byodogakukyo",
+  "n": 62,
+  "no": 62,
+  "juan": 1,
+  "title": "阿闍世王太子及五百長者子、聞…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "282c17–c20"
+  },
+  "text": "阿闍世王太子及五百長者子、聞無量清淨佛二十四願、皆大歡喜踊躍、心中俱願言、「令我等後作佛時、皆如無量清淨佛。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

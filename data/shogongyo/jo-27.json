@@ -1,0 +1,24 @@
+{
+  "id": "shogongyo-jo-27",
+  "sutra": "shogongyo",
+  "n": 27,
+  "no": 27,
+  "juan": 1,
+  "title": "「『世尊。我得菩提成正覺已、…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0363",
+    "ref": "319c28–320a02"
+  },
+  "text": "「『世尊。我得菩提成正覺已、我剎土中所有菩薩、皆得成就一切智慧、善談諸法祕要之義、不久速成阿耨多羅三藐三菩提。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

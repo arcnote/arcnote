@@ -1,0 +1,24 @@
+{
+  "id": "ryakuron-29",
+  "sutra": "ryakuron",
+  "n": 29,
+  "no": 29,
+  "juan": 1,
+  "title": "「又五不思議中、佛法最不可思…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1957",
+    "ref": "2b30–c03"
+  },
+  "text": "「又五不思議中、佛法最不可思議。而以百年之惡為重、疑十念念佛為輕、不得往生安樂、入正定聚者、是事不然。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

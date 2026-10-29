@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-ge-21",
+  "sutra": "nyoraie",
+  "n": 101,
+  "no": 21,
+  "juan": 18,
+  "title": "佛告阿難、「東方如恒河沙界、…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "98a20–a22"
+  },
+  "text": "佛告阿難、「東方如恒河沙界、一一界中有如恒沙菩薩、為欲瞻禮供養無量壽佛及諸聖眾來詣佛所、南西北方四維上下亦復如是。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

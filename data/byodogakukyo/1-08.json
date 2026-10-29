@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-08",
+  "sutra": "byodogakukyo",
+  "n": 8,
+  "no": 8,
+  "juan": 1,
+  "title": "佛告阿難、「有諸天來教汝、諸…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "279c14–c15"
+  },
+  "text": "佛告阿難、「有諸天來教汝、諸佛教汝、令問我耶。若自從智出乎。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-098",
+  "sutra": "daiamidakyo",
+  "n": 98,
+  "no": 98,
+  "juan": 1,
+  "title": "阿難言、「是諸天皆自然在虛空…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "309c10–c11"
+  },
+  "text": "阿難言、「是諸天皆自然在虛空中住、在虛空中住止、無所依因。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

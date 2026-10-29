@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-049",
+  "sutra": "daiamidakyo",
+  "n": 149,
+  "no": 49,
+  "juan": 2,
+  "title": "阿逸菩薩言、「受教。」",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "317a07–a08"
+  },
+  "text": "阿逸菩薩言、「受教。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

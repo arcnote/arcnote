@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-099",
+  "sutra": "daiamidakyo",
+  "n": 99,
+  "no": 99,
+  "juan": 1,
+  "title": "「佛威神甚重、自然所欲作為、…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "309c11–c14"
+  },
+  "text": "「佛威神甚重、自然所欲作為、意欲有所作、為不豫計。是諸天皆尚在虛空中住止。何況佛威神尊重、欲有所作為耶。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

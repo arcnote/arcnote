@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-075",
+  "sutra": "daiamidakyo",
+  "n": 75,
+  "no": 75,
+  "juan": 1,
+  "title": "對曰、「減去百千億萬恒水、不…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "308a01–a02"
+  },
+  "text": "對曰、「減去百千億萬恒水、不能令減知少也。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

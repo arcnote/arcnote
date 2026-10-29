@@ -1,0 +1,27 @@
+{
+  "id": "hanjusan-36",
+  "sutra": "hanjusan",
+  "n": 36,
+  "no": 36,
+  "juan": 1,
+  "title": "普勸有緣常念佛願往生、觀音大…",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1981",
+    "ref": "456a06–a08"
+  },
+  "text": "普勸有緣常念佛願往生、觀音大勢為同學無量樂、\n若能念佛人中上願往生、願得同生諸佛家無量樂、\n長劫長時佛邊證願往生、道場妙果豈為賒無量樂。",
+  "pages": {
+    "chushakuban_shichiso": "792"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

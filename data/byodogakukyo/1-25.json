@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-25",
+  "sutra": "byodogakukyo",
+  "n": 25,
+  "no": 25,
+  "juan": 1,
+  "title": "「無量清淨佛為菩薩時、常奉行…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "281a10–a12"
+  },
+  "text": "「無量清淨佛為菩薩時、常奉行是二十四願、珍寶愛重、保持恭順、精進禪行之。與眾超絕、卓然有異、皆無有能及者。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

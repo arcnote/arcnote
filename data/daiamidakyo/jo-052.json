@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-052",
+  "sutra": "daiamidakyo",
+  "n": 52,
+  "no": 52,
+  "juan": 1,
+  "title": "佛語阿難、「如世間貧窮乞丐人…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "304b21–b23"
+  },
+  "text": "佛語阿難、「如世間貧窮乞丐人、令在帝王邊住者、其面目形狀寧類帝王面目形類顏色不。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

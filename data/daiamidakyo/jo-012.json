@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-012",
+  "sutra": "daiamidakyo",
+  "n": 12,
+  "no": 12,
+  "juan": 1,
+  "title": "佛語阿難、「阿彌陀佛為菩薩時…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "301a20–a23"
+  },
+  "text": "佛語阿難、「阿彌陀佛為菩薩時、常奉行是二十四願、珍寶愛重、保持恭慎、精禪從之、與眾超絕、卓然有異、皆無有能及者。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

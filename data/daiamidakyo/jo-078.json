@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-078",
+  "sutra": "daiamidakyo",
+  "n": 78,
+  "no": 78,
+  "juan": 1,
+  "title": "對曰、「不能令增多也。所以者…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "308a05–a07"
+  },
+  "text": "對曰、「不能令增多也。所以者何。是大海為天下諸水眾善中王、故能爾耳。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

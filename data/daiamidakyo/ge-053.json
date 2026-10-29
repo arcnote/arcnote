@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-053",
+  "sutra": "daiamidakyo",
+  "n": 153,
+  "no": 53,
+  "juan": 2,
+  "title": "佛語阿難、阿逸菩薩等、「其世…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "317b20–b23"
+  },
+  "text": "佛語阿難、阿逸菩薩等、「其世間帝王人民、善男子、善女人、前世宿命作善所致相祿巍巍、乃當聞阿彌陀佛聲者、甚快善哉、代之喜。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

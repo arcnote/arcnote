@@ -1,0 +1,24 @@
+{
+  "id": "shosankyo-36",
+  "sutra": "shosankyo",
+  "n": 36,
+  "no": 36,
+  "juan": 1,
+  "title": "時、薄伽梵說是經已。尊者舍利…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0367",
+    "ref": "351b19–b22"
+  },
+  "text": "時、薄伽梵說是經已。尊者舍利子等諸大聲聞、及諸菩薩摩訶薩眾、無量天、人、阿素洛等、一切大眾聞佛所說皆大歡喜信受奉行。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-16",
+  "sutra": "byodogakukyo",
+  "n": 16,
+  "no": 16,
+  "juan": 1,
+  "title": "「世饒王聞經道、歡喜開解、便…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "280a27–b01"
+  },
+  "text": "「世饒王聞經道、歡喜開解、便棄國位行作比丘、名曇摩迦留。發菩薩意、為人高才、智慧勇猛、無能踰者、與世絕異。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

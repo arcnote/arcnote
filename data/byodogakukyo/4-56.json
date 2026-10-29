@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-4-56",
+  "sutra": "byodogakukyo",
+  "n": 284,
+  "no": 56,
+  "juan": 4,
+  "title": "佛說是經時、則萬二千億諸天人…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "299c18–c22"
+  },
+  "text": "佛說是經時、則萬二千億諸天人民皆得天眼徹視、悉一心皆為菩薩道、則二百二十億諸天人民皆得阿那含道、則八百沙門皆得阿羅漢道、則四十億菩薩皆得阿惟越致。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

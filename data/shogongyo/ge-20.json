@@ -1,0 +1,24 @@
+{
+  "id": "shogongyo-ge-20",
+  "sutra": "shogongyo",
+  "n": 97,
+  "no": 20,
+  "juan": 3,
+  "title": "慈氏菩薩白佛言、「世尊。如佛…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0363",
+    "ref": "325b11–b13"
+  },
+  "text": "慈氏菩薩白佛言、「世尊。如佛所說一一皆見。」慈氏白言、「云何此界一類眾生、雖亦修善而不求生。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

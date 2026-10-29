@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-65",
+  "sutra": "byodogakukyo",
+  "n": 65,
+  "no": 65,
+  "juan": 1,
+  "title": "佛告阿難、「無量清淨佛作佛已…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "282c28–283a02"
+  },
+  "text": "佛告阿難、「無量清淨佛作佛已來凡十八劫、所居國名須摩提、正在西方、去是閻浮利地界千億萬須彌山佛國。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

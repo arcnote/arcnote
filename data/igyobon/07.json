@@ -1,0 +1,27 @@
+{
+  "id": "igyobon-07",
+  "sutra": "igyobon",
+  "n": 7,
+  "no": 7,
+  "juan": 5,
+  "title": "問曰、",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "26",
+    "no": "1521",
+    "ref": "42c08–c10"
+  },
+  "text": "問曰、\n但聞是十佛名號、執持在心、便得不退阿耨多羅三藐三菩提。為更有餘佛、餘菩薩名得至阿惟越致耶。",
+  "pages": {
+    "chushakuban_shichiso": "13-14"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

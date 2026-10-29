@@ -1,0 +1,27 @@
+{
+  "id": "hojisan-jo-029",
+  "sutra": "hojisan",
+  "n": 29,
+  "no": 29,
+  "juan": 1,
+  "title": "高接下勸眾行道、即云、",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1979",
+    "ref": "427c15–c17"
+  },
+  "text": "高接下勸眾行道、即云、\n奉請一切香華供養已訖。一切恭敬、道場眾等各執香華、如法行道。",
+  "pages": {
+    "chushakuban_shichiso": "529-530"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

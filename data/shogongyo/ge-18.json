@@ -1,0 +1,24 @@
+{
+  "id": "shogongyo-ge-18",
+  "sutra": "shogongyo",
+  "n": 95,
+  "no": 18,
+  "juan": 3,
+  "title": "「復次、阿難。又彼無量壽佛、…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0363",
+    "ref": "325b02–b04"
+  },
+  "text": "「復次、阿難。又彼無量壽佛、與諸菩薩、聲聞之眾、亦皆得見我身及娑婆世界菩薩、聲聞、人天之眾。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

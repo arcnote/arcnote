@@ -1,0 +1,27 @@
+{
+  "id": "anrakushu-ge-48",
+  "sutra": "anrakushu",
+  "n": 48,
+  "no": 48,
+  "juan": 2,
+  "title": "第九大門中、有兩番料簡、第一…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1958",
+    "ref": "19c14–c15"
+  },
+  "text": "第九大門中、有兩番料簡、第一、苦樂、善惡相對、第二、明彼此壽命長短比挍。",
+  "pages": {
+    "chushakuban_shichiso": "279-280"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

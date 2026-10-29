@@ -1,0 +1,27 @@
+{
+  "id": "hojisan-jo-030",
+  "sutra": "hojisan",
+  "n": 30,
+  "no": 30,
+  "juan": 1,
+  "title": "行道讚梵偈云、",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1979",
+    "ref": "427c18–c21"
+  },
+  "text": "行道讚梵偈云、\n奉請彌陀世尊入道場散華樂。\n奉請釋迦如來入道場散華樂。\n奉請十方如來入道場散華樂。",
+  "pages": {
+    "chushakuban_shichiso": "530"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

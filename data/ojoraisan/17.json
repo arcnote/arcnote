@@ -1,0 +1,27 @@
+{
+  "id": "ojoraisan-17",
+  "sutra": "ojoraisan",
+  "n": 17,
+  "no": 17,
+  "juan": 1,
+  "title": "初夜偈云、",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1980",
+    "ref": "440c23–c26"
+  },
+  "text": "初夜偈云、\n煩惱深無底、生死海無邊、\n度苦船未立、云何樂睡眠。\n勇猛勤精進、攝心常在禪。",
+  "pages": {
+    "chushakuban_shichiso": "669-670"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

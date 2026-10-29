@@ -1,0 +1,27 @@
+{
+  "id": "ojoraisan-15",
+  "sutra": "ojoraisan",
+  "n": 15,
+  "no": 15,
+  "juan": 1,
+  "title": "諸眾等聽說日沒無常偈。",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1980",
+    "ref": "440c11–c15"
+  },
+  "text": "諸眾等聽說日沒無常偈。\n人間怱怱營眾務、不覺年命日夜去、\n如燈風中滅難期、忙忙六道無定趣。\n未得解脫出苦海、云何安然不驚懼。\n各聞強健有力時、自策自勵求常住。",
+  "pages": {
+    "chushakuban_shichiso": "669"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

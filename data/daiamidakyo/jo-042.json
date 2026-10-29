@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-042",
+  "sutra": "daiamidakyo",
+  "n": 42,
+  "no": 42,
+  "juan": 1,
+  "title": "佛言、「不獨我稱譽阿彌陀佛光…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "303a19–a21"
+  },
+  "text": "佛言、「不獨我稱譽阿彌陀佛光明也。八方、上下、無央數佛、辟支佛、菩薩、阿羅漢、所稱譽皆如是。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

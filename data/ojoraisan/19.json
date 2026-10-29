@@ -1,0 +1,27 @@
+{
+  "id": "ojoraisan-19",
+  "sutra": "ojoraisan",
+  "n": 19,
+  "no": 19,
+  "juan": 1,
+  "title": "後夜偈云、",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1980",
+    "ref": "441a01–a04"
+  },
+  "text": "後夜偈云、\n時光遷流轉、忽至五更初、\n無常念念至、恒與死王居。\n勸諸行道者、勤修至無餘。",
+  "pages": {
+    "chushakuban_shichiso": "670"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

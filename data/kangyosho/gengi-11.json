@@ -1,0 +1,27 @@
+{
+  "id": "kangyosho-gengi-11",
+  "sutra": "kangyosho",
+  "n": 11,
+  "no": 11,
+  "juan": 1,
+  "title": "言教之大小者、問曰、「此經二…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "37",
+    "no": "1753",
+    "ref": "247a20–a22"
+  },
+  "text": "言教之大小者、問曰、「此經二藏之中何藏攝。二教之中何教收。」答曰、「今此觀經菩薩藏收、頓教攝。」",
+  "pages": {
+    "chushakuban_shichiso": "305"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

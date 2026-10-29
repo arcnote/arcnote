@@ -1,0 +1,24 @@
+{
+  "id": "ryakuron-40",
+  "sutra": "ryakuron",
+  "n": 40,
+  "no": 40,
+  "juan": 1,
+  "title": "「四者、疑佛不得一切種智。何…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1957",
+    "ref": "3b18–b21"
+  },
+  "text": "「四者、疑佛不得一切種智。何以故。若能遍知諸法、諸法墮有邊故、若不能遍知、則非一切種智故。對治此疑故、言無等、無倫最上勝智。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-3-12",
+  "sutra": "byodogakukyo",
+  "n": 183,
+  "no": 12,
+  "juan": 3,
+  "title": "佛言、「無量清淨佛年壽甚長久…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "290c27–c29"
+  },
+  "text": "佛言、「無量清淨佛年壽甚長久浩浩、浩浩照明善甚深、無極無底。誰當能信知其者乎。獨佛自知耳。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

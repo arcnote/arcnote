@@ -1,0 +1,24 @@
+{
+  "id": "shogongyo-jo-01",
+  "sutra": "shogongyo",
+  "n": 1,
+  "no": 1,
+  "juan": 1,
+  "title": "如是我聞、",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0363",
+    "ref": "318a07"
+  },
+  "text": "如是我聞、",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

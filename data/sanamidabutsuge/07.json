@@ -1,0 +1,27 @@
+{
+  "id": "sanamidabutsuge-07",
+  "sutra": "sanamidabutsuge",
+  "n": 7,
+  "no": 7,
+  "juan": 1,
+  "title": "佛光照耀最第一、故佛又號光炎…",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1978",
+    "ref": "421a13–a16"
+  },
+  "text": "佛光照耀最第一、故佛又號光炎王、\n三塗黑闇蒙光啟、是故頂禮大應供。\n願共諸眾生往生安樂國。\n南無至心歸命禮西方阿彌陀佛。",
+  "pages": {
+    "chushakuban_shichiso": "162"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-4-15",
+  "sutra": "byodogakukyo",
+  "n": 243,
+  "no": 15,
+  "juan": 4,
+  "title": "「勤苦如是、比如火起燒人身。…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "296c20–c24"
+  },
+  "text": "「勤苦如是、比如火起燒人身。人能於其中一心制意、端身正行、獨作眾善、不為眾惡者、身獨度脫、得其福德、可得長壽度世上天泥洹之道、是為四大善。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

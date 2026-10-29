@@ -1,0 +1,27 @@
+{
+  "id": "hojisan-ge-051",
+  "sutra": "hojisan",
+  "n": 51,
+  "no": 51,
+  "juan": 2,
+  "title": "高座入文。",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1979",
+    "ref": "431b22–b25"
+  },
+  "text": "高座入文。\n「又舍利弗。極樂國土、七重欄楯、七重羅網、七重行樹、皆是四寶周匝圍繞、是故彼國名曰極樂。」",
+  "pages": {
+    "chushakuban_shichiso": "552"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

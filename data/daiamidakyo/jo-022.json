@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-022",
+  "sutra": "daiamidakyo",
+  "n": 22,
+  "no": 22,
+  "juan": 1,
+  "title": "「第九願、使某作佛時、令我國…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "301c10–c13"
+  },
+  "text": "「第九願、使某作佛時、令我國中諸菩薩、阿羅漢、面目皆端正、淨潔姝好、悉同一色、都一種類、皆如第六天人。得是願乃作佛、不得是願終不作佛。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

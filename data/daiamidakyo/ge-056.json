@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-056",
+  "sutra": "daiamidakyo",
+  "n": 156,
+  "no": 56,
+  "juan": 2,
+  "title": "佛言、「師開導人耳目、智慧明…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "317c12–c14"
+  },
+  "text": "佛言、「師開導人耳目、智慧明達度脫人、令得善合泥洹之道。常當孝慈於佛、父母、常當念師恩、常念不絕即得道疾。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-008",
+  "sutra": "daiamidakyo",
+  "n": 8,
+  "no": 8,
+  "juan": 1,
+  "title": "佛語阿難、「如世間有優曇樹、…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "300b15–b19"
+  },
+  "text": "佛語阿難、「如世間有優曇樹、但有實無有華也。天下有佛、乃有華出耳。世間有佛、甚難得值也。今我出於天下作佛、若有大德聖明善心豫知佛意、若不妄在佛邊侍佛也。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

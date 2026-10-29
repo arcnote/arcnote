@@ -1,0 +1,24 @@
+{
+  "id": "ryakuron-25",
+  "sutra": "ryakuron",
+  "n": 25,
+  "no": 25,
+  "juan": 1,
+  "title": "「又如十圍之索、千夫不制、童…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1957",
+    "ref": "2b23–b25"
+  },
+  "text": "「又如十圍之索、千夫不制、童子揮劍、瞬頃兩分。豈可得言、一小兒力、不能斷索乎。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

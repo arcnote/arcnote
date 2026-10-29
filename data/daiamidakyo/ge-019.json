@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-ge-019",
+  "sutra": "daiamidakyo",
+  "n": 119,
+  "no": 19,
+  "juan": 2,
+  "title": "阿逸菩薩言、「受佛嚴明重教、…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "313b23–b25"
+  },
+  "text": "阿逸菩薩言、「受佛嚴明重教、皆當精進一心求索、請奉行之、不敢疑怠。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-27",
+  "sutra": "byodogakukyo",
+  "n": 27,
+  "no": 27,
+  "juan": 1,
+  "title": "「一、我作佛時、令我國中無有…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "281a14–a16"
+  },
+  "text": "「一、我作佛時、令我國中無有地獄、禽獸、餓鬼、蜎飛蠕動之類、得是願乃作佛、不得從是願終不作佛。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "hojisan-jo-042",
+  "sutra": "hojisan",
+  "n": 42,
+  "no": 42,
+  "juan": 1,
+  "title": "下接高讚云、",
+  "heading": false,
+  "verse": true,
+  "taisho": {
+    "vol": "47",
+    "no": "1979",
+    "ref": "430b25–c01"
+  },
+  "text": "下接高讚云、\n願往生願往生、願在彌陀佛前立、手執香華常供養。\n高接下讚云、\n願往生願往生、願在彌陀會中坐、手執香華常供養。",
+  "pages": {
+    "chushakuban_shichiso": "545-547"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-ge-06",
+  "sutra": "nyoraie",
+  "n": 86,
+  "no": 6,
+  "juan": 18,
+  "title": "答言、「不也。」",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "96c22"
+  },
+  "text": "答言、「不也。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

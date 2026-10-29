@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-jo-51",
+  "sutra": "nyoraie",
+  "n": 51,
+  "no": 51,
+  "juan": 17,
+  "title": "「『若我成佛、周遍無數不可思…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "94b14–b17"
+  },
+  "text": "「『若我成佛、周遍無數不可思議無有等量諸佛國中所有女人、聞我名已得清淨信、發菩提心厭患女身。若於來世不捨女人身者、不取菩提。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

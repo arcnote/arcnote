@@ -1,0 +1,24 @@
+{
+  "id": "daiamidakyo-jo-005",
+  "sutra": "daiamidakyo",
+  "n": 5,
+  "no": 5,
+  "juan": 1,
+  "title": "佛言、「善哉、善哉。賢者阿難…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0362",
+    "ref": "300b07–b10"
+  },
+  "text": "佛言、「善哉、善哉。賢者阿難。汝所問者甚深大快、多所度脫。若問佛者、勝於供養一天下阿羅漢、辟支佛、布施諸天人民及蜎飛蠕動之類、累劫百千億萬倍也。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

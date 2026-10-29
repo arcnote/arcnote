@@ -1,0 +1,24 @@
+{
+  "id": "nyoraie-jo-55",
+  "sutra": "nyoraie",
+  "n": 55,
+  "no": 55,
+  "juan": 17,
+  "title": "「『若我成佛、諸眾生類纔生我…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "11",
+    "no": "0310",
+    "ref": "94b27–b29"
+  },
+  "text": "「『若我成佛、諸眾生類纔生我國中、若不皆獲資具心淨安樂如得漏盡諸比丘者、不取菩提。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

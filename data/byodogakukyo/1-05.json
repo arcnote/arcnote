@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-05",
+  "sutra": "byodogakukyo",
+  "n": 5,
+  "no": 5,
+  "juan": 1,
+  "title": "清信女、名曰生僂、名曰黑哲、…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "279c01–c04"
+  },
+  "text": "清信女、名曰生僂、名曰黑哲、名曰信法、名曰軟善、名曰樂涼、名曰忍苦樂、名曰樂愛優婆夷。",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

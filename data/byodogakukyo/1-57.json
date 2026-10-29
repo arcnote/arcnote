@@ -1,0 +1,24 @@
+{
+  "id": "byodogakukyo-1-57",
+  "sutra": "byodogakukyo",
+  "n": 57,
+  "no": 57,
+  "juan": 1,
+  "title": "「無量清淨佛光明、名聞八方上…",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "12",
+    "no": "0361",
+    "ref": "282b29–c02"
+  },
+  "text": "「無量清淨佛光明、名聞八方上下無窮無極無央數佛國、諸天人民莫不聞知、聞知者莫不得過度者。」",
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
+  }
+}

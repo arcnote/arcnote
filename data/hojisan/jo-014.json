@@ -1,0 +1,27 @@
+{
+  "id": "hojisan-jo-014",
+  "sutra": "hojisan",
+  "n": 14,
+  "no": 14,
+  "juan": 1,
+  "title": "下接高讚云、",
+  "heading": false,
+  "verse": false,
+  "taisho": {
+    "vol": "47",
+    "no": "1979",
+    "ref": "426b17–b21"
+  },
+  "text": "下接高讚云、\n願往生願往生、眾等希聞諸佛法、龍宮八萬四千藏、已施神光入道場、證明功德復滿願。因茲離苦見彌陀、法界含靈亦除障、我等身心皆踊躍、手執香華常供養。",
+  "pages": {
+    "chushakuban_shichiso": "521"
+  },
+  "verification": {
+    "stage": 0,
+    "label": "下書き",
+    "note": "本文のみ。CBETA 版のまま、照合前。"
+  },
+  "made": {
+    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切った。"
+  }
+}
