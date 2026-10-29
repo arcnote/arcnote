@@ -4,8 +4,8 @@
     "date": "2026-10-18"
   },
   "about.html": {
-    "sha256": "e696bc24fc8b409e34c866babc353c991b752403525ae7c6704b071fa458f007",
-    "date": "2026-10-22"
+    "sha256": "80964a8e79879a73ddf7f825f0977c7e4626f2b2babb2bc24559eabb59351d69",
+    "date": "2026-10-30"
   },
   "amida.html": {
     "sha256": "42eeebfe5e66d05557dafb1ae564bc2f947f01062b3827e93ca2f45e8baf7dea",
@@ -392,7 +392,7 @@
     "date": "2026-10-27"
   },
   "log.html": {
-    "sha256": "bcd6dadd2cdd8f676ad154b9f9df50e4744156b20037fec204eb34880dfe35ba",
+    "sha256": "e7cd7f2e0bda2df55b784dd3d6d47295224f85d7186abd466b65b937be4b0d94",
     "date": "2026-10-30"
   },
   "nyoraie.html": {
