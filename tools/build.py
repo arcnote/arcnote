@@ -7,13 +7,14 @@
 
 正本は data/ の JSON。HTML は正本から作る「見た目」なので、HTML を直接直さない。
   data/<経>/sutra.json   経ごとの情報（経名・大正蔵番号・分の切れ目・段IDの並び）
-  data/<経>/NN.json      一段一ファイル（段ID・番地・本文・書き下し・異同・大正蔵の脚注の梵語と明本の註・各派の読み・メモ・検証段階・作成記録）
+  data/<経>/NN.json      一段一ファイル（段ID・番地・本文・書き下し・異同・大正蔵の脚注の梵語と明本の註・書き下しの比較・メモ・検証段階・作成記録）
   data/glossary.json     用語集（語・読み・別表記・説明・確認の状態）
   data/updated.json      ページごとの最終更新日（フッターを除いた中身が変わったときだけ日付を改める）
   tools/templates/*.tpl  ページのひな形（__DATA__ / __GLOSSARY__ などの所に中身を入れる）
   共通のフッターは、どのページにも <!--SITEFOOT--><!--/SITEFOOT--> を置いておけば、ここで入れる
 """
 import json, os, sys, re, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SUTRAS = ['daikyo', 'kangyo', 'amida']
@@ -71,10 +72,19 @@ def honbun_index_html():
                 '        <span class="meta">' + html.escape(sut['translator']) + '　／　大正蔵 第' + str(int(sut['taisho']['vol'])) + '巻 No.' + str(int(sut['taisho']['no'])) + '</span>\n'
                 '        <span class="go">読む</span>\n      </a></li>\n')
     ids = honbun_ids(('honbun', 'full'))
-    out = ('\n    <h2 id="h-honbun" style="margin-top:40px">七高僧・お経の異訳（準備中）</h2>\n'
-           '    <p class="note" style="margin-top:0">原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下し・本文の異同・各派の読みを一本ずつ加えています。いまは浄土論に書き下し（試作）があります。</p>\n'
-           '    <p class="group">七高僧（インド・中国）</p>\n    <ol class="sutras">\n' + ''.join(li(x) for x in ids if x not in IYAKU) + '    </ol>\n'
-           '    <p class="group">お経の異訳</p>\n    <ol class="sutras">\n' + ''.join(li(x) for x in ids if x in IYAKU) + '    </ol>\n    ')
+    # 2026-10-30：七高僧（論・釈）とお経の異訳（経）を別の大項目にした
+    def sec(hid, title, group, intro):
+        names = [load(f'data/{x}/sutra.json') for x in group]
+        fulls = [n['short'] for n in names if n.get('kind') == 'full']
+        now = ('いまは' + '・'.join(fulls) + 'に書き下し（試作）があり、ほかは本文だけです。') if fulls else 'いまは本文だけです。'
+        return ('\n    <h2 id="' + hid + '" style="margin-top:40px">' + title + '（準備中）</h2>\n'
+                '    <p class="note" style="margin-top:0">' + intro + now + '</p>\n'
+                '    <ol class="sutras">\n' + ''.join(li(x) for x in group) + '    </ol>\n')
+    out = (sec('h-shichiso', '七高僧の論・釈', [x for x in ids if x not in IYAKU],
+               'インド・中国の七高僧の論・釈です。原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下し・本文の異同・書き下しの比較を一本ずつ加えています。')
+           + sec('h-iyaku', 'お経の異訳', [x for x in ids if x in IYAKU],
+                 '浄土三部経の異訳などのお経です。原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下しを一本ずつ加えます。')
+           + '    ')
     return out
 
 
@@ -100,7 +110,7 @@ def full_page(sid, gl, tpl):
     meta = {'id': sid, 'title': sut['title'], 'taisho': sut['taisho'], 'bun': bun, 'k_tag': 'CBETA版',
             'v_empty': '大正蔵の校勘記に異同なし。', 'v_tag': '校勘記・各派の本文', 'y_tag': sut.get('state', '試作'), 'w_empty': '目立った分かれ目なし。', 'hk_book': '註釈版七祖篇'}
     e = html.escape
-    header = ('<nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-honbun">七高僧・お経の異訳</a><span class="sep">›</span><span aria-current="page">' + e(sut['title']) + '</span></nav>\n'
+    header = ('<nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#' + ('h-iyaku">お経の異訳' if sut['id'] in IYAKU else 'h-shichiso">七高僧の論・釈') + '</a><span class="sep">›</span><span aria-current="page">' + e(sut['title']) + '</span></nav>\n'
               '    <h1>' + e(sut['title']) + '</h1>\n    <p class="full">' + e(sut['full_title']) + '</p>\n    <p class="by">' + e(sut['translator']) + '</p>\n'
               '    <details class="about">\n      <summary>この聖教について</summary>\n      <p class="lead">' + e(sut.get('about', '')) + '</p>\n'
               '      <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#h-honbun">凡例</a>へ</p>\n    </details>\n'
@@ -111,7 +121,7 @@ def full_page(sid, gl, tpl):
     src = ('<p>本文：『大正新脩大藏經』第' + str(int(sut['taisho']['vol'])) + '巻 No.' + str(int(sut['taisho']['no'])) + ' ' + e(sut['full_title']) + '（CBETA 版、CC BY-NC-SA 4.0）。句読点は CBETA 版により、新式の記号（？！：；——《》など）は除いて句点・読点に改めた。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にした。</p>\n'
            '    <p>書き下し：AI（Claude）による下書き（試作）。各派の書き下しを見る前に起こし、比較のあとで直した所は原稿に記録した。</p>\n'
            '    <p>本文の異同：大正蔵の校勘記（宋・元・明本など）による違いと、『浄土真宗聖典全書』（本願寺出版社）の本文との違い（巻-頁を付けて短く示す）。</p>\n'
-           '    <p>各派の読み：読みが分かれる箇所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）七祖篇』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>\n'
+           '    <p>書き下しの比較：音にして読みが変わる所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）七祖篇』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>\n'
            '    <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>')
     page = (tpl.replace('__TITLE__', e(sut['title'])).replace('__HEADER__', header).replace('__REL__', colo).replace('__SRC__', src)
             .replace('__STATE__', e(sut.get('state', '試作'))).replace('__META__', json.dumps(meta, ensure_ascii=False))
@@ -397,7 +407,7 @@ def card_data(gl):
 # ---------------- 共通のフッター ----------------
 # どのページにも <!--SITEFOOT--><!--/SITEFOOT--> の差し込み口を置き、ここで同じフッターを入れる。
 # 最終更新日は、フッターを除いた中身が前回と変わったページだけ、その日の日付にする（data/updated.json に記録）。
-STATIC_PAGES = ['index.html', 'hanrei.html', 'log.html', 'about.html', '404.html']  # 学習ノート notes/negai.html は 2026-10-22 取り下げ（見直し中）
+STATIC_PAGES = ['index.html', 'search.html', 'hanrei.html', 'log.html', 'about.html', '404.html']  # 学習ノート notes/negai.html は 2026-10-22 取り下げ（見直し中）
 # 御文章のページ（gobunsho/、books/rennyo/gobunsho/tools/teihon_page.py --site で作る）は、フッターの本文の出典だけ替える
 GOBUNSHO_SRC = '本文は稲葉昌丸編『諸版対校 五帖御文定本』（国立国会図書館デジタルコレクション）によります。'
 FOOT_RE = re.compile(r'<!--SITEFOOT-->.*?<!--/SITEFOOT-->', re.S)
@@ -420,10 +430,10 @@ def footer_html(date):
             '@media print{.sitefoot nav{display:none}}'
             '</style>'
             '<footer class="sitefoot">'
-            '<nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a>'
+            '<nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a>'
             '<a href="/log">開発ログ</a><a href="/about">このノートについて</a>'
             '<a href="' + FORM + '" target="_blank" rel="noopener">ご指摘・ご意見</a></nav>'
-            '<div class="fbox"><p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p>'
+            '<div class="fbox"><p>書き下しとその比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p>'
             '<p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は '
             '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。'
             '　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div>'
@@ -489,7 +499,7 @@ def main():
         for k in ('juans_label', 'about', 'notices', 'colophon'):
             if sut.get(k):
                 meta[k] = sut[k]
-        page = htpl.replace('__TITLE__', html.escape(sut['title'])).replace('__META__', json.dumps(meta, ensure_ascii=False)).replace('__DATA__', json.dumps(D, ensure_ascii=False))
+        page = htpl.replace('__CRUMB__', ('<a href="index.html#h-iyaku">お経の異訳</a>' if sut['id'] in IYAKU else '<a href="index.html#h-shichiso">七高僧の論・釈</a>')).replace('__TITLE__', html.escape(sut['title'])).replace('__META__', json.dumps(meta, ensure_ascii=False)).replace('__DATA__', json.dumps(D, ensure_ascii=False))
         write(sut['page'], apply_footer(sut['page'], page, upd), check, results)
     # 2026-10-27：本文先行の作品に書き下しなどを足したもの（kind: full）。ひな形は full.tpl
     ftpl = open(os.path.join(ROOT, 'tools', 'templates', 'full.tpl'), encoding='utf-8').read()
@@ -514,6 +524,8 @@ def main():
     upd.pop('notes/negai.html', None)
     utext = json.dumps(dict(sorted(upd.items())), ensure_ascii=False, indent=2) + '\n'
     write('data/updated.json', utext, check, results)
+    import search_index  # 検索用の索引 data/search.json（data/ から作る）
+    write('data/search.json', search_index.build(), check, results)
     bad = [p for p, same in results if not same]
     for p, same in results:
         print(('同じ　' if same else ('違う　' if check else '更新　')) + p)

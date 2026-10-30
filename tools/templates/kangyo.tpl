@@ -158,7 +158,7 @@ details.tocd nav.toc{border-bottom:0;padding-top:0}
   .w,ul.list{font-size:9.5pt}
   footer{font-size:9pt}
 }
-/* 層の下地（2026-10-18）：本文・書き下し・異同・各派の読み・メモを、それぞれごく薄い色の上に載せて区切りを見やすく */
+/* 層の下地（2026-10-18）：本文・書き下し・異同・書き下しの比較・メモを、それぞれごく薄い色の上に載せて区切りを見やすく */
 :root{--l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-w:#f3f6f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}}
 :root[data-theme="dark"]{--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}
@@ -212,8 +212,9 @@ section.dan .Lk .kan{padding-left:2.3em}
 .fnl b{font-weight:500;margin-right:.5em}
 .fnl i{font-style:normal;font-family:"Times New Roman",serif;font-size:1.05em;color:var(--ink);letter-spacing:.01em}
 .tcard .tw .sk{font-family:"Times New Roman",serif;font-size:13px;font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:.01em}
+.only{margin:14px 0 0;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:4px;font-size:13.5px;display:grid;gap:4px}.only b{font-weight:500;color:var(--accent)}.only p{margin:0}.only ul{margin:0;padding-left:1.2em}
 </style>
-<meta name="description" content="仏説観無量寿経の本文・書き下し・本文の異同・各派の読みの違い。">
+<meta name="description" content="仏説観無量寿経の本文・書き下し・本文の異同・書き下しの比較。">
 <style>/* 表示の切り替え欄：下へスクロールで隠れ、上へスクロールで出る（2026-10-18） */.controls{transition:transform .25s ease,box-shadow .25s ease}.controls.ctl-hide{transform:translateY(calc(-100% - 2px))}.controls.ctl-float{box-shadow:0 2px 8px rgba(0,0,0,.06)}@media (prefers-reduced-motion: reduce){.controls{transition:none}}</style>
 <style>/* 2026-10-22 */
 ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
@@ -250,6 +251,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
       <p class="lead">浄土三部経の一つで、一巻からなります。王舎城で、阿闍世が父の頻婆娑羅王を幽閉し、母の韋提希夫人をも閉じこめたことをきっかけに、苦しみのない世界を願う韋提希に応えて、釈尊が阿弥陀仏とその浄土を観る道を説かれます。心を静めて浄土を観る十三の観（定善）と、人の行いに応じた九品の往生（散善）が説かれ、最後に釈尊は阿難に、無量寿仏の名を持つよう託されます。善導大師はこの経の要を念仏にあると読まれ、法然聖人・親鸞聖人はその読みを受け継がれました。</p>
       <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#kangyo">凡例</a>へ</p>
     </details>
+    <div class="only" role="note"><ul><li>比べた相手：本願寺派（『浄土真宗聖典（註釈版）第二版』）・大谷派（『真宗聖典 第二版』）。</li><li>ここに挙げたのは、音にして読みが変わる所です。送りがな・仮名と漢字の書き分け・句読点など、表記だけの違いは挙げていません。</li></ul></div>
   </header>
   <div class="controls" role="group" aria-label="表示の切り替え">
     <span class="seg"><button type="button" id="b-dan" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" id="b-all" data-mode="all" aria-pressed="false">通して読む</button></span>
@@ -257,7 +259,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
     <label class="chk"><input type="checkbox" id="c-k" data-l="k" checked>本文</label>
     <label class="chk only-dan opt"><input type="checkbox" id="c-v" data-l="v" checked>異同</label>
     <label class="chk"><input type="checkbox" id="c-y" data-l="y" checked>書き下し</label>
-    <label class="chk only-dan opt"><input type="checkbox" id="c-w" data-l="w" checked>各派の読み</label>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-w" data-l="w" checked>書き下しの比較</label>
     <label class="chk only-dan opt"><input type="checkbox" id="c-c" data-l="c" checked>メモ</label>
     <label class="chk opt"><input type="checkbox" id="c-g" checked>用語</label>
     <select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option></select>
@@ -277,7 +279,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
     <h3>出典と状態</h3>
     <p>本文：『大正新脩大藏經』第12巻 No.365（CBETA版、CC BY-NC-SA 4.0）に、同書の校勘記が記録する流布本の読みを当てて、流布本の形に改めたもの。句読点は便宜上付した。</p>
     <p>書き下し：AI（Claude）による下書き。各派の書き下しを見る前に起こし、比較のあとで直した所は原稿に記録した。校閲中。</p>
-    <p>各派の読み：読みが分かれる箇所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）第二版』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>
+    <p>書き下しの比較：音にして読みが変わる所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）第二版』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>
     <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>
   </footer>
 <!--SITEFOOT--><!--/SITEFOOT-->
@@ -309,7 +311,7 @@ D.forEach(d=>{
    '<div class="layer Lk"><div class="lab">本文<span class="tag">流布本</span><span class="cpy"><button type="button" class="cb" data-t="k" data-n="'+d.n+'" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="'+d.n+'" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></div><div class="kan">'+nr(kl(tm(esc(d.kd||d.kt||d.k))),id)+'</div></div>'+
    '<div class="layer Lv"><div class="lab">本文の異同<span class="tag">大正蔵 校勘記</span></div>'+v+(d.fn?'<ul class="fnl">'+d.fn.map(x=>'<li><b>'+esc(x[0])+'</b>'+(x[0]==='梵語'?'<i>'+esc(x[1])+'</i>'+(x[2]?'（'+esc(x[2])+'）':''):esc(x[1]))+'</li>').join('')+'</ul>':'')+'</div>'+
    '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+'校閲中'+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.n+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div><div class="yomi">'+paras(d.yt||d.y)+'</div></div>'+
-   '<div class="layer Lw"><div class="lab">各派の読み</div>'+w+'</div>'+
+   '<div class="layer Lw"><div class="lab">書き下しの比較</div>'+w+'</div>'+
    '<div class="layer Lc"><div class="lab">メモ</div>'+(d.c?'<p class="com">'+esc(d.c)+'<br><span class="src">— 編者</span></p>':'<p class="com empty">まだありません。</p>')+'</div>'+
    '<div class="foot">'+pn(d.n)+'<span class="r"><button type="button" class="cp" data-id="'+id+'">この段へのリンクをコピー</button><a class="report" target="_blank" rel="noopener" href="'+REPORT+encodeURIComponent('仏説観無量寿経 段'+d.n+'（'+d.t+'）')+'">この段の誤りを報告</a></span></div></section>');
   document.getElementById('jump').insertAdjacentHTML('beforeend','<option value="'+id+'">段'+d.n+'　'+esc(d.t)+'</option>');

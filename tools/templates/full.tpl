@@ -158,7 +158,7 @@ details.tocd nav.toc{border-bottom:0;padding-top:0}
   .w,ul.list{font-size:9.5pt}
   footer{font-size:9pt}
 }
-/* 層の下地（2026-10-18）：本文・書き下し・異同・各派の読み・メモを、それぞれごく薄い色の上に載せて区切りを見やすく */
+/* 層の下地（2026-10-18）：本文・書き下し・異同・書き下しの比較・メモを、それぞれごく薄い色の上に載せて区切りを見やすく */
 :root{--l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-w:#f3f6f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}}
 :root[data-theme="dark"]{--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}
@@ -218,7 +218,7 @@ section.dan .Lk .kan{padding-left:2.3em}
 .colo{margin-top:28px;font-size:13px;color:var(--muted)}.colo h3{font-size:12px;color:var(--ink);letter-spacing:.1em;margin:0 0 6px}.colo p{margin:0 0 6px;font-family:var(--f-text);overflow-wrap:anywhere}
 .full{font-family:var(--f-text);margin:0;letter-spacing:.04em}
 </style>
-<meta name="description" content="__TITLE__の本文・書き下し・本文の異同・各派の読みの違い。">
+<meta name="description" content="__TITLE__の本文・書き下し・本文の異同・書き下しの比較。">
 <style>/* 表示の切り替え欄：下へスクロールで隠れ、上へスクロールで出る（2026-10-18） */.controls{transition:transform .25s ease,box-shadow .25s ease}.controls.ctl-hide{transform:translateY(calc(-100% - 2px))}.controls.ctl-float{box-shadow:0 2px 8px rgba(0,0,0,.06)}@media (prefers-reduced-motion: reduce){.controls{transition:none}}</style>
 <style>/* 2026-10-22 */
 ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
@@ -255,7 +255,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
     <label class="chk"><input type="checkbox" id="c-k" data-l="k" checked>本文</label>
     <label class="chk only-dan opt"><input type="checkbox" id="c-v" data-l="v" checked>異同</label>
     <label class="chk"><input type="checkbox" id="c-y" data-l="y" checked>書き下し</label>
-    <label class="chk only-dan opt"><input type="checkbox" id="c-w" data-l="w" checked>各派の読み</label>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-w" data-l="w" checked>書き下しの比較</label>
     <label class="chk only-dan opt"><input type="checkbox" id="c-c" data-l="c" checked>メモ</label>
     <label class="chk opt"><input type="checkbox" id="c-g" checked>用語</label>
     <select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option></select>
@@ -305,7 +305,7 @@ D.forEach(d=>{
    '<div class="layer Lk"><div class="lab">本文<span class="tag">'+S.k_tag+'</span><span class="cpy"><button type="button" class="cb" data-t="k" data-n="'+d.id+'" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="'+d.id+'" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></div>'+(d.k?'<div class="kan">'+nr(kl(tm(esc(d.kd||d.kt||d.k))),id)+'</div>':'<p class="com empty">（大正蔵の本文にこの段に当たる文はありません）</p>')+'</div>'+
    '<div class="layer Lv"><div class="lab">本文の異同<span class="tag">'+S.v_tag+'</span></div>'+v+(d.fn?'<ul class="fnl">'+d.fn.map(x=>'<li><b>'+esc(x[0])+'</b>'+(x[0]==='梵語'?'<i>'+esc(x[1])+'</i>'+(x[2]?'（'+esc(x[2])+'）':''):esc(x[1]))+'</li>').join('')+'</ul>':'')+'</div>'+
    '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+S.y_tag+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.id+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div>'+(d.y?'<div class="yomi">'+paras(d.yt||d.y)+'</div>':'<p class="com empty">—</p>')+'</div>'+
-   '<div class="layer Lw"><div class="lab">各派の読み</div>'+w+'</div>'+
+   '<div class="layer Lw"><div class="lab">書き下しの比較</div>'+w+'</div>'+
    '<div class="layer Lc"><div class="lab">メモ</div>'+(d.c?'<p class="com">'+esc(d.c)+'<br><span class="src">— 編者</span></p>':'<p class="com empty">まだありません。</p>')+'</div>'+
    '<div class="foot">'+pn(d.id)+'<span class="r"><button type="button" class="cp" data-id="'+id+'">この段へのリンクをコピー</button><a class="report" target="_blank" rel="noopener" href="'+REPORT+encodeURIComponent(S.title+' 段'+d.no+'（'+d.t+'）')+'">この段の誤りを報告</a></span></div></section>');
   document.getElementById('jump').insertAdjacentHTML('beforeend','<option value="'+id+'">段'+d.no+'　'+esc(d.t)+'</option>');

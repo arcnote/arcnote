@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""検索用の索引 data/search.json を data/ の JSON から作る（build.py から呼ばれる。単独でも動く）。
+段ごとに 本文(h)・書き下し(y)・メモ(m)・書き下しの比較(r) の文字列を持つ。ルビ《》は外す。
+fold は旧字→新字の対応（検索のとき、検索語と本文の両方に当てて、字体の違いを吸収する）。"""
+import json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FOLD = "乘乗 亂乱 來来 佛仏 傳伝 內内 兩両 勸勧 參参 國国 墮堕 壽寿 學学 實実 寶宝 專専 對対 尙尚 屬属 廣広 廻回 彌弥 從従 德徳 惡悪 惱悩 應応 懷懐 擇択 據拠 攝摂 數数 斷断 氣気 沒没 淨浄 滿満 濟済 發発 盡尽 眞真 稱称 經経 緣縁 舊旧 萬万 處処 虛虚 號号 覺覚 覽覧 觀観 證証 說説 變変 豐豊 輕軽 轉転 邊辺 鄕郷 釋釈 醉酔 鎭鎮 關関 隨随 雜雑 靈霊 靜静 顏顔 顯顕 齊斉 齡齢 當当 會会 曾曽 晝昼 拜拝 樂楽 歡歓 歸帰 殘残 爐炉 燈灯 獵猟 盜盗 禮礼 聽聴 脫脱 藏蔵 勞労 卷巻 餘余 躰体 无無 讚讃 讀読 總総 體体 寳宝 舍舎 與与 爲為 將将"
+RUBY = re.compile(r'《[^》]*》|｜')
+
+# 結果に出てくる作品の並び（トップの収録の順）
+ORDER = ['daikyo', 'kangyo', 'amida', 'gobunsho', 'igyobon', 'joron', 'ronchu', 'sanamidabutsuge', 'ryakuron', 'anrakushu',
+         'kangyosho', 'hojisan', 'kannenbomon', 'ojoraisan', 'hanjusan', 'daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo']
+
+
+def clean(s):
+    return RUBY.sub('', s or '').strip()
+
+
+def load(p):
+    with open(os.path.join(ROOT, p), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def readings_text(rs):
+    out = []
+    for r in rs or []:
+        for k in ('phrase', 'this'):
+            if r.get(k): out.append(r[k])
+        for side in ('hongwanji', 'otani'):
+            t = (r.get(side) or {}).get('text')
+            if t: out.append(t)
+        if r.get('note'): out.append(r['note'])
+    return '\n'.join(out)
+
+
+def build():
+    works, recs = [], []
+    for w in sorted(os.listdir(os.path.join(ROOT, 'data')), key=lambda w: (ORDER.index(w) if w in ORDER else 99, w)):
+        d = os.path.join(ROOT, 'data', w)
+        if not os.path.isdir(d):
+            continue
+        if w == 'gobunsho':
+            wi = len(works); works.append('御文章')
+            for fn in sorted(f for f in os.listdir(d) if f.endswith('.json')):
+                x = load('data/gobunsho/' + fn)
+                rec = {'w': wi, 'u': '/gobunsho/' + fn[:-5], 'l': x['label'] + ' ' + (x.get('tsusho') or '')}
+                for k, v in (('h', clean(x.get('text'))), ('y', clean(x.get('yomi'))), ('m', clean(x.get('memo')))):
+                    if v: rec[k] = v
+                recs.append(rec)
+            continue
+        s = load('data/%s/sutra.json' % w)
+        wi = len(works); works.append(s.get('short') or s.get('title') or w)
+        page = '/' + s['page'].replace('.html', '')
+        byid = {}
+        for fn in os.listdir(d):
+            if fn != 'sutra.json' and fn.endswith('.json'):
+                y = load('data/%s/%s' % (w, fn)); byid[y['id']] = y
+        for did in s['dan_ids']:
+            x = byid[did]
+            rec = {'w': wi, 'u': page + '#' + x['id'], 'l': '段' + str(x.get('no') or x.get('n') or '') + ' ' + (x.get('title') or '')}
+            for k, v in (('h', clean(x.get('text'))), ('y', clean(x.get('yomi'))), ('m', clean(x.get('memo'))), ('r', readings_text(x.get('readings')))):
+                if v: rec[k] = v
+            recs.append(rec)
+    return json.dumps({'fold': FOLD, 'works': works, 'recs': recs}, ensure_ascii=False, separators=(',', ':')) + '\n'
+
+
+if __name__ == '__main__':
+    t = build()
+    with open(os.path.join(ROOT, 'data', 'search.json'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(t)
+    print('search.json', len(t), 'bytes')

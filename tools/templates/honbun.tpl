@@ -78,7 +78,7 @@ footer.src p{margin:0}
 <div class="wrap" id="root" data-mode="dan">
   <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>本文のみ</span></div>
   <header class="sutra">
-    <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-honbun">本文のみの聖教</a><span class="sep">›</span><span aria-current="page">__TITLE__</span></nav>
+    <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span>__CRUMB__<span class="sep">›</span><span aria-current="page">__TITLE__</span></nav>
     <h1>__TITLE__</h1>
     <p class="full" id="full"></p>
     <p class="by" id="by"></p>

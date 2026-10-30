@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>検索｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+/* 検索：フェーズごとに、どう作っていったかを残す。新しい出来事は各フェーズの末尾に足す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px;gap:12px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.top{padding-block:44px 28px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--f-text);font-size:clamp(26px,5.6vw,36px);font-weight:700;margin:0;letter-spacing:.1em;line-height:1.35}
+.lead{font-size:14px;margin:0;max-width:40em}
+section{padding-block:28px 24px;border-bottom:1px solid var(--rule);display:grid;gap:12px}
+h2{font-family:var(--f-text);font-size:19px;font-weight:700;letter-spacing:.06em;margin:0}
+h2 small{font-family:var(--f-ui);font-size:12.5px;font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:0}
+.phase{font-size:14px;margin:0;max-width:40em}
+.now{display:inline-block;font-size:11.5px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 6px;margin-left:.6em;vertical-align:middle;font-family:var(--f-ui);font-weight:400;letter-spacing:0}
+ol.log{list-style:none;margin:0;padding:0;display:grid}
+ol.log li{border-top:1px solid var(--rule);padding:14px 0 12px;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 14px}
+ol.log .d{grid-row:span 2;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+ol.log b{font-family:var(--f-text);font-size:15.5px;letter-spacing:.04em}
+ol.log p{margin:0;font-size:14px}
+@media (max-width:520px){ol.log li{grid-template-columns:minmax(0,1fr)}ol.log .d{grid-row:auto}}
+footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+footer p{margin:0}
+/* 体裁の調整（2026-10-18）：説明・注記も本文と同じ幅に。文字を少し大きく、注の行間は詰める */
+body{font-size:16px}
+.lead,.body,.phase,.entry .body,.lead p{max-width:none}
+.body{font-size:15px;line-height:1.8}
+.note{font-size:13.5px;line-height:1.7}
+.ai-note{max-width:none;font-size:13.5px;line-height:1.75}
+dl.layers dd{font-size:14.5px;line-height:1.75}
+.meta,.count,.go{font-size:13px}
+.entry .meta{font-size:13px;line-height:1.65}
+.refs{font-size:13.5px;line-height:1.7}
+ol.log p{font-size:14.5px;line-height:1.75}
+.body li{line-height:1.75}
+footer{font-size:13px;line-height:1.7}
+.body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
+</style>
+<style>
+form.sf{display:flex;gap:8px;margin:0}
+form.sf input{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+form.sf input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+form.sf button{font:inherit;padding:0 18px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:var(--paper);cursor:pointer}
+.opts{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--muted)}
+.opts label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+#stat{font-size:13.5px;color:var(--muted);min-height:1.8em}
+ul.res{list-style:none;margin:0;padding:0;display:grid}
+ul.res li{border-top:1px solid var(--rule);padding:12px 0}
+ul.res .hd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13.5px}
+ul.res .hd a{font-family:var(--f-text);font-size:16px;font-weight:700;letter-spacing:.03em}
+ul.res .w{color:var(--muted)}
+ul.res .ly{display:grid;grid-template-columns:5em minmax(0,1fr);gap:2px 10px;margin-top:4px;font-size:14.5px;line-height:1.75}
+ul.res .ly b{font-weight:400;font-size:12px;color:var(--muted);padding-top:3px}
+ul.res .ly span{font-family:var(--f-text);overflow-wrap:anywhere}
+mark{background:color-mix(in srgb,var(--mark) 22%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+#more{margin-top:14px}
+#more button{font:inherit;padding:8px 18px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
+.tips{font-size:13.5px;color:var(--muted);margin:0;line-height:1.75}
+@media (max-width:520px){ul.res .ly{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>校閲中</span></div>
+  <header class="top">
+    <h1>検索</h1>
+    <p class="lead">三部経・御文章・七高僧の論・釈・お経の異訳の、本文・書き下し・メモ・書き下しの比較を、まとめて探せます。</p>
+  </header>
+  <section style="border-bottom:0">
+    <form class="sf" id="f" role="search"><input id="q" type="search" name="q" placeholder="例：他力　／　信心 正定聚" autocomplete="off" aria-label="検索語"><button type="submit">検索</button></form>
+    <div class="opts">
+      <label><input type="checkbox" id="fold" checked>旧字・新字をまとめて探す（例：「彌陀」で「弥陀」も）</label>
+    </div>
+    <p class="tips">空白で区切ると、すべてを含む段を探します。ルビは検索の対象に入れていません。御文章の本文は旧仮名のカタカナ、現代仮名の欄（書き下し）はひらがなです。</p>
+    <div id="stat" aria-live="polite"></div>
+    <ul class="res" id="res"></ul>
+    <div id="more"></div>
+  </section>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下しとその比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-31</span></p></footer><!--/SITEFOOT-->
+</div>
+<script>
+(()=>{
+const LAB={h:'本文',y:'書き下し',m:'メモ',r:'比較'};
+const $=id=>document.getElementById(id);
+let DB=null,loading=null,fmap=null,hits=[],shown=0,terms=[];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function load(){
+  if(DB)return Promise.resolve(DB);
+  if(!loading){$('stat').textContent='索引を読み込んでいます…';
+    loading=fetch('/data/search.json').then(r=>r.json()).then(d=>{DB=d;fmap={};const f=d.fold.split(' ');for(const p of f){if(p.length>=2)fmap[p[0]]=p[1]}return d})
+      .catch(()=>{$('stat').textContent='索引を読み込めませんでした。時間をおいてもう一度お試しください。';throw 0});}
+  return loading;
+}
+const fold=(s,on)=>{let o='';for(const c of s){const n=c.normalize('NFKC');const d=n.length===c.length?n:c;o+=(on&&fmap[d])||d}return o};
+function run(q,push){
+  q=q.trim();
+  if(push){const u=new URL(location.href);if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');history.replaceState(null,'',u)}
+  $('res').innerHTML='';$('more').innerHTML='';
+  if(!q){$('stat').textContent='';return}
+  load().then(()=>{
+    const on=$('fold').checked;
+    terms=fold(q,on).toLowerCase().split(/[\s　]+/).filter(Boolean);
+    hits=[];
+    for(const r of DB.recs){
+      const f={};let all=true;
+      for(const t of terms){let ok=false;for(const k of ['h','y','m','r']){if(!r[k])continue;
+        const c=r['_'+k]??(r['_'+k]=[fold(r[k],true).toLowerCase(),fold(r[k],false).toLowerCase()]);
+        if(c[on?0:1].includes(t)){ok=true;f[k]=1}}
+        if(!ok){all=false;break}}
+      if(all)hits.push([r,f]);
+    }
+    $('stat').textContent=hits.length?hits.length+' 段で見つかりました':'見つかりませんでした。別の字や、短い語でお試しください。';
+    shown=0;more();
+  }).catch(()=>{});
+}
+function snip(txt,on){
+  const n=fold(txt,on).toLowerCase();let pos=-1,len=0;
+  for(const t of terms){const i=n.indexOf(t);if(i>=0&&(pos<0||i<pos)){pos=i;len=t.length}}
+  if(pos<0)return esc(txt.slice(0,70));
+  const a=Math.max(0,pos-24),b=Math.min(txt.length,pos+len+46);
+  let out='',i=a;
+  const ranges=[];
+  for(const t of terms){let j=a;while((j=n.indexOf(t,j))>=0&&j<b){ranges.push([j,j+t.length]);j+=t.length}}
+  ranges.sort((x,y)=>x[0]-y[0]);
+  for(const [s,e] of ranges){if(s<i)continue;out+=esc(txt.slice(i,s))+'<mark>'+esc(txt.slice(s,e))+'</mark>';i=e}
+  out+=esc(txt.slice(i,b));
+  return (a>0?'…':'')+out.replace(/\n/g,' ')+(b<txt.length?'…':'');
+}
+function more(){
+  const on=$('fold').checked,ul=$('res');let h='';
+  const end=Math.min(hits.length,shown+50);
+  for(let i=shown;i<end;i++){
+    const [r,f]=hits[i];
+    h+='<li><div class="hd"><a href="'+esc(r.u)+'">'+esc(r.l)+'</a><span class="w">'+esc(DB.works[r.w])+'</span></div>';
+    h+='<div class="ly">';
+    for(const k of ['h','y','m','r'])if(f[k])h+='<b>'+LAB[k]+'</b><span>'+snip(r[k],on)+'</span>';
+    h+='</div></li>';
+  }
+  ul.insertAdjacentHTML('beforeend',h);shown=end;
+  $('more').innerHTML=shown<hits.length?'<button type="button" id="mb">さらに表示（残り '+(hits.length-shown)+' 段）</button>':'';
+  const b=$('mb');if(b)b.onclick=more;
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();run($('q').value,true)});
+$('fold').addEventListener('change',()=>run($('q').value,false));
+const q0=new URLSearchParams(location.search).get('q');
+if(q0){$('q').value=q0;run(q0,false)}else{$('q').focus()}
+})();
+</script>
+</body>
+</html>
