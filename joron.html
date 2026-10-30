@@ -158,7 +158,7 @@ details.tocd nav.toc{border-bottom:0;padding-top:0}
   .w,ul.list{font-size:9.5pt}
   footer{font-size:9pt}
 }
-/* 層の下地（2026-10-18）：本文・書き下し・異同・各派の読み・メモを、それぞれごく薄い色の上に載せて区切りを見やすく */
+/* 層の下地（2026-10-18）：本文・書き下し・異同・書き下しの比較・メモを、それぞれごく薄い色の上に載せて区切りを見やすく */
 :root{--l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-w:#f3f6f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}}
 :root[data-theme="dark"]{--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}
@@ -218,7 +218,7 @@ section.dan .Lk .kan{padding-left:2.3em}
 .colo{margin-top:28px;font-size:13px;color:var(--muted)}.colo h3{font-size:12px;color:var(--ink);letter-spacing:.1em;margin:0 0 6px}.colo p{margin:0 0 6px;font-family:var(--f-text);overflow-wrap:anywhere}
 .full{font-family:var(--f-text);margin:0;letter-spacing:.04em}
 </style>
-<meta name="description" content="浄土論の本文・書き下し・本文の異同・各派の読みの違い。">
+<meta name="description" content="浄土論の本文・書き下し・本文の異同・書き下しの比較。">
 <style>/* 表示の切り替え欄：下へスクロールで隠れ、上へスクロールで出る（2026-10-18） */.controls{transition:transform .25s ease,box-shadow .25s ease}.controls.ctl-hide{transform:translateY(calc(-100% - 2px))}.controls.ctl-float{box-shadow:0 2px 8px rgba(0,0,0,.06)}@media (prefers-reduced-motion: reduce){.controls{transition:none}}</style>
 <style>/* 2026-10-22 */
 ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
@@ -247,7 +247,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
 <div class="wrap" id="root" data-mode="dan">
   <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>試作</span></div>
   <header class="sutra">
-    <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-honbun">七高僧・お経の異訳</a><span class="sep">›</span><span aria-current="page">浄土論</span></nav>
+    <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-shichiso">七高僧の論・釈</a><span class="sep">›</span><span aria-current="page">浄土論</span></nav>
     <h1>浄土論</h1>
     <p class="full">無量壽經優波提舍</p>
     <p class="by">婆藪槃豆菩薩造 元魏 菩提流支譯</p>
@@ -256,7 +256,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
       <p class="lead">天親菩薩が『無量寿経』によって、みずから浄土に生まれたいという願いを述べられた書で、正しくは『無量寿経優婆提舎願生偈』といい、『往生論』とも呼ばれます。北魏の菩提流支の訳です。二十四行の偈頌（願生偈）と、その意味を解き明かす長行とからなり、浄土に生まれる行として礼拝・讃嘆・作願・観察・回向の五念門が説かれます。曇鸞大師の『往生論註』を通して、後の浄土教に大きな影響を与えました。</p>
       <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#h-honbun">凡例</a>へ</p>
     </details>
-    <div class="only" role="note"><p><b>試作</b></p><ul><li>書き下しは AI（Claude）による試作です（2026-10-27）。各派の読みは、本願寺派『浄土真宗聖典（註釈版）七祖篇』と大谷派『真宗聖典 第二版』（この論は両方に収められています）と比べました。</li><li>段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切りました。CBETA の段落どおりではありません。段の番号は註釈版の段の番号です。</li><li>本文は CBETA 版『大正新脩大藏經』のままです。句読点も CBETA 版によりますが、書き下しを添えるので、新式の記号（？！：；——《》など）は除き、句点・読点に改めました。</li><li>底本の末尾にある後の時代の奥書・刊記などは本文に入れず、ページの終わりに分けて載せました。</li><li>両派の書き下しは、大正蔵の底本（高麗本）と字の違う本文（宋・元・明本などに近いもの）によっています。この書き下しは大正蔵（CBETA 版）の字で読み、『浄土真宗聖典全書』の本文との違いは「本文の異同」に、同じ字の読み分けは「各派の読み」に書きました。</li></ul></div>
+    <div class="only" role="note"><p><b>試作</b></p><ul><li>書き下しは AI（Claude）による試作です（2026-10-27）。</li><li>比べた相手：本願寺派（『浄土真宗聖典（註釈版）七祖篇』）・大谷派（『真宗聖典 第二版』）。</li><li>ここに挙げたのは、音にして読みが変わる所です。送りがな・仮名と漢字の書き分け・句読点など、表記だけの違いは挙げていません。</li><li>段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にして切りました。CBETA の段落どおりではありません。段の番号は註釈版の段の番号です。</li><li>本文は CBETA 版『大正新脩大藏經』のままです。句読点も CBETA 版によりますが、書き下しを添えるので、新式の記号（？！：；——《》など）は除き、句点・読点に改めました。</li><li>底本の末尾にある後の時代の奥書・刊記などは本文に入れず、ページの終わりに分けて載せました。</li><li>両派の書き下しは、大正蔵の底本（高麗本）と字の違う本文（宋・元・明本などに近いもの）によっています。この書き下しは大正蔵（CBETA 版）の字で読み、『浄土真宗聖典全書』の本文との違いは「本文の異同」に、同じ字の読み分けは「書き下しの比較」に書きました。</li></ul></div>
   </header>
   <div class="controls" role="group" aria-label="表示の切り替え">
     <span class="seg"><button type="button" id="b-dan" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" id="b-all" data-mode="all" aria-pressed="false">通して読む</button></span>
@@ -264,7 +264,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
     <label class="chk"><input type="checkbox" id="c-k" data-l="k" checked>本文</label>
     <label class="chk only-dan opt"><input type="checkbox" id="c-v" data-l="v" checked>異同</label>
     <label class="chk"><input type="checkbox" id="c-y" data-l="y" checked>書き下し</label>
-    <label class="chk only-dan opt"><input type="checkbox" id="c-w" data-l="w" checked>各派の読み</label>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-w" data-l="w" checked>書き下しの比較</label>
     <label class="chk only-dan opt"><input type="checkbox" id="c-c" data-l="c" checked>メモ</label>
     <label class="chk opt"><input type="checkbox" id="c-g" checked>用語</label>
     <select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option></select>
@@ -285,10 +285,10 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
     <p>本文：『大正新脩大藏經』第26巻 No.1524 無量壽經優波提舍（CBETA 版、CC BY-NC-SA 4.0）。句読点は CBETA 版により、新式の記号（？！：；——《》など）は除いて句点・読点に改めた。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にした。</p>
     <p>書き下し：AI（Claude）による下書き（試作）。各派の書き下しを見る前に起こし、比較のあとで直した所は原稿に記録した。</p>
     <p>本文の異同：大正蔵の校勘記（宋・元・明本など）による違いと、『浄土真宗聖典全書』（本願寺出版社）の本文との違い（巻-頁を付けて短く示す）。</p>
-    <p>各派の読み：読みが分かれる箇所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）七祖篇』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>
+    <p>書き下しの比較：音にして読みが変わる所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）七祖篇』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>
     <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>
   </footer>
-<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-27</span></p></footer><!--/SITEFOOT-->
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下しとその比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-30</span></p></footer><!--/SITEFOOT-->
 </div>
 <script>
 const S = {"id": "joron", "title": "浄土論", "taisho": {"vol": "26", "no": "1524"}, "bun": {"joron-01": "偈頌（願生偈）", "joron-08": "長行（解義）"}, "k_tag": "CBETA版", "v_empty": "大正蔵の校勘記に異同なし。", "v_tag": "校勘記・各派の本文", "y_tag": "試作", "w_empty": "目立った分かれ目なし。", "hk_book": "註釈版七祖篇"};
@@ -318,7 +318,7 @@ D.forEach(d=>{
    '<div class="layer Lk"><div class="lab">本文<span class="tag">'+S.k_tag+'</span><span class="cpy"><button type="button" class="cb" data-t="k" data-n="'+d.id+'" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="'+d.id+'" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></div>'+(d.k?'<div class="kan">'+nr(kl(tm(esc(d.kd||d.kt||d.k))),id)+'</div>':'<p class="com empty">（大正蔵の本文にこの段に当たる文はありません）</p>')+'</div>'+
    '<div class="layer Lv"><div class="lab">本文の異同<span class="tag">'+S.v_tag+'</span></div>'+v+(d.fn?'<ul class="fnl">'+d.fn.map(x=>'<li><b>'+esc(x[0])+'</b>'+(x[0]==='梵語'?'<i>'+esc(x[1])+'</i>'+(x[2]?'（'+esc(x[2])+'）':''):esc(x[1]))+'</li>').join('')+'</ul>':'')+'</div>'+
    '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+S.y_tag+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.id+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div>'+(d.y?'<div class="yomi">'+paras(d.yt||d.y)+'</div>':'<p class="com empty">—</p>')+'</div>'+
-   '<div class="layer Lw"><div class="lab">各派の読み</div>'+w+'</div>'+
+   '<div class="layer Lw"><div class="lab">書き下しの比較</div>'+w+'</div>'+
    '<div class="layer Lc"><div class="lab">メモ</div>'+(d.c?'<p class="com">'+esc(d.c)+'<br><span class="src">— 編者</span></p>':'<p class="com empty">まだありません。</p>')+'</div>'+
    '<div class="foot">'+pn(d.id)+'<span class="r"><button type="button" class="cp" data-id="'+id+'">この段へのリンクをコピー</button><a class="report" target="_blank" rel="noopener" href="'+REPORT+encodeURIComponent(S.title+' 段'+d.no+'（'+d.t+'）')+'">この段の誤りを報告</a></span></div></section>');
   document.getElementById('jump').insertAdjacentHTML('beforeend','<option value="'+id+'">段'+d.no+'　'+esc(d.t)+'</option>');

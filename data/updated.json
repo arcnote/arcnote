@@ -4,423 +4,423 @@
     "date": "2026-10-18"
   },
   "about.html": {
-    "sha256": "80964a8e79879a73ddf7f825f0977c7e4626f2b2babb2bc24559eabb59351d69",
+    "sha256": "676e5f21b5aeb7cc860d83759926fd1831cde5a95a204f43e4a93315ee7fb444",
     "date": "2026-10-30"
   },
   "amida.html": {
-    "sha256": "42eeebfe5e66d05557dafb1ae564bc2f947f01062b3827e93ca2f45e8baf7dea",
-    "date": "2026-10-22"
+    "sha256": "33357216aba963bb92394f4485a923f248c8ddce4580f6564cc1adf7f6ef4cb1",
+    "date": "2026-10-30"
   },
   "anrakushu.html": {
-    "sha256": "45514ddf74f8a0b8cc7fc1d20535ee9bc1d3355adab0c7a03ecebd295c118f09",
-    "date": "2026-10-27"
+    "sha256": "fdd47af73e931da49ce6560f5faaffb2006d060f4db721edf07e459c640e4d17",
+    "date": "2026-10-30"
   },
   "byodogakukyo.html": {
-    "sha256": "b48fb1a92e747bb39197dd6318848c22fc3272c76650e09aac37c6ef63f831a2",
-    "date": "2026-10-27"
+    "sha256": "2e028590fc57a998ae43570144c89ccc6a01b2565bd9cf1864369dc31cc3ea0e",
+    "date": "2026-10-30"
   },
   "daiamidakyo.html": {
-    "sha256": "14ec8dd804ecbd44634115f2c0dbc95c46219d49852d6d4b6cb18d28735e999f",
-    "date": "2026-10-27"
+    "sha256": "0b319a7fe8ee6188fb552a6392e13989b4ce9f02a9d47baa660c3c6af44080ff",
+    "date": "2026-10-30"
   },
   "daikyo.html": {
-    "sha256": "1b9517fe8a4ab6859c2cbf47efbcbd951e3de800cc1bf4504008918e94407086",
-    "date": "2026-10-22"
+    "sha256": "184eaceeb84b79c8acafae5161a54fe530ef019ab8e177b9e70b9eee29df545d",
+    "date": "2026-10-30"
   },
   "glossary.html": {
     "sha256": "fc0bbcb9614b27ffec01136630a4fedfa8166104bcd8593590053a76e8edd934",
     "date": "2026-10-18"
   },
   "gobunsho/1-01.html": {
-    "sha256": "84ae33967daa6d508a7e61a20501b0adfd011e1ffd35bf01b3ee55aae5f3d0b6",
-    "date": "2026-10-22"
+    "sha256": "ef17a5d397682844b5d2ee2bb6fb024b8a62d323cc75d2cd711e97fa34ac8f1f",
+    "date": "2026-10-31"
   },
   "gobunsho/1-02.html": {
-    "sha256": "ed99b56f1a889aa2444c01458419b20e4e4002334862c433aa160cc4b38d0e98",
-    "date": "2026-10-22"
+    "sha256": "fc7464b259b2b3aeba187df5949325cb62ccff582956e5c33edc05461ae71888",
+    "date": "2026-10-31"
   },
   "gobunsho/1-03.html": {
-    "sha256": "a5dc1a6ae9f186e4c34082467f53f7e10e7171bcdb678a3f49ff35f2e425c194",
-    "date": "2026-10-22"
+    "sha256": "c36dd70e8b35d64a6681179c14ce9fdde32e3ed4c12ccc0277d3cc9704842412",
+    "date": "2026-10-31"
   },
   "gobunsho/1-04.html": {
-    "sha256": "8ed80db76701ec77aba5988b947d12a4f21f0ae45e58015a8206a7c582dcf3bd",
-    "date": "2026-10-22"
+    "sha256": "9963c200f9189e8df55004c6ee9bebf26141a8133d5c4e04eff4d7ed32f5b280",
+    "date": "2026-10-31"
   },
   "gobunsho/1-05.html": {
-    "sha256": "75a2a896dbb7378ca7f571bcae1fb59c6533c6c9e466ec91ba15825467827d9e",
-    "date": "2026-10-22"
+    "sha256": "a432dbf26cdc3f5fe019c84055710cf1cc5a18dc9b5ce527090d69398b7836f8",
+    "date": "2026-10-31"
   },
   "gobunsho/1-06.html": {
-    "sha256": "655c5a67bac5332631ba53c9cf306c65927e5703b1d223504e1ed07b19adb245",
-    "date": "2026-10-22"
+    "sha256": "6d166dd7d2453eff7b49e5bb800f6507f31599c058aaa0d04d48dfb11008c5e4",
+    "date": "2026-10-31"
   },
   "gobunsho/1-07.html": {
-    "sha256": "6ba61a35e6a3771b43b48d5d9b01c644037d7abbab961f00523007d6042d8acd",
-    "date": "2026-10-22"
+    "sha256": "de721689b57d241485b588596192bf2f35c54b7f5bfae2e9cf7d6672d6b66567",
+    "date": "2026-10-31"
   },
   "gobunsho/1-08.html": {
-    "sha256": "bfafd735b3608d9d91bec16024c1463c05bc8897fd79d693430df11c7854a13c",
-    "date": "2026-10-22"
+    "sha256": "784d2d8bdcde6e0d7ed6773ef66952f658f98fbf038cbd7b70e072ec07cf9ec2",
+    "date": "2026-10-31"
   },
   "gobunsho/1-09.html": {
-    "sha256": "586dc270ad1c3790effb324fe248b9524fca41a252d8869e56bfc4e0671bd388",
-    "date": "2026-10-22"
+    "sha256": "a244455d725089fe14adfde3fe2a463d673f3a396843c92878afd57a04521f0d",
+    "date": "2026-10-31"
   },
   "gobunsho/1-10.html": {
-    "sha256": "1b6f5a543aaba1ae873d6afa29be3d964a65f4285adc64f096936ab96c44af13",
-    "date": "2026-10-22"
+    "sha256": "e5e0f232c5c75dec6b55fb8671e323c895904a419802878adcd22fb343586d6f",
+    "date": "2026-10-31"
   },
   "gobunsho/1-11.html": {
-    "sha256": "f217cd9bbcc5cb467e406597de752abcdfb519e604e966747700ee486e449f79",
-    "date": "2026-10-22"
+    "sha256": "15f0db26ae245ba8ff392d2449ba53d7604a3b42b6f18a4dddbabd009a96e790",
+    "date": "2026-10-31"
   },
   "gobunsho/1-12.html": {
-    "sha256": "600d97f2459f9d6ee944668ca071d5019084c8bfc8b1d0337a47250de06f8194",
-    "date": "2026-10-22"
+    "sha256": "bbb4b1f649436e4f4ca7485da13146be68f8db36a0d8205a040c2cc0a5106a04",
+    "date": "2026-10-31"
   },
   "gobunsho/1-13.html": {
-    "sha256": "c11fd91d5e170158a49fac53c58ec5cba0ee0a61faa0b84e43d26d1f92cfd49b",
-    "date": "2026-10-22"
+    "sha256": "338bc55d8f0f8bf2de6518035a191ae805a9adc6e33be5aa24987bdfda389b6d",
+    "date": "2026-10-31"
   },
   "gobunsho/1-14.html": {
-    "sha256": "a59ca3654e8689876422a18195cbc9793df17ef29fa7406c4e04a432e717f198",
-    "date": "2026-10-22"
+    "sha256": "76cb91690727f23e266ea78ac75768ddd9687a530d6a141092380137327f5466",
+    "date": "2026-10-31"
   },
   "gobunsho/1-15.html": {
-    "sha256": "11bb2becc36834f6d0089f93ed23c3e3e21f92391e2ab2df950d76467661edcc",
-    "date": "2026-10-22"
+    "sha256": "39a745388a55998fcfe9a352ac3a5dba55addff8bc9b3457996b6647849cf878",
+    "date": "2026-10-31"
   },
   "gobunsho/2-01.html": {
-    "sha256": "6599b197e06208ea41f67c1a8fd8f34aba618135a260ab3aa4be2dae0d4eecc4",
-    "date": "2026-10-22"
+    "sha256": "bff7ff3ab2d7e4d586e7741bc1323db7b47eed53742c67365e2d424e3a5ad1b8",
+    "date": "2026-10-31"
   },
   "gobunsho/2-02.html": {
-    "sha256": "a1930353b1ad404e45c6624823a194bc2b2d00b9bb1ef25347bc6a3edba07591",
-    "date": "2026-10-22"
+    "sha256": "223a435d630b1c912557e4670d7c43da8c621502e89982e2ff54dc3a5356a7d7",
+    "date": "2026-10-31"
   },
   "gobunsho/2-03.html": {
-    "sha256": "95671da3f4d59cca1fd41b7af33ebda17371cfd74132a08d787e5d3eb456cb21",
-    "date": "2026-10-22"
+    "sha256": "f20d512f06838721137b80bf72f0e299ce8d0de8f20b7de1dfdd88d06c2d0b6a",
+    "date": "2026-10-31"
   },
   "gobunsho/2-04.html": {
-    "sha256": "40e223a694f5795277e388b1daa3772bbda74e7f57f6421cc39b4cbea41f1b1c",
-    "date": "2026-10-22"
+    "sha256": "82199f8e503bdc03ceaa39cd8599b770eb8bcaf354c84303738627551c75f3c0",
+    "date": "2026-10-31"
   },
   "gobunsho/2-05.html": {
-    "sha256": "1f6b48a32d89388bed17252e60035e53cee9aef9c4bd86d2b979ee85f8c9b9e4",
-    "date": "2026-10-22"
+    "sha256": "1ce3a0806467015b5f907700b40685af86959ef0a9e8c10770ea4c7ae88ead58",
+    "date": "2026-10-31"
   },
   "gobunsho/2-06.html": {
-    "sha256": "cb1d5cdeb3aa7047c66c945bae1a9b0fcb4eb17ac4dc6ce916bbdde18c89a4a9",
-    "date": "2026-10-22"
+    "sha256": "77b56e67cd36419be3117a22b8c61dd1760ead6c341d9ba4a374ed5ce4a27718",
+    "date": "2026-10-31"
   },
   "gobunsho/2-07.html": {
-    "sha256": "e050dd160bfe1dd42742b2dc16609ecbcd24e8d17cfe21f13e26ada57b77012a",
-    "date": "2026-10-22"
+    "sha256": "bd4ff4b1c7fdbe15e19022e854dd3a1545192b4976a0ae1e1105b78192533f75",
+    "date": "2026-10-31"
   },
   "gobunsho/2-08.html": {
-    "sha256": "73996a822804b0bf208ed228190432b515f130cfa4d5f4852427448f95c3912c",
-    "date": "2026-10-22"
+    "sha256": "57398be02a0cb4d9a99abbe8ad5e3d884e405a3fc959883decc422f3096a9e8c",
+    "date": "2026-10-31"
   },
   "gobunsho/2-09.html": {
-    "sha256": "64ace3789b2db6f459b25502836010037b4aa4368bdf85107cc92fec0e92506a",
-    "date": "2026-10-22"
+    "sha256": "8d60a1cea43f41c1fe84f2d5cc7d9a04bbab7095732ec686fc0ad87e8f1fe854",
+    "date": "2026-10-31"
   },
   "gobunsho/2-10.html": {
-    "sha256": "6648443b83937d21d0979dc7c4ba8f64460f2d91bb8577ec0d9e9ccd7cfa15a9",
-    "date": "2026-10-22"
+    "sha256": "2a8104ecad4bb09cf340f6c2eb4f7b89cce12511703b6ee60eaef74cb8037301",
+    "date": "2026-10-31"
   },
   "gobunsho/2-11.html": {
-    "sha256": "647a806cb2cc798307a50c79232da5f0273f24c1e07bb7bec79c61f0c3d113bb",
-    "date": "2026-10-22"
+    "sha256": "cf6bf2b299d81f28e8e8323b5174141afe0569e36d5da22a8c56622ae87d1e85",
+    "date": "2026-10-31"
   },
   "gobunsho/2-12.html": {
-    "sha256": "3348678f969bc830be36baded04d948d887a6578822844fb845342711bf4717a",
-    "date": "2026-10-22"
+    "sha256": "9d8d8a098ff71d93945dc8ecb70515e78a72bd7b1e20ef5cbe84ece1a17731dc",
+    "date": "2026-10-31"
   },
   "gobunsho/2-13.html": {
-    "sha256": "f1f11ed6446b3af43500962348e36280e68d1a599d3f1897af41d7e30d82e3b3",
-    "date": "2026-10-22"
+    "sha256": "6c4734d3cc9923ca5d82b3615ca4000a2d276bb5c9392e7221692fe13b269d92",
+    "date": "2026-10-31"
   },
   "gobunsho/2-14.html": {
-    "sha256": "d966f7c9b43b07194c9cf198687fa53ce2d366488b0d330a0dcaf6cfd586740c",
-    "date": "2026-10-22"
+    "sha256": "71480d80aa6a9a25a6848517090835d80af81dc95a48a9a1db66696751f65854",
+    "date": "2026-10-31"
   },
   "gobunsho/2-15.html": {
-    "sha256": "8aa231fb5f6a28bda61745271c05d270141ed4cd1402fc30e4b3a0cb3dc4d22a",
-    "date": "2026-10-22"
+    "sha256": "1e1bcd6b86773fb1cae547ae2f4513cc01d701a21ef689108faf8bf8eef503ca",
+    "date": "2026-10-31"
   },
   "gobunsho/3-01.html": {
-    "sha256": "609864256929ac87d0a68c5549429c74f5bb8e8ce208484965df88e64e864e79",
-    "date": "2026-10-22"
+    "sha256": "f11db3f400837dfb213bb54d5cd51f74f9180ec94ee9e8eae9efeb87078e24aa",
+    "date": "2026-10-31"
   },
   "gobunsho/3-02.html": {
-    "sha256": "34435f633eff8371e2a1287671cd6d6f5312367583b7042b583181b9c149ba2b",
-    "date": "2026-10-22"
+    "sha256": "a75cb101b54de2243646d6f9e0ccf0b24f3d4a8fb73fe4040151d77c0a8d4e68",
+    "date": "2026-10-31"
   },
   "gobunsho/3-03.html": {
-    "sha256": "010c1162d5b38b0c28a39689467d44e40c66aecf81a6a3b040be6a7a8ed85ca4",
-    "date": "2026-10-22"
+    "sha256": "b8f06945ed24cb5a8876299bd18c5c3927c1c79ae5ee3a2bbf73b77616374e20",
+    "date": "2026-10-31"
   },
   "gobunsho/3-04.html": {
-    "sha256": "dda18e01a8aabfe87dfe8b0175c3a7985c34038a9b482fae2ab8de5c72500a56",
-    "date": "2026-10-22"
+    "sha256": "d8a9c3dd16d7a90b378eddf160be906d74404b3490a2c8749f8c11b3c3ef64e0",
+    "date": "2026-10-31"
   },
   "gobunsho/3-05.html": {
-    "sha256": "ede67c9f9a7198ba03053249132c46208d47a746a64eeada652ca1316e437f95",
-    "date": "2026-10-22"
+    "sha256": "9480800a7780134afaa46e3f8e5ac836fef267d28d56aaaba036e92c948ae2dd",
+    "date": "2026-10-31"
   },
   "gobunsho/3-06.html": {
-    "sha256": "e79e4d1e1c18c32b258964532889f75d668a5fd3e575412fddedd88cd98f7423",
-    "date": "2026-10-22"
+    "sha256": "927e64854640bc1377c238569b297dcb1783a1b20173312a3e76d6ec3dcf3048",
+    "date": "2026-10-31"
   },
   "gobunsho/3-07.html": {
-    "sha256": "4359c0eb369720a1e32115150dd909e82826be95f04db1cebe6dc9612f45f9d7",
-    "date": "2026-10-22"
+    "sha256": "d3e82ae0df94697de047724b7a147809567382d4822127dd8a5077ba6f89e693",
+    "date": "2026-10-31"
   },
   "gobunsho/3-08.html": {
-    "sha256": "a2149d151b61195b36d59db653729847087bd2d7bfe9902d8f2614186f27c6c4",
-    "date": "2026-10-22"
+    "sha256": "c16cf2a409687d9c46768a84bd334f930dbca89009cd4d3841657b30f3388c00",
+    "date": "2026-10-31"
   },
   "gobunsho/3-09.html": {
-    "sha256": "b5e94dcacd1ac8ede63336873511c7bbbf0773aa6d50218f235e14e98abf29f1",
-    "date": "2026-10-22"
+    "sha256": "d02e9043959930822720c289da8fa34a7afd57e660d78c85bc1231b880c5f43c",
+    "date": "2026-10-31"
   },
   "gobunsho/3-10.html": {
-    "sha256": "c2fb7cb694b3d849092891c844b34239672b99f5b9ca7a42ba7116e5e0d0008b",
-    "date": "2026-10-22"
+    "sha256": "2626ffbd6c635bb971bf731e992a8d2f0fe645ed04eb4c234fea75636270ab49",
+    "date": "2026-10-31"
   },
   "gobunsho/3-11.html": {
-    "sha256": "faa4bc88d404031346c59bc953ae2bac2bfd0a0c08efd6126639b5d854fd336f",
-    "date": "2026-10-22"
+    "sha256": "e77631c28b58ef379da9c65bdc5cb4d15c12efb0f2792da2238690ec4e95bbbe",
+    "date": "2026-10-31"
   },
   "gobunsho/3-12.html": {
-    "sha256": "69362c69aa8fe8cc3c502bc4e9f1b2fee2beae532a0c658bab50697f743a6a37",
-    "date": "2026-10-22"
+    "sha256": "7cd2fa1e529cb766221a7c2a13cd39bed250c0a1a8885f8032a2e507a2477045",
+    "date": "2026-10-31"
   },
   "gobunsho/3-13.html": {
-    "sha256": "9abf4da90a17996fde426d430c7b007c9b4d47405a205bee2c99a1e69f057b71",
-    "date": "2026-10-22"
+    "sha256": "d63f12c48935962248f3a629fe0704a1754b26b1ffdd7e1cbcc4da8ffd8f5ddc",
+    "date": "2026-10-31"
   },
   "gobunsho/4-01.html": {
-    "sha256": "6ca8e0bf9a038f21151c371e08c2805fa04e9cdc5e06226cbda46ded6cc695d3",
-    "date": "2026-10-22"
+    "sha256": "42a5c93be673d00a7ed09ae0dc0145a77cef671f57475c460d6b3b657ee72875",
+    "date": "2026-10-31"
   },
   "gobunsho/4-02.html": {
-    "sha256": "8805afa311b2db1a02a1723dc1946d9016f96c8cc9c136a4ce70d4f8009e00ae",
-    "date": "2026-10-22"
+    "sha256": "8adef7d01bff16bf9868c8d474259917ef08f04adc955da4a193c713c3594ef0",
+    "date": "2026-10-31"
   },
   "gobunsho/4-03.html": {
-    "sha256": "db55939b7eb86470cb3e7932d3d63176a4f7dd297db8a8e35f7505fc50bc431f",
-    "date": "2026-10-22"
+    "sha256": "eb34ffca56ba734b4a535ba0e6ec40125baeb057691a02c47b9cf6150ea0e252",
+    "date": "2026-10-31"
   },
   "gobunsho/4-04.html": {
-    "sha256": "157a6371565b8dedf1cc67fe9ea62650d462d590a4e8507e127547d049084661",
-    "date": "2026-10-22"
+    "sha256": "6cc5ba6ae355bbd0a685063e9dcd0b5df07b38e508ec9d98b2ede1f3ed4c195e",
+    "date": "2026-10-31"
   },
   "gobunsho/4-05.html": {
-    "sha256": "a491fde0ca0f3ec8a59b6af29b82d48a89e8aa792e11805bcbe63149c579d5f5",
-    "date": "2026-10-22"
+    "sha256": "ed32d61e1773bf2b324c6bb2722f2f9246f83504abe28ef72f74d2622eec4def",
+    "date": "2026-10-31"
   },
   "gobunsho/4-06.html": {
-    "sha256": "68b816eca09c03980ee2a8b3a6c3d8b6fcec170f5290998449bb5b1bc4e653e4",
-    "date": "2026-10-22"
+    "sha256": "88adb76c7c70d736eb405441900c273e5848e27ce45c7014233c4d91b169efdc",
+    "date": "2026-10-31"
   },
   "gobunsho/4-07.html": {
-    "sha256": "0da10e055e2ac5157969b1255ae90059a03f042c134663a68bb6dea191171dee",
-    "date": "2026-10-22"
+    "sha256": "ee57905db7eb5a45182c6d4265611aa8d99cf6fef483cdda0df018e64314524e",
+    "date": "2026-10-31"
   },
   "gobunsho/4-08.html": {
-    "sha256": "6248e4b4195ffea7c55d2a5c1ebb0155a281cbb4c2bafeb76a64533f638dbcb0",
-    "date": "2026-10-22"
+    "sha256": "8a19b3342fa564977d803116a6288ee5379d7b1fb2b30d6d51a1f0fc432227e9",
+    "date": "2026-10-31"
   },
   "gobunsho/4-09.html": {
-    "sha256": "e36e68b88e8fcae6a495b7c2ab0d1c1beb024501c1b146d60962d93db1eb33f4",
-    "date": "2026-10-22"
+    "sha256": "dcbf51bd2f9a5085c4089d238919bdd35c6bbc742bc456840fdac13558ef3b79",
+    "date": "2026-10-31"
   },
   "gobunsho/4-10.html": {
-    "sha256": "56feb9b69b58f38a17f09053d642ccc0ec68fadca3af868fc092a240b341e315",
-    "date": "2026-10-22"
+    "sha256": "b0e4ceb3ea3dc3ef6effbc1344ed0e0f591183da2c2ffc716bfd11ac5e00261b",
+    "date": "2026-10-31"
   },
   "gobunsho/4-11.html": {
-    "sha256": "7b08b239e09be34c2612631118f2ea8c6c6627084cb48ff0e7eb81dca9948a0a",
-    "date": "2026-10-22"
+    "sha256": "92577776b172cfd0feaef7a2388e23bdf5b1ac951d991022eef8bdbbf63fe3c2",
+    "date": "2026-10-31"
   },
   "gobunsho/4-12.html": {
-    "sha256": "203ab1c52b61b257f2a39c9b64a2ca2768517dd3fa3a4ee1b4f9a0a98ca342f8",
-    "date": "2026-10-22"
+    "sha256": "29a4516a1e7047aeb9b5edc165f603a515cb4d79b3f146d22639b654b6100c09",
+    "date": "2026-10-31"
   },
   "gobunsho/4-13.html": {
-    "sha256": "dadf70d94ec35ae6b244ef36ec07044b7ee5115396b0d97f925fc3cc7b27ee3f",
-    "date": "2026-10-22"
+    "sha256": "8fb5499a286c060e4b31315fa87ed19fe99cfd2a0a3ccc36ee6f25c451eaf8b1",
+    "date": "2026-10-31"
   },
   "gobunsho/4-14.html": {
-    "sha256": "01746d2dd3b5d584c80291e24c28681ca8378eaa6dcdd08444cb6e84391da037",
-    "date": "2026-10-22"
+    "sha256": "3f9d49d2880076ae7025bd3830cf7c70698146151c74557c58acc5abeef19b8a",
+    "date": "2026-10-31"
   },
   "gobunsho/4-15.html": {
-    "sha256": "8ce83c60f42f26753f27fd609ee7387926b0f32eef0a75020c99575f9cc41177",
-    "date": "2026-10-22"
+    "sha256": "2e96f4a0a55a1df59798876dd06b6ad422ef23947dc8b252f16d63c6b0f88bc4",
+    "date": "2026-10-31"
   },
   "gobunsho/5-01.html": {
-    "sha256": "4a716db5a575b7bf8f20b629bcbaf870bac33fba4fcfd3148ec2b3acba97e1a8",
-    "date": "2026-10-22"
+    "sha256": "26b833576adea225669f7fc0824bd6b22d3c03ecbb6a87d65c4176c59dba2656",
+    "date": "2026-10-31"
   },
   "gobunsho/5-02.html": {
-    "sha256": "3426b7d782a1dccac8e0373d41ed76767c8f27fabe26c8a6ab0a972b3b53139d",
-    "date": "2026-10-22"
+    "sha256": "9a5517c8cf0a1828cdd228267c3651d1032d21dfd1bf7e845b83f047df932c9b",
+    "date": "2026-10-31"
   },
   "gobunsho/5-03.html": {
-    "sha256": "4959117043a51f418c30407454c529fdc9220d729a5e5d81341522a19304ef3f",
-    "date": "2026-10-22"
+    "sha256": "aa985e84c2bb95e612b6b09b897cf522c19619bfe269aecddff8c60b7a774272",
+    "date": "2026-10-31"
   },
   "gobunsho/5-04.html": {
-    "sha256": "d264e4e16cfea27d00b0ff4ccff2e84eac14f120f10d8f7c200b420065c18486",
-    "date": "2026-10-22"
+    "sha256": "1a3aa7f62a8420d773d255edf8952a71805b437770438bea082a6333d48c0eba",
+    "date": "2026-10-31"
   },
   "gobunsho/5-05.html": {
-    "sha256": "d579f349bf216fd4a143f2b260d5deed110623e4ddfe70f593ec08472e416540",
-    "date": "2026-10-22"
+    "sha256": "2a0d4818f94e2ab8abb5866259ca289424a2e353d9324a3124184fb65de6fe8e",
+    "date": "2026-10-31"
   },
   "gobunsho/5-06.html": {
-    "sha256": "e5b9d0cd6b615a71643f573ffac5e0825ca4848cad431520da9a91f03dc2727f",
-    "date": "2026-10-22"
+    "sha256": "c712596f9f504f794046c20d6f69a4268548f4faa5d2d225f28137fe44d46a32",
+    "date": "2026-10-31"
   },
   "gobunsho/5-07.html": {
-    "sha256": "b5e3a863324ff90e7ecaae3c20e2d63148237234d664642c8dea7aacaa0a5794",
-    "date": "2026-10-22"
+    "sha256": "8721dc0ee34b10088a20ddf68fe088ee12c8c5469b37a058d1a459252a8b4126",
+    "date": "2026-10-31"
   },
   "gobunsho/5-08.html": {
-    "sha256": "d74c7841d461c4ccf9c8a4179ac682e39fa417b819ee1741c498673d2ef3fa4e",
-    "date": "2026-10-22"
+    "sha256": "bf31ea7ac6cd4e4541a7a59a4b0685486f4cc553a25e4e4824923e772be7211c",
+    "date": "2026-10-31"
   },
   "gobunsho/5-09.html": {
-    "sha256": "6422ffeec9e9107b20932d02684a2c7666b7bdcf50a1eda34fe113f6ea3dad38",
-    "date": "2026-10-22"
+    "sha256": "f7886c8810fe6319fde4e69b2318e4bb08f31e6ea2cb44922a16c324a6c7ad9b",
+    "date": "2026-10-31"
   },
   "gobunsho/5-10.html": {
-    "sha256": "75699bbf2f7fca74edd3dcdda6f5608d467e1df77bdcd11e873cc1c497066135",
-    "date": "2026-10-22"
+    "sha256": "b26d2ae4f88e5cec604ac00f388e699c4759810ec06c433a4bb61ecfd34620f9",
+    "date": "2026-10-31"
   },
   "gobunsho/5-11.html": {
-    "sha256": "47f6b4031ac0a095482144a2041197ba053f2f0c54d8ee09f967d6b674a78a70",
-    "date": "2026-10-22"
+    "sha256": "30cbe0ade9c56738cafd07c71c0b4794d87062898a18b16a6651d36923178fdd",
+    "date": "2026-10-31"
   },
   "gobunsho/5-12.html": {
-    "sha256": "14ca39340855d77b5fff5b48e1d4ea5e32ac308012a8632499b5b7759ed87869",
-    "date": "2026-10-22"
+    "sha256": "d04ab1ca5c896e3623ac0e8bf1030a07db3d987045ec3bf447bf461883afe7ee",
+    "date": "2026-10-31"
   },
   "gobunsho/5-13.html": {
-    "sha256": "ab2651d46605cfe7cc24426960cc210fcea8c86cacecc11838c56806643b1d83",
-    "date": "2026-10-22"
+    "sha256": "09478a6f1f6a1fb6ae377a71ff80e058876f1f05c5cffa0b4e8af04bf83e09db",
+    "date": "2026-10-31"
   },
   "gobunsho/5-14.html": {
-    "sha256": "8d44cd96fcc1c279a87393f0bab05d07b6e1312e55c10471ef7ac6e6e7255a5f",
-    "date": "2026-10-22"
+    "sha256": "117837a9649e1e2b99d39992a82479835c6b36ed2e64d83c3c2a7bb383d7507a",
+    "date": "2026-10-31"
   },
   "gobunsho/5-15.html": {
-    "sha256": "e18d92b0238d8b7e4c48bd7cbffcc6fa9a0f4c493ebd6d5e61b500a7314f803e",
-    "date": "2026-10-22"
+    "sha256": "2e61a86ae0bd5907de369bba0ac4dce5271264a8001468b114cc6f626d1ef8af",
+    "date": "2026-10-31"
   },
   "gobunsho/5-16.html": {
-    "sha256": "a83e7c2b29f9040a61588cca1c553ae879ef3fb337c39e26dd6e851529bb7ade",
-    "date": "2026-10-22"
+    "sha256": "819d92ce1a0778637dcdadc929fecf272076ab786f48d6faa7d77ae0d3fcc597",
+    "date": "2026-10-31"
   },
   "gobunsho/5-17.html": {
-    "sha256": "776c94e3395eb7ef51264ebb559afa5d153bb4518f1230c2f731d82bcfc65c3e",
-    "date": "2026-10-22"
+    "sha256": "0dae472fec684e7a84f24fa2defb74a0083c4a1583a11f5ea30155e37c107b62",
+    "date": "2026-10-31"
   },
   "gobunsho/5-18.html": {
-    "sha256": "abdb4177eb7c9a12f3d421fa594006abece95a6121357c6acc81f2bbbf24f292",
-    "date": "2026-10-22"
+    "sha256": "d87f0c2e994988b5d52515dc2fec4ddcfa626d947b51294a3e2a1529f841c76b",
+    "date": "2026-10-31"
   },
   "gobunsho/5-19.html": {
-    "sha256": "89e19f39dfa5ffbd50cfff6020cb4fafbc5f44fd2e78dfe5cfbc9e9b20231288",
-    "date": "2026-10-22"
+    "sha256": "2e06189599433b0664d59b6a1211c0a959989a45a8f2fe9ef53b058afb3389ae",
+    "date": "2026-10-31"
   },
   "gobunsho/5-20.html": {
-    "sha256": "945afece9da97bb392f2c8bfd9c860ff15e51c6d6877291776e3aa6eaff7387f",
-    "date": "2026-10-22"
+    "sha256": "7ea3a83e6c3aec8d8f3707fba3fd071a9c0fc1be7b9e714a1bb116f9874ff78e",
+    "date": "2026-10-31"
   },
   "gobunsho/5-21.html": {
-    "sha256": "48be2f17acf426de60863d6c2538f3548f9cd0d4fa1852a44526a5526257f4d4",
-    "date": "2026-10-22"
+    "sha256": "dfdc901da4d36e4ce9d29cd73ca2a523860bf0dde0602cf0232e89b3414bab2b",
+    "date": "2026-10-31"
   },
   "gobunsho/5-22.html": {
-    "sha256": "81b15e6e3201ab24e1228ae6d6177079e32315d6bdf87206346bf1519f00b905",
-    "date": "2026-10-22"
+    "sha256": "c9b38e59b1c394cbebd0f0fdb6e1a76491aa2d253d67d511d06ade20da604dec",
+    "date": "2026-10-31"
   },
   "gobunsho/index.html": {
-    "sha256": "f5d5b856a6bcc43aadab6ad03bc852a851c7c6f596ad1becf0a3b228e1c004a4",
-    "date": "2026-10-22"
+    "sha256": "532c02385e50e9fef52bc90f3cfd5bf37c88042b14a76458e3619e3b54734045",
+    "date": "2026-10-31"
   },
   "hanjusan.html": {
-    "sha256": "9b3fd3f53a997bd4f3e08a1bf181c58006a58ace68e693a94cddafc3c4345a88",
-    "date": "2026-10-27"
-  },
-  "hanrei.html": {
-    "sha256": "9e6057bb291090e6dfe739d9345c04984b654281d741a847f17878c6017ef08b",
-    "date": "2026-10-27"
-  },
-  "hojisan.html": {
-    "sha256": "a0283e437cfc5067fe93399cf43d93364642e2812cf44d43bc05c4a7c606cf8e",
-    "date": "2026-10-27"
-  },
-  "igyobon.html": {
-    "sha256": "b8a687c1814bad90fe39a56338d18a1fd444b6a15d8b8e9eb8a9c445f4c1eaa5",
-    "date": "2026-10-27"
-  },
-  "index.html": {
-    "sha256": "fcc7ef8036dd5d71cf9eb97604469c7b1da86767161ad30cc14cb1ab911e4bdb",
-    "date": "2026-10-27"
-  },
-  "joron.html": {
-    "sha256": "8809f8085dcb257d2decc9be680e461aa30fea2cf41a336eeaec4b0bda324db5",
-    "date": "2026-10-27"
-  },
-  "kangyo.html": {
-    "sha256": "9fc3b3448218aea3f1b86357dc93cafc32eb6e90bd4546441a639bce67c34c2e",
-    "date": "2026-10-22"
-  },
-  "kangyosho.html": {
-    "sha256": "a134085d33646c184641ea8e4f8a00a5cc44904a614f73e6d19e137cc2c43e76",
-    "date": "2026-10-27"
-  },
-  "kannenbomon.html": {
-    "sha256": "2508ee69ea2ea838d050eb1f02d9885266c4f6fb2700aac380806f6a0ab1909e",
-    "date": "2026-10-27"
-  },
-  "log.html": {
-    "sha256": "e7cd7f2e0bda2df55b784dd3d6d47295224f85d7186abd466b65b937be4b0d94",
+    "sha256": "1e3f8072b0b596c27e245d1614ca93ee699e77f4233479cb42bf92b19bc512de",
     "date": "2026-10-30"
   },
+  "hanrei.html": {
+    "sha256": "94015261f0ca3c834154c518b2ab90e6bb26699ef9b20bec1c23e73d279b03d6",
+    "date": "2026-10-30"
+  },
+  "hojisan.html": {
+    "sha256": "934292df701fc7ae51a162083ebcde25af563f16a95fa28cf73b46323e42251b",
+    "date": "2026-10-30"
+  },
+  "igyobon.html": {
+    "sha256": "57f688d85c6fede8c66da7635d45963e4fbe6d0459f5a60e882f9a500bf03600",
+    "date": "2026-10-30"
+  },
+  "index.html": {
+    "sha256": "093c5a856e71b0a3e08ecfcc1d94f856f4df90f2e8be5b435cce4c55523580ef",
+    "date": "2026-10-30"
+  },
+  "joron.html": {
+    "sha256": "a9d36f457ebacd287c1bc5b28d497dc751b68aac28c0ef30374313d211cf8c73",
+    "date": "2026-10-30"
+  },
+  "kangyo.html": {
+    "sha256": "66e32210b287dc9b4dde52769481549c200c66cf155e3a62eacc7356de2373d8",
+    "date": "2026-10-30"
+  },
+  "kangyosho.html": {
+    "sha256": "a63f1f93cffc07efba225901f073f343f796e10f1bf289bd61290b80fe5e7c2b",
+    "date": "2026-10-30"
+  },
+  "kannenbomon.html": {
+    "sha256": "36ac3b794930e82bc0996832c3693088cae76daa8c2dc106bf223fd46373b23c",
+    "date": "2026-10-30"
+  },
+  "log.html": {
+    "sha256": "1ef59e51f57cf7b0ae8164c6b76122d82bb57d99851f699acdf7a89e1f688a61",
+    "date": "2026-10-31"
+  },
   "nyoraie.html": {
-    "sha256": "faac3b7a392f8dde6cebeaa5b127c757da82cc735a9439df3069c63eaf8ebf08",
-    "date": "2026-10-27"
+    "sha256": "29b8f63d1b9838c138ef57146f7f23af90c6bf6436d204aa263c87c3374e3537",
+    "date": "2026-10-30"
   },
   "ojoraisan.html": {
-    "sha256": "e8db23dea9c187c7272771cc1f2f53c7269272435a974df0f1c3ad7d36583863",
-    "date": "2026-10-27"
+    "sha256": "0260ee9a300ae79a096868cb4e222a9ab49eca8a3fe0e9bfbfc194c4f7a76841",
+    "date": "2026-10-30"
   },
   "ronchu.html": {
-    "sha256": "759e3b0ca36a26e2d57ee44b5707cd1dbc3748873aa097f0df8f547d417bbec7",
-    "date": "2026-10-27"
+    "sha256": "08eab27d6ab73ad96b7b7f73a9e176e4da3f871232ae6290d0f123d53441e9ea",
+    "date": "2026-10-30"
   },
   "ryakuron.html": {
-    "sha256": "1ee1369bff4e1a4c2a880a4cb9d0735d5b7632202bd75cb7a3179a1d874ff8dd",
-    "date": "2026-10-27"
+    "sha256": "b87fa8408bc329cb5e011fedb36c07b9b5ddfe7d6bf9ec440c4724f1dfa04266",
+    "date": "2026-10-30"
   },
   "sanamidabutsuge.html": {
-    "sha256": "fb9b44cac3bb6c9274e89576790176176070a27c0a8e3aeb404cca7793bc3afb",
-    "date": "2026-10-27"
+    "sha256": "84483a207648d7c7792802a313c47547ee75f8a0426162c0233d072bfdc023a0",
+    "date": "2026-10-30"
   },
   "shogongyo.html": {
-    "sha256": "e464064a6886e9f4a50d48c38d936623b419891fb73aa5b0dc4c913e27b1ec76",
-    "date": "2026-10-27"
+    "sha256": "7db9834564a0d56d2245d19b15b24d01547b2c89900c8e405c50488629950cdf",
+    "date": "2026-10-30"
   },
   "shosankyo.html": {
-    "sha256": "c6526e02539be3582f57f3680de7bc4dc66333e659bafa1da6c12bff91355193",
-    "date": "2026-10-27"
+    "sha256": "19739fb583aae277ed7d8330605289b7606501c1a55943c61a09080b4ee4142f",
+    "date": "2026-10-30"
   }
 }

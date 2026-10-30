@@ -78,7 +78,7 @@ ol.sutras a{padding:18px 10px;margin-inline:-10px;border-radius:4px;transition:b
 ol.sutras a:hover,ol.sutras a:focus-visible{background:var(--soft)}
 ol.sutras a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 </style>
-<meta name="description" content="浄土真宗の聖教を、流布本の本文・書き下し・本文の異同・各派の読みの違い・メモを重ねて読むノート。">
+<meta name="description" content="浄土真宗の聖教を、流布本の本文・書き下し・本文の異同・書き下しの比較・メモを重ねて読むノート。">
 </head>
 <body>
 <div class="wrap">
@@ -88,7 +88,7 @@ ol.sutras a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
     <h1>浄土真宗聖教ノート</h1>
     <p class="lead">浄土真宗の聖教を、流布本の本文とその書き下しを中心に、本文の異同、本願寺派・大谷派の読みの違い、メモを重ねて読むためのノートです。あわせて、編者が学んでいることを学習ノートとして公開していきます。</p>
     <div class="ai-note">
-      <p>このサイトの書き下しや各派の読みの比較は、AI（Claude）を用いてまとめ、編者が通読して確かめたうえで公開しています。原典との一字ずつの照合はこれから進めるところで、誤りが残っている場合があります。</p>
+      <p>このサイトの書き下しや書き下しの比較の比較は、AI（Claude）を用いてまとめ、編者が通読して確かめたうえで公開しています。原典との一字ずつの照合はこれから進めるところで、誤りが残っている場合があります。</p>
       <p>誤りに気づかれた場合や、読み・解釈について検討が必要と思われる箇所がありましたら、各段の「この段の誤りを報告」ボタン、または「<a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a>」フォームからお知らせください。</p>
       <p>作り方と確かめた範囲は「<a href="hanrei.html">凡例</a>」に、これまでの歩みは「<a href="log.html">開発ログ</a>」にまとめています。</p>
     </div>
@@ -127,13 +127,12 @@ ol.sutras a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
       </a></li>
     </ol>
     <!--HONBUN-->
-    <h2 id="h-honbun" style="margin-top:40px">七高僧・お経の異訳（準備中）</h2>
-    <p class="note" style="margin-top:0">原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下し・本文の異同・各派の読みを一本ずつ加えています。いまは浄土論に書き下し（試作）があります。</p>
-    <p class="group">七高僧（インド・中国）</p>
+    <h2 id="h-shichiso" style="margin-top:40px">七高僧の論・釈（準備中）</h2>
+    <p class="note" style="margin-top:0">インド・中国の七高僧の論・釈です。原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下し・本文の異同・書き下しの比較を一本ずつ加えています。いまは易行品・浄土論・論註に書き下し（試作）があり、ほかは本文だけです。</p>
     <ol class="sutras">
       <li><a href="igyobon.html">
         <span class="name">十住毘婆沙論 易行品<small>十住毘婆沙論</small></span>
-        <span class="count">全15段（本文のみ）</span>
+        <span class="count">全15段（書き下し試作）</span>
         <span class="meta">聖者龍樹造 後秦 鳩摩羅什譯　／　大正蔵 第26巻 No.1521</span>
         <span class="go">読む</span>
       </a></li>
@@ -145,7 +144,7 @@ ol.sutras a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
       </a></li>
       <li><a href="ronchu.html">
         <span class="name">往生論註<small>無量壽經優婆提舍願生偈註</small></span>
-        <span class="count">2巻　全127段（本文のみ）</span>
+        <span class="count">2巻　全127段（書き下し試作）</span>
         <span class="meta">北魏 曇鸞註解　／　大正蔵 第40巻 No.1819</span>
         <span class="go">読む</span>
       </a></li>
@@ -198,7 +197,9 @@ ol.sutras a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
         <span class="go">読む</span>
       </a></li>
     </ol>
-    <p class="group">お経の異訳</p>
+
+    <h2 id="h-iyaku" style="margin-top:40px">お経の異訳（準備中）</h2>
+    <p class="note" style="margin-top:0">浄土三部経の異訳などのお経です。原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下しを一本ずつ加えます。いまは本文だけです。</p>
     <ol class="sutras">
       <li><a href="daiamidakyo.html">
         <span class="name">大阿弥陀経<small>佛說阿彌陀三耶三佛薩樓佛檀過度人道經</small></span>
@@ -253,7 +254,7 @@ ol.sutras a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
       <dt><span>一</span>本文</dt><dd>流布本の漢文。大正蔵に、同書の校勘記が記録する流布本の読みを当てて改めたものです。</dd>
       <dt><span>二</span>書き下し</dt><dd>ルビ付きの書き下し。本願寺派・大谷派の書き下しを見る前に起こし、そのあと両派の読みと照らして整えました。</dd>
       <dt><span>三</span>本文の異同</dt><dd>大正蔵の校勘記による宋・元・明本などとの違い。あわせて、本文と『真宗聖典』所載の漢文とで字が違う所を注しています。</dd>
-      <dt><span>四</span>各派の読み</dt><dd>本願寺派と大谷派で読みが分かれる所だけを短く引き、刊本の頁を付けています。</dd>
+      <dt><span>四</span>書き下しの比較</dt><dd>本願寺派と大谷派で読みが分かれる所だけを短く引き、刊本の頁を付けています。</dd>
       <dt><span>五</span>メモ</dt><dd>その段について編者が考えたこと。テーマごとのまとまった話は学習ノートに書き、メモからリンクします。</dd>
     </dl>
     <p class="body">御文章は、定本どおりの本文（欄番号つき）・注・現代仮名・メモを重ねています。くわしくは各ページの頭に書いています。</p>
@@ -264,7 +265,7 @@ ol.sutras a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
     <div class="body">
       <p>浄土三部経の本文：『大正新脩大藏經』第12巻（CBETA版、CC BY-NC-SA 4.0）に、同書の校勘記の流布本の読みを当てたもの。句読点は便宜上付しました。</p>
       <p>御文章：稲葉昌丸編『諸版対校 五帖御文定本』（1933、国立国会図書館デジタルコレクション）。版面から読み取り、片仮名・旧字のまま載せています。</p>
-      <p>各派の読み：本願寺派『浄土真宗聖典（註釈版）第二版』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。読みが分かれる箇所だけを引用しています。</p>
+      <p>書き下しの比較：本願寺派『浄土真宗聖典（註釈版）第二版』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。読みが分かれる箇所だけを引用しています。</p>
     </div>
   </section>
 
@@ -276,7 +277,7 @@ ol.sutras a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
     </div>
   </section>
 
-<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・各派の読みの比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-27</span></p></footer><!--/SITEFOOT-->
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下しとその比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-30</span></p></footer><!--/SITEFOOT-->
 </div>
 
 </body>
