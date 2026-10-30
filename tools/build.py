@@ -413,6 +413,18 @@ GOBUNSHO_SRC = '本文は稲葉昌丸編『諸版対校 五帖御文定本』（
 FOOT_RE = re.compile(r'<!--SITEFOOT-->.*?<!--/SITEFOOT-->', re.S)
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform'
 
+# 各ページのヘッダー（.site）に小さな検索窓を足す。ページごとのひな形は直さず、フッターの小さなスクリプトで差し込む。
+HEAD_SEARCH = (
+    '<style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}'
+    '.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.4;padding:3px 12px;border:1px solid var(--rule,#e7e7e7);'
+    'border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}'
+    '.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}'
+    '@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style>'
+    '<script>(function(){var s=document.querySelector(".site");if(!s||/\\/search(\\.html)?$/.test(location.pathname))return;'
+    'var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");'
+    'f.innerHTML=\'<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">\';'
+    's.insertBefore(f,s.children[1]||null)})()</script>')
+
 
 def footer_html(date):
     return ('<style>'
@@ -438,7 +450,7 @@ def footer_html(date):
             '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。'
             '　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div>'
             '<p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 ' + date + '</span></p>'
-            '</footer>')
+            '</footer>' + HEAD_SEARCH)
 
 
 def today():
