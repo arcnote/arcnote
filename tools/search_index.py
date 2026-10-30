@@ -58,7 +58,9 @@ def build():
                 y = load('data/%s/%s' % (w, fn)); byid[y['id']] = y
         for did in s['dan_ids']:
             x = byid[did]
-            rec = {'w': wi, 'u': page + '#' + x['id'], 'l': '段' + str(x.get('no') or x.get('n') or '') + ' ' + (x.get('title') or '')}
+            # 大経・観経・小経のページの段の ID は dan01 形式（ほかの作品は段ID そのまま）
+            anchor = ('dan%02d' % int(x['n'])) if w in ('daikyo', 'kangyo', 'amida') else x['id']
+            rec = {'w': wi, 'u': page + '#' + anchor, 'l': '段' + str(x.get('no') or x.get('n') or '') + ' ' + (x.get('title') or '')}
             for k, v in (('h', clean(x.get('text'))), ('y', clean(x.get('yomi'))), ('m', clean(x.get('memo'))), ('r', readings_text(x.get('readings')))):
                 if v: rec[k] = v
             recs.append(rec)
