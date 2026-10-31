@@ -153,7 +153,7 @@ def render(sut, recs):
              '<style>' + CSS + '</style>\n</head>\n<body>\n<div class="wrap" id="root" data-ruby="on">\n')
     o.append('  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>試作</span></div>\n')
     o.append('  <header class="sutra">\n'
-             '    <nav class="crumb"><a href="/" style="color:inherit">トップ</a><span>›</span><a href="/#h-nihon" style="color:inherit">七高僧のうち日本の二祖</a><span>›</span><span>' + e(sut['crumb']) + '</span></nav>\n'
+             '    <nav class="crumb"><a href="/" style="color:inherit">トップ</a><span>›</span><a href="/#' + sut.get('crumb_hid','h-nihon') + '" style="color:inherit">' + e(sut.get('crumb_group','七高僧のうち日本の二祖')) + '</a><span>›</span><span>' + e(sut['crumb']) + '</span></nav>\n'
              '    <h1>' + e(sut['title']) + '</h1>\n'
              '    <p class="by">' + e(sut['author']) + '</p>\n')
     if sut.get('about'):

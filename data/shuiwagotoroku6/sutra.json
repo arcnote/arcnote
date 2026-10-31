@@ -72,5 +72,11 @@
   "by": "AI（Claude）が版面から読み取り、tools/wabun_page.py でページを作成",
   "date": "2026-10-31"
  },
- "state": "試作"
+ "state": "試作",
+ "related": [
+  {
+   "label": "元久法語（登山状、『法然上人全集』による別本）",
+   "href": "genkyuhogo.html"
+  }
+ ]
 }

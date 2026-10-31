@@ -65,6 +65,12 @@ WABUN_GROUPS = [
     ('法然聖人（第七祖）：選択集', ['senchakushu']),
     ('法然聖人（第七祖）：起請文・法語・問答（『法然上人全集』による）', ['ichimaikishomon','shichikajo','junimondo','nenbutsuojogi','nenbutsudai','etchukomyobo','kurodashonin']),
     ('法然聖人（第七祖）：和語灯録（『黒谷上人語燈録』護法館本）', ['wagotoroku1','wagotoroku2','wagotoroku3','wagotoroku4','wagotoroku5','shuiwagotoroku6','shuiwagotoroku7']),
+    ('法然聖人（第七祖）：教旨・法語・制誡（『法然上人全集』による、2026-11-01 追加）', ['jodoshuryakuyomon','shogakusho','genkyuhogo','gyakushuseppo','soosanmonkishomon','ichinengichojikishomon','nenbutsugyojakunjo','nikajogimonkanpu','motsugoyuikaimon']),
+]
+
+# 宗祖以降の祖師方（2026-11-01）
+SOSHI_GROUPS = [
+    ('覚如上人（『真宗法要』による）', ['shujisho','gangansho','saiyosho','hongansho','kyogyoshinshotaii','shussegani']),
 ]
 
 
@@ -74,10 +80,10 @@ def publish_set():
     return set(x for x in v.split(',') if x) if v else None
 
 
-def wabun_section():
+def wabun_section(groups=None, soshi=False):
     ps = publish_set()
     out = ''
-    for title, group in WABUN_GROUPS:
+    for title, group in (groups or WABUN_GROUPS):
         items = ''
         for sid in group:
             if ps is not None and sid not in ps:
@@ -93,6 +99,9 @@ def wabun_section():
                       '        <span class="go">読む</span>\n      </a></li>\n')
         if items:
             out += '    <h3 style="margin-top:28px">' + title + '</h3>\n    <ol class="sutras">\n' + items + '    </ol>\n'
+    if out and soshi:
+        return ('\n    <h2 id="h-soshi" style="margin-top:40px">覚如上人・存覚上人・蓮如上人の書（試作）</h2>\n'
+                '    <p class="note" style="margin-top:0">国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。</p>\n' + out)
     if out:
         out = ('\n    <h2 id="h-nihon" style="margin-top:40px">七高僧のうち日本の二祖（試作）</h2>\n'
                '    <p class="note" style="margin-top:0">源信僧都・法然聖人の著作です。国会図書館で公開されている刊本の版面から AI（Claude）が起こした試作で、照合前です。漢文の書き下しも AI の試作（歴史的仮名遣い）です。</p>\n' + out)
@@ -122,6 +131,7 @@ def honbun_index_html():
     out = (sec('h-shichiso', '七高僧の論・釈', [x for x in ids if x not in IYAKU],
                'インド・中国の七高僧の論・釈です。原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下し・本文の異同・書き下しの比較を一本ずつ加えています。')
            + wabun_section()
+           + wabun_section(SOSHI_GROUPS, True)
            + sec('h-iyaku', 'お経の異訳', [x for x in ids if x in IYAKU],
                  '浄土三部経の異訳などのお経です。原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下しを一本ずつ加えます。')
            + '    ')

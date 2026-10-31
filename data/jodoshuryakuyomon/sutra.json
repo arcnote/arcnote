@@ -1,0 +1,52 @@
+{
+ "id": "jodoshuryakuyomon",
+ "kind": "wabun",
+ "title": "浄土宗略要文",
+ "short": "浄土宗略要文",
+ "author": "法然聖人",
+ "crumb": "法然聖人",
+ "page": "jodoshuryakuyomon.html",
+ "dan_count": 17,
+ "dan_ids": [
+  "jodoshuryakuyomon-01",
+  "jodoshuryakuyomon-02",
+  "jodoshuryakuyomon-03",
+  "jodoshuryakuyomon-04",
+  "jodoshuryakuyomon-05",
+  "jodoshuryakuyomon-06",
+  "jodoshuryakuyomon-07",
+  "jodoshuryakuyomon-08",
+  "jodoshuryakuyomon-09",
+  "jodoshuryakuyomon-10",
+  "jodoshuryakuyomon-11",
+  "jodoshuryakuyomon-12",
+  "jodoshuryakuyomon-13",
+  "jodoshuryakuyomon-14",
+  "jodoshuryakuyomon-15",
+  "jodoshuryakuyomon-16",
+  "jodoshuryakuyomon-17"
+ ],
+ "yomi_label": "書き下し",
+ "yomi_label_long": "書き下し（試作）",
+ "about": "法然聖人が、聖道・浄土の二門、正行と雑行、念仏の利益などについて、経典と善導大師・道綽禅師などの釈の文を引いて要をまとめられた漢文の書です。",
+ "notices": [
+  "本文は、黒田真洞・望月信亨 共編『法然上人全集』（宗粋社、1906年）第壹輯 教旨「二 浄土宗略要文」p.56〜62 によります。末尾に、漢語灯録に出る旨の小字の注があります。",
+  "本文は底本どおりに写しました（漢字の字体もそのまま）。返り点・送り仮名は写していません。句点は底本の印を「。」としました。小字の注は〔 〕に入れました。",
+  "書き下しは AI（Claude）による試作です（歴史的仮名遣い、2026-11-01）。読みは仮のものです。",
+  "段は AI が内容から区切りました（試作）。",
+  "本文は照合前です（検証段階0）。要確認の字や読みは注に赤字で示しました。"
+ ],
+ "source": {
+  "short": "法然上人全集",
+  "citation": "黒田真洞・望月信亨 共編『法然上人全集』（宗粋社、1906年）第壹輯 教旨「二 浄土宗略要文」p.56〜62。",
+  "pid": "991644",
+  "doi": "10.11501/991644",
+  "koma": 37
+ },
+ "source_foot": "本文は黒田真洞・望月信亨 共編『法然上人全集』（国立国会図書館デジタルコレクション）によります。",
+ "made": {
+  "by": "AI（Claude）が版面から読み取り、tools/wabun_page.py でページを作成",
+  "date": "2026-11-01"
+ },
+ "state": "試作"
+}
