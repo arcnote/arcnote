@@ -4,13 +4,14 @@
 fold は旧字→新字の対応（検索のとき、検索語と本文の両方に当てて、字体の違いを吸収する）。"""
 import json, os, re
 
+NIHON = {'ichimaikishomon','etchukomyobo','kurodashonin','shichikajo','junimondo','nenbutsuojogi','nenbutsudai','senchakushu','wagotoroku1','wagotoroku2','wagotoroku3','wagotoroku4','wagotoroku5','shuiwagotoroku6','shuiwagotoroku7'} | {'ojoyoshu%d' % i for i in range(1, 11)}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLD = "乘乗 亂乱 來来 佛仏 傳伝 內内 兩両 勸勧 參参 國国 墮堕 壽寿 學学 實実 寶宝 專専 對対 尙尚 屬属 廣広 廻回 彌弥 從従 德徳 惡悪 惱悩 應応 懷懐 擇択 據拠 攝摂 數数 斷断 氣気 沒没 淨浄 滿満 濟済 發発 盡尽 眞真 稱称 經経 緣縁 舊旧 萬万 處処 虛虚 號号 覺覚 覽覧 觀観 證証 說説 變変 豐豊 輕軽 轉転 邊辺 鄕郷 釋釈 醉酔 鎭鎮 關関 隨随 雜雑 靈霊 靜静 顏顔 顯顕 齊斉 齡齢 當当 會会 曾曽 晝昼 拜拝 樂楽 歡歓 歸帰 殘残 爐炉 燈灯 獵猟 盜盗 禮礼 聽聴 脫脱 藏蔵 勞労 卷巻 餘余 躰体 无無 讚讃 讀読 總総 體体 寳宝 舍舎 與与 爲為 將将"
 RUBY = re.compile(r'《[^》]*》|｜')
 
 # 結果に出てくる作品の並び（トップの収録の順）
 ORDER = ['daikyo', 'kangyo', 'amida', 'gobunsho', 'igyobon', 'joron', 'ronchu', 'sanamidabutsuge', 'ryakuron', 'anrakushu',
-         'kangyosho', 'hojisan', 'kannenbomon', 'ojoraisan', 'hanjusan', 'daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo']
+         'kangyosho', 'hojisan', 'kannenbomon', 'ojoraisan', 'hanjusan', 'daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo', 'ichimaikishomon', 'etchukomyobo', 'kurodashonin', 'shichikajo', 'junimondo', 'nenbutsuojogi', 'nenbutsudai', 'senchakushu', 'wagotoroku1', 'wagotoroku2', 'wagotoroku3', 'wagotoroku4', 'wagotoroku5', 'shuiwagotoroku6', 'shuiwagotoroku7', 'ojoyoshu1', 'ojoyoshu2', 'ojoyoshu3', 'ojoyoshu4', 'ojoyoshu5', 'ojoyoshu6', 'ojoyoshu7', 'ojoyoshu8', 'ojoyoshu9', 'ojoyoshu10']
 
 
 def clean(s):
@@ -37,6 +38,9 @@ def readings_text(rs):
 def build():
     works, recs = [], []
     for w in sorted(os.listdir(os.path.join(ROOT, 'data')), key=lambda w: (ORDER.index(w) if w in ORDER else 99, w)):
+        _ps = os.environ.get('ARC_PUBLISH')  # 段階公開：日本の祖師方の作品は指定した分だけ索引に入れる
+        if _ps and w in NIHON and w not in _ps.split(','):
+            continue
         d = os.path.join(ROOT, 'data', w)
         if not os.path.isdir(d):
             continue

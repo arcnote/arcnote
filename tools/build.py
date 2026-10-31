@@ -60,6 +60,45 @@ def honbun_ids(kinds=('honbun',)):
 IYAKU = ['daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo']
 
 
+WABUN_GROUPS = [
+    ('源信僧都（第六祖）', ['ojoyoshu1','ojoyoshu2','ojoyoshu3','ojoyoshu4','ojoyoshu5','ojoyoshu6','ojoyoshu7','ojoyoshu8','ojoyoshu9','ojoyoshu10']),
+    ('法然聖人（第七祖）：選択集', ['senchakushu']),
+    ('法然聖人（第七祖）：起請文・法語・問答（『法然上人全集』による）', ['ichimaikishomon','shichikajo','junimondo','nenbutsuojogi','nenbutsudai','etchukomyobo','kurodashonin']),
+    ('法然聖人（第七祖）：和語灯録（『黒谷上人語燈録』護法館本）', ['wagotoroku1','wagotoroku2','wagotoroku3','wagotoroku4','wagotoroku5','shuiwagotoroku6','shuiwagotoroku7']),
+]
+
+
+def publish_set():
+    """環境変数 ARC_PUBLISH（カンマ区切りの作品ID）があれば、日本の祖師方の作品はその分だけを一覧・検索に出す（段階公開用）"""
+    v = os.environ.get('ARC_PUBLISH')
+    return set(x for x in v.split(',') if x) if v else None
+
+
+def wabun_section():
+    ps = publish_set()
+    out = ''
+    for title, group in WABUN_GROUPS:
+        items = ''
+        for sid in group:
+            if ps is not None and sid not in ps:
+                continue
+            f = f'data/{sid}/sutra.json'
+            if not os.path.exists(os.path.join(ROOT, f)):
+                continue
+            sut = load(f)
+            items += ('      <li><a href="' + sut['page'] + '">\n'
+                      '        <span class="name">' + html.escape(sut['title']) + '</span>\n'
+                      '        <span class="count">全' + str(sut['dan_count']) + '段（試作）</span>\n'
+                      '        <span class="meta">' + html.escape(sut.get('author', '')) + '</span>\n'
+                      '        <span class="go">読む</span>\n      </a></li>\n')
+        if items:
+            out += '    <h3 style="margin-top:28px">' + title + '</h3>\n    <ol class="sutras">\n' + items + '    </ol>\n'
+    if out:
+        out = ('\n    <h2 id="h-nihon" style="margin-top:40px">七高僧のうち日本の二祖（試作）</h2>\n'
+               '    <p class="note" style="margin-top:0">源信僧都・法然聖人の著作です。国会図書館で公開されている刊本の版面から AI（Claude）が起こした試作で、照合前です。漢文の書き下しも AI の試作（歴史的仮名遣い）です。</p>\n' + out)
+    return out
+
+
 def honbun_index_html():
     """トップの「七高僧・お経の異訳」の一覧（2026-10-27 から自動で作る）"""
     def li(sid):
@@ -82,6 +121,7 @@ def honbun_index_html():
                 '    <ol class="sutras">\n' + ''.join(li(x) for x in group) + '    </ol>\n')
     out = (sec('h-shichiso', '七高僧の論・釈', [x for x in ids if x not in IYAKU],
                'インド・中国の七高僧の論・釈です。原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下し・本文の異同・書き下しの比較を一本ずつ加えています。')
+           + wabun_section()
            + sec('h-iyaku', 'お経の異訳', [x for x in ids if x in IYAKU],
                  '浄土三部経の異訳などのお経です。原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下しを一本ずつ加えます。')
            + '    ')
@@ -518,6 +558,13 @@ def main():
     for sid in honbun_ids(('full',)):
         sut, page = full_page(sid, gl, ftpl)
         write(sut['page'], apply_footer(sut['page'], page, upd), check, results)
+    # 2026-10-31：和文の作品（刊本の版面から起こしたもの。sutra.json の kind が wabun）。tools/wabun_page.py で作る
+    import wabun_page
+    for sid in wabun_page.ids(ROOT):
+        sut, recs = dan_records(sid)
+        page = wabun_page.render(sut, recs)
+        wfoot = lambda d, s=sut: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', s['source_foot'])
+        write(sut['page'], apply_footer(sut['page'], page, upd, wfoot), check, results)
     if gl is not None:
         tpl = open(os.path.join(ROOT, 'tools', 'templates', 'glossary.tpl'), encoding='utf-8').read()
         page = tpl.replace('__TERMS__', json.dumps(glossary_page_data(gl, sutras), ensure_ascii=False))

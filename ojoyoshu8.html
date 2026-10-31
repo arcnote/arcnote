@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>往生要集　大文第八　念仏証拠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4; --doubt:#c8102e; --doubt-bg:#fdecee;
+  --l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05);
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.sutra{padding-block:36px 20px;display:grid;gap:6px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px}
+h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);font-weight:700;margin:0;letter-spacing:.08em}
+.by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
+.about{font-size:14.5px;line-height:1.85;margin:14px 0 0}
+.about small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+ul.notices{margin:14px 0 0;padding:12px 16px 12px 30px;border:1px solid var(--rule);border-radius:6px;font-size:13px;color:var(--muted);line-height:1.75;display:grid;gap:4px}
+.legend{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.legend .dq{color:var(--doubt);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-block:1px solid var(--rule);margin-top:18px;font-size:13px;position:sticky;top:0;background:var(--paper);z-index:2;font-feature-settings:"palt"}
+.chk{display:inline-flex;gap:5px;align-items:center;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--accent);margin:0}
+section.dan{padding-block:30px 26px;display:grid;gap:14px;border-bottom:1px solid var(--rule)}
+section.dan .layer{padding:14px 16px 16px;border-radius:6px;border:1px solid var(--l-line);display:grid;gap:8px}
+section.dan .Lk{background:none;border-color:var(--rule)}
+section.dan .Ly{background:var(--l-y)}
+section.dan .Ln{background:var(--l-v)}
+section.dan .Lc{background:var(--l-c)}
+.dh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dh .no{display:inline-block;font-size:12px;line-height:1.6;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 7px;letter-spacing:.04em;transform:translateY(-2px)}
+.dh h2{font-family:var(--f-text);font-size:20px;margin:0;font-weight:700}
+.dh .ref{font-size:12.5px;color:var(--muted)}
+.dh .ref a{color:inherit}
+.lab{font-size:12px;color:var(--muted);letter-spacing:.08em;border-left:3px solid var(--rule);padding-left:8px;line-height:1.4;font-feature-settings:"palt"}
+.kan{font-family:var(--f-text);font-size:17px;line-height:2.2;letter-spacing:.04em;overflow-wrap:anywhere}
+.yomi{font-family:var(--f-text);font-size:17.5px;line-height:2.4;margin:0}
+.kan p,.yomi p{margin:0 0 .5em}
+ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
+rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px;font-family:var(--f-ui);font-size:.5em;color:var(--muted);letter-spacing:0}
+[data-ruby="off"] rt{display:none}
+a.nref{font-family:var(--f-ui);font-size:10px;color:var(--accent);text-decoration:none;vertical-align:.9em;margin:0 1px;line-height:1;padding:0 1px}
+.dq{color:var(--doubt)}
+span.dq{background:var(--doubt-bg);border-radius:2px}
+a.nref.dq{font-weight:700}
+ol.notes{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.7}
+ol.notes li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px;padding-left:4px;border-left:1px solid rgba(0,0,0,.1)}
+ol.notes li.dq{border-left-color:var(--doubt)}
+ol.notes .back{font-size:12px;color:var(--muted);text-decoration:none;text-align:right;padding-right:6px}
+ol.notes li.dq .back{color:var(--doubt);font-weight:700}
+ol.notes li,a.nref{scroll-margin-top:35vh}
+.com{font-size:13.5px;color:var(--muted);margin:0}
+[data-hide-y] .Ly,[data-hide-k] .Lk,[data-hide-n] .Ln,[data-hide-c] .Lc{display:none}
+footer.src{padding-top:28px;font-size:13px;color:var(--muted);display:grid;gap:8px;line-height:1.7}
+footer.src h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
+footer.src p{margin:0}
+.foot{display:flex;justify-content:flex-end;font-size:12.5px}.foot .report{color:var(--muted)}
+@media (max-width:520px){.yomi{font-size:16.5px}.kan{font-size:16px}body{font-size:15.5px}section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
+@media print{section.dan .layer{background:none!important;border:0;padding:0}.controls{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root" data-ruby="on">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>試作</span></div>
+  <header class="sutra">
+    <nav class="crumb"><a href="/" style="color:inherit">トップ</a><span>›</span><a href="/#h-nihon" style="color:inherit">七高僧のうち日本の二祖</a><span>›</span><span>源信僧都</span></nav>
+    <h1>往生要集　大文第八　念仏証拠</h1>
+    <p class="by">源信僧都</p>
+    <p class="about">源信僧都が寛和元年（985）に著された『往生要集』の、十門のうちの第八門「念仏証拠」です。念仏によって往生できることの証拠を、経論の文で示します。<small>説明：AI（Claude）による生成</small></p>
+    <ul class="notices"><li>本文は、比叡山専修院・叡山学院 編『恵心僧都全集 第1巻』（比叡山図書刊行所、1927年、国立国会図書館デジタルコレクション pid 1240639、コマ124〜125付近）によります。漢文の活字本で、頭注に校異があります。</li><li>第1層は底本の漢字・字体のとおりに写しました。返り点・送り仮名・振り仮名は写していません。小字の割注は〔 〕に入れました。頭注（校異・編者の注記）は注に「校異（頭注）」として入れました。</li><li>第2層の書き下しは AI（Claude）による試作です（2026-10-31）。歴史的仮名遣いで、他の書き下しとの突き合わせはしていません。字音仮名遣いは未確認です。</li><li>段は経論の引用や問答のまとまりで AI が区切りました。担当の境目で分かれた段は一段につなぎました。「教／敎」「清／淸」「恒」などの字体は担当ごとに揺れが残っています。</li><li>本文は照合前です（検証段階0）。要確認の字や読みは注に赤字で示しました。</li></ul>
+    <p class="legend"><span class="dq">赤字</span>は要確認（版面の読みに自信がない所など）。このページでは 3 か所。小さな数字は注。</p>
+  </header>
+  <div class="controls"><label class="chk"><input type="checkbox" data-k="k" checked>本文</label><label class="chk"><input type="checkbox" data-k="y" checked>書き下し</label><label class="chk"><input type="checkbox" data-k="ruby" checked>ふりがな</label><label class="chk"><input type="checkbox" data-k="n" checked>注</label><label class="chk"><input type="checkbox" data-k="c" checked>メモ</label></div>
+  <section class="dan" id="ojoyoshu8-01">
+    <div class="dh"><span class="no">段1</span><h2>大文第八　念仏証拠　（問答・木槵経）</h2><span class="ref">恵心僧都全集 p.208〜209・<a href="https://dl.ndl.go.jp/pid/1240639/1/124" target="_blank" rel="noopener">コマ124</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>○大文第八念佛證據者。問。一切善業。各有利益。各得往生。何故唯勸念佛一門。答。今勸念佛。非是遮餘種々妙行。只是男女貴賤。不簡行住坐臥。不論時處諸緣。修之不難。乃至臨終。願求往生。得其便宜。不如念佛。故木槵經云。難陀國波瑠璃王。遣使白佛言。唯願世尊特垂慈愍<a class="nref" href="#n-ojoyoshu8-01-1" id="r-ojoyoshu8-01-1">1</a>。賜我要法。使我日夜易得修行。未來世中。遠離衆苦。佛告言。大王若欲滅煩惱障報障者。當貫木槵子一百八。以常自隨。若行若坐若臥。恒當至心無分散意。稱佛陀達摩僧伽名。乃過一木槵子。如是若十<a class="nref" href="#n-ojoyoshu8-01-2" id="r-ojoyoshu8-01-2">2</a>若二十。若百若千。乃至百千萬。若能滿二十萬遍。身心不亂。無諸諂曲者。捨命得生第三炎魔天。衣食自然。常受安樂。若復能滿一百萬遍者。當得除斷百八結業。背生死流。趣涅槃道。獲無上果。〔略抄。感禪師亦同之<a class="nref" href="#n-ojoyoshu8-01-3" id="r-ojoyoshu8-01-3">3</a>。〕</p></div></div>
+    <div class="layer Ly"><div class="lab">書き下し（試作）</div><div class="yomi"><p>大文第八に念仏の証拠とは、問ふ。一切の善業おのおの利益ありて、おのおの往生を得。なんがゆゑぞただ念仏の一門を勧むるや。答ふ。いま念仏を勧むるは、これ余の種々の妙行を<ruby>遮<rt>さへぎ</rt></ruby>るにはあらず。ただこれ男女・貴賤、行住坐臥を<ruby>簡<rt>えら</rt></ruby>ばず、時処諸縁を論ぜずして、これを修するに難からず、乃至臨終に往生を願求するに、その便宜を得ること、念仏にはしかず。ゆゑに<ruby>木槵経<rt>もくげんきやう</rt></ruby>にいはく、「難陀国の<ruby>波瑠璃王<rt>はるりわう</rt></ruby>、使ひを遣はして仏にまうさしむ。ただ願はくは世尊、ことに慈愍を垂れて、われに要法を賜ひ、われをして日夜に修行しやすくして、未来世のなかに衆苦を遠離せしめたまへと。仏告げてのたまはく、大王もし煩悩障・報障を滅せんと欲せば、まさに木槵子一百八を貫きて、もつてつねに自ら随ふべし。もしは行、もしは坐、もしは臥にも、つねにまさに至心にして分散の意なく、仏陀・達摩・僧伽の名を称して、すなはち一の木槵子を過ぐべし。かくのごとくもしは十、もしは二十、もしは百、もしは千、乃至百千万せよ。もしよく二十万遍を満てて、身心乱れず、もろもろの諂曲なき者は、命を捨てて第三の炎魔天に生ずることを得、衣食自然にしてつねに安楽を受く。もしまたよく一百万遍を満つる者は、まさに百八の結業を除断して、生死の流れに背き、涅槃の道に趣きて、無上の果を獲べし」と。（略抄。感禅師もまたこれに同じ。）</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-ojoyoshu8-01-1"><a class="back" href="#r-ojoyoshu8-01-1">1</a><span>校異（頭注）：(原) 「慈」、本経は「矜」の字に作る</span></li><li id="n-ojoyoshu8-01-2"><a class="back" href="#r-ojoyoshu8-01-2">2</a><span>校異（頭注）：(原) 「如是」の下に本経「漸次度木槵子」の六字あり</span></li><li id="n-ojoyoshu8-01-3"><a class="back" href="#r-ojoyoshu8-01-3">3</a><span>校異（頭注）：「感禅師」等の六字、一本にこれなし</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="ojoyoshu8-02">
+    <div class="dh"><span class="no">段2</span><h2>大文第八　念仏証拠　（十文：一〜七）</h2><span class="ref">恵心僧都全集 p.209〜210・<a href="https://dl.ndl.go.jp/pid/1240639/1/124" target="_blank" rel="noopener">コマ124</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>況復諸聖教中。多以念佛爲往生業。其文甚多。略出十文。一占察經下卷云。若人欲生他方現在淨國者。應當隨彼世界佛之名字。專意誦念。一心不亂。如上觀察者。決定得生彼佛淨國。善根增長。速成不退。〔如上觀察者。觀於<a class="nref" href="#n-ojoyoshu8-02-1" id="r-ojoyoshu8-02-1">1</a>地藏菩薩法身。及諸佛法身<span class="dq">與已自身</span><a class="nref dq" href="#n-ojoyoshu8-02-2" id="r-ojoyoshu8-02-2">2</a>。體性平等。無二。不生不滅。常樂我淨。功德圓滿。此可歸依。又觀已身無常如幻。此可厭等也。〕<span class="dq">雙觀經三輩之</span><a class="nref dq" href="#n-ojoyoshu8-02-3" id="r-ojoyoshu8-02-3">3</a>業。雖有淺深。然通皆云一向專念無量壽佛。三四十八願中。於念佛門。別發一願云。乃至十念。若不生者。不取正覺。四觀經云。極重惡人。無他方便。唯稱彌陀<a class="nref" href="#n-ojoyoshu8-02-4" id="r-ojoyoshu8-02-4">4</a>。得生極樂。五同經云。若欲至心生西方者。先當觀於一丈六像<a class="nref" href="#n-ojoyoshu8-02-5" id="r-ojoyoshu8-02-5">5</a>在池水上。六同經云。光明遍照十方世界。念佛衆生。攝取不捨。七阿彌陀經云。不可以少善根福德因緣。得生彼國。若有善男子善女人。聞說阿彌陀佛。執持名號。若一日乃至若七日。一心不亂。其人臨命終時。阿彌陀佛與諸聖衆。現在其前。是人終時。心不顚倒。即得往生。</p></div></div>
+    <div class="layer Ly"><div class="lab">書き下し（試作）</div><div class="yomi"><p>いはんやまたもろもろの聖教のなかに、多く念仏をもつて往生の業とす。その文はなはだ多し。略して十文を出さん。一には<ruby>占察経<rt>せんざつきやう</rt></ruby>の下巻にいはく、「もし人、他方現在の浄国に生ぜんと欲はば、まさにかの世界の仏の名字に随ひて、意をもつぱらにして誦念し、一心に乱れずして、上のごとく観察すべし。決定してかの仏の浄国に生ずることを得て、善根増長し、すみやかに不退を成ず」と。（上のごとく観察すとは、地蔵菩薩の法身および諸仏の法身と、己が自身と、体性平等にして二なく、不生不滅、常楽我浄にして功徳円満せることを観ず。これ帰依すべし。また己が身の無常にして幻のごとくなることを観ず。これ厭ふべし等なり。）〔二には〕双観経の三輩の業、浅深ありといへども、しかも通じてみな一向にもつぱら無量寿仏を念ずといふ。三には四十八願のなかに、念仏門において、別して一願を発していはく、「乃至十念せん。もし生ぜずは、正覚を取らじ」と。四には観経にいはく、「極重の悪人は他の方便なし。ただ弥陀を称して極楽に生ずることを得」と。五には同経にいはく、「もし至心に西方に生ぜんと欲はん者は、まづまさに一丈六の像の池水の上にましますを観ずべし」と。六には同経にいはく、「光明あまねく十方世界を照らして、念仏の衆生を摂取して捨てたまはず」と。七には阿弥陀経にいはく、「少善根福徳の因縁をもつてかの国に生ずることを得べからず。もし善男子・善女人ありて、阿弥陀仏を説くを聞きて、名号を執持すること、もしは一日、乃至もしは七日、一心にして乱れずは、その人命終の時に臨みて、阿弥陀仏もろもろの聖衆とともに、現じてその前にまします。この人終る時、心顛倒せずして、すなはち往生を得」と。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-ojoyoshu8-02-1"><a class="back" href="#r-ojoyoshu8-02-1">1</a><span>校異（頭注）：(原) 挾註はおそらく贅（余計）。君子これを察せよ</span></li><li id="n-ojoyoshu8-02-2" class="dq"><a class="back" href="#r-ojoyoshu8-02-2">2</a><span>版面は「已」の字形（下の「已身」も同じ）。意味は「己（おのれ）」とみて書き下した</span></li><li id="n-ojoyoshu8-02-3" class="dq"><a class="back" href="#r-ojoyoshu8-02-3">3</a><span>版面は「雙觀經」の上に「二」の字なし（拡大で確認）。十文の第二にあたるので、書き下しで〔二には〕を補った</span></li><li id="n-ojoyoshu8-02-4"><a class="back" href="#r-ojoyoshu8-02-4">4</a><span>校異（頭注）：「弥陀」、建本は「念仏」に作る。引本・西本もまた同じ</span></li><li id="n-ojoyoshu8-02-5"><a class="back" href="#r-ojoyoshu8-02-5">5</a><span>校異（頭注）：「一」の字おそらく剰（余計）。位置からこの「一丈六像」とみた</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="ojoyoshu8-03">
+    <div class="dh"><span class="no">段3</span><h2>大文第八　念仏証拠　（十文：八〜十・問答）</h2><span class="ref">恵心僧都全集 p.210・<a href="https://dl.ndl.go.jp/pid/1240639/1/125" target="_blank" rel="noopener">コマ125</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>八般舟經云。阿彌陀佛言。欲來生我國者。常念我數々<a class="nref" href="#n-ojoyoshu8-03-1" id="r-ojoyoshu8-03-1">1</a>。當專念<a class="nref" href="#n-ojoyoshu8-03-2" id="r-ojoyoshu8-03-2">2</a>。莫有休息。如是得來生我國。九鼓音聲經云。若有四衆。能正受持彼佛名號。以此功德。臨欲終時。阿彌陀佛。即與大衆往此人所。令其得見。見已尋生<a class="nref" href="#n-ojoyoshu8-03-3" id="r-ojoyoshu8-03-3">3</a>。十往生論。以觀念彼佛。依正功德。爲往生業。〔已上〕此中觀經下々品。阿彌陀經。鼓音聲經。但以念名號。爲往生業。何況觀念相好功德耶。問。餘行寧<a class="nref" href="#n-ojoyoshu8-03-4" id="r-ojoyoshu8-03-4">4</a>無勸信文耶。答。其餘行法。因明彼法種々功能。其中自說往生之事。不如直辯往生之要。多云念佛。何況佛自既言當念我乎。亦不云佛光明攝取餘行人。此等文分明。何重生疑耶。</p></div></div>
+    <div class="layer Ly"><div class="lab">書き下し（試作）</div><div class="yomi"><p>八には般舟経にいはく、「阿弥陀仏ののたまはく、わが国に来生せんと欲はん者は、つねにわれを念ずること<ruby>数々<rt>しばしば</rt></ruby>にして、まさにもつぱら念じて休息あることなかるべし。かくのごとくしてわが国に来生することを得」と。九には鼓音声経にいはく、「もし四衆ありて、よくまさしくかの仏の名号を受持せば、この功徳をもつて終らんと欲する時に臨みて、阿弥陀仏すなはち大衆とともにこの人の所に往きて、それをして見ることを得しめたまふ。見をはりて尋いで生ず」と。十には往生論に、かの仏の依正の功徳を観念するをもつて往生の業とす。（已上）このなかに、観経の下々品、阿弥陀経、鼓音声経は、ただ名号を念ずるをもつて往生の業とす。いかにいはんや相好・功徳を観念せんをや。問ふ。余行には、むしろ信を勧むる文なきや。答ふ。その余の行法は、かの法の種々の功能を明かすによりて、そのなかに自ら往生の事を説く。ただちに往生の要を弁じて、多く念仏といふにはしかず。いかにいはんや仏自らすでにまさにわれを念ずべしとのたまふをや。また仏の光明、余行の人を摂取すとはいはず。これらの文分明なり。なんぞ重ねて疑ひを生ずるや。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-ojoyoshu8-03-1"><a class="back" href="#r-ojoyoshu8-03-1">1</a><span>校異（頭注）：「常」の上に西本「常」の字あり</span></li><li id="n-ojoyoshu8-03-2"><a class="back" href="#r-ojoyoshu8-03-2">2</a><span>校異（頭注）：(原) 「専」、本経は「守」の字に作る</span></li><li id="n-ojoyoshu8-03-3"><a class="back" href="#r-ojoyoshu8-03-3">3</a><span>校異（頭注）：(原) 「尋生」の下に本経「慶悦」の二字あり</span></li><li id="n-ojoyoshu8-03-4"><a class="back" href="#r-ojoyoshu8-03-4">4</a><span>校異（頭注）：(原) 「余行」の「行」の字、おそらく写誤。まさに「経」の字に作るべし</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="ojoyoshu8-04">
+    <div class="dh"><span class="no">段4</span><h2>大文第八　念仏証拠　（問答：起信論）</h2><span class="ref">恵心僧都全集 p.210〜211・<a href="https://dl.ndl.go.jp/pid/1240639/1/125" target="_blank" rel="noopener">コマ125</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>問。諸經所說隨機萬品。何以管見執一文耶。答。馬鳴菩薩大乘起信論云。復次衆生。初學是法。其心怯弱。懼畏信心難可成就。意欲退者。當知。如來有勝方便。攝護信心。謂以專心念佛因緣。隨願得往生他方佛土。如修多羅說。若人專念西方阿彌陀佛。所修善業<a class="nref" href="#n-ojoyoshu8-04-1" id="r-ojoyoshu8-04-1">1</a>廻向。願求生彼世界。即得往生。〔已上〕明知。契經多以念佛。爲往生要。若不爾者。四依菩薩<span class="dq">別非理盡</span><a class="nref dq" href="#n-ojoyoshu8-04-2" id="r-ojoyoshu8-04-2">2</a>。</p></div></div>
+    <div class="layer Ly"><div class="lab">書き下し（試作）</div><div class="yomi"><p>問ふ。諸経の所説は機に随ひて万品なり。なにをもつてか管見にして一文を執するや。答ふ。<ruby>馬鳴菩薩<rt>めみやうぼさつ</rt></ruby>の大乗起信論にいはく、「また次に、衆生初めてこの法を学するに、その心怯弱にして、信心成就しがたきことを懼畏して、意に退せんと欲する者は、まさに知るべし、如来に勝方便ましまして信心を摂護したまふ。いはく、心をもつぱらにして仏を念ずる因縁をもつて、願に随ひて他方の仏土に往生することを得。<ruby>修多羅<rt>しゆたら</rt></ruby>に説くがごとし。もし人もつぱら西方の阿弥陀仏を念じて、修するところの善業を廻向して、かの世界に生ぜんと願求すれば、すなはち往生を得」と。（已上）明らかに知りぬ、契経に多く念仏をもつて往生の要とすることを。もししからずは、四依の菩薩、別して理を尽くすにあらざらん。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-ojoyoshu8-04-1"><a class="back" href="#r-ojoyoshu8-04-1">1</a><span>校異（頭注）：「修」の字、一本に「作」に作る</span></li><li id="n-ojoyoshu8-04-2" class="dq"><a class="back" href="#r-ojoyoshu8-04-2">2</a><span>版面は「別」（拡大で確認）。頭注に「則一本作即」とあり、この字に係るかもしれない（そうなら底本の別の版では「則」か）。書き下しは版面の「別」で仮に読んだ</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <footer class="src">
+    <h3>本文の出典</h3>
+    <p>比叡山専修院・叡山学院 編『恵心僧都全集 第1巻』（比叡山図書刊行所、1927年）所収『往生要集』。　<a href="https://dl.ndl.go.jp/pid/1240639/1/124" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>（DOI 10.11501/1240639、コマ124）。</p>
+  </footer>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下しとその比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は『恵心僧都全集 第1巻』（国立国会図書館デジタルコレクション）によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-31</span></p></footer><style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.4;padding:3px 12px;border:1px solid var(--rule,#e7e7e7);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('root');
+  document.querySelectorAll('.controls input[data-k]').forEach(function(c){
+    c.addEventListener('change',function(){
+      var k=c.getAttribute('data-k');
+      if(k==='ruby'){root.setAttribute('data-ruby',c.checked?'on':'off');return;}
+      if(c.checked)root.removeAttribute('data-hide-'+k);else root.setAttribute('data-hide-'+k,'');
+    });
+  });
+})();
+</script>
+</body>
+</html>
