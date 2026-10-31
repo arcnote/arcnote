@@ -160,8 +160,12 @@ def render(sut, recs):
         o.append('    <p class="about">' + e(sut['about']) + '<small>説明：AI（Claude）による生成</small></p>\n')
     if sut.get('notices'):
         o.append('    <ul class="notices">' + ''.join('<li>' + e(x) + '</li>' for x in sut['notices']) + '</ul>\n')
-    if sut.get('related'):
-        o.append('    <ul class="notices related"><li>別本・関連：' + ' ／ '.join('<a href="' + e(r['href']) + '">' + e(r['label']) + '</a>' for r in sut['related']) + '</li></ul>\n')
+    _rel = sut.get('related') or []
+    _ps = os.environ.get('ARC_PUBLISH')  # 段階公開：まだ出していない作品へのリンクは出さない
+    if _ps:
+        _rel = [r for r in _rel if r['href'].split('.html')[0] in _ps.split(',')]
+    if _rel:
+        o.append('    <ul class="notices related"><li>別本・関連：' + ' ／ '.join('<a href="' + e(r['href']) + '">' + e(r['label']) + '</a>' for r in _rel) + '</li></ul>\n')
     o.append('    <p class="legend"><span class="dq">赤字</span>は要確認（版面の読みに自信がない所など）。'
              + ('このページでは ' + str(ndq) + ' か所。' if ndq else 'このページでは なし。') + '小さな数字は注。</p>\n')
     o.append('  </header>\n')

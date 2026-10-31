@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>念仏往生義</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4; --doubt:#c8102e; --doubt-bg:#fdecee;
+  --l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05);
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.sutra{padding-block:36px 20px;display:grid;gap:6px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px}
+h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);font-weight:700;margin:0;letter-spacing:.08em}
+.by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
+.about{font-size:14.5px;line-height:1.85;margin:14px 0 0}
+.about small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+ul.notices{margin:14px 0 0;padding:12px 16px 12px 30px;border:1px solid var(--rule);border-radius:6px;font-size:13px;color:var(--muted);line-height:1.75;display:grid;gap:4px}
+.legend{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.legend .dq{color:var(--doubt);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-block:1px solid var(--rule);margin-top:18px;font-size:13px;position:sticky;top:0;background:var(--paper);z-index:2;font-feature-settings:"palt"}
+.chk{display:inline-flex;gap:5px;align-items:center;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--accent);margin:0}
+section.dan{padding-block:30px 26px;display:grid;gap:14px;border-bottom:1px solid var(--rule)}
+section.dan .layer{padding:14px 16px 16px;border-radius:6px;border:1px solid var(--l-line);display:grid;gap:8px}
+section.dan .Lk{background:none;border-color:var(--rule)}
+section.dan .Ly{background:var(--l-y)}
+section.dan .Ln{background:var(--l-v)}
+section.dan .Lc{background:var(--l-c)}
+.dh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dh .no{display:inline-block;font-size:12px;line-height:1.6;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 7px;letter-spacing:.04em;transform:translateY(-2px)}
+.dh h2{font-family:var(--f-text);font-size:20px;margin:0;font-weight:700}
+.dh .ref{font-size:12.5px;color:var(--muted)}
+.dh .ref a{color:inherit}
+.lab{font-size:12px;color:var(--muted);letter-spacing:.08em;border-left:3px solid var(--rule);padding-left:8px;line-height:1.4;font-feature-settings:"palt"}
+.kan{font-family:var(--f-text);font-size:17px;line-height:2.2;letter-spacing:.04em;overflow-wrap:anywhere}
+.yomi{font-family:var(--f-text);font-size:17.5px;line-height:2.4;margin:0}
+.kan p,.yomi p{margin:0 0 .5em}
+ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
+rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px;font-family:var(--f-ui);font-size:.5em;color:var(--muted);letter-spacing:0}
+[data-ruby="off"] rt{display:none}
+a.nref{font-family:var(--f-ui);font-size:10px;color:var(--accent);text-decoration:none;vertical-align:.9em;margin:0 1px;line-height:1;padding:0 1px}
+.dq{color:var(--doubt)}
+span.dq{background:var(--doubt-bg);border-radius:2px}
+a.nref.dq{font-weight:700}
+ol.notes{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.7}
+ol.notes li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px;padding-left:4px;border-left:1px solid rgba(0,0,0,.1)}
+ol.notes li.dq{border-left-color:var(--doubt)}
+ol.notes .back{font-size:12px;color:var(--muted);text-decoration:none;text-align:right;padding-right:6px}
+ol.notes li.dq .back{color:var(--doubt);font-weight:700}
+ol.notes li,a.nref{scroll-margin-top:35vh}
+.com{font-size:13.5px;color:var(--muted);margin:0}
+[data-hide-y] .Ly,[data-hide-k] .Lk,[data-hide-n] .Ln,[data-hide-c] .Lc{display:none}
+footer.src{padding-top:28px;font-size:13px;color:var(--muted);display:grid;gap:8px;line-height:1.7}
+footer.src h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
+footer.src p{margin:0}
+.foot{display:flex;justify-content:flex-end;font-size:12.5px}.foot .report{color:var(--muted)}
+@media (max-width:520px){.yomi{font-size:16.5px}.kan{font-size:16px}body{font-size:15.5px}section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
+@media print{section.dan .layer{background:none!important;border:0;padding:0}.controls{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root" data-ruby="on">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>試作</span></div>
+  <header class="sutra">
+    <nav class="crumb"><a href="/" style="color:inherit">トップ</a><span>›</span><a href="/#h-nihon" style="color:inherit">七高僧のうち日本の二祖</a><span>›</span><span>法然聖人</span></nav>
+    <h1>念仏往生義</h1>
+    <p class="by">法然聖人</p>
+    <p class="about">法然聖人の和文の法語です。弥陀の本願にもとづく念仏往生は、罪が重くても、善根が少なくても、心が猛く励まなくても、世間にひまがなくても、疑ってはならないと、疑いのひとつひとつに答えていかれます。そのうえで三心（至誠心・深心・廻向発願心）のこと、一向専念の意味を述べ、日ごろから念仏して往生に心をかけておくよう勧められます。<small>説明：AI（Claude）による生成</small></p>
+    <ul class="notices"><li>本文は、黒田真洞・望月信亨 共編『法然上人全集』（宗粋社、1906年）第參輯 法語「十三 念佛往生義」p.227〜232 によります。本文の次に、編者の小字で「和語燈錄に出づ」と出典が注記されています。</li><li>本文は底本どおりに写しました（漢字の字体、踊り字もそのまま）。句点は底本の白抜きの丸を「。」としました。版面のままに写して疑いの残る箇所は、赤字の注にしています。</li><li>現代仮名の欄は、読みやすくするために AI（Claude）が下書きしたものです（試作）。現代仮名遣いのひらがなに改め、濁点・句読点・かぎ括弧を付け、踊り字は開き、漢字は新字にしました。読みにくい漢字にはふりがなを添えました。</li><li>段は、内容によって七つに分けました（試作）。日付・宛名はありません。</li><li>本文は照合前です（検証段階0）。</li></ul>
+    <p class="legend"><span class="dq">赤字</span>は要確認（版面の読みに自信がない所など）。このページでは 4 か所。小さな数字は注。</p>
+  </header>
+  <div class="controls"><label class="chk"><input type="checkbox" data-k="k" checked>本文</label><label class="chk"><input type="checkbox" data-k="y" checked>現代仮名</label><label class="chk"><input type="checkbox" data-k="ruby" checked>ふりがな</label><label class="chk"><input type="checkbox" data-k="n" checked>注</label><label class="chk"><input type="checkbox" data-k="c" checked>メモ</label></div>
+  <section class="dan" id="nenbutsuojogi-01">
+    <div class="dh"><span class="no">段1</span><h2>本願と、疑いのさまざま</h2><span class="ref">法然上人全集 p.227・<a href="https://dl.ndl.go.jp/pid/991644/1/123" target="_blank" rel="noopener">コマ123</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>念佛往生と申事は彌陀の本願に。わが名號をとなへんもの。わが國にむまれずといはゞ。正覺をとらじと誓てすでに正覺をなり給へるがゆへに此名號をとなふる者はかならず往生する事を得。このちかひをふかく信じて乃至一念もうたがはざる者は十人は十人ながらむまれ。百人は百人ながらむまる念佛を修すといへども。うたがふ心あるものはむまれざるなり。世間の人の疑に種種のゆへを出せり。或はわが身罪をもければたとひ念佛すとも往生すべからずとうたがひ。或は念佛すとも。世間のいとなみひまなければ往生すべからずとうたがひ。或は念佛すれども心猛利ならざれば往生すべからずとうたがふなり。これらは念佛の功能をしらずして。これらのうたがひをこせり。</p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名（読みやすい形・試作）</div><div class="yomi"><p><ruby>念仏往生<rt>ねんぶつおうじょう</rt></ruby>と<ruby>申<rt>もう</rt></ruby>す事は、<ruby>弥陀<rt>みだ</rt></ruby>の<ruby>本願<rt>ほんがん</rt></ruby>に、「わが<ruby>名号<rt>みょうごう</rt></ruby>をとなえんもの、わが国にうまれずといわば、<ruby>正覚<rt>しょうがく</rt></ruby>をとらじ」と<ruby>誓<rt>ちか</rt></ruby>いて、すでに正覚をなり<ruby>給<rt>たま</rt></ruby>えるがゆえに、この名号をとなうる者は、かならず往生する事を<ruby>得<rt>う</rt></ruby>。このちかいをふかく信じて、<ruby>乃至一念<rt>ないしいちねん</rt></ruby>もうたがわざる者は、十人は十人ながらうまれ、百人は百人ながらうまる。念仏を<ruby>修<rt>しゅ</rt></ruby>すといえども、うたがう心あるものはうまれざるなり。<ruby>世間<rt>せけん</rt></ruby>の人の<ruby>疑<rt>うたがい</rt></ruby>に、<ruby>種々<rt>しゅじゅ</rt></ruby>のゆえを<ruby>出<rt>いだ</rt></ruby>せり。<ruby>或<rt>ある</rt></ruby>いはわが身、<ruby>罪<rt>つみ</rt></ruby>おもければ、たとい念仏すとも往生すべからずとうたがい、或いは念仏すとも、世間のいとなみひまなければ往生すべからずとうたがい、或いは念仏すれども<ruby>心猛利<rt>みょうり</rt></ruby>ならざれば往生すべからずとうたがうなり。これらは念仏の<ruby>功能<rt>くのう</rt></ruby>をしらずして、これらのうたがいをおこせり。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="nenbutsuojogi-02">
+    <div class="dh"><span class="no">段2</span><h2>罪障が重くても疑わない</h2><span class="ref">法然上人全集 p.227〜228・<a href="https://dl.ndl.go.jp/pid/991644/1/123" target="_blank" rel="noopener">コマ123</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>罪障のをもければこそ。罪障を滅せんがために。念佛をばつとむれ。罪障をもければ。念佛すとも往生すべからずとはうたがふべからず。たとへば病をもければ。藥をもちゆるがごとし。やまひ重ければとて。くすりをもちひずば。その病いつかいへん。十惡五逆をつくるものも。知識のをしへによりて。一念十念するに往生すととけり。善導は。一聲稱念するに。すなはち多劫のつみをのぞくとの給へり。しかれば罪障のをもきは。念佛すとも往生すべからずとは。うたがふべからず。又善根なければ。念佛を修して無上の功德をえんとす。餘の善根おほくは。たとひ念佛せずとも。たのむかたもあるべし。しかれば善導は。わが身をば善根薄少なりと信じて。本願をたのみ念佛せよとすゝめ給へり。經に。一たび名號をとなふるに。大利を得とす。又すなはち無上の功德を得ととけり。いかにいはんや念々相續せんをや。しかれば善根なければとて。念佛往生をうたがふべからず。</p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名（読みやすい形・試作）</div><div class="yomi"><p><ruby>罪障<rt>ざいしょう</rt></ruby>のおもければこそ、罪障を<ruby>滅<rt>めっ</rt></ruby>せんがために、念仏をばつとむれ。罪障おもければ、念仏すとも往生すべからずとは、うたがうべからず。たとえば<ruby>病<rt>やまい</rt></ruby>おもければ、薬をもちゆるがごとし。やまい重ければとて、くすりをもちいずば、その病いつかいえん。<ruby>十悪五逆<rt>じゅうあくごぎゃく</rt></ruby>をつくるものも、<ruby>知識<rt>ちしき</rt></ruby>のおしえによりて、一念十念するに往生すととけり。<ruby>善導<rt>ぜんどう</rt></ruby>は、「<ruby>一声称念<rt>いっしょうしょうねん</rt></ruby>するに、すなわち<ruby>多劫<rt>たこう</rt></ruby>のつみをのぞく」とのたまえり。しかれば罪障のおもきは、念仏すとも往生すべからずとは、うたがうべからず。<ruby>又<rt>また</rt></ruby><ruby>善根<rt>ぜんごん</rt></ruby>なければ、念仏を修して無上の<ruby>功徳<rt>くどく</rt></ruby>をえんとす。余の善根おおくは、たとい念仏せずとも、たのむかたもあるべし。しかれば善導は、わが身をば<ruby>善根薄少<rt>はくしょう</rt></ruby>なりと信じて、本願をたのみ念仏せよとすすめ給えり。<ruby>経<rt>きょう</rt></ruby>に、「一たび名号をとなうるに、<ruby>大利<rt>だいり</rt></ruby>を得とす。又すなわち無上の功徳を得」ととけり。いかにいわんや<ruby>念々相続<rt>ねんねんそうぞく</rt></ruby>せんをや。しかれば善根なければとて、念仏往生をうたがうべからず。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="nenbutsuojogi-03">
+    <div class="dh"><span class="no">段3</span><h2>心が猛利でなくても疑わない</h2><span class="ref">法然上人全集 p.228〜229・<a href="https://dl.ndl.go.jp/pid/991644/1/124" target="_blank" rel="noopener">コマ124</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>又念佛すれども。心の猛利ならざる事は。末世の凡夫のなれるくせ也。その心の中に。又彌陀をたのむ心のなきにしもあらず。たとへば主君の恩をおもくする心はあれども。みやつかひする時。いさゝか。ものうき事のあるがごとし。ものうしといへども。恩をしる心のなきにはあらざるがごとし。念佛にだにも猛利ならずば。いづれの行にか猛利ならん。いづれも猛利ならざればとて。一生むなしくすぎば。そのをはりをいかん。たとひ猛利ならざるに似たれども。これを修せんとおもふ心あるは。こゝろざしのしるしなるべし。<span class="dq">このめいをのづから</span><a class="nref dq" href="#n-nenbutsuojogi-03-1" id="r-nenbutsuojogi-03-1">1</a>發心すといふ事あり。功をつみ德をかさぬれば。時々猛利の心<span class="dq">もいてくる</span><a class="nref dq" href="#n-nenbutsuojogi-03-2" id="r-nenbutsuojogi-03-2">2</a>也。さればはじめよりその心なければとてむなしくすぎば。生涯いたづらにくれなん事後悔さきにたつべからず。なかんづく善導の御義には。散動の機をえらばざる也。しかれば猛利の心なければとて。往生をうたがふべからず。</p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名（読みやすい形・試作）</div><div class="yomi"><p>又念仏すれども、心の<ruby>猛利<rt>みょうり</rt></ruby>ならざる事は、<ruby>末世<rt>まっせ</rt></ruby>の<ruby>凡夫<rt>ぼんぶ</rt></ruby>のなれるくせなり。その心の中に、又弥陀をたのむ心のなきにしもあらず。たとえば<ruby>主君<rt>しゅくん</rt></ruby>の恩をおもくする心はあれども、みやつかいする時、いささか、ものうき事のあるがごとし。ものうしといえども、恩をしる心のなきにはあらざるがごとし。念仏にだにも猛利ならずば、いずれの<ruby>行<rt>ぎょう</rt></ruby>にか猛利ならん。いずれも猛利ならざればとて、一生むなしくすぎば、そのおわりをいかん。たとい猛利ならざるに似たれども、これを修せんとおもう心あるは、こころざしのしるしなるべし。このめいおのずから<ruby>発心<rt>ほっしん</rt></ruby>すという事あり。<ruby>功<rt>こう</rt></ruby>をつみ徳をかさぬれば、<ruby>時々<rt>ときどき</rt></ruby>猛利の心もいでくるなり。されば、はじめよりその心なければとてむなしくすぎば、<ruby>生涯<rt>しょうがい</rt></ruby>いたずらにくれなん事、後悔さきにたつべからず。なかんづく善導の<ruby>御義<rt>ぎょぎ</rt></ruby>には、<ruby>散動<rt>さんどう</rt></ruby>の<ruby>機<rt>き</rt></ruby>をえらばざるなり。しかれば猛利の心なければとて、往生をうたがうべからず。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-nenbutsuojogi-03-1" class="dq"><a class="back" href="#r-nenbutsuojogi-03-1">1</a><span>版面は「このめいをのづから發心すといふ事あり」。「このめい」の意味が分からない（「冥」など）。現代仮名の欄は仮名のまま写した。</span></li><li id="n-nenbutsuojogi-03-2" class="dq"><a class="back" href="#r-nenbutsuojogi-03-2">2</a><span>版面のまま。「もいでくる（出で来る）」の濁点脱か。現代仮名の欄は「いでくる」とした。</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="nenbutsuojogi-04">
+    <div class="dh"><span class="no">段4</span><h2>ひまがなくても念仏はできる</h2><span class="ref">法然上人全集 p.229〜230・<a href="https://dl.ndl.go.jp/pid/991644/1/124" target="_blank" rel="noopener">コマ124</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>又世間のいとなみひまなければこそ。念佛の行をば修すべけれ。そのゆへは男女貴賤行住坐臥をえらばず。時處諸縁を論せず。是を修するにかたしとせず。乃至臨終にもその便宜をえたる事念佛にはしかずといへり。餘の行は<span class="dq">まとに</span><a class="nref dq" href="#n-nenbutsuojogi-04-1" id="r-nenbutsuojogi-04-1">1</a>世間忩々の中にしては修しがたし。念佛の行にかぎりては。在家出家をえらばず有智無智をいはず。稱念するにたよりあり。世間の事にさへられて。念佛往生をとげざるべからず。たゞし證ずるところ無道心のいたすところ也。さればとて世間をすてざるものゆへ世間にはゞかりて念佛せずば。わが身にたのむところなく。心のうちにつのるところなし。うけがたき人身をうけ。あひがたき佛法にあへり。無常念々にいたり。老少きはめて不定なり。やまひきたらん事かねてしらず。生死のちかづく事たれかおぼえん。もともいそぐべし。はげむべし。</p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名（読みやすい形・試作）</div><div class="yomi"><p>又世間のいとなみひまなければこそ、念仏の行をば修すべけれ。そのゆえは、<ruby>男女貴賤<rt>なんにょきせん</rt></ruby>、<ruby>行住坐臥<rt>ぎょうじゅうざが</rt></ruby>をえらばず、<ruby>時処<rt>じしょ</rt></ruby><ruby>諸縁<rt>しょえん</rt></ruby>を<ruby>論<rt>ろん</rt></ruby>ぜず、<ruby>是<rt>これ</rt></ruby>を修するにかたしとせず、<ruby>乃至臨終<rt>りんじゅう</rt></ruby>にもその<ruby>便宜<rt>べんぎ</rt></ruby>をえたる事、念仏にはしかずといえり。余の行はまことに<ruby>世間忩々<rt>そうそう</rt></ruby>の中にしては修しがたし。念仏の行にかぎりては、在家出家をえらばず、<ruby>有智<rt>うち</rt></ruby>無智をいわず、<ruby>称念<rt>しょうねん</rt></ruby>するにたよりあり。世間の事にさえられて、念仏往生をとげざるべからず。ただし<ruby>証<rt>しょう</rt></ruby>ずるところ、<ruby>無道心<rt>むどうしん</rt></ruby>のいたすところなり。さればとて世間をすてざるものゆえ、世間にはばかりて念仏せずば、わが身にたのむところなく、心のうちにつのるところなし。うけがたき<ruby>人身<rt>にんじん</rt></ruby>をうけ、あいがたき仏法にあえり。<ruby>無常念々<rt>むじょうねんねん</rt></ruby>にいたり、<ruby>老少<rt>ろうしょう</rt></ruby>きわめて<ruby>不定<rt>ふじょう</rt></ruby>なり。やまいきたらん事かねてしらず、<ruby>生死<rt>しょうじ</rt></ruby>のちかづく事たれかおぼえん。もっともいそぐべし、はげむべし。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-nenbutsuojogi-04-1" class="dq"><a class="back" href="#r-nenbutsuojogi-04-1">1</a><span>版面のまま「余の行はまとに世間忩々の中に」。「まことに」の「こ」の脱字か。現代仮名の欄は「まことに」とした。</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="nenbutsuojogi-05">
+    <div class="dh"><span class="no">段5</span><h2>三心と一向専念</h2><span class="ref">法然上人全集 p.230〜231・<a href="https://dl.ndl.go.jp/pid/991644/1/125" target="_blank" rel="noopener">コマ125</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>念佛に三心を具すといへるも。これらのことはりを<span class="dq">ばいてず</span><a class="nref dq" href="#n-nenbutsuojogi-05-1" id="r-nenbutsuojogi-05-1">1</a>。三心といは。一には至誠心。二には深心。三には廻向發願心なり。至誠心とは。眞實の心也。往生をねがひ念佛を修せんにも。心のそこより思ひたちて行するを。至誠心といふ。心におもはざる事を外相ばかりにあらはすを。虚假不實といふ也。心のうちに又ふたゝび生死の三界に返らじとおもひ。心のうちに淨土にむまれむと思ひて念佛すれば。往生すべし。此ゆへに外にはその相も見えざるが往生する事あり。外にその相みゆれども。往生せざるもあり。たゞ心につら〳〵有爲無常のありさまをおもひしりてこの身をいとひ。念佛を修すれば。自然に至誠心をば具する也。深心と云は信心也。わが身は罪惡生死の凡夫也と信じ。彌陀如來は本願をもてかならず衆生を引接し給ふと信じて。うたがはず。念佛せんものむまれずば。正覺をとらじとちかひて。すでに正覺をなり給へば。稱念するものはかならず往生すと信ずれば。自然に深心をば具する也。廻向發願心といふは。修するところの善根を極樂に廻向して。かしこに生せんとねがふ心也。別の義あるべからず。三心といへる名は。各別なるに似たれども。詮ずるところは。たゞ一向專念といへる事あり。</p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名（読みやすい形・試作）</div><div class="yomi"><p>念仏に<ruby>三心<rt>さんじん</rt></ruby>を<ruby>具<rt>ぐ</rt></ruby>すといえるも、これらのことわりをばいでず。三心といわば、一には<ruby>至誠心<rt>しじょうしん</rt></ruby>、二には<ruby>深心<rt>じんしん</rt></ruby>、三には<ruby>廻向発願心<rt>えこうほつがんしん</rt></ruby>なり。至誠心とは、真実の心なり。往生をねがい念仏を修せんにも、心のそこより思いたちて行ずるを、至誠心という。心におもわざる事を<ruby>外相<rt>げそう</rt></ruby>ばかりにあらわすを、<ruby>虚仮不実<rt>こけふじつ</rt></ruby>というなり。心のうちに、又ふたたび<ruby>生死<rt>しょうじ</rt></ruby>の<ruby>三界<rt>さんがい</rt></ruby>に返らじとおもい、心のうちに浄土にうまれんと思いて念仏すれば、往生すべし。このゆえに、外にはその<ruby>相<rt>そう</rt></ruby>も見えざるが往生する事あり、外にその相みゆれども往生せざるもあり。ただ心につらつら<ruby>有為<rt>うい</rt></ruby>無常のありさまをおもいしりてこの身をいとい、念仏を修すれば、<ruby>自然<rt>じねん</rt></ruby>に至誠心をば具するなり。深心というは信心なり。わが身は<ruby>罪悪生死<rt>ざいあくしょうじ</rt></ruby>の凡夫なりと信じ、<ruby>弥陀如来<rt>みだにょらい</rt></ruby>は本願をもってかならず衆生を<ruby>引接<rt>いんじょう</rt></ruby>し給うと信じて、うたがわず、念仏せんものうまれずば正覚をとらじとちかいて、すでに正覚をなり給えば、称念するものはかならず往生すと信ずれば、自然に深心をば具するなり。廻向発願心というは、修するところの善根を極楽に廻向して、かしこに生ぜんとねがう心なり。別の義あるべからず。三心といえる名は、<ruby>各別<rt>かくべつ</rt></ruby>なるに似たれども、詮ずるところは、ただ<ruby>一向専念<rt>いっこうせんねん</rt></ruby>といえる事あり。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-nenbutsuojogi-05-1" class="dq"><a class="back" href="#r-nenbutsuojogi-05-1">1</a><span>版面のまま「これらのことはりをばいてず」。「をばいでず（出でず）」の濁点脱か。現代仮名の欄は「いでず」とした。</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="nenbutsuojogi-06">
+    <div class="dh"><span class="no">段6</span><h2>一向専念のわけ</h2><span class="ref">法然上人全集 p.231・<a href="https://dl.ndl.go.jp/pid/991644/1/125" target="_blank" rel="noopener">コマ125</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>一すぢに彌陀をたのみ念佛を修して。餘の事をまじへざる也。そのゆへは。壽命の長短といひ。果報の深淺といひ。みな宿業にこたへたる事をしらずして。いたづらに佛神にいのらんよりも。一すぢに彌陀をたのみてふた心なければ。不定業をば轉し。決定業をば來迎し給ふべし。無益のこの世をいのらんとて。大事の後世をわするゝ事は。さらに本意にあらず。後世のために念佛を正定の業とすれば。是をさしをきて餘の行を修すべきにあらざれば。一向專念なれとはすゝむる也。たゞし念佛して往生するに不足なしといひて。惡業をもはゞからず。行すべき慈悲をも行ぜず。念佛をもはげまさざらん事は。佛敎のをきてに相違する也。たとへば父母の慈悲は。よき子をもあしき子をもはぐゝめども。よき子をばよろこび。あしき子をばなげくがごとし。佛は一切衆生をあはれみて。よきをもあしきをもわたし給へども。善人をみてはよろこび。惡人を見てはかなしみ給へる也。よき地によき種をまかんがごとし。かまへて善人にしてしかも念佛を修すべし。是を眞實に佛敎にしたがふものといふ也。</p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名（読みやすい形・試作）</div><div class="yomi"><p>一すじに弥陀をたのみ念仏を修して、余の事をまじえざるなり。そのゆえは、寿命の長短といい、<ruby>果報<rt>かほう</rt></ruby>の<ruby>深浅<rt>しんせん</rt></ruby>といい、みな<ruby>宿業<rt>しゅくごう</rt></ruby>にこたえたる事をしらずして、いたずらに<ruby>仏神<rt>ぶっしん</rt></ruby>にいのらんよりも、一すじに弥陀をたのみて<ruby>二心<rt>ふたごころ</rt></ruby>なければ、<ruby>不定業<rt>ふじょうごう</rt></ruby>をば転じ、<ruby>決定業<rt>けつじょうごう</rt></ruby>をば<ruby>来迎<rt>らいごう</rt></ruby>し給うべし。無益のこの世をいのらんとて、大事の<ruby>後世<rt>ごせ</rt></ruby>をわするる事は、さらに<ruby>本意<rt>ほい</rt></ruby>にあらず。後世のために念仏を<ruby>正定<rt>しょうじょう</rt></ruby>の<ruby>業<rt>ごう</rt></ruby>とすれば、是をさしおきて余の行を修すべきにあらざれば、一向専念なれとはすすむるなり。ただし念仏して往生するに不足なしといいて、悪業をもはばからず、行ずべき慈悲をも行ぜず、念仏をもはげまさざらん事は、仏教のおきてに相違するなり。たとえば父母の慈悲は、よき子をもあしき子をもはぐくめども、よき子をばよろこび、あしき子をばなげくがごとし。仏は一切衆生をあわれみて、よきをもあしきをもわたし給えども、善人をみてはよろこび、悪人を見てはかなしみ給えるなり。よき地によき種をまかんがごとし。かまえて善人にしてしかも念仏を修すべし。是を真実に仏教にしたがうものというなり。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="nenbutsuojogi-07">
+    <div class="dh"><span class="no">段7</span><h2>往生をのぞむ</h2><span class="ref">法然上人全集 p.231〜232・<a href="https://dl.ndl.go.jp/pid/991644/1/125" target="_blank" rel="noopener">コマ125</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>詮するところ。つねに念佛して往生に心をかけて。佛の引接を期して。やまひにふし。死にをよぶべからんに。おどろく心なく。往生をのぞむべきなり南無阿彌陀佛　南無阿彌陀佛。</p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名（読みやすい形・試作）</div><div class="yomi"><p>詮ずるところ、つねに念仏して往生に心をかけて、仏の<ruby>引接<rt>いんじょう</rt></ruby>を<ruby>期<rt>ご</rt></ruby>して、やまいにふし、死におよぶべからんに、おどろく心なく、往生をのぞむべきなり。<ruby>南無阿弥陀仏<rt>なもあみだぶつ</rt></ruby>　南無阿弥陀仏。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-nenbutsuojogi-07-1"><a class="back" href="#r-nenbutsuojogi-07-1">1</a><span>底本 p.232 の編者の小字の出典注（本文の次の行）。</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <footer class="src">
+    <h3>本文の出典</h3>
+    <p>黒田真洞・望月信亨 共編『法然上人全集』（宗粋社、1906年）第參輯 法語「十三 念佛往生義」p.227〜232。　<a href="https://dl.ndl.go.jp/pid/991644/1/123" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>（DOI 10.11501/991644、コマ123）。</p>
+  </footer>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下しとその比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は黒田真洞・望月信亨 共編『法然上人全集』（国立国会図書館デジタルコレクション）によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-31</span></p></footer><style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.4;padding:3px 12px;border:1px solid var(--rule,#e7e7e7);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('root');
+  document.querySelectorAll('.controls input[data-k]').forEach(function(c){
+    c.addEventListener('change',function(){
+      var k=c.getAttribute('data-k');
+      if(k==='ruby'){root.setAttribute('data-ruby',c.checked?'on':'off');return;}
+      if(c.checked)root.removeAttribute('data-hide-'+k);else root.setAttribute('data-hide-'+k,'');
+    });
+  });
+})();
+</script>
+</body>
+</html>
