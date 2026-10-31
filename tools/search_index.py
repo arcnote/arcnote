@@ -4,7 +4,7 @@
 fold は旧字→新字の対応（検索のとき、検索語と本文の両方に当てて、字体の違いを吸収する）。"""
 import json, os, re
 
-NIHON = {'jodoshuryakuyomon','shogakusho','genkyuhogo','gyakushuseppo','soosanmonkishomon','ichinengichojikishomon','nenbutsugyojakunjo','nikajogimonkanpu','motsugoyuikaimon','shujisho','gangansho','saiyosho','hongansho','kyogyoshinshotaii','shussegani','ichimaikishomon','etchukomyobo','kurodashonin','shichikajo','junimondo','nenbutsuojogi','nenbutsudai','senchakushu','wagotoroku1','wagotoroku2','wagotoroku3','wagotoroku4','wagotoroku5','shuiwagotoroku6','shuiwagotoroku7'} | {'ojoyoshu%d' % i for i in range(1, 11)}
+NIHON = {'kudensho','gaijasho','tannisho','anjinketsujosho','jimyosho','nyoninojokikigaki','yuishinsho','goseimonogatari','ichinentanenfunbetsuji','jodoshuryakuyomon','shogakusho','genkyuhogo','gyakushuseppo','soosanmonkishomon','ichinengichojikishomon','nenbutsugyojakunjo','nikajogimonkanpu','motsugoyuikaimon','shujisho','gangansho','saiyosho','hongansho','kyogyoshinshotaii','shussegani','ichimaikishomon','etchukomyobo','kurodashonin','shichikajo','junimondo','nenbutsuojogi','nenbutsudai','senchakushu','wagotoroku1','wagotoroku2','wagotoroku3','wagotoroku4','wagotoroku5','shuiwagotoroku6','shuiwagotoroku7'} | {'ojoyoshu%d' % i for i in range(1, 11)}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLD = "乘乗 亂乱 來来 佛仏 傳伝 內内 兩両 勸勧 參参 國国 墮堕 壽寿 學学 實実 寶宝 專専 對対 尙尚 屬属 廣広 廻回 彌弥 從従 德徳 惡悪 惱悩 應応 懷懐 擇択 據拠 攝摂 數数 斷断 氣気 沒没 淨浄 滿満 濟済 發発 盡尽 眞真 稱称 經経 緣縁 舊旧 萬万 處処 虛虚 號号 覺覚 覽覧 觀観 證証 說説 變変 豐豊 輕軽 轉転 邊辺 鄕郷 釋釈 醉酔 鎭鎮 關関 隨随 雜雑 靈霊 靜静 顏顔 顯顕 齊斉 齡齢 當当 會会 曾曽 晝昼 拜拝 樂楽 歡歓 歸帰 殘残 爐炉 燈灯 獵猟 盜盗 禮礼 聽聴 脫脱 藏蔵 勞労 卷巻 餘余 躰体 无無 讚讃 讀読 總総 體体 寳宝 舍舎 與与 爲為 將将"
 RUBY = re.compile(r'《[^》]*》|｜')

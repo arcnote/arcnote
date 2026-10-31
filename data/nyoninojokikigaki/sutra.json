@@ -1,0 +1,49 @@
+{
+ "id": "nyoninojokikigaki",
+ "kind": "wabun",
+ "title": "女人往生聞書",
+ "short": "女人往生聞書",
+ "author": "存覚上人",
+ "crumb": "存覚上人",
+ "page": "nyoninojokikigaki.html",
+ "dan_count": 12,
+ "dan_ids": [
+  "nyoninojokikigaki-01",
+  "nyoninojokikigaki-02",
+  "nyoninojokikigaki-03",
+  "nyoninojokikigaki-04",
+  "nyoninojokikigaki-05",
+  "nyoninojokikigaki-06",
+  "nyoninojokikigaki-07",
+  "nyoninojokikigaki-08",
+  "nyoninojokikigaki-09",
+  "nyoninojokikigaki-10",
+  "nyoninojokikigaki-11",
+  "nyoninojokikigaki-12"
+ ],
+ "yomi_label": "現代仮名",
+ "yomi_label_long": "現代仮名遣い（読みやすい形・試作）",
+ "about": "第三十五願（女人成仏の願）のこころを中心に、経論の文や源空聖人・親鸞聖人の言葉を引いて、女人の往生を説かれた書です。奥書に「自存覚上人奉相伝之　釈覚善」とあります。",
+ "notices": [
+  "本文は、文如 編『真宗法要』（和語真宗法要）第3冊（巻十〜十三）（護法館、1890年）巻十 p.38〜56（コマ22〜）によります。巻十の後半に収められています。撰号と尾題はありません。上欄の校異の頭注は、読めたものを段の注に入れました。",
+  "本文は底本どおりに写しました（カタカナ交じり、漢字の字体、踊り字もそのまま）。読みだけの振り仮名と返り点は写していません。句点は底本の印を「。」としました。",
+  "現代仮名の欄は、読みやすくするために AI（Claude）が下書きしたものです（試作、2026-11-01）。現代仮名遣いのひらがなに改め、濁点・句読点・かぎ括弧を付け、踊り字は開き、漢字は新字にしました。漢文の引用と奥書は読み下しています。",
+  "段は AI が内容から区切りました（試作）。",
+  "本文は照合前です（検証段階0）。要確認の字や読みは注に赤字で示しました。"
+ ],
+ "source": {
+  "short": "真宗法要",
+  "citation": "文如 編『真宗法要』（和語真宗法要）第3冊（巻十〜十三）（護法館、1890年）巻十 p.38〜56。",
+  "pid": "821718",
+  "doi": "10.11501/821718",
+  "koma": 22
+ },
+ "source_foot": "本文は文如 編『真宗法要』（護法館、1890年、国立国会図書館デジタルコレクション）によります。",
+ "made": {
+  "by": "AI（Claude）が版面から読み取り、tools/wabun_page.py でページを作成",
+  "date": "2026-11-01"
+ },
+ "state": "試作",
+ "crumb_group": "真宗の祖師方の書",
+ "crumb_hid": "h-soshi"
+}

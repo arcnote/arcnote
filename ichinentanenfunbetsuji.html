@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>一念多念分別事</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4; --doubt:#c8102e; --doubt-bg:#fdecee;
+  --l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05);
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.sutra{padding-block:36px 20px;display:grid;gap:6px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px}
+h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);font-weight:700;margin:0;letter-spacing:.08em}
+.by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
+.about{font-size:14.5px;line-height:1.85;margin:14px 0 0}
+.about small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+ul.notices{margin:14px 0 0;padding:12px 16px 12px 30px;border:1px solid var(--rule);border-radius:6px;font-size:13px;color:var(--muted);line-height:1.75;display:grid;gap:4px}
+.legend{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.legend .dq{color:var(--doubt);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-block:1px solid var(--rule);margin-top:18px;font-size:13px;position:sticky;top:0;background:var(--paper);z-index:2;font-feature-settings:"palt"}
+.chk{display:inline-flex;gap:5px;align-items:center;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--accent);margin:0}
+section.dan{padding-block:30px 26px;display:grid;gap:14px;border-bottom:1px solid var(--rule)}
+section.dan .layer{padding:14px 16px 16px;border-radius:6px;border:1px solid var(--l-line);display:grid;gap:8px}
+section.dan .Lk{background:none;border-color:var(--rule)}
+section.dan .Ly{background:var(--l-y)}
+section.dan .Ln{background:var(--l-v)}
+section.dan .Lc{background:var(--l-c)}
+.dh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dh .no{display:inline-block;font-size:12px;line-height:1.6;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 7px;letter-spacing:.04em;transform:translateY(-2px)}
+.dh h2{font-family:var(--f-text);font-size:20px;margin:0;font-weight:700}
+.dh .ref{font-size:12.5px;color:var(--muted)}
+.dh .ref a{color:inherit}
+.lab{font-size:12px;color:var(--muted);letter-spacing:.08em;border-left:3px solid var(--rule);padding-left:8px;line-height:1.4;font-feature-settings:"palt"}
+.kan{font-family:var(--f-text);font-size:17px;line-height:2.2;letter-spacing:.04em;overflow-wrap:anywhere}
+.yomi{font-family:var(--f-text);font-size:17.5px;line-height:2.4;margin:0}
+.kan p,.yomi p{margin:0 0 .5em}
+ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
+rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px;font-family:var(--f-ui);font-size:.5em;color:var(--muted);letter-spacing:0}
+[data-ruby="off"] rt{display:none}
+a.nref{font-family:var(--f-ui);font-size:10px;color:var(--accent);text-decoration:none;vertical-align:.9em;margin:0 1px;line-height:1;padding:0 1px}
+.dq{color:var(--doubt)}
+span.dq{background:var(--doubt-bg);border-radius:2px}
+a.nref.dq{font-weight:700}
+ol.notes{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.7}
+ol.notes li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px;padding-left:4px;border-left:1px solid rgba(0,0,0,.1)}
+ol.notes li.dq{border-left-color:var(--doubt)}
+ol.notes .back{font-size:12px;color:var(--muted);text-decoration:none;text-align:right;padding-right:6px}
+ol.notes li.dq .back{color:var(--doubt);font-weight:700}
+ol.notes li,a.nref{scroll-margin-top:35vh}
+.com{font-size:13.5px;color:var(--muted);margin:0}
+[data-hide-y] .Ly,[data-hide-k] .Lk,[data-hide-n] .Ln,[data-hide-c] .Lc{display:none}
+footer.src{padding-top:28px;font-size:13px;color:var(--muted);display:grid;gap:8px;line-height:1.7}
+footer.src h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
+footer.src p{margin:0}
+.foot{display:flex;justify-content:flex-end;font-size:12.5px}.foot .report{color:var(--muted)}
+@media (max-width:520px){.yomi{font-size:16.5px}.kan{font-size:16px}body{font-size:15.5px}section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
+@media print{section.dan .layer{background:none!important;border:0;padding:0}.controls{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root" data-ruby="on">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>試作</span></div>
+  <header class="sutra">
+    <nav class="crumb"><a href="/" style="color:inherit">トップ</a><span>›</span><a href="/#h-soshi" style="color:inherit">真宗の祖師方の書</a><span>›</span><span>隆寛律師</span></nav>
+    <h1>一念多念分別事</h1>
+    <p class="by">隆寛律師</p>
+    <p class="about">一念と多念のどちらかに偏って争うことの誤りを示し、一念・多念は仲たがいすべきものではないことを説かれた書です。奥書に親鸞聖人の書写の識語（建長七年、八十三歳）があります。<small>説明：AI（Claude）による生成</small></p>
+    <ul class="notices"><li>本文は、文如 編『真宗法要』（和語真宗法要）第8冊（巻二十九〜三十一）（護法館、1890年）巻三十一 p.52〜58（コマ78〜）によります。冊の終わりの文如上人の跋と刊記（明治二十三年）は最後の段の注に記しました。</li><li>本文は底本どおりに写しました（カタカナ交じり、漢字の字体、踊り字もそのまま）。読みだけの振り仮名と返り点は写していません。句点は底本の印を「。」としました。</li><li>現代仮名の欄は、読みやすくするために AI（Claude）が下書きしたものです（試作、2026-11-01）。現代仮名遣いのひらがなに改め、濁点・句読点・かぎ括弧を付け、踊り字は開き、漢字は新字にしました。漢文の引用と奥書は読み下しています。</li><li>段は AI が内容から区切りました（試作）。</li><li>本文は照合前です（検証段階0）。要確認の字や読みは注に赤字で示しました。</li></ul>
+    <p class="legend"><span class="dq">赤字</span>は要確認（版面の読みに自信がない所など）。このページでは 3 か所。小さな数字は注。</p>
+  </header>
+  <div class="controls"><label class="chk"><input type="checkbox" data-k="k" checked>本文</label><label class="chk"><input type="checkbox" data-k="y" checked>現代仮名</label><label class="chk"><input type="checkbox" data-k="ruby" checked>ふりがな</label><label class="chk"><input type="checkbox" data-k="n" checked>注</label><label class="chk"><input type="checkbox" data-k="c" checked>メモ</label></div>
+  <section class="dan" id="ichinentanenfunbetsuji-01">
+    <div class="dh"><span class="no">段1</span><h2>一念多念分別事　（一念・多念の争い）</h2><span class="ref">真宗法要 p.52〜53・<a href="https://dl.ndl.go.jp/pid/821723/1/78" target="_blank" rel="noopener">コマ78</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>一念多念分別事<a class="nref" href="#n-ichinentanenfunbetsuji-01-1" id="r-ichinentanenfunbetsuji-01-1">1</a>　隆寛律師作　念佛ノ行ニツキテ　一念多念ノ　アラソヒ　コノコロ　サカリニキコユ　コレハ　キハメタル　大事ナリ　ヨク〳〵　ツヽシムヘシ　一念ヲタテヽ　多念ヲキラヒ　多念ヲタテヽ　一念ヲソシル　トモニ　本願ノムネニ　ソムキ　善導ノヲシヘヲ　ワスレタリ　多念ハスナハチ　一念ノ　ツモリナリ　ソノユヘハ　人ノイノチハ　日〻ニ　ケフヤカキリト　オモヒ　時〻ニ　タヽイマヤ　ヲハリト　オモフヘシ　无常ノサカヒハ　ムマレテ　アタナル　カリノスミカナレハ　カセノマヘノ　トモシ火ヲ　ミテモ　草ノウヘノ　ツユニ　ヨソヘテモ　イキノトトマリ　命ノタエンコトハ　カシコキモ　ヲロカナルモ　ヒトリトシテ　ノカルヘキカタナシ　コノユヘニ　タヽイマニテモ　マナコ　トチハツル　モノナラハ　彌陀ノ本願ニ　スクハレテ　極樂淨土ヘ　ムカヘラレ　タテマツラムト　オモヒテ　南无阿彌陀佛ト　トナフルコトハ　一念无上ノ功徳ヲ　タノミ　一念廣大ノ　利益ヲ　アフク　ユヘナリ</p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p><ruby>一念多念分別事<rt>いちねんたねんふんべつのこと</rt></ruby>　<ruby>隆寛律師<rt>りゅうかんりっし</rt></ruby>作　念仏の行につきて、一念多念のあらそい、このごろさかりにきこゆ。これはきわめたる大事なり、よくよくつつしむべし。一念をたてて多念をきらい、多念をたてて一念をそしる、ともに本願のむねにそむき、善導のおしえをわすれたり。多念はすなわち一念のつもりなり。そのゆえは、人のいのちは、日々に、きょうやかぎりとおもい、時々に、ただいまやおわりとおもうべし。無常のさかいは、うまれてあだなるかりのすみかなれば、かぜのまえのともしびをみても、くさのうえのつゆによそえても、いきのとどまり、いのちのたえんことは、かしこきもおろかなるも、ひとりとしてのがるべきかたなし。このゆえに、ただいまにてもまなことじはつるものならば、弥陀の本願にすくわれて、極楽浄土へむかえられたてまつらんとおもいて、南無阿弥陀仏ととなうることは、一念無上の功徳をたのみ、一念広大の利益をあおぐゆえなり。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-ichinentanenfunbetsuji-01-1"><a class="back" href="#r-ichinentanenfunbetsuji-01-1">1</a><span>首題（巻三十一の内）。撰号「隆寛律師作」は版面どおり。「ネ」が「子」の形、「マ」が小さな字形であるのは唯信鈔と同じ</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="ichinentanenfunbetsuji-02">
+    <div class="dh"><span class="no">段2</span><h2>一念多念分別事　（多念は一念のつもり）</h2><span class="ref">真宗法要 p.53〜54・<a href="https://dl.ndl.go.jp/pid/821723/1/78" target="_blank" rel="noopener">コマ78</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>シカルニ　イノチ　ノヒユクマヽニハ　コノ一念カ　二念三念ト　ナリユク　コノ一念　カヤウニ　カサナリ　ツモレハ　一時ニモナリ　二時ニモナリ　一日ニモ　二日ニモ　一月ニモナリ　一年ニモ　二年ニモナリ十年<a class="nref" href="#n-ichinentanenfunbetsuji-02-1" id="r-ichinentanenfunbetsuji-02-1">1</a>　二十年ニモ　八十年ニモ　ナリユクコトニテ　アレハ　イカニシテ　ケフマテ　イキタルヤラム　タヽイマヤ　コノヨノ　ヲハリニテモ　アラムト　オモフヘキ　コトハリカ　一定シタル　ミノアリサマナルニ　ヨリテ　善導ハ　恒願一切臨終時　勝縁勝境悉現前ト　ネカハシメテ　念〻ニ　ワスレス　念〻ニ　オコタラス　マサシク　往生セムスル　トキマテ　念佛スヘキヨシヲ　ネムコロニ　スヽメサセ　タマヒタルナリ</p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p>しかるに、いのちのびゆくままには、この一念が二念三念となりゆく。この一念、かようにかさなりつもれば、一時にもなり、二時にもなり、一日にも二日にも一月にもなり、一年にも二年にもなり、十年二十年にも八十年にもなりゆくことにてあれば、いかにしてきょうまでいきたるやらん、ただいまやこのよのおわりにてもあらんとおもうべきことわりが一定したるみのありさまなるによりて、善導は「<ruby>恒<rt>つね</rt></ruby>に願わくは、一切臨終の時、勝縁勝境ことごとく現前せん」とねがわしめて、念々にわすれず、念々におこたらず、まさしく往生せんずるときまで念仏すべきよしを、ねんごろにすすめさせたまいたるなり。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-ichinentanenfunbetsuji-02-1"><a class="back" href="#r-ichinentanenfunbetsuji-02-1">1</a><span>頭注（校異）：「十年下一本有ニモ二字」（頁53の頭）</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="ichinentanenfunbetsuji-03">
+    <div class="dh"><span class="no">段3</span><h2>一念多念分別事　（多念に偏執する誤り）</h2><span class="ref">真宗法要 p.54〜55・<a href="https://dl.ndl.go.jp/pid/821723/1/79" target="_blank" rel="noopener">コマ79</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>ステニ　一念ヲ　ハナレタル　多念モナク　多念ヲ　ハナレタル　一念モ　ナキモノヲ　ヒトヘニ　多念ニテ　アルヘシト　サタムルモノナラハ无量壽經ノ中ニ　アルヒハ　諸有衆生　聞其名號　信心歡喜乃至一念　至心迴向　願生彼國　即得往生　住不退轉トヽキ　アルヒハ　乃至一念　念於彼佛　亦得往生ト　アカシ　アルヒハ其有得聞　彼佛名號　歡喜踊躍　乃至一念　當知此人爲得大利　則是具足　无上功徳ト　タシカニ　ヲシヘサセタマヒタリ　善導和尚モ　經ノコヽロニヨリテ　歡喜至一念　皆當得生彼トモ　十聲一聲一念等　定得往生トモ　サタメサセタマヒタルヲ　モチヰサラムニ　スキタル　淨土ノ敎ノ　アタヤハ　サフラフヘキ</p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p>すでに一念をはなれたる多念もなく、多念をはなれたる一念もなきものを、ひとえに多念にてあるべしとさだむるものならば、『無量寿経』の中に、あるいは「あらゆる衆生、その名号を聞きて信心歓喜せんこと乃至一念せん。至心に回向したまえり。かの国に生ぜんと願ずれば、すなわち往生を得、不退転に住す」とときき、あるいは「乃至一念、かの仏を念ぜん。また往生を得」とあかし、あるいは「それかの仏の名号を聞くことを得て、歓喜踊躍して乃至一念せんことあらん。まさに知るべし、この人は大利を得とす。すなわちこれ無上の功徳を具足するなり」と、たしかにおしえさせたまいたり。善導和尚も経のこころによりて、「歓喜して一念に至るまで、みなまさにかしこに生ずることを得べし」とも、「十声・一声・一念等に、さだめて往生を得」とも、さだめさせたまいたるを、もちいざらんにすぎたる浄土の教のあだやはそうろうべき。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="ichinentanenfunbetsuji-04">
+    <div class="dh"><span class="no">段4</span><h2>一念多念分別事　（一念に偏執する誤り）</h2><span class="ref">真宗法要 p.55〜56・<a href="https://dl.ndl.go.jp/pid/821723/1/79" target="_blank" rel="noopener">コマ79</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p><span class="dq">カツイヘハトテ</span><a class="nref dq" href="#n-ichinentanenfunbetsuji-04-1" id="r-ichinentanenfunbetsuji-04-1">1</a>　ヒトヘニ　一念往生ヲ　タテヽ　多念ヲ　ヒカコトヽイフモノナラハ　本願ノ文ノ　乃至十念ヲ　モチヰス　阿彌陀經ノ一日乃至七日ノ　稱名ハ　ソヽロコトニ　ナシハテンスルカ　コレラノ經ニヨリテ　善導和尚モ　アルヒハ　一心專念　彌陀名號　行住坐臥不問時節久近　念〻不捨者　是名正定之業　順彼佛願故ト　サタメオキ　アルヒハ　誓畢此生　无有退轉　唯以淨土爲期ト　ヲシヘテ　无間長時ニ　修スヘシト　スヽメタマヒタルヲハシカシナカラ　<span class="dq">ヒカコトニ</span><a class="nref dq" href="#n-ichinentanenfunbetsuji-04-2" id="r-ichinentanenfunbetsuji-04-2">2</a>　ナシハテンスルカ　淨土門ニイリテ　善導ノネンコロノ　ヲシヘヲ　ヤフリモ　ソムキモ　センスルハ　異學別解ノ人ニハ　マサリタル　アタニテ　ナカク　三塗ノ　スモリトシテウカフヨモ　アルヘカラス　コヽロウキ　コトナリ</p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p>かついえばとて、ひとえに一念往生をたてて、多念をひがごとというものならば、本願の文の「乃至十念」をもちいず、『阿弥陀経』の「一日乃至七日」の称名は、そぞろごとになしはてんずるか。これらの経によりて、善導和尚も、あるいは「一心にもっぱら弥陀の名号を念じて、行住坐臥に時節の久近を問わず、念々に捨てざるは、これを正定の業と名づく、かの仏の願に順ずるがゆえに」とさだめおき、あるいは「誓うてこの生を<ruby>畢<rt>お</rt></ruby>わるまで退転あることなし、ただ浄土をもって<ruby>期<rt>ご</rt></ruby>とす」とおしえて、<ruby>無間長時<rt>むけんじょうじ</rt></ruby>に修すべしとすすめたまいたるをば、しかしながらひがごとになしはてんずるか。浄土門にいりて、善導のねんごろのおしえをやぶりもそむきもせんずるは、<ruby>異学別解<rt>いがくべつげ</rt></ruby>の人にはまさりたるあだにて、ながく<ruby>三塗<rt>さんず</rt></ruby>のすもりとして、うかぶよもあるべからず。こころうきことなり。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-ichinentanenfunbetsuji-04-1" class="dq"><a class="back" href="#r-ichinentanenfunbetsuji-04-1">1</a><span>2字目は「ツ」と見える（「カク」の可能性もある）</span></li><li id="n-ichinentanenfunbetsuji-04-2" class="dq"><a class="back" href="#r-ichinentanenfunbetsuji-04-2">2</a><span>頭注（校異）：「ヒカコトニ一本作ヒカコト〔？〕」（頁56の頭）。末字不確か</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="ichinentanenfunbetsuji-05">
+    <div class="dh"><span class="no">段5</span><h2>一念多念分別事　（一念・多念なかあしかるべからず・奥書）</h2><span class="ref">真宗法要 p.56〜58・<a href="https://dl.ndl.go.jp/pid/821723/1/80" target="_blank" rel="noopener">コマ80</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>コレニヨリテ　アルヒハ上盡一形　下至十念　三念五念佛來迎　直爲彌陀弘誓重　致使凡夫念即生ト　アルヒハ　今信知　彌陀本弘誓願　及稱名號　下至十聲一聲　定得往生　乃至一念　无有疑心ト　アルヒハ　若七日及一日　下至十聲　乃至一聲一念等　必得往生ト　イヘリ　カヤウニコソハ　オホセラレテ　サフラヘ　コレラノ文ハ　タシカニ　一念多念　ナカアシカルヘカラス　タヽ　彌陀ノ願ヲ　タノミ　ハシメテム人ハ　イノチヲ　カキリトシ　往生ヲ期トシテ　念佛スヘシト　ヲシヘサセ　タマヒタルナリ　ユメ〳〵　偏執スヘカラサル　コトナリ　コヽロノ　ソコヲハ　オモフヤウニ　マフシアラハシ　サフラハネトモ　<span class="dq">コレニテ〔？〕</span><a class="nref dq" href="#n-ichinentanenfunbetsuji-05-1" id="r-ichinentanenfunbetsuji-05-1">1</a>コヽロエサセ　タマフヘキナリ　オホヨソ　一念ノ執　カタク多念ノオモヒ　コハキ人〻ハ　カナラス　ヲハリノ　ワルキニテイツレモ〳〵　本願ニ　ソムキタル　ユヘナリト　イフコトハヲシハカラハセ　タマフヘシ<a class="nref" href="#n-ichinentanenfunbetsuji-05-2" id="r-ichinentanenfunbetsuji-05-2">2</a>　カヘス〳〵モ　多念スナハチ　一念ナリ　一念　スナハチ　多念ナリト　イフコトハリヲ　ミタルマシキナリ　南无阿彌陀佛　建長七歳〔乙卯〕<a class="nref" href="#n-ichinentanenfunbetsuji-05-3" id="r-ichinentanenfunbetsuji-05-3">3</a>四月廿三日　愚禿釋善信〔八十三歳〕書寫之<a class="nref" href="#n-ichinentanenfunbetsuji-05-4" id="r-ichinentanenfunbetsuji-05-4">4</a></p></div></div>
+    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p>これによりて、あるいは「<ruby>上<rt>かみ</rt></ruby>一形を尽し、<ruby>下<rt>しも</rt></ruby>十念に至るまで、三念五念まで仏来迎したまう。ただちに弥陀の弘誓重なれるをもって、凡夫念ずればすなわち生ぜしむることを致す」と、あるいは「いま弥陀の本弘誓願は、名号を称すること下十声・一声に至るに及ぶまで、さだめて往生を得と信知して、乃至一念も疑心あることなし」と、あるいは「もしは七日および一日、下十声乃至一声・一念等に至るまで、かならず往生を得」といえり。かようにこそはおおせられてそうらえ。これらの文は、たしかに一念多念なかあしかるべからず。ただ弥陀の願をたのみはじめてん人は、いのちをかぎりとし、往生を期として念仏すべしと、おしえさせたまいたるなり。ゆめゆめ偏執すべからざることなり。こころのそこをば、おもうようにもうしあらわしそうらわねども、これにてこころえさせたまうべきなり。おおよそ一念の執かたく、多念のおもいこわき人々は、かならずおわりのわるきにて、いずれもいずれも本願にそむきたるゆえなりということは、おしはからわせたまうべし。かえすがえすも、多念すなわち一念なり、一念すなわち多念なりということわりを、みだるまじきなり。　南無阿弥陀仏　建長七歳（<ruby>乙卯<rt>きのとう</rt></ruby>）四月二十三日　愚禿釈善信（八十三歳）これを書写す。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-ichinentanenfunbetsuji-05-1" class="dq"><a class="back" href="#r-ichinentanenfunbetsuji-05-1">1</a><span>行末に墨のかすれがあり、1〜2字分読めない</span></li><li id="n-ichinentanenfunbetsuji-05-2"><a class="back" href="#r-ichinentanenfunbetsuji-05-2">2</a><span>頭注（校異）：「タマフヘシ下一本有サレハ三字」（頁57の頭）</span></li><li id="n-ichinentanenfunbetsuji-05-3"><a class="back" href="#r-ichinentanenfunbetsuji-05-3">3</a><span>奥書。「乙卯」「八十三歳」は小字の割注で、〔 〕で示した。親鸞聖人の書写奥書</span></li><li id="n-ichinentanenfunbetsuji-05-4"><a class="back" href="#r-ichinentanenfunbetsuji-05-4">4</a><span>この後、コマ81左頁からコマ82右頁は文如上人の「眞宗法要跋」（明和二年乙酉七月廿五日、釋文如、印）、コマ82左頁は刊記（明治廿三年九月一日印刷、同年同月二日出版、定價金二円。翻刻兼発行者 東京 西村九郎右衛門、印刷者 高森十次郎、大賣捌 山内正次郎ほか書肆の名）、コマ83は裏表紙。いずれも本文には入れない</span></li></ol></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <footer class="src">
+    <h3>本文の出典</h3>
+    <p>文如 編『真宗法要』（和語真宗法要）第8冊（巻二十九〜三十一）（護法館、1890年）巻三十一 p.52〜58。　<a href="https://dl.ndl.go.jp/pid/821723/1/78" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>（DOI 10.11501/821723、コマ78）。</p>
+  </footer>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下しとその比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は文如 編『真宗法要』（護法館、1890年、国立国会図書館デジタルコレクション）によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-11-01</span></p></footer><style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.4;padding:3px 12px;border:1px solid var(--rule,#e7e7e7);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('root');
+  document.querySelectorAll('.controls input[data-k]').forEach(function(c){
+    c.addEventListener('change',function(){
+      var k=c.getAttribute('data-k');
+      if(k==='ruby'){root.setAttribute('data-ruby',c.checked?'on':'off');return;}
+      if(c.checked)root.removeAttribute('data-hide-'+k);else root.setAttribute('data-hide-'+k,'');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -70,7 +70,10 @@ WABUN_GROUPS = [
 
 # 宗祖以降の祖師方（2026-11-01）
 SOSHI_GROUPS = [
-    ('覚如上人（『真宗法要』による）', ['shujisho','gangansho','saiyosho','hongansho','kyogyoshinshotaii','shussegani']),
+    ('宗祖ゆかりの書（『真宗法要』による）', ['tannisho','yuishinsho','goseimonogatari','ichinentanenfunbetsuji']),
+    ('覚如上人（『真宗法要』による）', ['kudensho','shujisho','gangansho','saiyosho','hongansho','kyogyoshinshotaii','shussegani','gaijasho']),
+    ('存覚上人（『真宗法要』による）', ['jimyosho','nyoninojokikigaki']),
+    ('蓮如上人の頃（『真宗法要』による）', ['anjinketsujosho']),
 ]
 
 
@@ -100,7 +103,7 @@ def wabun_section(groups=None, soshi=False):
         if items:
             out += '    <h3 style="margin-top:28px">' + title + '</h3>\n    <ol class="sutras">\n' + items + '    </ol>\n'
     if out and soshi:
-        return ('\n    <h2 id="h-soshi" style="margin-top:40px">覚如上人・存覚上人・蓮如上人の書（試作）</h2>\n'
+        return ('\n    <h2 id="h-soshi" style="margin-top:40px">真宗の祖師方の書（試作）</h2>\n'
                 '    <p class="note" style="margin-top:0">国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。</p>\n' + out)
     if out:
         out = ('\n    <h2 id="h-nihon" style="margin-top:40px">七高僧のうち日本の二祖（試作）</h2>\n'
