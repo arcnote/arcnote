@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-4-56",
-  "sutra": "byodogakukyo",
-  "n": 284,
-  "no": 56,
-  "juan": 4,
-  "title": "佛說是經時、則萬二千億諸天人…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "299c18–c22"
-  },
-  "text": "佛說是經時、則萬二千億諸天人民皆得天眼徹視、悉一心皆為菩薩道、則二百二十億諸天人民皆得阿那含道、則八百沙門皆得阿羅漢道、則四十億菩薩皆得阿惟越致。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-4-56",
+ "sutra": "byodogakukyo",
+ "n": 284,
+ "no": 56,
+ "juan": 4,
+ "title": "法益",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "299c18–c22"
+ },
+ "text": "佛說是經時、則萬二千億諸天人民皆得天眼徹視、悉一心皆為菩薩道、則二百二十億諸天人民皆得阿那含道、則八百沙門皆得阿羅漢道、則四十億菩薩皆得阿惟越致。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "付嘱と流通",
+ "yomi": "仏、この経を説きたまふ時、則ち万二千億の諸天・人民は皆天眼を得て徹視し、悉く一心に皆菩薩の道をなし、則ち二百二十億の諸天・人民は皆阿那含の道を得、則ち八百の沙門は皆阿羅漢の道を得、則ち四十億の菩薩は皆阿惟越致を得たり。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

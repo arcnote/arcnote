@@ -1,24 +1,41 @@
 {
-  "id": "byodogakukyo-1-12",
-  "sutra": "byodogakukyo",
-  "n": 12,
-  "no": 12,
-  "juan": 1,
-  "title": "佛言、「佛威神甚重難當、若所…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "279c24–c27"
-  },
-  "text": "佛言、「佛威神甚重難當、若所問者大深、汝乃慈心、於佛所哀諸天人民。若比丘、比丘尼、優婆塞、優婆夷大善當爾爾、皆過度之。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-1-12",
+ "sutra": "byodogakukyo",
+ "n": 12,
+ "no": 12,
+ "juan": 1,
+ "title": "仏の威神と阿難の問ひ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "279c24–c27"
+ },
+ "text": "佛言、「佛威神甚重難當、若所問者大深、汝乃慈心、於佛所哀諸天人民。若比丘、比丘尼、優婆塞、優婆夷大善當爾爾、皆過度之。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "序",
+ "yomi": "仏の言はく、「仏の威神は甚だ重くして当たりがたし、問ふ所の若きは大いに深し、汝、乃ち慈心をもつて、仏の所において諸天・人民を哀れむ。もし比丘・比丘尼・優婆塞・優婆夷の大いに善なること、まさに爾るべくば、みなこれを過度せん。」と。",
+ "variants": [
+  "「爾」（大正蔵）／「時」（明本）"
+ ],
+ "variant_pos": [
+  53
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

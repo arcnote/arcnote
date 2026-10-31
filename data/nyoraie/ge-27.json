@@ -1,24 +1,37 @@
 {
-  "id": "nyoraie-ge-27",
-  "sutra": "nyoraie",
-  "n": 107,
-  "no": 27,
-  "juan": 18,
-  "title": "佛告阿難、「汝今諦聽。彼二菩…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "11",
-    "no": "0310",
-    "ref": "98b26–b28"
-  },
-  "text": "佛告阿難、「汝今諦聽。彼二菩薩、一名觀自在、二名大勢至。阿難。此二菩薩從娑婆世界捨壽量已往生彼國。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "nyoraie-ge-27",
+ "sutra": "nyoraie",
+ "n": 107,
+ "no": 27,
+ "juan": 18,
+ "title": "観自在と大勢至",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "11",
+  "no": "0310",
+  "ref": "98b26–b28"
+ },
+ "text": "佛告阿難、「汝今諦聽。彼二菩薩、一名觀自在、二名大勢至。阿難。此二菩薩從娑婆世界捨壽量已往生彼國。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "十方の諸仏・菩薩と極楽の菩薩",
+ "yomi": "仏、阿難に告げたまはく、「汝今諦かに聴け。かの二菩薩は、一を観自在と名づけ、二を大勢至と名づく。阿難よ。この二菩薩は娑婆世界より寿量を捨て已りて、かの国に往生せり。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

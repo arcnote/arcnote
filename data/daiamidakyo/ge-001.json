@@ -1,24 +1,37 @@
 {
-  "id": "daiamidakyo-ge-001",
-  "sutra": "daiamidakyo",
-  "n": 101,
-  "no": 1,
-  "juan": 2,
-  "title": "佛告阿逸菩薩、「其世間人民、…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0362",
-    "ref": "309c24–c26"
-  },
-  "text": "佛告阿逸菩薩、「其世間人民、若善男子、善女人、願欲往生阿彌陀佛國者、有三輩、作德有大小、轉不相及。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "daiamidakyo-ge-001",
+ "sutra": "daiamidakyo",
+ "n": 101,
+ "no": 1,
+ "juan": 2,
+ "title": "往生を願ふ者への教え",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0362",
+  "ref": "309c24–c26"
+ },
+ "text": "佛告阿逸菩薩、「其世間人民、若善男子、善女人、願欲往生阿彌陀佛國者、有三輩、作德有大小、轉不相及。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "三輩の往生",
+ "yomi": "仏、阿逸菩薩に告げたまはく、「その世間の人民、もしは善男子・善女人、阿弥陀仏国に往生せんと願欲するものに、三輩あり、徳を作すに大小ありて、転た相及ばず。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

@@ -1,24 +1,41 @@
 {
-  "id": "ryakuron-43",
-  "sutra": "ryakuron",
-  "n": 43,
-  "no": 43,
-  "juan": 1,
-  "title": "「汝以知有邊為難、疑佛非一切…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "47",
-    "no": "1957",
-    "ref": "3c06–c07"
-  },
-  "text": "「汝以知有邊為難、疑佛非一切智者、是事不然。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "ryakuron-43",
+ "sutra": "ryakuron",
+ "n": 43,
+ "no": 43,
+ "juan": 1,
+ "title": "疑い四の結び",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "47",
+  "no": "1957",
+  "ref": "3c06–c07"
+ },
+ "text": "「汝以知有邊為難、疑佛非一切智者、是事不然。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "註釈版七祖篇に収められていないため、突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "疑惑の四意とその対治",
+ "yomi": "「汝が有辺を知るをもつて難となし、仏は一切智に非ずと疑ふは、この事然らず。」",
+ "variants": [
+  "「邊」（大正蔵）／「邊無邊」（敦）"
+ ],
+ "variant_pos": [
+  6
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-4-31",
-  "sutra": "byodogakukyo",
-  "n": 259,
-  "no": 31,
-  "juan": 4,
-  "title": "佛告阿逸菩薩等、「若曹各思持…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "298b21–b23"
-  },
-  "text": "佛告阿逸菩薩等、「若曹各思持之、展轉相教戒、如佛經法無敢犯也。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-4-31",
+ "sutra": "byodogakukyo",
+ "n": 259,
+ "no": 31,
+ "juan": 4,
+ "title": "相教戒せよ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "298b21–b23"
+ },
+ "text": "佛告阿逸菩薩等、「若曹各思持之、展轉相教戒、如佛經法無敢犯也。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "五悪・五痛・五焼",
+ "yomi": "仏、阿逸菩薩らに告げたまはく、「若曹各おの思ひてこれを持ち、展転して相教戒し、仏の経法のごとくして敢へて犯すこと無かれ。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

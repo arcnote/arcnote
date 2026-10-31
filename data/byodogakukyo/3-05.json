@@ -1,24 +1,43 @@
 {
-  "id": "byodogakukyo-3-05",
-  "sutra": "byodogakukyo",
-  "n": 176,
-  "no": 5,
-  "juan": 3,
-  "title": "佛言、「無量清淨佛尊壽劫後無…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "290b21–b22"
-  },
-  "text": "佛言、「無量清淨佛尊壽劫後無數劫常無央、無般泥洹時也。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-3-05",
+ "sutra": "byodogakukyo",
+ "n": 176,
+ "no": 5,
+ "juan": 3,
+ "title": "無量清浄仏の尊き寿",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "290b21–b22"
+ },
+ "text": "佛言、「無量清淨佛尊壽劫後無數劫常無央、無般泥洹時也。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "舎宅・光明・寿命",
+ "yomi": "仏のたまはく、「無量清浄仏の尊き寿は、劫の後の無数劫まで常に無央にして、般泥洹する時なきなり。",
+ "variants": [
+  "「劫」（大正蔵）／「却」（宋本・元本・明本）",
+  "「無」（大正蔵）／「未」（宋本・元本・明本・聖本）"
+ ],
+ "variant_pos": [
+  12,
+  18
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

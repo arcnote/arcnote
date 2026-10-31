@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-1-15",
-  "sutra": "byodogakukyo",
-  "n": 15,
-  "no": 15,
-  "juan": 1,
-  "title": "「天上、天下人中之雄、經道法…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "280a25–a27"
-  },
-  "text": "「天上、天下人中之雄、經道法中勇猛之將、佛為諸天及世人民說經講道莫能過者。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-1-15",
+ "sutra": "byodogakukyo",
+ "n": 15,
+ "no": 15,
+ "juan": 1,
+ "title": "偈（仏を讃ず）",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "280a25–a27"
+ },
+ "text": "「天上、天下人中之雄、經道法中勇猛之將、佛為諸天及世人民說經講道莫能過者。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "世饒王仏と法宝蔵比丘",
+ "yomi": "「天上・天下、人中の雄、経道・法の中の勇猛の将、仏は諸天および世の人民のために経を説き道を講じたまふこと、よく過ぐる者なし。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

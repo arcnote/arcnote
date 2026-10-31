@@ -1,24 +1,37 @@
 {
-  "id": "shogongyo-ge-18",
-  "sutra": "shogongyo",
-  "n": 95,
-  "no": 18,
-  "juan": 3,
-  "title": "「復次、阿難。又彼無量壽佛、…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0363",
-    "ref": "325b02–b04"
-  },
-  "text": "「復次、阿難。又彼無量壽佛、與諸菩薩、聲聞之眾、亦皆得見我身及娑婆世界菩薩、聲聞、人天之眾。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "shogongyo-ge-18",
+ "sutra": "shogongyo",
+ "n": 95,
+ "no": 18,
+ "juan": 3,
+ "title": "無量寿仏、娑婆の衆を照見したまふ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0363",
+  "ref": "325b02–b04"
+ },
+ "text": "「復次、阿難。又彼無量壽佛、與諸菩薩、聲聞之眾、亦皆得見我身及娑婆世界菩薩、聲聞、人天之眾。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "無量寿仏を見たてまつる",
+ "yomi": "「復次、阿難。またかの無量寿仏は、諸の菩薩・声聞の衆とともに、またみな我が身および娑婆世界の菩薩・声聞・人天の衆を見ることを得たまふ。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

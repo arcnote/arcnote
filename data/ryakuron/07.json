@@ -1,24 +1,37 @@
 {
-  "id": "ryakuron-07",
-  "sutra": "ryakuron",
-  "n": 7,
-  "no": 7,
-  "juan": 1,
-  "title": "「安樂國土具如是等二十九種莊…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "47",
-    "no": "1957",
-    "ref": "1c02–c03"
-  },
-  "text": "「安樂國土具如是等二十九種莊嚴功德成就、故名淨土。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "ryakuron-07",
+ "sutra": "ryakuron",
+ "n": 7,
+ "no": 7,
+ "juan": 1,
+ "title": "二十九種荘厳の結び",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "47",
+  "no": "1957",
+  "ref": "1c02–c03"
+ },
+ "text": "「安樂國土具如是等二十九種莊嚴功德成就、故名淨土。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "註釈版七祖篇に収められていないため、突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "浄土の荘厳（二十九種）",
+ "yomi": "「安楽国土には、かくのごとき等の二十九種の荘厳功徳成就を具す、ゆゑに浄土と名づく。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

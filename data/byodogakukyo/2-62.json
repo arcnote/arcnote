@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-2-62",
-  "sutra": "byodogakukyo",
-  "n": 150,
-  "no": 62,
-  "juan": 2,
-  "title": "佛言、「如天下大海水減去一渧…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "289b11–b12"
-  },
-  "text": "佛言、「如天下大海水減去一渧水、寧能令海水為減不。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-2-62",
+ "sutra": "byodogakukyo",
+ "n": 150,
+ "no": 62,
+ "juan": 2,
+ "title": "大海の一渧の水",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "289b11–b12"
+ },
+ "text": "佛言、「如天下大海水減去一渧水、寧能令海水為減不。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "阿羅漢の数と大海の喩え",
+ "yomi": "仏のたまはく、「天下の大海の水より一渧の水を減じ去らば、寧ろ海水をして減ぜしむべきや不や。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

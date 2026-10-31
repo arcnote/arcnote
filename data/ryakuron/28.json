@@ -1,24 +1,43 @@
 {
-  "id": "ryakuron-28",
-  "sutra": "ryakuron",
-  "n": 28,
-  "no": 28,
-  "juan": 1,
-  "title": "「一切萬法、皆有自力、他力、…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "47",
-    "no": "1957",
-    "ref": "2b28–b30"
-  },
-  "text": "「一切萬法、皆有自力、他力、自攝、他攝、千開萬閉、無量無邊。安得以有礙之識、疑彼無礙之法乎。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "ryakuron-28",
+ "sutra": "ryakuron",
+ "n": 28,
+ "no": 28,
+ "juan": 1,
+ "title": "万法の自力・他力",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "47",
+  "no": "1957",
+  "ref": "2b28–b30"
+ },
+ "text": "「一切萬法、皆有自力、他力、自攝、他攝、千開萬閉、無量無邊。安得以有礙之識、疑彼無礙之法乎。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "註釈版七祖篇に収められていないため、突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "疑惑の四意とその対治",
+ "yomi": "「一切の万法は、みな自力・他力、自摂・他摂あり、千開万閉して、無量無辺なり。いづくんぞ有礙の識をもつて、かの無礙の法を疑ふことを得んや。",
+ "variants": [
+  "「閉」（大正蔵）／「開」（校異-原）",
+  "「彼」（大正蔵）／「」がない（敦）"
+ ],
+ "variant_pos": [
+  24,
+  40
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

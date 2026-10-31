@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-2-58",
-  "sutra": "byodogakukyo",
-  "n": 146,
-  "no": 58,
-  "juan": 2,
-  "title": "是時、坐中有一菩薩、字阿逸菩…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "289b02–b05"
-  },
-  "text": "是時、坐中有一菩薩、字阿逸菩薩。阿逸菩薩則起、前長跪叉手問佛言、「阿彌陀佛國中諸阿羅漢、寧頗有般泥洹去者不。願欲聞之。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-2-58",
+ "sutra": "byodogakukyo",
+ "n": 146,
+ "no": 58,
+ "juan": 2,
+ "title": "阿逸菩薩、般泥洹する者の有無を問ふ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "289b02–b05"
+ },
+ "text": "是時、坐中有一菩薩、字阿逸菩薩。阿逸菩薩則起、前長跪叉手問佛言、「阿彌陀佛國中諸阿羅漢、寧頗有般泥洹去者不。願欲聞之。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "阿羅漢の数と大海の喩え",
+ "yomi": "この時、坐の中に一りの菩薩あり、字を阿逸菩薩といふ。阿逸菩薩則ち起ちて、前みて長跪し叉手して仏に問うて言さく、「阿弥陀仏国の中の諸の阿羅漢に、寧ろ頗る般泥洹して去く者ありや不や。願はくはこれを聞かんと欲す。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

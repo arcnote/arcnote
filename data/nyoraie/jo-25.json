@@ -1,24 +1,37 @@
 {
-  "id": "nyoraie-jo-25",
-  "sutra": "nyoraie",
-  "n": 25,
-  "no": 25,
-  "juan": 17,
-  "title": "「『若我成佛、國中有情不獲神…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "11",
-    "no": "0310",
-    "ref": "93c02–c04"
-  },
-  "text": "「『若我成佛、國中有情不獲神通自在波羅蜜多、於一念頃不能超過億那由他百千佛剎者、不取正覺。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "nyoraie-jo-25",
+ "sutra": "nyoraie",
+ "n": 25,
+ "no": 25,
+ "juan": 17,
+ "title": "願：神通自在を得",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "11",
+  "no": "0310",
+  "ref": "93c02–c04"
+ },
+ "text": "「『若我成佛、國中有情不獲神通自在波羅蜜多、於一念頃不能超過億那由他百千佛剎者、不取正覺。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "法処比丘の四十八願",
+ "yomi": "「『もし我成仏せんに、国中の有情、神通自在波羅蜜多を獲ず、一念の頃に億那由他百千の仏刹を超過すること能はざらば、正覚を取らじ。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-1-23",
-  "sutra": "byodogakukyo",
-  "n": 23,
-  "no": 23,
-  "juan": 1,
-  "title": "「法寶藏菩薩聞世饒王佛說經如…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "280c26–c29"
-  },
-  "text": "「法寶藏菩薩聞世饒王佛說經如是、則大歡喜踊躍。其佛則為選擇二百一十億佛國中諸天人民善惡國土之好醜、為選心中所願用與之。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-1-23",
+ "sutra": "byodogakukyo",
+ "n": 23,
+ "no": 23,
+ "juan": 1,
+ "title": "法宝蔵菩薩、歓喜して諸仏国の善悪を見る",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "280c26–c29"
+ },
+ "text": "「法寶藏菩薩聞世饒王佛說經如是、則大歡喜踊躍。其佛則為選擇二百一十億佛國中諸天人民善惡國土之好醜、為選心中所願用與之。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "世饒王仏と法宝蔵比丘",
+ "yomi": "「法宝蔵菩薩、世饒王仏の説経かくのごときを聞きて、すなはち大いに歓喜し踊躍す。その仏、すなはちために二百一十億の仏国の中の諸天・人民の善悪、国土の好醜を選択し、心の中の所願を選びて用つてこれに与へたまふ。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

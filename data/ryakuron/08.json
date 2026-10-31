@@ -1,24 +1,41 @@
 {
-  "id": "ryakuron-08",
-  "sutra": "ryakuron",
-  "n": 8,
-  "no": 8,
-  "juan": 1,
-  "title": "問曰、「生安樂土者、凡有幾品…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "47",
-    "no": "1957",
-    "ref": "1c04"
-  },
-  "text": "問曰、「生安樂土者、凡有幾品輩。有幾因緣。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "ryakuron-08",
+ "sutra": "ryakuron",
+ "n": 8,
+ "no": 8,
+ "juan": 1,
+ "title": "問：往生の品輩と因縁",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "47",
+  "no": "1957",
+  "ref": "1c04"
+ },
+ "text": "問曰、「生安樂土者、凡有幾品輩。有幾因緣。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "註釈版七祖篇に収められていないため、突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "往生の品輩と胎生",
+ "yomi": "問うて曰はく、「安楽土に生ずる者は、およそいくばくの品輩あるや。いくばくの因縁あるや。」",
+ "variants": [
+  "「品輩有幾」（大正蔵）／「輩輩有」（敦）／「輩有幾」（校異-原）"
+ ],
+ "variant_pos": [
+  18
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

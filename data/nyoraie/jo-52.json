@@ -1,24 +1,37 @@
 {
-  "id": "nyoraie-jo-52",
-  "sutra": "nyoraie",
-  "n": 52,
-  "no": 52,
-  "juan": 17,
-  "title": "「『若我成佛、無量無數不可思…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "11",
-    "no": "0310",
-    "ref": "94b18–b20"
-  },
-  "text": "「『若我成佛、無量無數不可思議無等佛剎菩薩之眾、聞我名已得離生法、若不修行殊勝梵行、乃至到於大菩提者、不取正覺。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "nyoraie-jo-52",
+ "sutra": "nyoraie",
+ "n": 52,
+ "no": 52,
+ "juan": 17,
+ "title": "願：名を聞いて梵行を修す",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "11",
+  "no": "0310",
+  "ref": "94b18–b20"
+ },
+ "text": "「『若我成佛、無量無數不可思議無等佛剎菩薩之眾、聞我名已得離生法、若不修行殊勝梵行、乃至到於大菩提者、不取正覺。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "法処比丘の四十八願",
+ "yomi": "「『もし我成仏せんに、無量無数不可思議無等の仏刹の菩薩の衆、我が名を聞き已りて離生の法を得ん、もし殊勝の梵行を修行し、乃至大菩提に到らずは、正覚を取らじ。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

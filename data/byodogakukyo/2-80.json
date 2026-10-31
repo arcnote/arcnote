@@ -1,24 +1,41 @@
 {
-  "id": "byodogakukyo-2-80",
-  "sutra": "byodogakukyo",
-  "n": 168,
-  "no": 80,
-  "juan": 2,
-  "title": "「無量清淨佛國諸菩薩、阿羅漢…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "290a12–a14"
-  },
-  "text": "「無量清淨佛國諸菩薩、阿羅漢、其項中光明皆悉自有光明、所照大小。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-2-80",
+ "sutra": "byodogakukyo",
+ "n": 168,
+ "no": 80,
+ "juan": 2,
+ "title": "項中の光明",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "290a12–a14"
+ },
+ "text": "「無量清淨佛國諸菩薩、阿羅漢、其項中光明皆悉自有光明、所照大小。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "舎宅・光明・寿命",
+ "yomi": "「無量清浄仏国の諸の菩薩・阿羅漢は、その項中の光明、皆悉く自ら光明あり、照らす所に大小あり。",
+ "variants": [
+  "「項」（大正蔵）／「頂」（宋本）"
+ ],
+ "variant_pos": [
+  17
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

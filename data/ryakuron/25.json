@@ -1,24 +1,43 @@
 {
-  "id": "ryakuron-25",
-  "sutra": "ryakuron",
-  "n": 25,
-  "no": 25,
-  "juan": 1,
-  "title": "「又如十圍之索、千夫不制、童…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "47",
-    "no": "1957",
-    "ref": "2b23–b25"
-  },
-  "text": "「又如十圍之索、千夫不制、童子揮劍、瞬頃兩分。豈可得言、一小兒力、不能斷索乎。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "ryakuron-25",
+ "sutra": "ryakuron",
+ "n": 25,
+ "no": 25,
+ "juan": 1,
+ "title": "喩え（童子と索）",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "47",
+  "no": "1957",
+  "ref": "2b23–b25"
+ },
+ "text": "「又如十圍之索、千夫不制、童子揮劍、瞬頃兩分。豈可得言、一小兒力、不能斷索乎。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "註釈版七祖篇に収められていないため、突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "疑惑の四意とその対治",
+ "yomi": "「また十囲の索の、千夫も制せざるに、童子の剣を揮へば、瞬き頃に両つに分かるるがごとし。あに言ふことを得べけんや、一小児の力、索を断つこと能はずとは。",
+ "variants": [
+  "「能」（大正蔵）／「」がない（敦）",
+  "「乎」（大正蔵）／「耶」（敦）"
+ ],
+ "variant_pos": [
+  35,
+  38
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

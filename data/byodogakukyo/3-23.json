@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-3-23",
-  "sutra": "byodogakukyo",
-  "n": 194,
-  "no": 23,
-  "juan": 3,
-  "title": "佛言、「無量清淨佛國無有須彌…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "291c05–c07"
-  },
-  "text": "佛言、「無量清淨佛國無有須彌山者亦如是、第一四王天、第二忉利天皆自然在虛空中住止、無所依因也。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-3-23",
+ "sutra": "byodogakukyo",
+ "n": 194,
+ "no": 23,
+ "juan": 3,
+ "title": "須弥山なきもかくのごとし",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "291c05–c07"
+ },
+ "text": "佛言、「無量清淨佛國無有須彌山者亦如是、第一四王天、第二忉利天皆自然在虛空中住止、無所依因也。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "須弥山なき所以",
+ "yomi": "仏のたまはく、「無量清浄仏国に須弥山なきもまたかくのごとし、第一の四王天・第二の忉利天は皆自然に虚空の中に在りて住止し、依因する所なきなり。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

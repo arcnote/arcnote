@@ -1,24 +1,41 @@
 {
-  "id": "daiamidakyo-jo-099",
-  "sutra": "daiamidakyo",
-  "n": 99,
-  "no": 99,
-  "juan": 1,
-  "title": "「佛威神甚重、自然所欲作為、…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0362",
-    "ref": "309c11–c14"
-  },
-  "text": "「佛威神甚重、自然所欲作為、意欲有所作、為不豫計。是諸天皆尚在虛空中住止。何況佛威神尊重、欲有所作為耶。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "daiamidakyo-jo-099",
+ "sutra": "daiamidakyo",
+ "n": 99,
+ "no": 99,
+ "juan": 1,
+ "title": "仏の威神は不可思議なり",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0362",
+  "ref": "309c11–c14"
+ },
+ "text": "「佛威神甚重、自然所欲作為、意欲有所作、為不豫計。是諸天皆尚在虛空中住止。何況佛威神尊重、欲有所作為耶。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "国土と寿命、須弥山なき所以",
+ "yomi": "「仏の威神はなはだ重く、おのづから欲するところ作為し、意に作すところあらんと欲して、あらかじめ計ることをせず。このもろもろの天すらなほ虚空の中に住止す。いかにいはんや仏の威神尊重にして、作為するところあらんと欲したまふをや。」",
+ "variants": [
+  "「豫」（大正蔵）／「預」（宋本）"
+ ],
+ "variant_pos": [
+  23
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

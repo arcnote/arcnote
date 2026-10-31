@@ -1,24 +1,41 @@
 {
-  "id": "daiamidakyo-jo-085",
-  "sutra": "daiamidakyo",
-  "n": 85,
-  "no": 85,
-  "juan": 1,
-  "title": "佛言、「世間人民、若善男子、…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0362",
-    "ref": "308b19–b22"
-  },
-  "text": "佛言、「世間人民、若善男子、善女人、若有急恐怖縣官事者、但自歸命是蓋樓亘菩薩、摩訶那鉢菩薩所、無不得解脫者。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "daiamidakyo-jo-085",
+ "sutra": "daiamidakyo",
+ "n": 85,
+ "no": 85,
+ "juan": 1,
+ "title": "蓋楼亘菩薩・摩訶那鉢菩薩に帰命すれば解脱を得",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0362",
+  "ref": "308b19–b22"
+ },
+ "text": "佛言、「世間人民、若善男子、善女人、若有急恐怖縣官事者、但自歸命是蓋樓亘菩薩、摩訶那鉢菩薩所、無不得解脫者。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "国土と寿命、須弥山なき所以",
+ "yomi": "仏のたまはく、「世間の人民、もしは善男子・善女人、もし急にして恐怖し、県官の事あるものは、ただみづから蓋楼亘菩薩・摩訶那鉢菩薩の所に帰命すれば、解脱を得ざるものなけん。」",
+ "variants": [
+  "「蓋」（大正蔵）／「廅」（宋本）"
+ ],
+ "variant_pos": [
+  34
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

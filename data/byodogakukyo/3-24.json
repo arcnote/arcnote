@@ -1,24 +1,41 @@
 {
-  "id": "byodogakukyo-3-24",
-  "sutra": "byodogakukyo",
-  "n": 195,
-  "no": 24,
-  "juan": 3,
-  "title": "佛言、「佛威神甚重、自在所欲…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "291c07–c10"
-  },
-  "text": "佛言、「佛威神甚重、自在所欲作為、意欲有所作不豫計也。是諸天皆常自然在虛空中住止、何況佛威神尊重自在所欲作為乎。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-3-24",
+ "sutra": "byodogakukyo",
+ "n": 195,
+ "no": 24,
+ "juan": 3,
+ "title": "仏の威神は不可思議なり",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "291c07–c10"
+ },
+ "text": "佛言、「佛威神甚重、自在所欲作為、意欲有所作不豫計也。是諸天皆常自然在虛空中住止、何況佛威神尊重自在所欲作為乎。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "須弥山なき所以",
+ "yomi": "仏のたまはく、「仏の威神は甚だ重く、自在にして作為せんと欲する所、意に作る所あらんと欲して豫め計らざるなり。この諸天は皆常に自然に虚空の中に在りて住止す、何ぞ況んや仏の威神尊重自在にして作為せんと欲する所をや。」",
+ "variants": [
+  "「甚重自在」（大正蔵）／「」がない（聖本）"
+ ],
+ "variant_pos": [
+  12
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

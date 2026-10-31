@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-4-36",
-  "sutra": "byodogakukyo",
-  "n": 264,
-  "no": 36,
-  "juan": 4,
-  "title": "阿難言、「諾、受教。」則起更…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "298c02–c05"
-  },
-  "text": "阿難言、「諾、受教。」則起更被袈裟西向拜、當日所沒處、為無量清淨佛作禮、以頭腦著地言、「南無無量清淨平等覺。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-4-36",
+ "sutra": "byodogakukyo",
+ "n": 264,
+ "no": 36,
+ "juan": 4,
+ "title": "阿難、西に向かひて拝す",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "298c02–c05"
+ },
+ "text": "阿難言、「諾、受教。」則起更被袈裟西向拜、當日所沒處、為無量清淨佛作禮、以頭腦著地言、「南無無量清淨平等覺。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "国土を見せしめたまふ",
+ "yomi": "阿難言さく、「諾、教を受けん。」則ち起ちて更に袈裟を被り西に向かひて拝し、日の没する所の処に当たりて、無量清浄仏のために礼を作し、頭脳を以て地に著けて言さく、「南無無量清浄平等覚。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

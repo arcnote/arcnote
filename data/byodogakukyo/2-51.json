@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-2-51",
-  "sutra": "byodogakukyo",
-  "n": 139,
-  "no": 51,
-  "juan": 2,
-  "title": "佛言、「八方上下諸無央數佛、…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "288a15–a17"
-  },
-  "text": "佛言、「八方上下諸無央數佛、更遣諸菩薩飛到無量清淨佛所、聽經供養、轉更相開避。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-2-51",
+ "sutra": "byodogakukyo",
+ "n": 139,
+ "no": 51,
+ "juan": 2,
+ "title": "八方上下の諸仏",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "288a15–a17"
+ },
+ "text": "佛言、「八方上下諸無央數佛、更遣諸菩薩飛到無量清淨佛所、聽經供養、轉更相開避。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "説法と十方の菩薩の往来",
+ "yomi": "仏の言はく、「八方上下の諸の無央数の仏、更に諸の菩薩を遣はし、飛びて無量清浄仏の所に到り、経を聴き供養し、転た更に相開避す。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

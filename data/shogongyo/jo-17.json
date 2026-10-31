@@ -1,24 +1,37 @@
 {
-  "id": "shogongyo-jo-17",
-  "sutra": "shogongyo",
-  "n": 17,
-  "no": 17,
-  "juan": 1,
-  "title": "「『世尊。我得菩提成正覺已、…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0363",
-    "ref": "319b23–b26"
-  },
-  "text": "「『世尊。我得菩提成正覺已、所有眾生令生我剎、所修正行善根無量、遍圓寂界而無間斷、悉皆令得阿耨多羅三藐三菩提。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "shogongyo-jo-17",
+ "sutra": "shogongyo",
+ "n": 17,
+ "no": 17,
+ "juan": 1,
+ "title": "願：正行の善根は無量にして間断なし",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0363",
+  "ref": "319b23–b26"
+ },
+ "text": "「『世尊。我得菩提成正覺已、所有眾生令生我剎、所修正行善根無量、遍圓寂界而無間斷、悉皆令得阿耨多羅三藐三菩提。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "作法比丘の発願（四十八願に当たる）",
+ "yomi": "「『世尊。我、菩提を得て正覚を成じ已らん、あらゆる衆生をして我が刹に生れ、修する所の正行の善根は無量にして、円寂の界に遍くして間断なく、ことごとくみな阿耨多羅三藐三菩提を得せしめん。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

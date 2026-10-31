@@ -1,24 +1,41 @@
 {
-  "id": "byodogakukyo-1-20",
-  "sutra": "byodogakukyo",
-  "n": 20,
-  "no": 20,
-  "juan": 1,
-  "title": "「『唯為說經、所可施行、令疾…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "280c17–c18"
-  },
-  "text": "「『唯為說經、所可施行、令疾得決、我作佛時令無及者。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-1-20",
+ "sutra": "byodogakukyo",
+ "n": 20,
+ "no": 20,
+ "juan": 1,
+ "title": "経を説きたまへと請ふ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "280c17–c18"
+ },
+ "text": "「『唯為說經、所可施行、令疾得決、我作佛時令無及者。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "世饒王仏と法宝蔵比丘",
+ "yomi": "「『唯ために経を説きたまへ、施行すべき所は、疾く決を得て、我が仏と作らん時、及ぶ者なからしめん。",
+ "variants": [
+  "「唯」（大正蔵）／「惟」（宋本・元本・明本）"
+ ],
+ "variant_pos": [
+  3
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

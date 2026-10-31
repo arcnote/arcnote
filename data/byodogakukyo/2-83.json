@@ -1,24 +1,41 @@
 {
-  "id": "byodogakukyo-2-83",
-  "sutra": "byodogakukyo",
-  "n": 171,
-  "no": 83,
-  "juan": 2,
-  "title": "佛言、「其世間人民、善男子、…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "290a26–a28"
-  },
-  "text": "佛言、「其世間人民、善男子、善女人、若有一急恐怖、遭縣官事者、但自歸命是廅樓亘菩薩、無所不得解脫者也。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-2-83",
+ "sutra": "byodogakukyo",
+ "n": 171,
+ "no": 83,
+ "juan": 2,
+ "title": "恐怖ある者は両菩薩に帰命せよ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "290a26–a28"
+ },
+ "text": "佛言、「其世間人民、善男子、善女人、若有一急恐怖、遭縣官事者、但自歸命是廅樓亘菩薩、無所不得解脫者也。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "舎宅・光明・寿命",
+ "yomi": "仏のたまはく、「その世間の人民、善男子・善女人の、もし一たび急なる恐怖あり、県官の事に遭はんに、ただみづからこの廅楼亘菩薩に帰命せば、解脱を得ざる所なき者なり。」",
+ "variants": [
+  "「一」（大正蔵）／「」がない（宋本・元本・明本）"
+ ],
+ "variant_pos": [
+  21
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

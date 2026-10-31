@@ -1,24 +1,41 @@
 {
-  "id": "ryakuron-21",
-  "sutra": "ryakuron",
-  "n": 21,
-  "no": 21,
-  "juan": 1,
-  "title": "「譬如百夫、百年聚薪、積高千…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "47",
-    "no": "1957",
-    "ref": "2b13–b15"
-  },
-  "text": "「譬如百夫、百年聚薪、積高千仞、豆許火焚、半日便盡。豈可得言、百年之薪積、半日不盡乎。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "ryakuron-21",
+ "sutra": "ryakuron",
+ "n": 21,
+ "no": 21,
+ "juan": 1,
+ "title": "喩え（薪と火）",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "47",
+  "no": "1957",
+  "ref": "2b13–b15"
+ },
+ "text": "「譬如百夫、百年聚薪、積高千仞、豆許火焚、半日便盡。豈可得言、百年之薪積、半日不盡乎。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "註釈版七祖篇に収められていないため、突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "疑惑の四意とその対治",
+ "yomi": "「譬へば百夫の、百年薪を聚め、積みて高さ千仞に、豆ばかりの火もて焚けば、半日にして便ち尽く。あに言ふことを得べけんや、百年の薪の積み、半日にして尽きずとは。",
+ "variants": [
+  "「乎」（大正蔵）／「耶」（敦）"
+ ],
+ "variant_pos": [
+  42
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

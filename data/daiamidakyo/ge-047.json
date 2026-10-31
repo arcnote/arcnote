@@ -1,24 +1,37 @@
 {
-  "id": "daiamidakyo-ge-047",
-  "sutra": "daiamidakyo",
-  "n": 147,
-  "no": 47,
-  "juan": 2,
-  "title": "阿逸菩薩即長跪叉手問佛言、「…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0362",
-    "ref": "317a04–a07"
-  },
-  "text": "阿逸菩薩即長跪叉手問佛言、「今佛國土、從是間當有幾何阿惟越致菩薩、往生阿彌陀佛國。願欲聞之。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "daiamidakyo-ge-047",
+ "sutra": "daiamidakyo",
+ "n": 147,
+ "no": 47,
+ "juan": 2,
+ "title": "阿逸菩薩、往生する菩薩の数を問ふ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0362",
+  "ref": "317a04–a07"
+ },
+ "text": "阿逸菩薩即長跪叉手問佛言、「今佛國土、從是間當有幾何阿惟越致菩薩、往生阿彌陀佛國。願欲聞之。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "往生する菩薩",
+ "yomi": "阿逸菩薩、すなはち長跪叉手して仏に問ひたてまつりて言さく、「今仏の国土より、この間にまさにいくばくの阿惟越致菩薩ありて、阿弥陀仏国に往生すべきや。願はくはこれを聞かんと欲す。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

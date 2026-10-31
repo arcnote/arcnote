@@ -1,24 +1,41 @@
 {
-  "id": "byodogakukyo-4-35",
-  "sutra": "byodogakukyo",
-  "n": 263,
-  "no": 35,
-  "juan": 4,
-  "title": "佛言、「若起更被袈裟西向拜、…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "298b29–c02"
-  },
-  "text": "佛言、「若起更被袈裟西向拜、當日沒處、為無量清淨佛作禮、以頭面著地言、『南無無量清淨平等覺。』」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-4-35",
+ "sutra": "byodogakukyo",
+ "n": 263,
+ "no": 35,
+ "juan": 4,
+ "title": "西に向かひて拝せよ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "298b29–c02"
+ },
+ "text": "佛言、「若起更被袈裟西向拜、當日沒處、為無量清淨佛作禮、以頭面著地言、『南無無量清淨平等覺。』」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "国土を見せしめたまふ",
+ "yomi": "仏のたまはく、「若、起ちて更に袈裟を被り西に向かひて拝し、日の没する処に当たりて、無量清浄仏のために礼を作し、頭面を以て地に著けて言へ、『南無無量清浄平等覚。』と。」",
+ "variants": [
+  "「被」（大正蔵）／「」がない（聖本）"
+ ],
+ "variant_pos": [
+  8
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

@@ -1,24 +1,37 @@
 {
-  "id": "nyoraie-jo-53",
-  "sutra": "nyoraie",
-  "n": 53,
-  "no": 53,
-  "juan": 17,
-  "title": "「『若我成佛、周遍十方無有等…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "11",
-    "no": "0310",
-    "ref": "94b21–b23"
-  },
-  "text": "「『若我成佛、周遍十方無有等量諸佛剎中所有菩薩、聞我名已五體投地、以清淨心修菩薩行。若諸天人不禮敬者、不取正覺。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "nyoraie-jo-53",
+ "sutra": "nyoraie",
+ "n": 53,
+ "no": 53,
+ "juan": 17,
+ "title": "願：名を聞いて礼拝する菩薩",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "11",
+  "no": "0310",
+  "ref": "94b21–b23"
+ },
+ "text": "「『若我成佛、周遍十方無有等量諸佛剎中所有菩薩、聞我名已五體投地、以清淨心修菩薩行。若諸天人不禮敬者、不取正覺。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "法処比丘の四十八願",
+ "yomi": "「『もし我成仏せんに、周遍せる十方無有等量の諸の仏刹中のあらゆる菩薩、我が名を聞き已りて五体を地に投げ、清浄の心をもつて菩薩の行を修せん。もし諸の天人の礼敬せざる者あらば、正覚を取らじ。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

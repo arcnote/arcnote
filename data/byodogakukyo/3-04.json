@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-3-04",
-  "sutra": "byodogakukyo",
-  "n": 175,
-  "no": 4,
-  "juan": 3,
-  "title": "「無量清淨國土及諸天、終無有…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "290b19–b21"
-  },
-  "text": "「無量清淨國土及諸天、終無有壞敗時也。所以者何。無量清淨佛壽命極長、國土甚好、故能爾耳。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-3-04",
+ "sutra": "byodogakukyo",
+ "n": 175,
+ "no": 4,
+ "juan": 3,
+ "title": "国土・諸天は壊敗せず",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "290b19–b21"
+ },
+ "text": "「無量清淨國土及諸天、終無有壞敗時也。所以者何。無量清淨佛壽命極長、國土甚好、故能爾耳。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "舎宅・光明・寿命",
+ "yomi": "「無量清浄国土および諸天は、ついに壊敗する時あることなきなり。所以は何ん。無量清浄仏の寿命は極めて長く、国土は甚だ好し、ゆゑによく爾るのみ。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

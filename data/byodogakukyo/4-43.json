@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-4-43",
-  "sutra": "byodogakukyo",
-  "n": 271,
-  "no": 43,
-  "juan": 4,
-  "title": "佛言、「我說無量清淨佛功德國…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "299a04–a06"
-  },
-  "text": "佛言、「我說無量清淨佛功德國土快善、晝夜一劫尚復未竟、我但為若曹小說之耳。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-4-43",
+ "sutra": "byodogakukyo",
+ "n": 271,
+ "no": 43,
+ "juan": 4,
+ "title": "無量清浄仏の功徳は説き尽くせない",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "299a04–a06"
+ },
+ "text": "佛言、「我說無量清淨佛功德國土快善、晝夜一劫尚復未竟、我但為若曹小說之耳。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "国土を見せしめたまふ",
+ "yomi": "仏のたまはく、「我が説く無量清浄仏の功徳・国土の快善は、昼夜一劫すらなほ復た未だ竟らず、我ただ若曹のために小しくこれを説くのみ。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

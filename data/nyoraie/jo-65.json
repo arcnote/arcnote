@@ -1,24 +1,37 @@
 {
-  "id": "nyoraie-jo-65",
-  "sutra": "nyoraie",
-  "n": 65,
-  "no": 65,
-  "juan": 17,
-  "title": "爾時佛告阿難、「彼法處比丘於…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "11",
-    "no": "0310",
-    "ref": "94c27–c28"
-  },
-  "text": "爾時佛告阿難、「彼法處比丘於世間自在王如來前發此願已、承佛威神而說頌曰、",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "nyoraie-jo-65",
+ "sutra": "nyoraie",
+ "n": 65,
+ "no": 65,
+ "juan": 17,
+ "title": "法処比丘、願を発し已りて頌を説く",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "11",
+  "no": "0310",
+  "ref": "94c27–c28"
+ },
+ "text": "爾時佛告阿難、「彼法處比丘於世間自在王如來前發此願已、承佛威神而說頌曰、",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "誓願の頌と菩薩の行",
+ "yomi": "その時、仏、阿難に告げたまはく、「かの法処比丘は世間自在王如来の前において、この願を発し已りて、仏の威神を承けて頌を説きて曰はく、",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

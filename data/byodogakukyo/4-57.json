@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-4-57",
-  "sutra": "byodogakukyo",
-  "n": 285,
-  "no": 57,
-  "juan": 4,
-  "title": "佛說經已、諸菩薩、阿羅漢、諸…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "299c23–c25"
-  },
-  "text": "佛說經已、諸菩薩、阿羅漢、諸天、帝王、人民皆大歡喜、前趣為佛作禮、遶佛三匝、以頭面著佛足而去。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-4-57",
+ "sutra": "byodogakukyo",
+ "n": 285,
+ "no": 57,
+ "juan": 4,
+ "title": "流通（歓喜）",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "299c23–c25"
+ },
+ "text": "佛說經已、諸菩薩、阿羅漢、諸天、帝王、人民皆大歡喜、前趣為佛作禮、遶佛三匝、以頭面著佛足而去。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "付嘱と流通",
+ "yomi": "仏、経を説きたまひ已りて、諸の菩薩・阿羅漢・諸天・帝王・人民は皆大いに歓喜し、前み趣きて仏のために礼を作し、仏を繞ること三匝し、頭面を以て仏足に著けて去りぬ。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

@@ -1,24 +1,37 @@
 {
-  "id": "shogongyo-ge-02",
-  "sutra": "shogongyo",
-  "n": 79,
-  "no": 2,
-  "juan": 3,
-  "title": "爾時、世尊即說頌曰、",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0363",
-    "ref": "323c25–c26"
-  },
-  "text": "爾時、世尊即說頌曰、",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "shogongyo-ge-02",
+ "sutra": "shogongyo",
+ "n": 79,
+ "no": 2,
+ "juan": 3,
+ "title": "世尊、頌を説きたまふ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0363",
+  "ref": "323c25–c26"
+ },
+ "text": "爾時、世尊即說頌曰、",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "十方の諸仏の称讃と菩薩の供養",
+ "yomi": "その時、世尊、すなはち頌を説きて曰はく、",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

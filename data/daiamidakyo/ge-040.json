@@ -1,24 +1,37 @@
 {
-  "id": "daiamidakyo-ge-040",
-  "sutra": "daiamidakyo",
-  "n": 140,
-  "no": 40,
-  "juan": 2,
-  "title": "佛言、「若起、更被袈裟西向拜…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0362",
-    "ref": "316b25–b28"
-  },
-  "text": "佛言、「若起、更被袈裟西向拜、當日所沒處、為阿彌陀佛作禮、以頭腦著地言、『南無阿彌陀三耶三佛檀。』」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "daiamidakyo-ge-040",
+ "sutra": "daiamidakyo",
+ "n": 140,
+ "no": 40,
+ "juan": 2,
+ "title": "西に向かひて拝せよ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0362",
+  "ref": "316b25–b28"
+ },
+ "text": "佛言、「若起、更被袈裟西向拜、當日所沒處、為阿彌陀佛作禮、以頭腦著地言、『南無阿彌陀三耶三佛檀。』」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "阿弥陀仏とその国を現じたまふ",
+ "yomi": "仏のたまはく、「なんぢ起て、更に袈裟を被り西に向かひて拝せよ、まさに日の没する処に当たりて、阿弥陀仏のために礼を作し、頭脳を地に著けて言へ、『南無阿弥陀三耶三仏檀』と。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

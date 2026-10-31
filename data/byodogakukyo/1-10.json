@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-1-10",
-  "sutra": "byodogakukyo",
-  "n": 10,
-  "no": 10,
-  "juan": 1,
-  "title": "佛言、「善哉、阿難。若所問者…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "279c19–c22"
-  },
-  "text": "佛言、「善哉、阿難。若所問者甚深快善、多所度脫。若問佛者、勝於供養一天下阿羅漢、辟支佛、布施諸天、人民及蜎飛蠕動之類累劫、百千萬億倍矣。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-1-10",
+ "sutra": "byodogakukyo",
+ "n": 10,
+ "no": 10,
+ "juan": 1,
+ "title": "仏、阿難の問ひを讃じたまふ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "279c19–c22"
+ },
+ "text": "佛言、「善哉、阿難。若所問者甚深快善、多所度脫。若問佛者、勝於供養一天下阿羅漢、辟支佛、布施諸天、人民及蜎飛蠕動之類累劫、百千萬億倍矣。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "序",
+ "yomi": "仏の言はく、「善いかな、阿難。問ふ所の若きは甚深にして快善なり、度脱する所多し。もし仏に問ふ者は、一天下の阿羅漢・辟支仏に供養し、諸天・人民および蜎飛蠕動の類に布施すること累劫なるに勝ること、百千万億倍なり。」と。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

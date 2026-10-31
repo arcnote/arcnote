@@ -1,24 +1,41 @@
 {
-  "id": "daiamidakyo-jo-078",
-  "sutra": "daiamidakyo",
-  "n": 78,
-  "no": 78,
-  "juan": 1,
-  "title": "對曰、「不能令增多也。所以者…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0362",
-    "ref": "308a05–a07"
-  },
-  "text": "對曰、「不能令增多也。所以者何。是大海為天下諸水眾善中王、故能爾耳。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "daiamidakyo-jo-078",
+ "sutra": "daiamidakyo",
+ "n": 78,
+ "no": 78,
+ "juan": 1,
+ "title": "阿逸菩薩の答へ（海は増さず）",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0362",
+  "ref": "308a05–a07"
+ },
+ "text": "對曰、「不能令增多也。所以者何。是大海為天下諸水眾善中王、故能爾耳。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "阿羅漢の数と大海の喩え",
+ "yomi": "対へて曰さく、「増多せしむること能はざるなり。所以は何ん。この大海は天下の諸水、衆善の中の王たるがゆゑに、能く爾るのみ。」と。",
+ "variants": [
+  "「眾善」（大正蔵）／「」がない（宋本・元本・明本）"
+ ],
+ "variant_pos": [
+  26
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

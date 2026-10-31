@@ -1,24 +1,37 @@
 {
-  "id": "byodogakukyo-1-25",
-  "sutra": "byodogakukyo",
-  "n": 25,
-  "no": 25,
-  "juan": 1,
-  "title": "「無量清淨佛為菩薩時、常奉行…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "281a10–a12"
-  },
-  "text": "「無量清淨佛為菩薩時、常奉行是二十四願、珍寶愛重、保持恭順、精進禪行之。與眾超絕、卓然有異、皆無有能及者。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-1-25",
+ "sutra": "byodogakukyo",
+ "n": 25,
+ "no": 25,
+ "juan": 1,
+ "title": "無量清浄仏は二十四願を奉行したまふ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "281a10–a12"
+ },
+ "text": "「無量清淨佛為菩薩時、常奉行是二十四願、珍寶愛重、保持恭順、精進禪行之。與眾超絕、卓然有異、皆無有能及者。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "世饒王仏と法宝蔵比丘",
+ "yomi": "「無量清浄仏、菩薩たりし時、常にこの二十四願を奉行し、珍宝のごとく愛重し、保持し恭順し、精進し禅行したまへり。衆と超絶し、卓然として異なることあり、みな及ぶことある者なし。」と。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

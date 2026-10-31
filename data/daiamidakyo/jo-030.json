@@ -1,24 +1,37 @@
 {
-  "id": "daiamidakyo-jo-030",
-  "sutra": "daiamidakyo",
-  "n": 30,
-  "no": 30,
-  "juan": 1,
-  "title": "「第十七願、使某作佛時、令我…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0362",
-    "ref": "302a10–a12"
-  },
-  "text": "「第十七願、使某作佛時、令我洞視徹聽、飛行十倍、勝於諸佛。得是願乃作佛、不得是願終不作佛。",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "daiamidakyo-jo-030",
+ "sutra": "daiamidakyo",
+ "n": 30,
+ "no": 30,
+ "juan": 1,
+ "title": "第十七願：洞視・徹聴・飛行は諸仏に勝る",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0362",
+  "ref": "302a10–a12"
+ },
+ "text": "「第十七願、使某作佛時、令我洞視徹聽、飛行十倍、勝於諸佛。得是願乃作佛、不得是願終不作佛。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "二十四願",
+ "yomi": "「第十七の願に、某をして仏と作らん時に、我をして洞視・徹聴し、飛行すること十倍にして、諸仏に勝れしめん。この願を得ば乃ち仏と作らん、この願を得ずは終に仏と作らじ。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

@@ -1,24 +1,41 @@
 {
-  "id": "daiamidakyo-jo-064",
-  "sutra": "daiamidakyo",
-  "n": 64,
-  "no": 64,
-  "juan": 1,
-  "title": "佛言、「所以諸佛以恒水邊流沙…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0362",
-    "ref": "307b19–b21"
-  },
-  "text": "佛言、「所以諸佛以恒水邊流沙為數者、八方、上下無央數佛、甚大眾多、都各不可復計、故以恒水邊流沙為數耳。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "daiamidakyo-jo-064",
+ "sutra": "daiamidakyo",
+ "n": 64,
+ "no": 64,
+ "juan": 1,
+ "title": "恒水の辺の流沙の喩え",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0362",
+  "ref": "307b19–b21"
+ },
+ "text": "佛言、「所以諸佛以恒水邊流沙為數者、八方、上下無央數佛、甚大眾多、都各不可復計、故以恒水邊流沙為數耳。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "阿弥陀仏国の荘厳",
+ "yomi": "仏の言はく、「諸仏の恒水の辺の流沙をもつて数となす所以は、八方・上下無央数の仏、甚だ大いに衆多にして、すべておのおの復た計るべからず、このゆゑに恒水の辺の流沙をもつて数となすのみ。」と。",
+ "variants": [
+  "「可復」（大正蔵）／「復可」（宋本・元本・明本）"
+ ],
+ "variant_pos": [
+  38
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

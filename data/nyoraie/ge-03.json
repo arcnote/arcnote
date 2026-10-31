@@ -1,24 +1,37 @@
 {
-  "id": "nyoraie-ge-03",
-  "sutra": "nyoraie",
-  "n": 83,
-  "no": 3,
-  "juan": 18,
-  "title": "佛告阿難、「於汝意云何。妙高…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "11",
-    "no": "0310",
-    "ref": "96c18–c20"
-  },
-  "text": "佛告阿難、「於汝意云何。妙高已上有夜摩天乃至他化自在天、及色界諸天等、依何而住。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "nyoraie-ge-03",
+ "sutra": "nyoraie",
+ "n": 83,
+ "no": 3,
+ "juan": 18,
+ "title": "仏、諸天の依住を問ひたまふ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "11",
+  "no": "0310",
+  "ref": "96c18–c20"
+ },
+ "text": "佛告阿難、「於汝意云何。妙高已上有夜摩天乃至他化自在天、及色界諸天等、依何而住。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "極楽の荘厳と往生する者",
+ "yomi": "仏、阿難に告げたまはく、「汝が意において云何。妙高より已上に夜摩天乃至他化自在天、および色界の諸天等あり、何に依りてか住する。」と。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

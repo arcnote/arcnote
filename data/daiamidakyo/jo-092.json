@@ -1,24 +1,37 @@
 {
-  "id": "daiamidakyo-jo-092",
-  "sutra": "daiamidakyo",
-  "n": 92,
-  "no": 92,
-  "juan": 1,
-  "title": "阿難長跪叉手。問佛言、「阿彌…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0362",
-    "ref": "309a25–a27"
-  },
-  "text": "阿難長跪叉手。問佛言、「阿彌陀佛國中、無有須彌山、其第一四天、第二忉利天、皆依因何等住止。願欲聞之。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "daiamidakyo-jo-092",
+ "sutra": "daiamidakyo",
+ "n": 92,
+ "no": 92,
+ "juan": 1,
+ "title": "阿難、須弥山なき国の諸天の依住を問ふ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0362",
+  "ref": "309a25–a27"
+ },
+ "text": "阿難長跪叉手。問佛言、「阿彌陀佛國中、無有須彌山、其第一四天、第二忉利天、皆依因何等住止。願欲聞之。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "国土と寿命、須弥山なき所以",
+ "yomi": "阿難、長跪叉手して、仏に問ひたてまつりて言さく、「阿弥陀仏国の中には、須弥山なし、その第一の四天、第二の忉利天は、みないかなるものに依因して住止するや。願はくはこれを聞かんと欲す。」",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

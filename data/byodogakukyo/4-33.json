@@ -1,24 +1,41 @@
 {
-  "id": "byodogakukyo-4-33",
-  "sutra": "byodogakukyo",
-  "n": 261,
-  "no": 33,
-  "juan": 4,
-  "title": "佛告阿難、「我哀若曹、令悉見…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0361",
-    "ref": "298b26–b28"
-  },
-  "text": "佛告阿難、「我哀若曹、令悉見無量清淨佛及諸菩薩、阿羅漢所居國土。若欲見之不。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "byodogakukyo-4-33",
+ "sutra": "byodogakukyo",
+ "n": 261,
+ "no": 33,
+ "juan": 4,
+ "title": "仏、国土を見せしめんとしたまふ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0361",
+  "ref": "298b26–b28"
+ },
+ "text": "佛告阿難、「我哀若曹、令悉見無量清淨佛及諸菩薩、阿羅漢所居國土。若欲見之不。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "国土を見せしめたまふ",
+ "yomi": "仏、阿難に告げたまはく、「我、若曹を哀れみて、悉く無量清浄仏および諸の菩薩・阿羅漢の居する所の国土を見せしめん。若、これを見んと欲するや不や。」",
+ "variants": [
+  "「令悉」（大正蔵）／「悉令」（明本）"
+ ],
+ "variant_pos": [
+  13
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }

@@ -1,24 +1,37 @@
 {
-  "id": "shogongyo-ge-11",
-  "sutra": "shogongyo",
-  "n": 88,
-  "no": 11,
-  "juan": 3,
-  "title": "阿難白言、「此二菩薩有大身光…",
-  "heading": false,
-  "verse": false,
-  "taisho": {
-    "vol": "12",
-    "no": "0363",
-    "ref": "324c02–c03"
-  },
-  "text": "阿難白言、「此二菩薩有大身光、其名云何。」",
-  "verification": {
-    "stage": 0,
-    "label": "下書き",
-    "note": "本文のみ。CBETA 版のまま、照合前。"
-  },
-  "made": {
-    "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。"
-  }
+ "id": "shogongyo-ge-11",
+ "sutra": "shogongyo",
+ "n": 88,
+ "no": 11,
+ "juan": 3,
+ "title": "阿難、二菩薩の名を問ふ",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "12",
+  "no": "0363",
+  "ref": "324c02–c03"
+ },
+ "text": "阿難白言、「此二菩薩有大身光、其名云何。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落による。",
+  "yomi": "AI（Claude）が下書き（2026-10-31）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）。聖典全書との照合は未了"
+ },
+ "kamon": "光明の因縁と菩薩衆",
+ "yomi": "阿難、まうして言さく、「この二の菩薩は大いなる身光あり、その名は何ぞや。」と。",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
 }
