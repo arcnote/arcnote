@@ -1,0 +1,57 @@
+{
+ "id": "songoshinzomeimon",
+ "kind": "wabun",
+ "title": "尊号真像銘文",
+ "short": "尊号真像銘文",
+ "author": "親鸞聖人",
+ "crumb": "親鸞聖人",
+ "page": "songoshinzomeimon.html",
+ "dan_count": 20,
+ "dan_ids": [
+  "songoshinzomeimon-01",
+  "songoshinzomeimon-02",
+  "songoshinzomeimon-03",
+  "songoshinzomeimon-04",
+  "songoshinzomeimon-05",
+  "songoshinzomeimon-06",
+  "songoshinzomeimon-07",
+  "songoshinzomeimon-08",
+  "songoshinzomeimon-09",
+  "songoshinzomeimon-10",
+  "songoshinzomeimon-11",
+  "songoshinzomeimon-12",
+  "songoshinzomeimon-13",
+  "songoshinzomeimon-14",
+  "songoshinzomeimon-15",
+  "songoshinzomeimon-16",
+  "songoshinzomeimon-17",
+  "songoshinzomeimon-18",
+  "songoshinzomeimon-19",
+  "songoshinzomeimon-20"
+ ],
+ "yomi_label": "現代仮名",
+ "yomi_label_long": "現代仮名遣い（読みやすい形・試作）",
+ "about": "親鸞聖人が、本尊の名号や祖師方の真影に書き添えられた銘文（経・論・釈の文）を一句ずつ挙げ、その意味を和語で解き明かされた書です。大経の第十八願文、天親菩薩の願生偈、善導大師・法然聖人の讃、源信和尚・聖覚法印の文、正信偈の文などを釈されます。",
+ "notices": [
+  "本文は、文如 編『真宗法要』（和語真宗法要）第1冊（初巻〜四巻）（護法館、1890年）巻一 p.30〜61（コマ28〜）によります。巻の題は前の作品の頭（巻一）にあります。この本は、引かれる銘文の範囲から略本の系統と見ています。これは AI（Claude）の推測です。奥書はなく、正信偈の「獲信見敬大慶喜」の句を掲げたところで終わり、次の巻二に移ります。上欄の校異の頭注（数か所）と左訓は写していません。",
+  "本文は底本どおりに写しました（カタカナ交じり、漢字の字体、踊り字もそのまま）。読みだけの振り仮名と返り点は写していません。この版にはほとんど句読点がなく、語の切れ目の小さな空きを全角の空白で写しました。一か所（段12）に刷られている点は「。」と写しました。片仮名の「子」の形のネは「ネ」、「井」の形のヰは「ヰ」と写しました。",
+  "現代仮名の欄は、読みやすくするために AI（Claude）が下書きしたものです（試作、2026-11-02）。現代仮名遣いのひらがなに改め、濁点・句読点・かぎ括弧を付け、踊り字は開き、漢字は新字にしました。漢文の引用と奥書は読み下しています。",
+  "段は AI（Claude）が内容から区切りました（試作）。",
+  "本文は照合前です（検証段階0）。要確認の字や読みは注に赤字で示しました。"
+ ],
+ "source": {
+  "short": "真宗法要",
+  "citation": "文如 編『真宗法要』（和語真宗法要）第1冊（初巻〜四巻）（護法館、1890年）巻一 p.30〜61。",
+  "pid": "821716",
+  "doi": "10.11501/821716",
+  "koma": 28
+ },
+ "source_foot": "本文は文如 編『真宗法要』（護法館、1890年、国立国会図書館デジタルコレクション）によります。",
+ "made": {
+  "by": "AI（Claude）が版面から読み取り、tools/wabun_page.py でページを作成",
+  "date": "2026-11-02"
+ },
+ "state": "試作",
+ "crumb_group": "宗祖 親鸞聖人",
+ "crumb_hid": "h-shuso"
+}

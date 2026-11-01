@@ -39,7 +39,7 @@ def dan_records(sid):
     sut = load(f'data/{sid}/sutra.json')
     recs = []
     for did in sut['dan_ids']:
-        n = did.split('-')[1]
+        n = did[len(sid) + 1:]  # 2026-11-02 作品IDにハイフンがある異本（sangyoojomonrui-ryaku など）に合わせた
         r = load(f'data/{sid}/{n}.json')
         assert r['id'] == did, (did, r['id'])
         recs.append(r)
@@ -102,7 +102,7 @@ TOC = [
           'kinds': [(None, ['daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo'])]},
      ]},
     {'id': 'h-shichiso', 'title': '七高僧',
-     'note': 'インド・中国の五祖の論・釈は、CBETA 版『大正新脩大藏經』の本文に書き下し（試作）を加えています。源信和尚・源空聖人の書は、国会図書館で公開されている刊本の版面から AI（Claude）が起こした試作で、照合前です。漢文の書き下しも AI の試作（歴史的仮名遣い）です。',
+     'note': 'インド・中国の五祖の論・釈は、CBETA 版『大正新脩大藏經』の本文に書き下し（試作）を加えています。源信和尚・源空聖人の書は、国会図書館で公開されている刊本の版面から AI（Claude）が起こした試作で、照合前です。漢文の書き下しも AI（Claude）の試作（歴史的仮名遣い）です。',
      'groups': [
          {'id': 'h-ryuju', 'title': '龍樹菩薩', 'sub': '第一祖', 'kinds': [(None, ['igyobon'])]},
          {'id': 'h-tenjin', 'title': '天親菩薩', 'sub': '第二祖', 'kinds': [(None, ['joron'])]},
@@ -122,8 +122,9 @@ TOC = [
           ]},
      ]},
     {'id': 'h-shuso', 'title': '宗祖 親鸞聖人', 'legacy': ['h-soshi'],
-     'note': '教行信証・和讃・宗祖の和文の聖教は準備中です。いまは、宗祖が書き写して門弟に勧められた書と、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。',
+     'note': '教行信証・和讃は準備中です。宗祖の和文の聖教、宗祖が書き写して門弟に勧められた書、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。',
      'groups': [
+         {'id': 'h-shuso-wabun', 'title': '宗祖の和文の聖教', 'kinds': [(None, ['sangyoojomonrui-ryaku', 'sangyoojomonrui-ko', 'songoshinzomeimon', 'ichinentanenmoni', 'yuishinshomoni', 'mattosho', 'goshosokushu'])]},  # 2026-11-02 真宗法要 第1冊
          {'id': 'h-shuso-eyo', 'title': '宗祖が書写・依用された書', 'kinds': [(None, ['yuishinsho', 'ichinentanenfunbetsuji', 'goseimonogatari'])]},
          {'id': 'h-shuso-shuhen', 'title': '宗祖の周辺', 'kinds': [(None, ['tannisho'])]},
      ]},

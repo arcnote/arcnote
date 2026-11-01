@@ -270,7 +270,7 @@ if __name__ == '__main__':
             sut = json.load(f)
         recs = []
         for did in sut['dan_ids']:
-            with open(os.path.join(root, 'data', sid, did.split('-')[1] + '.json'), encoding='utf-8') as f:
+            with open(os.path.join(root, 'data', sid, did[len(sid) + 1:] + '.json'), encoding='utf-8') as f:
                 recs.append(json.load(f))
         out = os.path.join(root, sut['page'])
         with open(out, 'w', encoding='utf-8', newline='\n') as f:
