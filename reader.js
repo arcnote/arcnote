@@ -6,6 +6,13 @@
    3. 赤字（要確認）があるページで、題の下に説明の一行がなければ足す
    表示の切り替え欄はページの頭に置くだけ（動かさない）。 */
 (function(){
+  /* 切り分け用（2026-11-01 夜、一時的）：URL に ?dbg=… を付けると仕掛けを外して開ける。カンマで並べられる。
+     none＝このスクリプトを動かさない／nocss＝reader.css を外す／nobar＝帯を作らない／nostick＝帯を貼り付けない／notop＝先頭へボタンを外す／notoc＝段の目次を外す */
+  var dbg = ((location.search.match(/[?&]dbg=([a-z,]+)/) || [])[1] || '').split(',');
+  var D = function(k){ return dbg.indexOf(k) >= 0; };
+  if (D('nocss')) { var lk = document.querySelector('link[href*="reader.css"]'); if (lk) lk.disabled = true; }
+  if (D('notoc')) { var tc = document.getElementById('tocd'); if (tc) tc.remove(); }
+  if (D('none')) return;
   var reduce = function(){ return matchMedia('(prefers-reduced-motion: reduce)').matches; };
   var toTop = function(e){ if (e) e.preventDefault(); scrollTo({top:0, behavior: reduce() ? 'auto' : 'smooth'}); };
   var root = document.getElementById('root') || document.body;
@@ -24,7 +31,8 @@
 
   /* 2. ページの先頭へ */
   var top = document.getElementById('totop');
-  if (!top) {
+  if (D('notop')) { if (top) top.remove(); top = document.createElement('a'); }
+  else if (!top) {
     top = document.createElement('a');
     top.href = '#'; top.id = 'totop'; top.className = 'totop'; top.textContent = '↑';
     top.setAttribute('aria-label', 'ページの先頭へ戻る'); top.title = 'ページの先頭へ';
@@ -34,7 +42,7 @@
 
   /* 1. 上の帯 */
   var c = document.querySelector('.controls');
-  if (!c || document.querySelector('.rbar')) return;
+  if (!c || document.querySelector('.rbar') || D('nobar')) return;
   var main = c.getAttribute('data-title') || '', sub = '';
   var h1 = document.querySelector('header.sutra h1') || document.querySelector('h1');
   if (!main && h1) {
@@ -55,6 +63,7 @@
   var j = document.getElementById('jump');
   if (j) inner.appendChild(j);           /* 「段へ移動」は帯へ移す（選ぶと、その段へ。動きは各ページのまま） */
   bar.appendChild(inner);
+  if (D('nostick')) bar.style.position = 'static';
   c.parentNode.insertBefore(bar, c.nextSibling);   /* 切り替え欄のすぐ下に置き、スクロールで上に来たら貼り付く（sticky） */
 
   /* 通して読むのときは「段へ移動」を隠す */
