@@ -337,7 +337,7 @@ mode(st.m==='all'?'all':'dan');
 </style>
 <a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>
 <script>
-(()=>{const t=document.getElementById('totop');const f=()=>t.classList.toggle('on',scrollY>600);addEventListener('scroll',f,{passive:true});f();
+(()=>{const t=document.getElementById('totop');/* 出し入れは reader.js（IntersectionObserver）。scroll の見張りは置かない（2026-11-01 夜） */
 t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});})();
 </script>
 <script>
@@ -376,6 +376,6 @@ try{await navigator.clipboard.writeText(txt(b.dataset.t,b.dataset.n));b.innerHTM
 <script>/* 2026-10-22 注のリンクの印・切り替え欄の「その他」 */(()=>{let ht;const hc=()=>{clearTimeout(ht);document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'))};
 document.addEventListener('click',e=>{hc();const a=e.target.closest('a.nref,a.back');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t){t.classList.add('hit');ht=setTimeout(hc,2500)}});
 const m=document.querySelector('.controls .more');if(m)m.addEventListener('click',()=>{const c=m.closest('.controls');const o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他'});})();</script>
-<script src="/reader.js?v=98f12e00"></script>
+<script src="/reader.js?v=40826113"></script>
 </body>
 </html>

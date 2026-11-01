@@ -330,7 +330,7 @@ mode(st.m==='all'?'all':'dan');
 </style>
 <a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>
 <script>
-(()=>{const t=document.getElementById('totop');const f=()=>t.classList.toggle('on',scrollY>600);addEventListener('scroll',f,{passive:true});f();
+(()=>{const t=document.getElementById('totop');/* 出し入れは reader.js（IntersectionObserver）。scroll の見張りは置かない（2026-11-01 夜） */
 t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});})();
 </script>
 <script>

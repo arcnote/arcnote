@@ -1,18 +1,17 @@
-/* 読み物ページの共通の動き（2026-11-01 夕 改訂）。build.py がすべての読み物ページに差し込む（reader.css と対）。
+/* 読み物ページの共通の動き（2026-11-01 夜 改訂）。build.py がすべての読み物ページに差し込む（reader.css と対）。
    1. 細い帯（書名と「段へ移動」）。切り替え欄のすぐ下に置き、スクロールで上端に来たらそのまま貼り付く（position:sticky）。
-      2026-11-01 夜：前は画面の外から出し入れしていたが、帯の中の「段へ移動」（select）を動かすたびにブラウザがページ全体の配置をやり直し、
-      要素の多いページ（選択集）で帯が出入りする瞬間に引っかかった。出し入れそのものをやめた
-   2. 右下の「ページの先頭へ」ボタン（ないページに足す）
+   2. 右下の「ページの先頭へ」ボタン（ないページに足す）。切り替え欄が画面の上へ抜けたら出す
    3. 赤字（要確認）があるページで、題の下に説明の一行がなければ足す
-   表示の切り替え欄はページの頭に置くだけ（動かさない）。 */
+   表示の切り替え欄はページの頭に置くだけ（動かさない）。
+
+   2026-11-01 夜の教訓（選択集がスマホでカクついた件。慈海さんの実機で ?dbg= の切り分けをして確かめた）：
+   - スクロールやリサイズの見張り（addEventListener('scroll'/'resize')）を置かない。見張りの中で scrollY や大きさを読むと、
+     スマホのアドレスバーの出入りなどで配置が未計算のとき、ブラウザがその場でページ全体の配置を計算し直す。
+     要素の多いページ（選択集は約3万8千）では、そのたびに引っかかった（ページの上の方＝アドレスバーが動く所で起きた）。
+     見張りを外した版だけカクつきが消えた。
+   - 出す・隠すの判断は IntersectionObserver、帯の高さは ResizeObserver に任せる（どちらもブラウザが配置を計算し終えた後に知らせてくる）。
+   - 帯を画面の外から出し入れする形もやめた（帯の中の select が、出し入れのたびにページ全体の配置のやり直しを起こした）。 */
 (function(){
-  /* 切り分け用（2026-11-01 夜、一時的）：URL に ?dbg=… を付けると仕掛けを外して開ける。カンマで並べられる。
-     none＝このスクリプトを動かさない／nocss＝reader.css を外す／nobar＝帯を作らない／nostick＝帯を貼り付けない／notop＝先頭へボタンを外す／notoc＝段の目次を外す／nosel＝帯に「段へ移動」を入れない／nolisten＝スクロール・リサイズの見張りをしない／nostyle＝段の見出しの余白の style を足さない／barhide＝帯を作るが表示しない */
-  var dbg = ((location.search.match(/[?&]dbg=([a-z,]+)/) || [])[1] || '').split(',');
-  var D = function(k){ return dbg.indexOf(k) >= 0; };
-  if (D('nocss')) { var lk = document.querySelector('link[href*="reader.css"]'); if (lk) lk.disabled = true; }
-  if (D('notoc')) { var tc = document.getElementById('tocd'); if (tc) tc.remove(); }
-  if (D('none')) return;
   var reduce = function(){ return matchMedia('(prefers-reduced-motion: reduce)').matches; };
   var toTop = function(e){ if (e) e.preventDefault(); scrollTo({top:0, behavior: reduce() ? 'auto' : 'smooth'}); };
   var root = document.getElementById('root') || document.body;
@@ -31,8 +30,7 @@
 
   /* 2. ページの先頭へ */
   var top = document.getElementById('totop');
-  if (D('notop')) { if (top) top.remove(); top = document.createElement('a'); }
-  else if (!top) {
+  if (!top) {
     top = document.createElement('a');
     top.href = '#'; top.id = 'totop'; top.className = 'totop'; top.textContent = '↑';
     top.setAttribute('aria-label', 'ページの先頭へ戻る'); top.title = 'ページの先頭へ';
@@ -40,9 +38,33 @@
     top.addEventListener('click', toTop);
   }
 
-  /* 1. 上の帯 */
   var c = document.querySelector('.controls');
-  if (!c || document.querySelector('.rbar') || D('nobar')) return;
+
+  /* 切り替え欄（なければ題）が画面の上へ抜けたら、先頭へボタンを出す。
+     ページの頭から切り替え欄の下の端までを覆う透明の目印（.rmark）を置き、それが画面から外れたら出す
+     （切り替え欄そのものを見ると、段へ移動などで一気に飛んだとき、見え隠れの変化がなく知らせが来ないため）。
+     目印の高さは、題や切り替え欄の大きさが変わったとき（ResizeObserver＝配置の計算が済んだ後）にだけ測り直す */
+  var mark = c || document.querySelector('h1');
+  if (mark && 'IntersectionObserver' in window) {
+    var rm = document.createElement('div');
+    rm.className = 'rmark'; rm.setAttribute('aria-hidden', 'true');
+    rm.style.cssText = 'position:absolute;top:0;left:0;width:1px;pointer-events:none;visibility:hidden';
+    document.body.appendChild(rm);
+    var fit = function(){ rm.style.height = Math.max(1, Math.round(mark.getBoundingClientRect().bottom + scrollY)) + 'px'; };
+    fit();
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(fit);
+      ro.observe(mark); if (head) ro.observe(head);
+    }
+    new IntersectionObserver(function(es){
+      top.classList.toggle('on', !es[es.length - 1].isIntersecting);
+    }).observe(rm);
+  } else {
+    top.classList.add('on');
+  }
+
+  /* 1. 帯 */
+  if (!c || document.querySelector('.rbar')) return;
   var main = c.getAttribute('data-title') || '', sub = '';
   var h1 = document.querySelector('header.sutra h1') || document.querySelector('h1');
   if (!main && h1) {
@@ -61,35 +83,21 @@
   t.addEventListener('click', function(){ toTop(); });
   inner.appendChild(t);
   var j = document.getElementById('jump');
-  if (j && !D('nosel')) inner.appendChild(j);           /* 「段へ移動」は帯へ移す（選ぶと、その段へ。動きは各ページのまま） */
+  if (j) inner.appendChild(j);           /* 「段へ移動」は帯へ移す（選ぶと、その段へ。動きは各ページのまま） */
   bar.appendChild(inner);
-  if (D('nostick')) bar.style.position = 'static';
-  if (D('barhide')) bar.style.display = 'none';
-  c.parentNode.insertBefore(bar, c.nextSibling);   /* 切り替え欄のすぐ下に置き、スクロールで上に来たら貼り付く（sticky） */
+  c.parentNode.insertBefore(bar, c.nextSibling);
 
   /* 通して読むのときは「段へ移動」を隠す */
   var syncMode = function(){ bar.classList.toggle('all', root.getAttribute('data-mode') === 'all'); };
   new MutationObserver(syncMode).observe(root, {attributes: true, attributeFilter: ['data-mode']}); syncMode();
 
-  /* 題の下（切り替え欄の終わり）を過ぎたら先頭へボタンを出す。境目は読み込みとリサイズのときだけ測る */
-  var lim = 0;
-  var measure = function(){ lim = c.getBoundingClientRect().bottom + scrollY; };
-  measure();
-  addEventListener('load', measure);
-  var shown = null;
-  var f = function(){
-    var on = scrollY > lim;
-    if (on !== shown) { shown = on; top.classList.toggle('on', on); }
-  };
-  if (!D('nolisten')) { addEventListener('scroll', f, {passive: true}); f(); }
-
-  /* 段へ飛んだとき、見出しが帯に隠れないように */
+  /* 段へ飛んだとき、見出しが帯に隠れないように（帯の高さが変わったときだけ書き換える） */
   var st = document.createElement('style'), mt = -1;
-  var setMargin = function(){ var h = bar.offsetHeight + 12; if (h !== mt) { mt = h; st.textContent = 'section.dan,section.tsu{scroll-margin-top:' + h + 'px}'; } };
-  if (!D('nostyle')) { document.head.appendChild(st); setMargin(); }
-
-  /* 画面の幅が変わったときだけ測り直す（2026-11-01 夜）。スマホのアドレスバーが出入りすると高さだけの resize が何度も来るので、
-     そのたびに測り直したり style を書き換えたりしない（書き換えるとページ全体の計算がやり直しになり、大きなページ〈選択集〉で引っかかった） */
-  var lastW = innerWidth;
-  if (!D('nolisten')) addEventListener('resize', function(){ if (innerWidth === lastW) return; lastW = innerWidth; measure(); setMargin(); f(); }, {passive: true});
+  document.head.appendChild(st);
+  var setMargin = function(h){ h = Math.round(h) + 12; if (h !== mt) { mt = h; st.textContent = 'section.dan,section.tsu{scroll-margin-top:' + h + 'px}'; } };
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(function(es){ var e = es[es.length - 1]; var b = e.borderBoxSize && e.borderBoxSize[0]; setMargin(b ? b.blockSize : e.target.offsetHeight); }).observe(bar);
+  } else {
+    setMargin(bar.offsetHeight);
+  }
 })();
