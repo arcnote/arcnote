@@ -1,5 +1,5 @@
 /* 読み物ページの共通の動き（2026-11-01 夕 改訂）。build.py がすべての読み物ページに差し込む（reader.css と対）。
-   1. 上に貼り付く細い帯（書名と「段へ移動」）。題の下を過ぎたら出す。出し入れは透明度だけで、本文の位置は動かさない
+   1. 上に貼り付く細い帯（書名と「段へ移動」）。題の下を過ぎたら出す。出し入れは上へずらすだけ（アニメーションなし）で、本文の位置は動かさない
    2. 右下の「ページの先頭へ」ボタン（ないページに足す）
    3. 赤字（要確認）があるページで、題の下に説明の一行がなければ足す
    表示の切り替え欄はページの頭に置くだけ（動かさない）。 */
@@ -63,7 +63,6 @@
   var lim = 0;
   var measure = function(){ lim = c.getBoundingClientRect().bottom + scrollY; };
   measure();
-  addEventListener('resize', measure, {passive: true});
   addEventListener('load', measure);
   var shown = null;
   var f = function(){
@@ -73,8 +72,12 @@
   addEventListener('scroll', f, {passive: true}); f();
 
   /* 段へ飛んだとき、見出しが帯に隠れないように */
-  var st = document.createElement('style');
-  st.textContent = 'section.dan,section.tsu{scroll-margin-top:' + (bar.offsetHeight + 12) + 'px}';
-  document.head.appendChild(st);
-  addEventListener('resize', function(){ st.textContent = 'section.dan,section.tsu{scroll-margin-top:' + (bar.offsetHeight + 12) + 'px}'; }, {passive: true});
+  var st = document.createElement('style'), mt = -1;
+  var setMargin = function(){ var h = bar.offsetHeight + 12; if (h !== mt) { mt = h; st.textContent = 'section.dan,section.tsu{scroll-margin-top:' + h + 'px}'; } };
+  document.head.appendChild(st); setMargin();
+
+  /* 画面の幅が変わったときだけ測り直す（2026-11-01 夜）。スマホのアドレスバーが出入りすると高さだけの resize が何度も来るので、
+     そのたびに測り直したり style を書き換えたりしない（書き換えるとページ全体の計算がやり直しになり、大きなページ〈選択集〉で引っかかった） */
+  var lastW = innerWidth;
+  addEventListener('resize', function(){ if (innerWidth === lastW) return; lastW = innerWidth; measure(); setMargin(); f(); }, {passive: true});
 })();
