@@ -72,3 +72,15 @@ ul.notices{padding-left:28px}
 .totop:hover{color:var(--accent);border-color:var(--accent)}
 .totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{.rbar,.totop{display:none}}
+
+/* ルビの置き方（2026-11-01 夕）：ルビの多い書（選択集・帖内御文章など）で、スマホのスクロールがカクついたため。
+   各ページのひな形は、ruby を position:relative、rt を position:absolute＋transform で浮かせていた。
+   ルビが数千あると、ブラウザは浮かせた箱を数千個別々に描くことになり重い（選択集はルビ約5千）。
+   ここでは浮かせない。ruby を横並びの箱（inline-flex）にし、読み（rt）を幅 0 の箱にして、
+   左の margin -50%（＝親字の幅の半分）で親字の真ん中へ戻し、上の margin で親字の上へ引き上げる。
+   右の margin 50% は、読みの箱が場所を取らないように打ち消す分。読みは中央寄せなので、親字より長くても左右に均等にはみ出す。
+   読みの箱の高さは 1.25em（rt の行の高さ）に決め、字は下に寄せる（行が高くなっても親字の行を押し広げず、上へはみ出す）。1px は前の padding-bottom の分。
+   前の置き方と比べ、全74ページ・約10万のルビの位置が 0.25px 以内で同じことを Playwright で確かめた。 */
+ruby{position:static;display:inline-flex}
+rt{position:static;left:auto;bottom:auto;transform:none;flex:none;display:flex;justify-content:center;align-items:flex-end;align-self:flex-start;width:0;height:1.25em;margin:calc(-1.25em - 1px) 50% 0 -50%;padding:0}
+[data-ruby="off"] rt{display:none}
