@@ -62,7 +62,7 @@ ol.notes .back{font-size:12px;color:var(--muted);text-decoration:none;text-align
 ol.notes li.dq .back{color:var(--doubt);font-weight:700}
 ol.notes li,a.nref{scroll-margin-top:35vh}
 .com{font-size:13.5px;color:var(--muted);margin:0}
-[data-hide-y] .Ly,[data-hide-k] .Lk,[data-hide-n] .Ln,[data-hide-c] .Lc{display:none}
+#root[data-hide-y] .Ly,#root[data-hide-k] .Lk,#root[data-hide-n] .Ln,#root[data-hide-c] .Lc{display:none}
 footer.src{padding-top:28px;font-size:13px;color:var(--muted);display:grid;gap:8px;line-height:1.7}
 footer.src h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
 footer.src p{margin:0}
@@ -86,6 +86,9 @@ details.tocd summary:hover{color:var(--accent)}
 nav.toc{font-size:13px;padding-block:0 18px}
 nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
 nav.toc li{break-inside:avoid}
+nav.toc li.tsec{font-weight:700;padding:8px 0 2px;break-after:avoid}
+.sec{font-family:var(--f-text);font-size:clamp(19px,4vw,22px);font-weight:700;letter-spacing:.06em;margin:34px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.all .sec{font-size:17px;margin:22px 0 6px;border-top:0;padding-top:0}
 nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
 nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.6em}
 .all{display:none;padding-block:28px;gap:28px}

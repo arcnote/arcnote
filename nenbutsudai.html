@@ -62,7 +62,7 @@ ol.notes .back{font-size:12px;color:var(--muted);text-decoration:none;text-align
 ol.notes li.dq .back{color:var(--doubt);font-weight:700}
 ol.notes li,a.nref{scroll-margin-top:35vh}
 .com{font-size:13.5px;color:var(--muted);margin:0}
-[data-hide-y] .Ly,[data-hide-k] .Lk,[data-hide-n] .Ln,[data-hide-c] .Lc{display:none}
+#root[data-hide-y] .Ly,#root[data-hide-k] .Lk,#root[data-hide-n] .Ln,#root[data-hide-c] .Lc{display:none}
 footer.src{padding-top:28px;font-size:13px;color:var(--muted);display:grid;gap:8px;line-height:1.7}
 footer.src h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
 footer.src p{margin:0}
@@ -86,6 +86,9 @@ details.tocd summary:hover{color:var(--accent)}
 nav.toc{font-size:13px;padding-block:0 18px}
 nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
 nav.toc li{break-inside:avoid}
+nav.toc li.tsec{font-weight:700;padding:8px 0 2px;break-after:avoid}
+.sec{font-family:var(--f-text);font-size:clamp(19px,4vw,22px);font-weight:700;letter-spacing:.06em;margin:34px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.all .sec{font-size:17px;margin:22px 0 6px;border-top:0;padding-top:0}
 nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
 nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.6em}
 .all{display:none;padding-block:28px;gap:28px}
@@ -110,7 +113,7 @@ nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.
     <p class="by">源空聖人</p>
     <div class="about"><p class="lead">法然聖人が、往生を願う人に、聖道門ではなく一向専修の念仏門に入るべきことを説かれた和文の法語です（『和語燈録』に載る）。末法の凡夫には聖道の修行は及ばないこと、阿弥陀仏の本願と釈尊・諸仏の証誠、曇鸞大師・道綽禅師・善導大師らの先例、他の浄土や自力の修行を頼まず三心を具えて一向に念仏すべきこと、そしりを受けてもそれを争うには及ばないことが、たとえを交えて述べられます。</p><p class="lead-note">説明：AI（Claude）による生成</p></div>
     <ul class="notices"><li>本文は、黒田真洞・望月信亨 共編『法然上人全集』（宗粋社、1906年）第三輯 法語「十四 念佛大意」p.232〜243 によります。底本の編者の小注に「和語燈録に出づ」とあります（p.243）。</li><li>本文は底本どおりに写しました（漢字の字体、踊り字もそのまま）。句点は底本の白抜きの丸を「。」としました。底本には濁点の打たれていない所があり（まて・いかてか・すてに など）、それもそのまま写しました。</li><li>底本は、p.232〜233 の一節（「すべて天台法相」から「かの人々にはさらにをよぶべからず」まで）を罫の括弧で囲んでいます。括弧は写していません（第2段の注を見てください）。</li><li>漢文の引用（善導大師『観経疏』『法事讃』、慈恩大師『西方要決』、偈文）は、返り点・引用を示す竪線を写していません。現代仮名の欄でも書き下さず、新字のまま置きました。</li><li>現代仮名の欄は、読みやすくするために AI（Claude）が下書きしたものです（試作）。現代仮名遣いのひらがなに改め、濁点・句読点・かぎ括弧を付け、踊り字は開き、漢字は新字にしました。読みにくい漢字にはふりがなを添えました。</li><li>段は、内容によって十六に分けました（試作）。日付・宛名は底本にありません。</li><li>版面の読みに迷った箇所（字がつぶれた所、誤植かと思われる所）は、赤字の注にしてあります。</li><li>本文は照合前です（検証段階0）。</li></ul>
-    <ul class="notices related"><li>別本・関連：<a href="wagotoroku2.html#wagotoroku2-30">和語灯録 巻第二の念仏大意（別本）</a></li></ul>
+    <ul class="notices related"><li>別本・関連：<a href="wagotoroku-2.html#wagotoroku-2-30">和語灯録 巻第二の念仏大意（別本）</a></li></ul>
     <p class="legend"><span class="dq">赤字</span>は要確認（版面の読みに自信がない所など）。このページでは 14 か所。小さな数字は注。</p>
   </header>
   <div class="controls" role="group" aria-label="表示の切り替え"><span class="seg"><button type="button" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" data-mode="all" aria-pressed="false">通して読む</button></span><label class="chk"><input type="checkbox" data-k="ruby" checked>ルビ</label><label class="chk"><input type="checkbox" data-k="k" checked>本文</label><label class="chk only-dan opt"><input type="checkbox" data-k="n" checked>注</label><label class="chk"><input type="checkbox" data-k="y" checked>現代仮名</label><label class="chk only-dan opt"><input type="checkbox" data-k="c" checked>メモ</label><select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option><option value="nenbutsudai-01">段1　専修の念仏門に入るべし</option><option value="nenbutsudai-02">段2　聖道門は末法の機に及ばない</option><option value="nenbutsudai-03">段3　弥陀の本願と、釈尊・諸仏の証誠</option><option value="nenbutsudai-04">段4　極楽を浅しとする疑いと、読誦を欠く不審</option><option value="nenbutsudai-05">段5　善導の釈と、専修・雑修のたとえ</option><option value="nenbutsudai-06">段6　貧しき者と、山の綱のたとえ</option><option value="nenbutsudai-07">段7　三心を具えること</option><option value="nenbutsudai-08">段8　曇鸞・道綽・善導の先例</option><option value="nenbutsudai-09">段9　竹林寺の文殊と法照</option><option value="nenbutsudai-10">段10　専修を謗る人々について</option><option value="nenbutsudai-11">段11　他の浄土を求めず、極楽を</option><option value="nenbutsudai-12">段12　輪廻のはてしなさと、他力往生の法</option><option value="nenbutsudai-13">段13　自力の難行と、弥陀の本願</option><option value="nenbutsudai-14">段14　一向専修をすすめる</option><option value="nenbutsudai-15">段15　そしる人々への答え</option><option value="nenbutsudai-16">段16　結び　願いを捨てて輪廻に戻る悲しさ</option></select><button type="button" class="more" aria-expanded="false">その他</button></div>

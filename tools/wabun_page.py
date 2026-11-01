@@ -118,7 +118,7 @@ ol.notes .back{font-size:12px;color:var(--muted);text-decoration:none;text-align
 ol.notes li.dq .back{color:var(--doubt);font-weight:700}
 ol.notes li,a.nref{scroll-margin-top:35vh}
 .com{font-size:13.5px;color:var(--muted);margin:0}
-[data-hide-y] .Ly,[data-hide-k] .Lk,[data-hide-n] .Ln,[data-hide-c] .Lc{display:none}
+#root[data-hide-y] .Ly,#root[data-hide-k] .Lk,#root[data-hide-n] .Ln,#root[data-hide-c] .Lc{display:none}
 footer.src{padding-top:28px;font-size:13px;color:var(--muted);display:grid;gap:8px;line-height:1.7}
 footer.src h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
 footer.src p{margin:0}
@@ -142,6 +142,9 @@ details.tocd summary:hover{color:var(--accent)}
 nav.toc{font-size:13px;padding-block:0 18px}
 nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
 nav.toc li{break-inside:avoid}
+nav.toc li.tsec{font-weight:700;padding:8px 0 2px;break-after:avoid}
+.sec{font-family:var(--f-text);font-size:clamp(19px,4vw,22px);font-weight:700;letter-spacing:.06em;margin:34px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.all .sec{font-size:17px;margin:22px 0 6px;border-top:0;padding-top:0}
 nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
 nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.6em}
 .all{display:none;padding-block:28px;gap:28px}
@@ -223,16 +226,20 @@ def render(sut, recs):
              '<label class="chk"><input type="checkbox" data-k="y" checked>' + e(sut.get('yomi_label','現代仮名')) + '</label>'
              '<label class="chk only-dan opt"><input type="checkbox" data-k="c" checked>メモ</label>'
              '<select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option>'
-             + ''.join('<option value="' + r['id'] + '">段' + str(r['no']) + '　' + e(r['title']) + '</option>' for r in recs) + '</select>'
+             + ''.join((('<option disabled>― ' + e(r['heading']) + '</option>') if isinstance(r.get('heading'), str) and r['heading'] else '') + '<option value="' + r['id'] + '">段' + str(r['no']) + '　' + e(r['title']) + '</option>' for r in recs) + '</select>'
              '<button type="button" class="more" aria-expanded="false">その他</button></div>\n')
     o.append('  <details class="tocd" id="tocd"><summary>段の目次</summary><nav class="toc" aria-label="段の目次"><ol>'
-             + ''.join('<li><a href="#' + r['id'] + '"><span>段' + str(r['no']) + '</span>' + e(r['title']) + '</a></li>' for r in recs)
+             + ''.join((('<li class="tsec">' + e(r['heading']) + '</li>') if isinstance(r.get('heading'), str) and r['heading'] else '') + '<li><a href="#' + r['id'] + '"><span>段' + str(r['no']) + '</span>' + e(r['title']) + '</a></li>' for r in recs)
              + '</ol></nav></details>\n  <div class="dans">\n')
     for r in recs:
         did = r['id']
         notes = r.get('notes', [])
         kan = mark_notes(e(r['text']), notes, did)
+        if isinstance(r.get('heading'), str) and r['heading']:  # 2026-11-02 巻の中の見出し（往生要集の大文など）
+            o.append('  <h2 class="sec">' + e(r['heading']) + '</h2>\n')
         o.append('  <section class="dan" id="' + did + '">\n'
+                 + (('    <span id="' + e(r['old_id']) + '"></span>\n') if r.get('old_id') else '')  # 前の段ID へのリンクのため
+                 + ''
                  '    <div class="dh"><span class="no">段' + str(r['no']) + '</span><h2>' + e(r['title']) + '</h2>'
                  '<span class="ref">' + e(src['short']) + ' p.' + e(r['page']) + '・<a href="' + koma_url(r['koma']) + '" target="_blank" rel="noopener">コマ' + str(r['koma']) + '</a></span></div>\n')
         o.append('    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan">' + paras(kan) + '</div></div>\n')
@@ -251,9 +258,9 @@ def render(sut, recs):
                  '  </section>\n')
     o.append('  </div>\n  <div class="all">\n'
              '    <div class="layer Lk"><h3>本文（底本どおり）</h3><div class="kan">'
-             + ''.join(''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ln + '</p>' for i, ln in enumerate(x for x in e(r['text']).split('\n') if x.strip())) for r in recs) + '</div></div>\n'
+             + ''.join((('<p class="sec">' + e(r['heading']) + '</p>') if isinstance(r.get('heading'), str) and r['heading'] else '') + ''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ln + '</p>' for i, ln in enumerate(x for x in e(r['text']).split('\n') if x.strip())) for r in recs) + '</div></div>\n'
              '    <div class="layer Ly"><h3>' + e(sut.get('yomi_label_long','現代仮名（読みやすい形・試作）')) + '</h3><div class="yomi">'
-             + ''.join(''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ruby(ln) + '</p>' for i, ln in enumerate(x for x in e(r.get('yomi') or '').split('\n') if x.strip())) for r in recs) + '</div></div>\n'
+             + ''.join((('<p class="sec">' + e(r['heading']) + '</p>') if isinstance(r.get('heading'), str) and r['heading'] else '') + ''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ruby(ln) + '</p>' for i, ln in enumerate(x for x in e(r.get('yomi') or '').split('\n') if x.strip())) for r in recs) + '</div></div>\n'
              '  </div>\n')
     o.append('  <footer class="src">\n    <h3>本文の出典</h3>\n'
              '    <p>' + e(src['citation']) + '　<a href="' + koma_url(src['koma']) + '" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>（DOI ' + e(src['doi']) + '、コマ' + str(src['koma']) + '）。</p>\n'

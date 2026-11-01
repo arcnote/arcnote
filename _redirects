@@ -1,0 +1,37 @@
+# 2026-11-02 巻ごとのページに改めて、なくなったページを新しいページへ（編集方針 4「ページの形」）
+# 往生要集：大文ごとの10ページ → 巻の本・末（上本〜下末）（前の段ID は新しいページの中に目印として残してある）
+/ojoyoshu1 /ojoyoshu-jo-hon 301
+/ojoyoshu1.html /ojoyoshu-jo-hon 301
+/ojoyoshu2 /ojoyoshu-jo-hon 301
+/ojoyoshu2.html /ojoyoshu-jo-hon 301
+/ojoyoshu3 /ojoyoshu-jo-matsu 301
+/ojoyoshu3.html /ojoyoshu-jo-matsu 301
+/ojoyoshu4 /ojoyoshu-jo-matsu 301
+/ojoyoshu4.html /ojoyoshu-jo-matsu 301
+/ojoyoshu5 /ojoyoshu-chu-hon 301
+/ojoyoshu5.html /ojoyoshu-chu-hon 301
+/ojoyoshu6 /ojoyoshu-chu-matsu 301
+/ojoyoshu6.html /ojoyoshu-chu-matsu 301
+/ojoyoshu7 /ojoyoshu-ge-hon 301
+/ojoyoshu7.html /ojoyoshu-ge-hon 301
+/ojoyoshu8 /ojoyoshu-ge-hon 301
+/ojoyoshu8.html /ojoyoshu-ge-hon 301
+/ojoyoshu9 /ojoyoshu-ge-hon 301
+/ojoyoshu9.html /ojoyoshu-ge-hon 301
+/ojoyoshu10 /ojoyoshu-ge-matsu 301
+/ojoyoshu10.html /ojoyoshu-ge-matsu 301
+# 和語灯録・拾遺和語灯録：ページの ID を新しい形に（前の段ID は新しいページの中に目印として残してある）
+/wagotoroku1 /wagotoroku-1 301
+/wagotoroku1.html /wagotoroku-1 301
+/wagotoroku2 /wagotoroku-2 301
+/wagotoroku2.html /wagotoroku-2 301
+/wagotoroku3 /wagotoroku-3 301
+/wagotoroku3.html /wagotoroku-3 301
+/wagotoroku4 /wagotoroku-4 301
+/wagotoroku4.html /wagotoroku-4 301
+/wagotoroku5 /wagotoroku-5 301
+/wagotoroku5.html /wagotoroku-5 301
+/shuiwagotoroku6 /shuiwagotoroku-6 301
+/shuiwagotoroku6.html /shuiwagotoroku-6 301
+/shuiwagotoroku7 /shuiwagotoroku-7 301
+/shuiwagotoroku7.html /shuiwagotoroku-7 301
