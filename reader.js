@@ -7,7 +7,7 @@
    表示の切り替え欄はページの頭に置くだけ（動かさない）。 */
 (function(){
   /* 切り分け用（2026-11-01 夜、一時的）：URL に ?dbg=… を付けると仕掛けを外して開ける。カンマで並べられる。
-     none＝このスクリプトを動かさない／nocss＝reader.css を外す／nobar＝帯を作らない／nostick＝帯を貼り付けない／notop＝先頭へボタンを外す／notoc＝段の目次を外す */
+     none＝このスクリプトを動かさない／nocss＝reader.css を外す／nobar＝帯を作らない／nostick＝帯を貼り付けない／notop＝先頭へボタンを外す／notoc＝段の目次を外す／nosel＝帯に「段へ移動」を入れない */
   var dbg = ((location.search.match(/[?&]dbg=([a-z,]+)/) || [])[1] || '').split(',');
   var D = function(k){ return dbg.indexOf(k) >= 0; };
   if (D('nocss')) { var lk = document.querySelector('link[href*="reader.css"]'); if (lk) lk.disabled = true; }
@@ -61,7 +61,7 @@
   t.addEventListener('click', function(){ toTop(); });
   inner.appendChild(t);
   var j = document.getElementById('jump');
-  if (j) inner.appendChild(j);           /* 「段へ移動」は帯へ移す（選ぶと、その段へ。動きは各ページのまま） */
+  if (j && !D('nosel')) inner.appendChild(j);           /* 「段へ移動」は帯へ移す（選ぶと、その段へ。動きは各ページのまま） */
   bar.appendChild(inner);
   if (D('nostick')) bar.style.position = 'static';
   c.parentNode.insertBefore(bar, c.nextSibling);   /* 切り替え欄のすぐ下に置き、スクロールで上に来たら貼り付く（sticky） */
