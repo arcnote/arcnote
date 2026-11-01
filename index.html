@@ -113,6 +113,48 @@ ul.vols .count{font-family:var(--f-ui)}
   li.series .sh{grid-template-columns:minmax(0,1fr)}
   li.series .sh .count{grid-column:1;grid-row:auto}
 }
+/* 2026-11-02 目次：大項目の折りたたみ（はじめは閉じる）・一冊一行（書名・撰者・段数）・書名で絞り込む */
+.tocq{margin:14px 0 0}
+.tocq input{width:100%;max-width:22em;box-sizing:border-box;font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink)}
+.tocq input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.toc{margin-top:18px;border-bottom:1px solid var(--rule)}
+details.shelf{border-top:1px solid var(--rule)}
+details.shelf[open]{padding-bottom:24px}
+details.shelf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 4px}
+details.shelf>summary::-webkit-details-marker{display:none}
+details.shelf>summary::before{content:"";flex:none;width:.45em;height:.45em;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 2px}
+details.shelf[open]>summary::before{transform:rotate(45deg)}
+details.shelf>summary:hover h3.shelf{color:var(--accent)}
+details.shelf>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}
+.toc details.shelf>summary h3.shelf{margin:0;padding:0;border:0;font-size:21px}
+details.shelf>summary .n{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.toc h4.grp{margin:24px 0 6px;font-size:17px}
+.toc h5.kind{margin:14px 0 2px 15px}
+.toc ol.sutras a{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.7em;row-gap:0;padding:8px 10px}
+.toc .name{font-size:16px}
+.toc .name small{font-size:12.5px;margin-left:.5em;color:var(--muted)}
+.toc .by,.toc .count{font-size:12.5px;color:var(--muted)}
+.toc .count{margin-left:auto;white-space:nowrap;padding-left:.7em}
+.toc li.series{padding:0}
+.toc li.series .sh{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.7em;padding:8px 10px 2px}
+.toc .sname{text-decoration:none;color:var(--ink)}
+.toc a.sname:hover .name{color:var(--accent)}
+.toc ul.vols{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0 10px 10px;border:0}
+.toc ul.vols a{display:inline-block;padding:2px 11px;border:1px solid var(--rule);border-radius:999px;font-family:var(--f-ui);font-size:13px;line-height:1.6}
+.toc ul.vols a span{color:var(--muted);font-size:12px;margin-left:.4em}
+.toc [hidden]{display:none!important}
+@media (max-width:520px){
+  .toc details.shelf>summary h3.shelf{font-size:19px}
+}
+}
+/* 2026-11-02 学習ノートへの入口（聖教の目次とは別扱いの見た目） */
+.toc-more{margin:10px 0 0}
+a.notes-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:28px 0 0;padding:14px 18px;border:1px dashed var(--muted);border-radius:8px;background:var(--soft);text-decoration:none;color:var(--ink)}
+a.notes-link .nl-t{font-family:var(--f-text);font-size:19px;font-weight:700;letter-spacing:.1em}
+a.notes-link .nl-d{grid-column:1;font-size:13px;color:var(--muted);line-height:1.6}
+a.notes-link .nl-go{grid-column:2;grid-row:1/3;font-size:22px;color:var(--muted)}
+a.notes-link:hover .nl-t,a.notes-link:focus-visible .nl-t{color:var(--accent)}
+a.notes-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <meta name="description" content="浄土真宗の聖教を、流布本の本文・書き下し・本文の異同・書き下しの比較・メモを重ねて読むノート。">
 </head>
@@ -122,9 +164,9 @@ ul.vols .count{font-family:var(--f-ui)}
 
   <header class="top">
     <h1>浄土真宗聖教ノート</h1>
-    <p class="lead">浄土真宗の聖教を、流布本の本文とその書き下しを中心に、本文の異同、本願寺派・大谷派の読みの違い、メモを重ねて読むためのノートです。あわせて、編者が学んでいることを学習ノートとして公開していきます。</p>
+    <p class="lead">浄土真宗の聖教を、原典の本文に、書き下し（和文の書は読みやすい現代仮名）・本文の異同・書き下しの比較・メモを重ねて読むためのノートです。</p>
     <div class="ai-note">
-      <p>このサイトの書き下しや書き下しの比較は、AI（Claude）を用いてまとめ、編者が通読して確かめたうえで公開しています。原典との一字ずつの照合はこれから進めるところで、誤りが残っている場合があります。</p>
+      <p>書き下しや現代仮名、刊本から読み取った本文は、AI（Claude）を用いて作っています。編者が全段を通読して確かめたのは浄土三部経で、ほかは試作です（各ページの題の横の札に示しています）。原典との一字ずつの照合はこれから進めるところで、誤りが残っている場合があります。</p>
       <p>誤りに気づかれた場合や、読み・解釈について検討が必要と思われる箇所がありましたら、各段の「この段の誤りを報告」ボタン、または「<a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a>」フォームからお知らせください。</p>
       <p>作り方と確かめた範囲は「<a href="hanrei.html">凡例</a>」に、これまでの歩みは「<a href="log.html">開発ログ</a>」にまとめています。</p>
     </div>
@@ -141,487 +183,175 @@ ul.vols .count{font-family:var(--f-ui)}
       <a href="#h-rennyo">蓮如上人<span>2</span></a>
       <a href="#h-shiryo" class="empty">史料<span>準備中</span></a>
     </nav>
+    <p class="tocq"><input type="search" id="tocq" placeholder="書名・撰者で絞り込む" aria-label="目次を書名・撰者で絞り込む" autocomplete="off"></p>
     <div class="toc">
-    <span id="h-iyaku"></span>
-    <h3 class="shelf" id="h-kyo">経典</h3>
+    <span id="h-iyaku" data-shelf="h-kyo"></span>
+    <details class="shelf" id="h-kyo"><summary><h3 class="shelf">経典</h3><span class="n">8本</span></summary>
     <p class="note shelf-note">浄土三部経は、CBETA 版『大正新脩大藏經』に同書の校勘記の流布本の読みを当てた本文に、書き下し・本文の異同・書き下しの比較・メモを重ねています。異訳は本文を先に載せ、書き下し（試作）を一本ずつ加えています。</p>
     <h4 class="grp" id="h-sanbukyo">浄土三部経</h4>
     <ol class="sutras">
-      <li><a href="daikyo.html">
-        <span class="name">仏説無量寿経<small>大経</small></span>
-        <span class="count">巻上・巻下　全48段</span>
-        <span class="meta">曹魏 天竺三蔵 康僧鎧 訳　／　大正蔵 第12巻 No.360</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="kangyo.html">
-        <span class="name">仏説観無量寿経<small>観経</small></span>
-        <span class="count">全33段</span>
-        <span class="meta">宋 畺良耶舎 訳　／　大正蔵 第12巻 No.365</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="amida.html">
-        <span class="name">仏説阿弥陀経<small>小経</small></span>
-        <span class="count">全14段</span>
-        <span class="meta">姚秦 三蔵法師 鳩摩羅什 奉詔訳　／　大正蔵 第12巻 No.366</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="daikyo.html"><span class="name">仏説無量寿経<small>大経</small></span><span class="by">曹魏 康僧鎧 訳</span><span class="count">2巻　48段</span></a></li>
+      <li><a href="kangyo.html"><span class="name">仏説観無量寿経<small>観経</small></span><span class="by">宋 畺良耶舎 訳</span><span class="count">33段</span></a></li>
+      <li><a href="amida.html"><span class="name">仏説阿弥陀経<small>小経</small></span><span class="by">姚秦 鳩摩羅什 訳</span><span class="count">14段</span></a></li>
     </ol>
     <h4 class="grp" id="h-iyakukyo">異訳<small>無量寿経・阿弥陀経の異訳</small></h4>
     <ol class="sutras">
-      <li><a href="daiamidakyo.html">
-        <span class="name">大阿弥陀経<small>佛說阿彌陀三耶三佛薩樓佛檀過度人道經</small></span>
-        <span class="count">2巻　全159段（書き下し試作）</span>
-        <span class="meta">吳 支謙譯　／　大正蔵 第12巻 No.362</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="byodogakukyo.html">
-        <span class="name">平等覚経<small>佛說無量清淨平等覺經</small></span>
-        <span class="count">4巻　全285段（書き下し試作）</span>
-        <span class="meta">後漢 支婁迦讖譯　／　大正蔵 第12巻 No.361</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="nyoraie.html">
-        <span class="name">無量寿如来会<small>大寶積經</small></span>
-        <span class="count">2巻　全139段（書き下し試作）</span>
-        <span class="meta">唐 菩提流志譯　／　大正蔵 第11巻 No.310</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="shogongyo.html">
-        <span class="name">荘厳経<small>佛說大乘無量壽莊嚴經</small></span>
-        <span class="count">3巻　全119段（書き下し試作）</span>
-        <span class="meta">宋 法賢譯　／　大正蔵 第12巻 No.363</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="shosankyo.html">
-        <span class="name">称讃浄土経<small>稱讚淨土佛攝受經</small></span>
-        <span class="count">全36段（書き下し試作）</span>
-        <span class="meta">唐 玄奘譯　／　大正蔵 第12巻 No.367</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="daiamidakyo.html"><span class="name">大阿弥陀経<small>佛說阿彌陀三耶三佛薩樓佛檀過度人道經</small></span><span class="by">吳 支謙譯</span><span class="count">2巻　159段</span></a></li>
+      <li><a href="byodogakukyo.html"><span class="name">平等覚経<small>佛說無量清淨平等覺經</small></span><span class="by">後漢 支婁迦讖譯</span><span class="count">4巻　285段</span></a></li>
+      <li><a href="nyoraie.html"><span class="name">無量寿如来会<small>大寶積經</small></span><span class="by">唐 菩提流志譯</span><span class="count">2巻　139段</span></a></li>
+      <li><a href="shogongyo.html"><span class="name">荘厳経<small>佛說大乘無量壽莊嚴經</small></span><span class="by">宋 法賢譯</span><span class="count">3巻　119段</span></a></li>
+      <li><a href="shosankyo.html"><span class="name">称讃浄土経<small>稱讚淨土佛攝受經</small></span><span class="by">唐 玄奘譯</span><span class="count">36段</span></a></li>
     </ol>
+    </details>
 
-    <h3 class="shelf" id="h-shichiso">七高僧</h3>
+    <details class="shelf" id="h-shichiso"><summary><h3 class="shelf">七高僧</h3><span class="n">31本</span></summary>
     <p class="note shelf-note">インド・中国の五祖の論・釈は、CBETA 版『大正新脩大藏經』の本文に書き下し（試作）を加えています。源信和尚・源空聖人の書は、国会図書館で公開されている刊本の版面から AI（Claude）が起こした試作で、照合前です。漢文の書き下しも AI（Claude）の試作（歴史的仮名遣い）です。</p>
     <h4 class="grp" id="h-ryuju">龍樹菩薩<small>第一祖</small></h4>
     <ol class="sutras">
-      <li><a href="igyobon.html">
-        <span class="name">十住毘婆沙論 易行品<small>十住毘婆沙論</small></span>
-        <span class="count">全15段（書き下し試作）</span>
-        <span class="meta">聖者龍樹造 後秦 鳩摩羅什譯　／　大正蔵 第26巻 No.1521</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="igyobon.html"><span class="name">十住毘婆沙論 易行品<small>十住毘婆沙論</small></span><span class="by">聖者龍樹造 後秦 鳩摩羅什譯</span><span class="count">15段</span></a></li>
     </ol>
     <h4 class="grp" id="h-tenjin">天親菩薩<small>第二祖</small></h4>
     <ol class="sutras">
-      <li><a href="joron.html">
-        <span class="name">浄土論<small>無量壽經優波提舍</small></span>
-        <span class="count">全25段（書き下し試作）</span>
-        <span class="meta">婆藪槃豆菩薩造 元魏 菩提流支譯　／　大正蔵 第26巻 No.1524</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="joron.html"><span class="name">浄土論<small>無量壽經優波提舍</small></span><span class="by">婆藪槃豆菩薩造 元魏 菩提流支譯</span><span class="count">25段</span></a></li>
     </ol>
     <h4 class="grp" id="h-donran">曇鸞大師<small>第三祖</small></h4>
     <ol class="sutras">
-      <li><a href="ronchu.html">
-        <span class="name">往生論註<small>無量壽經優婆提舍願生偈註</small></span>
-        <span class="count">2巻　全127段（書き下し試作）</span>
-        <span class="meta">北魏 曇鸞註解　／　大正蔵 第40巻 No.1819</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="sanamidabutsuge.html">
-        <span class="name">讃阿弥陀仏偈<small>讚阿彌陀佛偈</small></span>
-        <span class="count">全50段（書き下し試作）</span>
-        <span class="meta">後魏 曇鸞撰　／　大正蔵 第47巻 No.1978</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="ryakuron.html">
-        <span class="name">略論安楽浄土義<small>略論安樂淨土義</small></span>
-        <span class="count">全47段（書き下し試作）</span>
-        <span class="meta">後魏 曇鸞撰　／　大正蔵 第47巻 No.1957</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="ronchu.html"><span class="name">往生論註<small>無量壽經優婆提舍願生偈註</small></span><span class="by">北魏 曇鸞註解</span><span class="count">2巻　127段</span></a></li>
+      <li><a href="sanamidabutsuge.html"><span class="name">讃阿弥陀仏偈<small>讚阿彌陀佛偈</small></span><span class="by">後魏 曇鸞撰</span><span class="count">50段</span></a></li>
+      <li><a href="ryakuron.html"><span class="name">略論安楽浄土義<small>略論安樂淨土義</small></span><span class="by">後魏 曇鸞撰</span><span class="count">47段</span></a></li>
     </ol>
     <h4 class="grp" id="h-doshaku">道綽禅師<small>第四祖</small></h4>
     <ol class="sutras">
-      <li><a href="anrakushu.html">
-        <span class="name">安楽集<small>安樂集</small></span>
-        <span class="count">2巻　全58段（書き下し試作）</span>
-        <span class="meta">唐 道綽撰　／　大正蔵 第47巻 No.1958</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="anrakushu.html"><span class="name">安楽集<small>安樂集</small></span><span class="by">唐 道綽撰</span><span class="count">2巻　58段</span></a></li>
     </ol>
     <h4 class="grp" id="h-zendo">善導大師<small>第五祖</small></h4>
     <ol class="sutras">
-      <li><a href="kangyosho.html">
-        <span class="name">観経疏<small>觀無量壽佛經疏</small></span>
-        <span class="count">4巻　全95段（書き下し試作）</span>
-        <span class="meta">唐 善導集記　／　大正蔵 第37巻 No.1753</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="hojisan.html">
-        <span class="name">法事讃<small>轉經行道願往生淨土法事讚</small></span>
-        <span class="count">2巻　全109段（書き下し試作）</span>
-        <span class="meta">唐 善導集記　／　大正蔵 第47巻 No.1979</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="kannenbomon.html">
-        <span class="name">観念法門<small>觀念阿彌陀佛相海三昧功德法門</small></span>
-        <span class="count">全50段（書き下し試作）</span>
-        <span class="meta">唐 善導集記　／　大正蔵 第47巻 No.1959</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="ojoraisan.html">
-        <span class="name">往生礼讃<small>往生禮讚偈</small></span>
-        <span class="count">全49段（書き下し試作）</span>
-        <span class="meta">唐 善導集記　／　大正蔵 第47巻 No.1980</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="hanjusan.html">
-        <span class="name">般舟讃<small>依觀經等明般舟三昧行道往生讚</small></span>
-        <span class="count">全37段（書き下し試作）</span>
-        <span class="meta">唐 善導撰　／　大正蔵 第47巻 No.1981</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="kangyosho.html"><span class="name">観経疏<small>觀無量壽佛經疏</small></span><span class="by">唐 善導集記</span><span class="count">4巻　95段</span></a></li>
+      <li><a href="hojisan.html"><span class="name">法事讃<small>轉經行道願往生淨土法事讚</small></span><span class="by">唐 善導集記</span><span class="count">2巻　109段</span></a></li>
+      <li><a href="kannenbomon.html"><span class="name">観念法門<small>觀念阿彌陀佛相海三昧功德法門</small></span><span class="by">唐 善導集記</span><span class="count">50段</span></a></li>
+      <li><a href="ojoraisan.html"><span class="name">往生礼讃<small>往生禮讚偈</small></span><span class="by">唐 善導集記</span><span class="count">49段</span></a></li>
+      <li><a href="hanjusan.html"><span class="name">般舟讃<small>依觀經等明般舟三昧行道往生讚</small></span><span class="by">唐 善導撰</span><span class="count">37段</span></a></li>
     </ol>
     <span id="h-nihon"></span>
     <h4 class="grp" id="h-genshin">源信和尚<small>第六祖</small></h4>
     <ol class="sutras">
       <li class="series">
-        <div class="sh"><span class="name">往生要集<small>大文第一〜第十</small></span><span class="count">10巻　全338段（試作）</span><span class="meta">底本：『恵心僧都全集』　／　<a href="ojoyoshu.html">段の一覧</a></span></div>
-        <ul class="vols">
-          <li><a href="ojoyoshu1.html"><span class="vname">大文第一　厭離穢土</span><span class="count">全48段</span></a></li>
-          <li><a href="ojoyoshu2.html"><span class="vname">大文第二　欣求浄土</span><span class="count">全22段</span></a></li>
-          <li><a href="ojoyoshu3.html"><span class="vname">大文第三　極楽証拠</span><span class="count">全10段</span></a></li>
-          <li><a href="ojoyoshu4.html"><span class="vname">大文第四　正修念仏</span><span class="count">全63段</span></a></li>
-          <li><a href="ojoyoshu5.html"><span class="vname">大文第五　助念方法</span><span class="count">全60段</span></a></li>
-          <li><a href="ojoyoshu6.html"><span class="vname">大文第六　別時念仏</span><span class="count">全21段</span></a></li>
-          <li><a href="ojoyoshu7.html"><span class="vname">大文第七　念仏利益</span><span class="count">全30段</span></a></li>
-          <li><a href="ojoyoshu8.html"><span class="vname">大文第八　念仏証拠</span><span class="count">全4段</span></a></li>
-          <li><a href="ojoyoshu9.html"><span class="vname">大文第九　往生諸行</span><span class="count">全5段</span></a></li>
-          <li><a href="ojoyoshu10.html"><span class="vname">大文第十　問答料簡</span><span class="count">全75段</span></a></li>
-        </ul>
+        <div class="sh"><a class="sname" href="ojoyoshu.html"><span class="name">往生要集<small>大文第一〜第十</small></span></a><span class="by">源信和尚</span><span class="count">10巻　338段</span></div>
+        <ul class="vols"><li><a href="ojoyoshu1.html">大文第一　厭離穢土<span>48段</span></a></li><li><a href="ojoyoshu2.html">大文第二　欣求浄土<span>22段</span></a></li><li><a href="ojoyoshu3.html">大文第三　極楽証拠<span>10段</span></a></li><li><a href="ojoyoshu4.html">大文第四　正修念仏<span>63段</span></a></li><li><a href="ojoyoshu5.html">大文第五　助念方法<span>60段</span></a></li><li><a href="ojoyoshu6.html">大文第六　別時念仏<span>21段</span></a></li><li><a href="ojoyoshu7.html">大文第七　念仏利益<span>30段</span></a></li><li><a href="ojoyoshu8.html">大文第八　念仏証拠<span>4段</span></a></li><li><a href="ojoyoshu9.html">大文第九　往生諸行<span>5段</span></a></li><li><a href="ojoyoshu10.html">大文第十　問答料簡<span>75段</span></a></li><li><a href="ojoyoshu.html">段の一覧</a></li></ul>
       </li>
     </ol>
     <h4 class="grp" id="h-genku">源空聖人<small>第七祖・法然聖人</small></h4>
     <h5 class="kind">著述</h5>
     <ol class="sutras">
-      <li><a href="senchakushu.html">
-        <span class="name">選択本願念仏集</span>
-        <span class="count">全68段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="jodoshuryakuyomon.html">
-        <span class="name">浄土宗略要文</span>
-        <span class="count">全17段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="shogakusho.html">
-        <span class="name">浄土宗初学抄</span>
-        <span class="count">全14段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="senchakushu.html"><span class="name">選択本願念仏集</span><span class="by">源空聖人</span><span class="count">68段</span></a></li>
+      <li><a href="jodoshuryakuyomon.html"><span class="name">浄土宗略要文</span><span class="by">源空聖人</span><span class="count">17段</span></a></li>
+      <li><a href="shogakusho.html"><span class="name">浄土宗初学抄</span><span class="by">源空聖人</span><span class="count">14段</span></a></li>
     </ol>
     <h5 class="kind">起請文・制誡</h5>
     <ol class="sutras">
-      <li><a href="ichimaikishomon.html">
-        <span class="name">一枚起請文</span>
-        <span class="count">全3段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="shichikajo.html">
-        <span class="name">七箇条制誡（七個条起請文）</span>
-        <span class="count">全10段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="soosanmonkishomon.html">
-        <span class="name">送山門起請文</span>
-        <span class="count">全3段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="ichinengichojikishomon.html">
-        <span class="name">一念義停止起請文</span>
-        <span class="count">全10段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="nenbutsugyojakunjo.html">
-        <span class="name">念仏行者訓条</span>
-        <span class="count">全10段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="motsugoyuikaimon.html">
-        <span class="name">没後遺誡文</span>
-        <span class="count">全5段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="ichimaikishomon.html"><span class="name">一枚起請文</span><span class="by">源空聖人</span><span class="count">3段</span></a></li>
+      <li><a href="shichikajo.html"><span class="name">七箇条制誡（七個条起請文）</span><span class="by">源空聖人</span><span class="count">10段</span></a></li>
+      <li><a href="soosanmonkishomon.html"><span class="name">送山門起請文</span><span class="by">源空聖人</span><span class="count">3段</span></a></li>
+      <li><a href="ichinengichojikishomon.html"><span class="name">一念義停止起請文</span><span class="by">源空聖人</span><span class="count">10段</span></a></li>
+      <li><a href="nenbutsugyojakunjo.html"><span class="name">念仏行者訓条</span><span class="by">源空聖人</span><span class="count">10段</span></a></li>
+      <li><a href="motsugoyuikaimon.html"><span class="name">没後遺誡文</span><span class="by">源空聖人</span><span class="count">5段</span></a></li>
     </ol>
     <h5 class="kind">法語・問答</h5>
     <ol class="sutras">
-      <li><a href="junimondo.html">
-        <span class="name">十二問答</span>
-        <span class="count">全14段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="nenbutsuojogi.html">
-        <span class="name">念仏往生義</span>
-        <span class="count">全7段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="nenbutsudai.html">
-        <span class="name">念仏大意</span>
-        <span class="count">全16段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="genkyuhogo.html">
-        <span class="name">元久法語（登山状）</span>
-        <span class="count">全21段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="gyakushuseppo.html">
-        <span class="name">逆修説法</span>
-        <span class="count">全57段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="nikajogimonkanpu.html">
-        <span class="name">二箇条疑問勘付</span>
-        <span class="count">全4段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="junimondo.html"><span class="name">十二問答</span><span class="by">源空聖人</span><span class="count">14段</span></a></li>
+      <li><a href="nenbutsuojogi.html"><span class="name">念仏往生義</span><span class="by">源空聖人</span><span class="count">7段</span></a></li>
+      <li><a href="nenbutsudai.html"><span class="name">念仏大意</span><span class="by">源空聖人</span><span class="count">16段</span></a></li>
+      <li><a href="genkyuhogo.html"><span class="name">元久法語（登山状）</span><span class="by">源空聖人</span><span class="count">21段</span></a></li>
+      <li><a href="gyakushuseppo.html"><span class="name">逆修説法</span><span class="by">源空聖人</span><span class="count">57段</span></a></li>
+      <li><a href="nikajogimonkanpu.html"><span class="name">二箇条疑問勘付</span><span class="by">源空聖人</span><span class="count">4段</span></a></li>
     </ol>
     <h5 class="kind">御消息</h5>
     <ol class="sutras">
-      <li><a href="etchukomyobo.html">
-        <span class="name">越中国光明房へつかはす御返事</span>
-        <span class="count">全5段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="kurodashonin.html">
-        <span class="name">黒田の聖人へつかはす御文</span>
-        <span class="count">全3段（試作）</span>
-        <span class="meta">底本：『法然上人全集』</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="etchukomyobo.html"><span class="name">越中国光明房へつかはす御返事</span><span class="by">源空聖人</span><span class="count">5段</span></a></li>
+      <li><a href="kurodashonin.html"><span class="name">黒田の聖人へつかはす御文</span><span class="by">源空聖人</span><span class="count">3段</span></a></li>
     </ol>
     <h5 class="kind">語灯録</h5>
     <ol class="sutras">
       <li class="series">
-        <div class="sh"><span class="name">和語灯録<small>護法館本　巻第一〜第五</small></span><span class="count">5巻　全275段（試作）</span><span class="meta">底本：『和語灯録』　／　<a href="wagotoroku.html">段の一覧</a></span></div>
-        <ul class="vols">
-          <li><a href="wagotoroku1.html"><span class="vname">巻第一（三部経釈・御誓言書・往生大要抄）</span><span class="count">全39段</span></a></li>
-          <li><a href="wagotoroku2.html"><span class="vname">巻第二（念仏往生要義抄・三心義・七箇条起請文・念仏大意・浄土宗略抄）</span><span class="count">全62段</span></a></li>
-          <li><a href="wagotoroku3.html"><span class="vname">巻第三（九条殿下北政所へ・鎌倉の二位の禅尼へ・要義問答・大胡太郎実秀へ）</span><span class="count">全57段</span></a></li>
-          <li><a href="wagotoroku4.html"><span class="vname">巻第四</span><span class="count">全59段</span></a></li>
-          <li><a href="wagotoroku5.html"><span class="vname">巻第五</span><span class="count">全58段</span></a></li>
-        </ul>
+        <div class="sh"><a class="sname" href="wagotoroku.html"><span class="name">和語灯録<small>護法館本　巻第一〜第五</small></span></a><span class="by">源空聖人</span><span class="count">5巻　275段</span></div>
+        <ul class="vols"><li><a href="wagotoroku1.html">巻第一<span>39段</span></a></li><li><a href="wagotoroku2.html">巻第二<span>62段</span></a></li><li><a href="wagotoroku3.html">巻第三<span>57段</span></a></li><li><a href="wagotoroku4.html">巻第四<span>59段</span></a></li><li><a href="wagotoroku5.html">巻第五<span>58段</span></a></li><li><a href="wagotoroku.html">段の一覧</a></li></ul>
       </li>
       <li class="series">
-        <div class="sh"><span class="name">拾遺和語灯録<small>護法館本　巻第六・第七</small></span><span class="count">2巻　全99段（試作）</span><span class="meta">底本：『和語灯録』　／　<a href="shuiwagotoroku.html">段の一覧</a></span></div>
-        <ul class="vols">
-          <li><a href="shuiwagotoroku6.html"><span class="vname">巻第六（登山状・或人に示す詞・津戸返状・或女房に示す法語）</span><span class="count">全41段</span></a></li>
-          <li><a href="shuiwagotoroku7.html"><span class="vname">巻第七（念仏往生義・東大寺十問答・御消息・往生用心ほか）</span><span class="count">全58段</span></a></li>
-        </ul>
+        <div class="sh"><a class="sname" href="shuiwagotoroku.html"><span class="name">拾遺和語灯録<small>護法館本　巻第六・第七</small></span></a><span class="by">源空聖人</span><span class="count">2巻　99段</span></div>
+        <ul class="vols"><li><a href="shuiwagotoroku6.html">巻第六<span>41段</span></a></li><li><a href="shuiwagotoroku7.html">巻第七<span>58段</span></a></li><li><a href="shuiwagotoroku.html">段の一覧</a></li></ul>
       </li>
     </ol>
+    </details>
 
-    <span id="h-soshi"></span>
-    <h3 class="shelf" id="h-shuso">宗祖 親鸞聖人</h3>
+    <span id="h-soshi" data-shelf="h-shuso"></span>
+    <details class="shelf" id="h-shuso"><summary><h3 class="shelf">宗祖 親鸞聖人</h3><span class="n">11本</span></summary>
     <p class="note shelf-note">教行信証・和讃は準備中です。宗祖の和文の聖教、宗祖が書き写して門弟に勧められた書、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。</p>
     <h4 class="grp" id="h-shuso-wabun">宗祖の和文の聖教</h4>
     <ol class="sutras">
-      <li><a href="sangyoojomonrui-ryaku.html">
-        <span class="name">浄土三経往生文類（略本）</span>
-        <span class="count">全10段（試作）</span>
-        <span class="meta">親鸞聖人　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="sangyoojomonrui-ko.html">
-        <span class="name">浄土三経往生文類（広本）</span>
-        <span class="count">全12段（試作）</span>
-        <span class="meta">親鸞聖人　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="songoshinzomeimon.html">
-        <span class="name">尊号真像銘文</span>
-        <span class="count">全20段（試作）</span>
-        <span class="meta">親鸞聖人　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="ichinentanenmoni.html">
-        <span class="name">一念多念文意</span>
-        <span class="count">全34段（試作）</span>
-        <span class="meta">親鸞聖人　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="yuishinshomoni.html">
-        <span class="name">唯信鈔文意</span>
-        <span class="count">全28段（試作）</span>
-        <span class="meta">親鸞聖人　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="mattosho.html">
-        <span class="name">末灯鈔</span>
-        <span class="count">全35段（試作）</span>
-        <span class="meta">親鸞聖人　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="goshosokushu.html">
-        <span class="name">親鸞聖人御消息集</span>
-        <span class="count">全20段（試作）</span>
-        <span class="meta">親鸞聖人　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="sangyoojomonrui-ryaku.html"><span class="name">浄土三経往生文類（略本）</span><span class="by">親鸞聖人</span><span class="count">10段</span></a></li>
+      <li><a href="sangyoojomonrui-ko.html"><span class="name">浄土三経往生文類（広本）</span><span class="by">親鸞聖人</span><span class="count">12段</span></a></li>
+      <li><a href="songoshinzomeimon.html"><span class="name">尊号真像銘文</span><span class="by">親鸞聖人</span><span class="count">20段</span></a></li>
+      <li><a href="ichinentanenmoni.html"><span class="name">一念多念文意</span><span class="by">親鸞聖人</span><span class="count">34段</span></a></li>
+      <li><a href="yuishinshomoni.html"><span class="name">唯信鈔文意</span><span class="by">親鸞聖人</span><span class="count">28段</span></a></li>
+      <li><a href="mattosho.html"><span class="name">末灯鈔</span><span class="by">親鸞聖人</span><span class="count">35段</span></a></li>
+      <li><a href="goshosokushu.html"><span class="name">親鸞聖人御消息集</span><span class="by">親鸞聖人</span><span class="count">20段</span></a></li>
     </ol>
     <h4 class="grp" id="h-shuso-eyo">宗祖が書写・依用された書</h4>
     <ol class="sutras">
-      <li><a href="yuishinsho.html">
-        <span class="name">唯信鈔</span>
-        <span class="count">全21段（試作）</span>
-        <span class="meta">聖覚法印　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="ichinentanenfunbetsuji.html">
-        <span class="name">一念多念分別事</span>
-        <span class="count">全5段（試作）</span>
-        <span class="meta">隆寛律師　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="goseimonogatari.html">
-        <span class="name">後世物語聞書</span>
-        <span class="count">全12段（試作）</span>
-        <span class="meta">作者不明　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="yuishinsho.html"><span class="name">唯信鈔</span><span class="by">聖覚法印</span><span class="count">21段</span></a></li>
+      <li><a href="ichinentanenfunbetsuji.html"><span class="name">一念多念分別事</span><span class="by">隆寛律師</span><span class="count">5段</span></a></li>
+      <li><a href="goseimonogatari.html"><span class="name">後世物語聞書</span><span class="by">作者不明</span><span class="count">12段</span></a></li>
     </ol>
     <h4 class="grp" id="h-shuso-shuhen">宗祖の周辺</h4>
     <ol class="sutras">
-      <li><a href="tannisho.html">
-        <span class="name">歎異抄</span>
-        <span class="count">全29段（試作）</span>
-        <span class="meta">唯円（通説）　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="tannisho.html"><span class="name">歎異抄</span><span class="by">唯円（通説）</span><span class="count">29段</span></a></li>
     </ol>
+    </details>
 
-    <h3 class="shelf" id="h-sojo">本願寺の相承</h3>
+    <details class="shelf" id="h-sojo"><summary><h3 class="shelf">本願寺の相承</h3><span class="n">10本</span></summary>
     <p class="note shelf-note">国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。</p>
     <h4 class="grp" id="h-kakunyo">覚如上人<small>本願寺第三代</small></h4>
     <ol class="sutras">
-      <li><a href="shujisho.html">
-        <span class="name">執持鈔</span>
-        <span class="count">全9段（試作）</span>
-        <span class="meta">底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="kudensho.html">
-        <span class="name">口伝鈔</span>
-        <span class="count">全40段（試作）</span>
-        <span class="meta">底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="hongansho.html">
-        <span class="name">本願鈔</span>
-        <span class="count">全5段（試作）</span>
-        <span class="meta">底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="gaijasho.html">
-        <span class="name">改邪鈔</span>
-        <span class="count">全27段（試作）</span>
-        <span class="meta">底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="gangansho.html">
-        <span class="name">願願鈔</span>
-        <span class="count">全8段（試作）</span>
-        <span class="meta">底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="saiyosho.html">
-        <span class="name">最要鈔</span>
-        <span class="count">全5段（試作）</span>
-        <span class="meta">底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="shussegani.html">
-        <span class="name">出世元意</span>
-        <span class="count">全1段（試作）</span>
-        <span class="meta">底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="kyogyoshinshotaii.html">
-        <span class="name">教行信証大意</span>
-        <span class="count">全10段（試作）</span>
-        <span class="meta">伝 覚如上人　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="shujisho.html"><span class="name">執持鈔</span><span class="by">覚如上人</span><span class="count">9段</span></a></li>
+      <li><a href="kudensho.html"><span class="name">口伝鈔</span><span class="by">覚如上人</span><span class="count">40段</span></a></li>
+      <li><a href="hongansho.html"><span class="name">本願鈔</span><span class="by">覚如上人</span><span class="count">5段</span></a></li>
+      <li><a href="gaijasho.html"><span class="name">改邪鈔</span><span class="by">覚如上人</span><span class="count">27段</span></a></li>
+      <li><a href="gangansho.html"><span class="name">願願鈔</span><span class="by">覚如上人</span><span class="count">8段</span></a></li>
+      <li><a href="saiyosho.html"><span class="name">最要鈔</span><span class="by">覚如上人</span><span class="count">5段</span></a></li>
+      <li><a href="shussegani.html"><span class="name">出世元意</span><span class="by">覚如上人</span><span class="count">1段</span></a></li>
+      <li><a href="kyogyoshinshotaii.html"><span class="name">教行信証大意</span><span class="by">伝 覚如上人</span><span class="count">10段</span></a></li>
     </ol>
     <h4 class="grp" id="h-zonkaku">存覚上人</h4>
     <ol class="sutras">
-      <li><a href="jimyosho.html">
-        <span class="name">持名鈔</span>
-        <span class="count">全17段（試作）</span>
-        <span class="meta">底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
-      <li><a href="nyoninojokikigaki.html">
-        <span class="name">女人往生聞書</span>
-        <span class="count">全12段（試作）</span>
-        <span class="meta">底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="jimyosho.html"><span class="name">持名鈔</span><span class="by">存覚上人</span><span class="count">17段</span></a></li>
+      <li><a href="nyoninojokikigaki.html"><span class="name">女人往生聞書</span><span class="by">存覚上人</span><span class="count">12段</span></a></li>
     </ol>
+    </details>
 
-    <h3 class="shelf" id="h-rennyo">蓮如上人<small>本願寺第八代</small></h3>
+    <details class="shelf" id="h-rennyo"><summary><h3 class="shelf">蓮如上人<small>本願寺第八代</small></h3><span class="n">2本</span></summary>
     <p class="note shelf-note">御文章は帖内の八十通を載せています（試作）。帖外の御文章、聞書・言行録は準備中です。</p>
     <h4 class="grp" id="h-gobunsho">御文章</h4>
     <ol class="sutras">
       <li class="series">
-        <div class="sh"><span class="name">帖内御文章<small>五帖八十通</small></span><span class="count">5帖　全80通（試作）</span><span class="meta">底本：『諸版対校 五帖御文定本』　／　<a href="gobunsho/">通の一覧（通称から探す）</a></span></div>
-        <ul class="vols">
-          <li><a href="gobunsho/1.html"><span class="vname">第一帖</span><span class="count">全15通</span></a></li>
-          <li><a href="gobunsho/2.html"><span class="vname">第二帖</span><span class="count">全15通</span></a></li>
-          <li><a href="gobunsho/3.html"><span class="vname">第三帖</span><span class="count">全13通</span></a></li>
-          <li><a href="gobunsho/4.html"><span class="vname">第四帖</span><span class="count">全15通</span></a></li>
-          <li><a href="gobunsho/5.html"><span class="vname">第五帖</span><span class="count">全22通</span></a></li>
-        </ul>
+        <div class="sh"><a class="sname" href="gobunsho/"><span class="name">帖内御文章<small>五帖八十通</small></span></a><span class="by">蓮如上人</span><span class="count">5帖　80通</span></div>
+        <ul class="vols"><li><a href="gobunsho/1.html">第一帖<span>15通</span></a></li><li><a href="gobunsho/2.html">第二帖<span>15通</span></a></li><li><a href="gobunsho/3.html">第三帖<span>13通</span></a></li><li><a href="gobunsho/4.html">第四帖<span>15通</span></a></li><li><a href="gobunsho/5.html">第五帖<span>22通</span></a></li><li><a href="gobunsho/">通の一覧</a></li></ul>
       </li>
     </ol>
     <h4 class="grp" id="h-rennyo-eyo">蓮如上人が依用された書</h4>
     <ol class="sutras">
-      <li><a href="anjinketsujosho.html">
-        <span class="name">安心決定鈔</span>
-        <span class="count">全28段（試作）</span>
-        <span class="meta">作者不明　／　底本：『真宗法要』</span>
-        <span class="go">読む</span>
-      </a></li>
+      <li><a href="anjinketsujosho.html"><span class="name">安心決定鈔</span><span class="by">作者不明</span><span class="count">28段</span></a></li>
     </ol>
+    </details>
 
-    <h3 class="shelf" id="h-shiryo">史料</h3>
+    <details class="shelf" id="h-shiryo"><summary><h3 class="shelf">史料</h3><span class="n">準備中</span></summary>
     <p class="note shelf-note">法然聖人の伝記と念仏の停止、大谷廟堂と門侶、本福寺の記録、葬送の記録、系図・目録などを載せる予定です。いまは準備中です。</p>
+    </details>
     </div>
+    <p class="note toc-none" id="toc-none" hidden>当てはまる書はありません。</p>
+    <script>(function(){var toc=document.querySelector(".toc");if(!toc)return;var S=[].slice.call(toc.querySelectorAll("details.shelf"));function op(id){var el=id&&document.getElementById(id);if(!el)return;var d=el.matches("details.shelf")?el:(el.dataset.shelf?document.getElementById(el.dataset.shelf):el.closest("details.shelf"));if(d){d.open=true;(el.matches("span[data-shelf]")?d:el).scrollIntoView();}}function fromHash(){op(decodeURIComponent(location.hash.slice(1)))}addEventListener("hashchange",fromHash);fromHash();[].forEach.call(document.querySelectorAll(".toc-jump a"),function(a){a.addEventListener("click",function(ev){var id=a.getAttribute("href").slice(1);if(location.hash==="#"+id){ev.preventDefault();op(id)}})});var q=document.getElementById("tocq"),none=document.getElementById("toc-none"),saved=null;if(!q)return;q.addEventListener("input",function(){var v=q.value.trim();if(v&&!saved)saved=S.map(function(d){return d.open});var any=false;S.forEach(function(d,i){var hit=false;[].forEach.call(d.querySelectorAll("ol.sutras"),function(ol){var k=false;[].forEach.call(ol.children,function(li){var m=!v||li.textContent.indexOf(v)>=0;li.hidden=!m;if(m)k=true});ol.hidden=v&&!k;var h=ol.previousElementSibling;if(h&&h.matches("h5.kind"))h.hidden=v&&!k;if(k)hit=true});[].forEach.call(d.querySelectorAll("h4.grp"),function(h){var n=h.nextElementSibling,k=false;while(n&&!n.matches("h4.grp")){if(n.matches("ol.sutras")&&!n.hidden)k=true;n=n.nextElementSibling}h.hidden=v&&!k});d.hidden=v&&!hit;if(v){d.open=hit;}if(hit)any=true});if(!v&&saved){S.forEach(function(d,i){d.open=saved[i]});saved=null}none.hidden=!v||any})})()</script>
     <!--/HONBUN-->
-    <p class="note">ほかの聖教も、順に加えていく予定です。</p>
-  </section>
-
-  <section aria-labelledby="h-study">
-    <h2 id="h-study">学習ノート</h2>
-    <p class="body">聖教を読みながら学んでいること、考えていることを、テーマごとにまとめていきます。関係する段へのリンクを付けます。</p>
-    <p class="note">いまは準備中です。</p>
+    <p class="note toc-more">ほかの聖教も、順に加えていく予定です。</p>
+    <a class="notes-link" href="/notes/"><span class="nl-t">学習ノート</span><span class="nl-d">編者が聖教を読みながら学んでいること・考えていること（編者個人のノート。聖教の本文・注とは別のものです）</span><span class="nl-go" aria-hidden="true">›</span></a>
   </section>
 
   <section aria-labelledby="h-gloss">
@@ -631,22 +361,25 @@ ul.vols .count{font-family:var(--f-ui)}
 
   <section aria-labelledby="h-how">
     <h2 id="h-how">このノートの読み方</h2>
-    <p class="body">各経は『浄土真宗聖典（註釈版）』の段番号に合わせて段に分け、段ごとに次の五つを重ねています。「段ごと」と「通して読む」を切り替えられ、ルビや各層は表示を消すこともできます。</p>
+    <p class="body">浄土三部経は『浄土真宗聖典（註釈版）』の段番号に合わせて段に分け、段ごとに次の五つを重ねています。「段ごと」と「通して読む」を切り替えられ、ルビや各層は表示を消すこともできます。</p>
     <dl class="layers">
       <dt><span>一</span>本文</dt><dd>流布本の漢文。大正蔵に、同書の校勘記が記録する流布本の読みを当てて改めたものです。</dd>
       <dt><span>二</span>書き下し</dt><dd>ルビ付きの書き下し。本願寺派・大谷派の書き下しを見る前に起こし、そのあと両派の読みと照らして整えました。</dd>
       <dt><span>三</span>本文の異同</dt><dd>大正蔵の校勘記による宋・元・明本などとの違い。あわせて、本文と『真宗聖典』所載の漢文とで字が違う所を注しています。</dd>
       <dt><span>四</span>書き下しの比較</dt><dd>本願寺派と大谷派で読みが分かれる所だけを短く引き、刊本の頁を付けています。</dd>
-      <dt><span>五</span>メモ</dt><dd>その段について編者が考えたこと。テーマごとのまとまった話は学習ノートに書き、メモからリンクします。</dd>
+      <dt><span>五</span>メモ</dt><dd>その段について編者が考えたこと。テーマごとのまとまった話は、学習ノートに書いていく予定です。</dd>
     </dl>
+    <p class="body">お経の異訳と七高僧（インド・中国）の論釈は、大正蔵の本文に書き下し（試作）を加えています。両派の書き下しと比べたものには、書き下しの比較も付けています。</p>
     <p class="body">帖内御文章は、定本どおりの本文（欄番号つき）・注・現代仮名・メモを重ねています。刊本の版面から起こした書は、底本どおりの本文に、現代仮名（漢文の書は書き下し）・注・メモを重ねています（<a href="hanrei.html#h-wabun">凡例</a>）。くわしくは各ページの頭に書いています。</p>
   </section>
 
   <section aria-labelledby="h-src">
     <h2 id="h-src">出典</h2>
     <div class="body">
-      <p>浄土三部経の本文：『大正新脩大藏經』第12巻（CBETA版、CC BY-NC-SA 4.0）に、同書の校勘記の流布本の読みを当てたもの。句読点は便宜上付しました。</p>
+      <p>浄土三部経の本文：『大正新脩大藏經』第12巻（CBETA版、CC BY-NC-SA 4.0）に、同書の校勘記の流布本の読みを当てたもの。句読点は CBETA版によります。</p>
+      <p>お経の異訳・七高僧（インド・中国）の本文：『大正新脩大藏經』（CBETA版、CC BY-NC-SA 4.0）のまま。</p>
       <p>御文章：稲葉昌丸編『諸版対校 五帖御文定本』（1933、国立国会図書館デジタルコレクション）。版面から読み取り、本文は片仮名・旧字のまま、現代仮名の欄は新字で載せています。</p>
+      <p>刊本の版面から起こした書（国立国会図書館デジタルコレクション、保護期間満了）：源信和尚の書は『恵心僧都全集』第1巻（比叡山図書刊行所、1927）、法然聖人の書は黒田真洞・望月信亨 共編『法然上人全集』（宗粋社、1906）、和語灯録・拾遺和語灯録は『黒谷上人語燈録』（護法館、1881）、宗祖・本願寺の相承の書などは文如 編『真宗法要』（護法館、1890）。どの頁（コマ）によったかは各ページの頭に記しています。</p>
       <p>書き下しの比較：本願寺派『浄土真宗聖典（註釈版）第二版』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。読みが分かれる箇所だけを引用しています。</p>
     </div>
   </section>
@@ -659,7 +392,7 @@ ul.vols .count{font-family:var(--f-ui)}
     </div>
   </section>
 
-<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下しとその比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-11-02</span></p></footer><style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.4;padding:3px 12px;border:1px solid var(--rule,#e7e7e7);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています（「試作」の札のあるページは、編者の確認前です）。</p><p>本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-11-02</span></p></footer><style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.4;padding:3px 12px;border:1px solid var(--rule,#e7e7e7);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
 </div>
 
 </body>

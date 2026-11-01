@@ -74,23 +74,19 @@ def publish_set():
 # 三部経・御文章は data/ からページを作らないので、一覧の行を STATIC_ITEMS に持つ。
 # 作品のパンくずの行き先もこの表から決める（crumb_of）。id は一度公開したら変えない。legacy は前に使っていた id（古いリンクのため残す）。
 # aka：書の撰者名がこれと同じなら、一覧の行に撰者を出さない（見出しで分かるため）。
-STATIC_ITEMS = {
-    'daikyo': ('      <li><a href="daikyo.html">\n        <span class="name">仏説無量寿経<small>大経</small></span>\n'
-               '        <span class="count">巻上・巻下　全48段</span>\n        <span class="meta">曹魏 天竺三蔵 康僧鎧 訳　／　大正蔵 第12巻 No.360</span>\n'
-               '        <span class="go">読む</span>\n      </a></li>\n'),
-    'kangyo': ('      <li><a href="kangyo.html">\n        <span class="name">仏説観無量寿経<small>観経</small></span>\n'
-               '        <span class="count">全33段</span>\n        <span class="meta">宋 畺良耶舎 訳　／　大正蔵 第12巻 No.365</span>\n'
-               '        <span class="go">読む</span>\n      </a></li>\n'),
-    'amida': ('      <li><a href="amida.html">\n        <span class="name">仏説阿弥陀経<small>小経</small></span>\n'
-              '        <span class="count">全14段</span>\n        <span class="meta">姚秦 三蔵法師 鳩摩羅什 奉詔訳　／　大正蔵 第12巻 No.366</span>\n'
-              '        <span class="go">読む</span>\n      </a></li>\n'),
-    'gobunsho': ('      <li class="series">\n        <div class="sh"><span class="name">帖内御文章<small>五帖八十通</small></span>'
-                 '<span class="count">5帖　全80通（試作）</span>'
-                 '<span class="meta">底本：『諸版対校 五帖御文定本』　／　<a href="gobunsho/">通の一覧（通称から探す）</a></span></div>\n'
-                 '        <ul class="vols">\n'
-                 + ''.join('          <li><a href="gobunsho/' + str(j) + '.html"><span class="vname">第' + k + '帖</span><span class="count">全' + str(n) + '通</span></a></li>\n'
+STATIC_ITEMS = {  # 2026-11-02 一冊一行（書名・撰者／訳者・段数）
+    'daikyo': ('      <li><a href="daikyo.html"><span class="name">仏説無量寿経<small>大経</small></span>'
+               '<span class="by">曹魏 康僧鎧 訳</span><span class="count">2巻　48段</span></a></li>\n'),
+    'kangyo': ('      <li><a href="kangyo.html"><span class="name">仏説観無量寿経<small>観経</small></span>'
+               '<span class="by">宋 畺良耶舎 訳</span><span class="count">33段</span></a></li>\n'),
+    'amida': ('      <li><a href="amida.html"><span class="name">仏説阿弥陀経<small>小経</small></span>'
+              '<span class="by">姚秦 鳩摩羅什 訳</span><span class="count">14段</span></a></li>\n'),
+    'gobunsho': ('      <li class="series">\n        <div class="sh"><a class="sname" href="gobunsho/"><span class="name">帖内御文章<small>五帖八十通</small></span></a>'
+                 '<span class="by">蓮如上人</span><span class="count">5帖　80通</span></div>\n'
+                 '        <ul class="vols">'
+                 + ''.join('<li><a href="gobunsho/' + str(j) + '.html">第' + k + '帖<span>' + str(n) + '通</span></a></li>'
                            for j, k, n in [(1, '一', 15), (2, '二', 15), (3, '三', 13), (4, '四', 15), (5, '五', 22)])
-                 + '        </ul>\n      </li>\n'),
+                 + '<li><a href="gobunsho/">通の一覧</a></li></ul>\n      </li>\n'),
 }
 
 TOC = [
@@ -202,44 +198,59 @@ def _src_label(sut):
 
 
 def _item_html(sid, aka):
+    """目次の一行（2026-11-02 慈海さん：一冊一行、撰者は残す）"""
     if sid in STATIC_ITEMS:
         return STATIC_ITEMS[sid]
     sut = load(f'data/{sid}/sutra.json')
     e = html.escape
     if sut.get('kind') == 'wabun':
-        meta = []
-        if sut.get('author') and sut['author'] not in aka:
-            meta.append(sut['author'])
-        if _src_label(sut):
-            meta.append(_src_label(sut))
-        return ('      <li><a href="' + sut['page'] + '">\n'
-                '        <span class="name">' + e(sut['title']) + '</span>\n'
-                '        <span class="count">全' + str(sut['dan_count']) + '段（' + e(sut.get('state', '試作')) + '）</span>\n'
-                '        <span class="meta">' + e('　／　'.join(meta)) + '</span>\n'
-                '        <span class="go">読む</span>\n      </a></li>\n')
-    jn = len(sut['juans'])
-    st = '書き下し試作' if sut.get('kind') == 'full' else '本文のみ'
-    return ('      <li><a href="' + sut['page'] + '">\n'
-            '        <span class="name">' + e(sut['title']) + '<small>' + e(sut['full_title']) + '</small></span>\n'
-            '        <span class="count">' + (f'{jn}巻　' if jn > 1 else '') + f'全{sut["dan_count"]}段（{st}）</span>\n'
-            '        <span class="meta">' + e(sut['translator']) + '　／　大正蔵 第' + str(int(sut['taisho']['vol'])) + '巻 No.' + str(int(sut['taisho']['no'])) + '</span>\n'
-            '        <span class="go">読む</span>\n      </a></li>\n')
+        by = sut.get('author') or ''  # 2026-11-02 撰者はいつも出す（慈海さん）
+        cnt = str(sut['dan_count']) + '段'
+        name = e(sut['title'])
+    else:
+        jn = len(sut['juans'])
+        by = re.sub(r'\s+', ' ', sut.get('translator', '')).strip()
+        cnt = (f'{jn}巻　' if jn > 1 else '') + f'{sut["dan_count"]}段'
+        name = e(sut['title']) + '<small>' + e(sut['full_title']) + '</small>'
+    return ('      <li><a href="' + sut['page'] + '"><span class="name">' + name + '</span>'
+            + (('<span class="by">' + e(by) + '</span>') if by else '') + '<span class="count">' + cnt + '</span></a></li>\n')
 
 
-def _series_html(name, sub, ids, slug=None):
+def _series_html(name, sub, ids, slug=None, aka=()):
     e = html.escape
-    vols, total, src = '', 0, ''
+    vols, total, by = '', 0, ''
     for sid in ids:
         sut = load(f'data/{sid}/sutra.json')
         total += sut['dan_count']
         label = sut['title'].split('　', 1)[1] if '　' in sut['title'] else sut['title']
-        vols += ('          <li><a href="' + sut['page'] + '"><span class="vname">' + e(label) + '</span>'
-                 '<span class="count">全' + str(sut['dan_count']) + '段</span></a></li>\n')
-        src = src or _src_label(sut).split('（')[0]
-    return ('      <li class="series">\n        <div class="sh"><span class="name">' + e(name) + '<small>' + e(sub) + '</small></span>'
-            '<span class="count">' + str(len(ids)) + '巻　全' + str(total) + '段（試作）</span>'
-            '<span class="meta">' + e(src) + (('　／　<a href="' + slug + '.html">段の一覧</a>') if slug else '') + '</span></div>\n'
-            '        <ul class="vols">\n' + vols + '        </ul>\n      </li>\n')
+        label = re.sub(r'（.*）$', '', label)
+        vols += '<li><a href="' + sut['page'] + '">' + e(label) + '<span>' + str(sut['dan_count']) + '段</span></a></li>'
+        by = by or sut.get('author') or ''
+    head = ('<a class="sname" href="' + slug + '.html">' if slug else '<span class="sname">') + '<span class="name">' + e(name) + '<small>' + e(sub) + '</small></span>' + ('</a>' if slug else '</span>')
+    return ('      <li class="series">\n        <div class="sh">' + head
+            + (('<span class="by">' + e(by) + '</span>') if by else '')
+            + '<span class="count">' + str(len(ids)) + '巻　' + str(total) + '段</span></div>\n'
+            '        <ul class="vols">' + vols + (('<li><a href="' + slug + '.html">段の一覧</a></li>') if slug else '') + '</ul>\n      </li>\n')
+
+
+TOC_JS = (  # 2026-11-02 目次の折りたたみ：飛び先を開く・書名で絞り込む（スクロールの見張りは置かない）
+    '    <script>(function(){var toc=document.querySelector(".toc");if(!toc)return;'
+    'var S=[].slice.call(toc.querySelectorAll("details.shelf"));'
+    'function op(id){var el=id&&document.getElementById(id);if(!el)return;var d=el.matches("details.shelf")?el:(el.dataset.shelf?document.getElementById(el.dataset.shelf):el.closest("details.shelf"));'
+    'if(d){d.open=true;(el.matches("span[data-shelf]")?d:el).scrollIntoView();}}'
+    'function fromHash(){op(decodeURIComponent(location.hash.slice(1)))}'
+    'addEventListener("hashchange",fromHash);fromHash();'
+    '[].forEach.call(document.querySelectorAll(".toc-jump a"),function(a){a.addEventListener("click",function(ev){var id=a.getAttribute("href").slice(1);if(location.hash==="#"+id){ev.preventDefault();op(id)}})});'
+    'var q=document.getElementById("tocq"),none=document.getElementById("toc-none"),saved=null;if(!q)return;'
+    'q.addEventListener("input",function(){var v=q.value.trim();'
+    'if(v&&!saved)saved=S.map(function(d){return d.open});'
+    'var any=false;S.forEach(function(d,i){var hit=false;'
+    '[].forEach.call(d.querySelectorAll("ol.sutras"),function(ol){var k=false;[].forEach.call(ol.children,function(li){var m=!v||li.textContent.indexOf(v)>=0;li.hidden=!m;if(m)k=true});ol.hidden=v&&!k;'
+    'var h=ol.previousElementSibling;if(h&&h.matches("h5.kind"))h.hidden=v&&!k;if(k)hit=true});'
+    '[].forEach.call(d.querySelectorAll("h4.grp"),function(h){var n=h.nextElementSibling,k=false;while(n&&!n.matches("h4.grp")){if(n.matches("ol.sutras")&&!n.hidden)k=true;n=n.nextElementSibling}h.hidden=v&&!k});'
+    'd.hidden=v&&!hit;if(v){d.open=hit;}if(hit)any=true});'
+    'if(!v&&saved){S.forEach(function(d,i){d.open=saved[i]});saved=null}'
+    'none.hidden=!v||any})})()</script>\n')
 
 
 def toc_html():
@@ -258,7 +269,7 @@ def toc_html():
                     if isinstance(x, tuple):
                         ids = [s for s in x[3] if _shown(s, ps)]
                         if ids:
-                            lis += _series_html(x[1], x[2], ids, x[4] if len(x) > 4 else None)
+                            lis += _series_html(x[1], x[2], ids, x[4] if len(x) > 4 else None, aka)
                             n_works += 1
                     elif _shown(x, ps):
                         lis += _item_html(x, aka)
@@ -269,15 +280,18 @@ def toc_html():
                 gout += (''.join('    <span id="' + l + '"></span>\n' for l in g.get('legacy', []))
                          + '    <h4 class="grp" id="' + g['id'] + '">' + e(g['title'])
                          + (('<small>' + e(g['sub']) + '</small>') if g.get('sub') else '') + '</h4>\n' + kout)
-        body += ('\n' + ''.join('    <span id="' + l + '"></span>\n' for l in sh.get('legacy', []))
-                 + '    <h3 class="shelf" id="' + sh['id'] + '">' + e(sh['title'])
-                 + (('<small>' + e(sh['sub']) + '</small>') if sh.get('sub') else '') + '</h3>\n'
+        body += ('\n' + ''.join('    <span id="' + l + '" data-shelf="' + sh['id'] + '"></span>\n' for l in sh.get('legacy', []))
+                 + '    <details class="shelf" id="' + sh['id'] + '"><summary><h3 class="shelf">' + e(sh['title'])
+                 + (('<small>' + e(sh['sub']) + '</small>') if sh.get('sub') else '') + '</h3>'
+                 + '<span class="n">' + (str(n_works) + '本' if n_works else '準備中') + '</span></summary>\n'
                  + (('    <p class="note shelf-note">' + e(sh['note']) + '</p>\n') if sh.get('note') else '')
-                 + gout)
+                 + gout + '    </details>\n')
         jump += ('      <a href="#' + sh['id'] + '"' + ('' if n_works else ' class="empty"') + '>' + e(sh['title'])
                  + '<span>' + (str(n_works) if n_works else '準備中') + '</span></a>\n')
     return ('\n    <nav class="toc-jump" aria-label="収録の目次">\n' + jump + '    </nav>\n'
-            '    <div class="toc">' + body + '    </div>\n    ')
+            '    <p class="tocq"><input type="search" id="tocq" placeholder="書名・撰者で絞り込む" aria-label="目次を書名・撰者で絞り込む" autocomplete="off"></p>\n'
+            '    <div class="toc">' + body + '    </div>\n'
+            '    <p class="note toc-none" id="toc-none" hidden>当てはまる書はありません。</p>\n' + TOC_JS + '    ')
 
 
 def full_page(sid, gl, tpl):
@@ -599,8 +613,9 @@ def card_data(gl):
 # ---------------- 共通のフッター ----------------
 # どのページにも <!--SITEFOOT--><!--/SITEFOOT--> の差し込み口を置き、ここで同じフッターを入れる。
 # 最終更新日は、フッターを除いた中身が前回と変わったページだけ、その日の日付にする（data/updated.json に記録）。
-STATIC_PAGES = ['index.html', 'search.html', 'hanrei.html', 'log.html', 'about.html', '404.html']  # 学習ノート notes/negai.html は 2026-10-22 取り下げ（見直し中）
+STATIC_PAGES = ['index.html', 'search.html', 'hanrei.html', 'log.html', 'about.html', '404.html', 'notes/index.html']  # 学習ノート notes/negai.html は 2026-10-22 取り下げ（見直し中）。notes/index.html は 2026-11-02 学習ノートの入口（トップから分けた）
 # 御文章のページ（gobunsho/、books/rennyo/gobunsho/tools/teihon_page.py --site で作る）は、フッターの本文の出典だけ替える
+STATIC_SRC = '本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。'  # 2026-11-02 トップ・凡例など
 GOBUNSHO_SRC = '本文は稲葉昌丸編『諸版対校 五帖御文定本』（国立国会図書館デジタルコレクション）によります。'
 FOOT_RE = re.compile(r'<!--SITEFOOT-->.*?<!--/SITEFOOT-->', re.S)
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform'
@@ -635,9 +650,9 @@ def footer_html(date):
             '</style>'
             '<footer class="sitefoot">'
             '<nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a>'
-            '<a href="/log">開発ログ</a><a href="/about">このノートについて</a>'
+            '<a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a>'
             '<a href="' + FORM + '" target="_blank" rel="noopener">ご指摘・ご意見</a></nav>'
-            '<div class="fbox"><p>書き下しとその比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p>'
+            '<div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています（「試作」の札のあるページは、編者の確認前です）。</p>'
             '<p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は '
             '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。'
             '　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div>'
@@ -886,12 +901,12 @@ def main():
     if gl is not None:
         tpl = open(os.path.join(ROOT, 'tools', 'templates', 'glossary.tpl'), encoding='utf-8').read()
         page = tpl.replace('__TERMS__', json.dumps(glossary_page_data(gl, sutras), ensure_ascii=False))
-        write('glossary.html', apply_footer('glossary.html', page, upd), check, results)
+        write('glossary.html', apply_footer('glossary.html', page, upd, lambda d: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', STATIC_SRC)), check, results)
     for p in STATIC_PAGES:
         page = open(os.path.join(ROOT, p), encoding='utf-8').read()
         if p == 'index.html':  # 2026-11-01 収録の目次はすべて TOC から作る（それまでは七高僧・異訳・和文だけ）
             page = re.sub(r'<!--HONBUN-->.*?<!--/HONBUN-->', lambda m: '<!--HONBUN-->' + toc_html() + '<!--/HONBUN-->', page, flags=re.S)
-        write(p, apply_footer(p, page, upd), check, results)
+        write(p, apply_footer(p, page, upd, lambda d: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', STATIC_SRC)), check, results)
     import glob
     gfoot = lambda d: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', GOBUNSHO_SRC)
     for f in sorted(glob.glob(os.path.join(ROOT, 'gobunsho', '*.html'))):

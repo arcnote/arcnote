@@ -444,7 +444,7 @@
     "date": "2026-11-01"
   },
   "index.html": {
-    "sha256": "d68a9f7771654fb2cbdee201d31626aa63bca1519758e88c8a2d7679f82d15a5",
+    "sha256": "f3d1c8c16167368fd0c423d9d9034853855832f708b5a6410a60ab0c777702d0",
     "date": "2026-11-02"
   },
   "jimyosho.html": {
@@ -488,7 +488,7 @@
     "date": "2026-11-02"
   },
   "log.html": {
-    "sha256": "7b32320e7337a7af81335919fb6aee7a9c5dfd2007ce3d60a758aba65982d0cc",
+    "sha256": "426c4fe082c0b2cd1b328181fda750fec98a20f0298b37c52be31932a90a927e",
     "date": "2026-11-02"
   },
   "mattosho.html": {
@@ -513,6 +513,10 @@
   },
   "nikajogimonkanpu.html": {
     "sha256": "42d03bc820f7927df078b86d259bb5683b213791f5675f7c4304f65bb508c3af",
+    "date": "2026-11-02"
+  },
+  "notes/index.html": {
+    "sha256": "b3da5e945769cb55efd53c1a55423e5d172a7161551270e3248b47e54012da0f",
     "date": "2026-11-02"
   },
   "nyoninojokikigaki.html": {
