@@ -12,6 +12,28 @@
    - 出す・隠すの判断は IntersectionObserver、帯の高さは ResizeObserver に任せる（どちらもブラウザが配置を計算し終えた後に知らせてくる）。
    - 帯を画面の外から出し入れする形もやめた（帯の中の select が、出し入れのたびにページ全体の配置のやり直しを起こした）。 */
 (function(){
+  /* 原因調べ（2026-11-01 夜、一時的）：URL に ?dbg=shift を付けたときだけ、画面のずれ（layout shift）と、
+     そのときのフォントの読み込み・画面の大きさの変化を、右上の小さな欄に書き出す。普段は何もしない */
+  if (/[?&]dbg=shift/.test(location.search) && 'PerformanceObserver' in window) {
+    var box = document.createElement('div');
+    box.style.cssText = 'position:fixed;right:4px;top:4px;z-index:99;max-width:70vw;max-height:45vh;overflow:auto;background:rgba(255,255,240,.95);color:#000;border:1px solid #c00;font:10px/1.35 monospace;padding:4px 6px;white-space:pre-wrap;pointer-events:auto';
+    var lines = [], t0 = performance.now();
+    var put = function(x){ lines.unshift(((performance.now() - t0) / 1000).toFixed(1) + 's ' + x); if (lines.length > 40) lines.pop(); box.textContent = lines.join('\n'); };
+    var desc = function(n){ if (!n) return '?'; if (n.nodeType === 3) n = n.parentElement; if (!n || !n.tagName) return '?';
+      var d = n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + (n.className && typeof n.className === 'string' ? '.' + n.className.trim().split(/\s+/).join('.') : '');
+      var p = n.closest && n.closest('section'); if (p && p.id) d += ' in #' + p.id;
+      return d + ' 「' + (n.textContent || '').trim().slice(0, 8) + '」'; };
+    var start = function(){ document.body.appendChild(box); put('dbg=shift 開始 y=' + Math.round(scrollY) + ' h=' + innerHeight); };
+    if (document.body) start(); else addEventListener('DOMContentLoaded', start);
+    try {
+      new PerformanceObserver(function(l){ l.getEntries().forEach(function(e){
+        var src = (e.sources || []).slice(0, 3).map(function(s){ return desc(s.node) + ' dy=' + Math.round(s.currentRect.y - s.previousRect.y) + ' dh=' + Math.round(s.currentRect.height - s.previousRect.height); }).join(' / ');
+        put('ずれ ' + e.value.toFixed(4) + (e.hadRecentInput ? '(操作直後)' : '') + ' y=' + Math.round(scrollY) + ' ' + src);
+      }); }).observe({type: 'layout-shift', buffered: true});
+    } catch (_) { put('layout-shift を測れないブラウザ'); }
+    if (document.fonts) { document.fonts.addEventListener('loadingdone', function(e){ put('フォント読込 ' + e.fontfaces.length + '件'); }); }
+    if (window.visualViewport) { var vh = innerHeight; visualViewport.addEventListener('resize', function(){ if (innerHeight !== vh) { put('画面の高さ ' + vh + '→' + innerHeight); vh = innerHeight; } }); }
+  }
   var reduce = function(){ return matchMedia('(prefers-reduced-motion: reduce)').matches; };
   var toTop = function(e){ if (e) e.preventDefault(); scrollTo({top:0, behavior: reduce() ? 'auto' : 'smooth'}); };
   var root = document.getElementById('root') || document.body;
