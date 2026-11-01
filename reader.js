@@ -7,7 +7,7 @@
    表示の切り替え欄はページの頭に置くだけ（動かさない）。 */
 (function(){
   /* 切り分け用（2026-11-01 夜、一時的）：URL に ?dbg=… を付けると仕掛けを外して開ける。カンマで並べられる。
-     none＝このスクリプトを動かさない／nocss＝reader.css を外す／nobar＝帯を作らない／nostick＝帯を貼り付けない／notop＝先頭へボタンを外す／notoc＝段の目次を外す／nosel＝帯に「段へ移動」を入れない */
+     none＝このスクリプトを動かさない／nocss＝reader.css を外す／nobar＝帯を作らない／nostick＝帯を貼り付けない／notop＝先頭へボタンを外す／notoc＝段の目次を外す／nosel＝帯に「段へ移動」を入れない／nolisten＝スクロール・リサイズの見張りをしない／nostyle＝段の見出しの余白の style を足さない／barhide＝帯を作るが表示しない */
   var dbg = ((location.search.match(/[?&]dbg=([a-z,]+)/) || [])[1] || '').split(',');
   var D = function(k){ return dbg.indexOf(k) >= 0; };
   if (D('nocss')) { var lk = document.querySelector('link[href*="reader.css"]'); if (lk) lk.disabled = true; }
@@ -64,6 +64,7 @@
   if (j && !D('nosel')) inner.appendChild(j);           /* 「段へ移動」は帯へ移す（選ぶと、その段へ。動きは各ページのまま） */
   bar.appendChild(inner);
   if (D('nostick')) bar.style.position = 'static';
+  if (D('barhide')) bar.style.display = 'none';
   c.parentNode.insertBefore(bar, c.nextSibling);   /* 切り替え欄のすぐ下に置き、スクロールで上に来たら貼り付く（sticky） */
 
   /* 通して読むのときは「段へ移動」を隠す */
@@ -80,15 +81,15 @@
     var on = scrollY > lim;
     if (on !== shown) { shown = on; top.classList.toggle('on', on); }
   };
-  addEventListener('scroll', f, {passive: true}); f();
+  if (!D('nolisten')) { addEventListener('scroll', f, {passive: true}); f(); }
 
   /* 段へ飛んだとき、見出しが帯に隠れないように */
   var st = document.createElement('style'), mt = -1;
   var setMargin = function(){ var h = bar.offsetHeight + 12; if (h !== mt) { mt = h; st.textContent = 'section.dan,section.tsu{scroll-margin-top:' + h + 'px}'; } };
-  document.head.appendChild(st); setMargin();
+  if (!D('nostyle')) { document.head.appendChild(st); setMargin(); }
 
   /* 画面の幅が変わったときだけ測り直す（2026-11-01 夜）。スマホのアドレスバーが出入りすると高さだけの resize が何度も来るので、
      そのたびに測り直したり style を書き換えたりしない（書き換えるとページ全体の計算がやり直しになり、大きなページ〈選択集〉で引っかかった） */
   var lastW = innerWidth;
-  addEventListener('resize', function(){ if (innerWidth === lastW) return; lastW = innerWidth; measure(); setMargin(); f(); }, {passive: true});
+  if (!D('nolisten')) addEventListener('resize', function(){ if (innerWidth === lastW) return; lastW = innerWidth; measure(); setMargin(); f(); }, {passive: true});
 })();
