@@ -684,9 +684,15 @@ def inject_reader(page, path=''):
     共通の reader.css・reader.js を差し込み、パンくずを TOC から作り直し、状態（試作・校閲中）をヘッダーの右から書名の横の札へ移す"""
     if 'class="controls"' not in page and path != 'gobunsho/index.html':
         return page
-    if READER[0] not in page:
-        i = page.rfind('</head>'); page = page[:i] + READER[0] + '\n' + page[i:]
-        i = page.rfind('</body>'); page = page[:i] + READER[1] + '\n' + page[i:]
+    # 2026-11-01 夕：ブラウザが古い reader.* を4時間覚えるので（Cloudflare の設定）、中身の md5 を ?v= に付けて、直したらすぐ届くようにする
+    page = re.sub(r'<link rel="stylesheet" href="/reader\.css[^"]*">\n?', '', page)
+    page = re.sub(r'<script src="/reader\.js[^"]*"></script>\n?', '', page)
+    import hashlib
+    ver = lambda f: hashlib.md5(open(os.path.join(ROOT, f), 'rb').read()).hexdigest()[:8]
+    css = '<link rel="stylesheet" href="/reader.css?v=' + ver('reader.css') + '">'
+    js = '<script src="/reader.js?v=' + ver('reader.js') + '"></script>'
+    i = page.rfind('</head>'); page = page[:i] + css + '\n' + page[i:]
+    i = page.rfind('</body>'); page = page[:i] + js + '\n' + page[i:]
     nav = crumb_nav(path)
     if nav:
         if re.search(r'<nav class="crumb"[^>]*>.*?</nav>', page, re.S):
