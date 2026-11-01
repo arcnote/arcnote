@@ -101,15 +101,6 @@ footer p{margin:0}
 /* 体裁の調整（2026-10-18）：注も本文と同じ幅に。文字を少し大きく、注の行間は詰める。装飾は細い罫だけ */
 body{font-size:16px}
 .lead{max-width:none}
-details.about{margin-top:10px}
-details.about summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);letter-spacing:.06em;padding:2px 0;user-select:none}
-details.about summary::-webkit-details-marker{display:none}
-details.about summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
-details.about[open] summary::before{transform:rotate(90deg)}
-details.about summary:hover{color:var(--accent)}
-details.about summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-details.about .lead{font-size:14.5px;line-height:1.75;color:var(--ink);margin:8px 0 0}
-details.about .lead-note{margin-top:6px}
 section.dan{padding-block:36px 30px;gap:20px}
 .dh .no{font-size:12.5px}
 .dh h2{font-size:20px}
@@ -215,7 +206,6 @@ section.dan .Lk .kan{padding-left:2.3em}
 .only{margin:14px 0 0;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:4px;font-size:13.5px;display:grid;gap:4px}.only b{font-weight:500;color:var(--accent)}.only p{margin:0}.only ul{margin:0;padding-left:1.2em}
 </style>
 <meta name="description" content="仏説観無量寿経の本文・書き下し・本文の異同・書き下しの比較。">
-<style>/* 表示の切り替え欄：下へスクロールで隠れ、上へスクロールで出る（2026-10-18） */.controls{transition:transform .25s ease,box-shadow .25s ease}.controls.ctl-hide{transform:translateY(calc(-100% - 2px))}.controls.ctl-float{box-shadow:0 2px 8px rgba(0,0,0,.06)}@media (prefers-reduced-motion: reduce){.controls{transition:none}}</style>
 <style>/* 2026-10-22 */
 ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
 rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px}
@@ -238,19 +228,19 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
 .controls .more{display:none;font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:2px 10px;cursor:pointer}
 @media (max-width:520px){.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
 </style>
+<link rel="stylesheet" href="/reader.css">
 </head>
 <body>
 <div class="wrap" id="root" data-mode="dan">
-  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>校閲中</span></div>
+  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
   <header class="sutra">
-    <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-sutras">浄土三部経</a><span class="sep">›</span><span aria-current="page">仏説観無量寿経</span></nav>
-    <h1>仏説観無量寿経</h1>
+    <nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span class="sep">›</span><a href="/#h-kyo">経典</a><span class="sep">›</span><a href="/#h-sanbukyo">浄土三部経</a><span class="sep">›</span><span aria-current="page">仏説観無量寿経</span></nav>
+    <h1>仏説観無量寿経<span class="badge b-koetsu">校閲中</span></h1>
     <p class="by">宋 畺良耶舎 訳</p>
-    <details class="about">
-      <summary>この経について</summary>
+    <div class="about">
       <p class="lead">浄土三部経の一つで、一巻からなります。王舎城で、阿闍世が父の頻婆娑羅王を幽閉し、母の韋提希夫人をも閉じこめたことをきっかけに、苦しみのない世界を願う韋提希に応えて、釈尊が阿弥陀仏とその浄土を観る道を説かれます。心を静めて浄土を観る十三の観（定善）と、人の行いに応じた九品の往生（散善）が説かれ、最後に釈尊は阿難に、無量寿仏の名を持つよう託されます。善導大師はこの経の要を念仏にあると読まれ、法然聖人・親鸞聖人はその読みを受け継がれました。</p>
       <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#kangyo">凡例</a>へ</p>
-    </details>
+    </div>
     <div class="only" role="note"><ul><li>比べた相手：本願寺派（『浄土真宗聖典（註釈版）第二版』）・大谷派（『真宗聖典 第二版』）。</li><li>ここに挙げたのは、音にして読みが変わる所です。送りがな・仮名と漢字の書き分け・句読点など、表記だけの違いは挙げていません。</li></ul></div>
   </header>
   <div class="controls" role="group" aria-label="表示の切り替え">
@@ -282,7 +272,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
     <p>書き下しの比較：音にして読みが変わる所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）第二版』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>
     <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>
   </footer>
-<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下しとその比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-10-30</span></p></footer><style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.4;padding:3px 12px;border:1px solid var(--rule,#e7e7e7);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下しとその比較・用語の説明は、AI（Claude）を用いて作り、編者が確かめています。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-11-01</span></p></footer><style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.4;padding:3px 12px;border:1px solid var(--rule,#e7e7e7);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
 </div>
 <script>
 const TNO='0365',TVOL='12';const tl=r=>{const m=r.match(/^(\d+)([abc]\d\d)/);return m[1].padStart(4,'0')+m[2]};const sat=r=>'https://21dzk.l.u-tokyo.ac.jp/SAT2018/T'+TNO+'_.'+TVOL+'.'+tl(r)+'.html';const cb=r=>'https://cbetaonline.dila.edu.tw/zh/T'+TVOL+'n'+TNO+'_p'+tl(r);
@@ -338,7 +328,6 @@ mode(st.m==='all'?'all':'dan');
 .totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{.totop{display:none}}
 </style>
-<script>/* ctl-autohide */(()=>{const c=document.querySelector(".controls");if(!c)return;let last=scrollY,acc=0;const f=()=>{const y=scrollY,d=y-last;last=y;const top=c.parentElement.offsetTop;const start=document.querySelector("header.sutra");const lim=start?start.offsetTop+start.offsetHeight+c.offsetHeight:300;if(y<lim||c.contains(document.activeElement)){c.classList.remove("ctl-hide");c.classList.toggle("ctl-float",y>=lim);acc=0;return}c.classList.add("ctl-float");acc=(Math.sign(d)===Math.sign(acc))?acc+d:d;if(acc>24)c.classList.add("ctl-hide");else if(acc<-24)c.classList.remove("ctl-hide");};addEventListener("scroll",f,{passive:true});})();</script>
 <a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>
 <script>
 (()=>{const t=document.getElementById('totop');const f=()=>t.classList.toggle('on',scrollY>600);addEventListener('scroll',f,{passive:true});f();
@@ -380,5 +369,6 @@ try{await navigator.clipboard.writeText(txt(b.dataset.t,b.dataset.n));b.innerHTM
 <script>/* 2026-10-22 注のリンクの印・切り替え欄の「その他」 */(()=>{let ht;const hc=()=>{clearTimeout(ht);document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'))};
 document.addEventListener('click',e=>{hc();const a=e.target.closest('a.nref,a.back');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t){t.classList.add('hit');ht=setTimeout(hc,2500)}});
 const m=document.querySelector('.controls .more');if(m)m.addEventListener('click',()=>{const c=m.closest('.controls');const o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他'});})();</script>
+<script src="/reader.js"></script>
 </body>
 </html>

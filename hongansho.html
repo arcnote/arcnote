@@ -27,8 +27,6 @@ header.sutra{padding-block:36px 20px;display:grid;gap:6px}
 .crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px}
 h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);font-weight:700;margin:0;letter-spacing:.08em}
 .by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
-.about{font-size:14.5px;line-height:1.85;margin:14px 0 0}
-.about small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 ul.notices{margin:14px 0 0;padding:12px 16px 12px 30px;border:1px solid var(--rule);border-radius:6px;font-size:13px;color:var(--muted);line-height:1.75;display:grid;gap:4px}
 .legend{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.7}
 .legend .dq{color:var(--doubt);font-weight:700}
@@ -71,33 +69,65 @@ footer.src p{margin:0}
 .foot{display:flex;justify-content:flex-end;font-size:12.5px}.foot .report{color:var(--muted)}
 @media (max-width:520px){.yomi{font-size:16.5px}.kan{font-size:16px}body{font-size:15.5px}section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
 @media print{section.dan .layer{background:none!important;border:0;padding:0}.controls{display:none}}
+/* 2026-11-01 三部経・七高僧と同じ仕様に：段ごと／通して読む・段の目次・段へ移動・その他 */
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;border:0;background:transparent;color:var(--muted);padding:4px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,.chk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls select{font:inherit;font-size:12.5px;color:var(--muted);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:2px 6px;max-width:16em}
+.controls .more{display:none;font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:2px 10px;cursor:pointer}
+details.tocd{border-bottom:1px solid var(--rule)}
+details.tocd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding-block:12px;font-size:13px;color:var(--muted);letter-spacing:.06em;user-select:none}
+details.tocd summary::-webkit-details-marker{display:none}
+details.tocd summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
+details.tocd[open] summary::before{transform:rotate(90deg)}
+details.tocd summary:hover{color:var(--accent)}
+nav.toc{font-size:13px;padding-block:0 18px}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+nav.toc li{break-inside:avoid}
+nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
+nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.6em}
+.all{display:none;padding-block:28px;gap:28px}
+.all .layer{padding:16px 18px;border-radius:6px;border:1px solid var(--l-line);display:grid;gap:8px}
+.all .Lk{border-color:var(--rule)}
+.all .Ly{background:var(--l-y)}
+.all h3{font-size:12px;color:var(--muted);letter-spacing:.1em;font-weight:500;margin:0 0 4px}
+.all p{margin:0 0 1em}
+.all sup{font-family:var(--f-ui);font-size:10px;color:var(--accent);margin-right:4px;vertical-align:.6em}
+#root[data-mode="all"] .all{display:grid}
+#root[data-mode="all"] .dans,#root[data-mode="all"] details.tocd,#root[data-mode="all"] .only-dan{display:none}
+@media (max-width:520px){nav.toc ol{columns:1}.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
 </style>
+<link rel="stylesheet" href="/reader.css">
 </head>
 <body>
-<div class="wrap" id="root" data-ruby="on">
-  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>試作</span></div>
+<div class="wrap" id="root" data-ruby="on" data-mode="dan">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
   <header class="sutra">
-    <nav class="crumb"><a href="/" style="color:inherit">トップ</a><span>›</span><a href="/#h-soshi" style="color:inherit">真宗の祖師方の書</a><span>›</span><span>覚如上人</span></nav>
-    <h1>本願鈔</h1>
+    <nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span class="sep">›</span><a href="/#h-sojo">本願寺の相承</a><span class="sep">›</span><a href="/#h-kakunyo">覚如上人</a><span class="sep">›</span><span aria-current="page">本願鈔</span></nav>
+    <h1>本願鈔<span class="badge b-shisaku">試作</span></h1>
     <p class="by">覚如上人</p>
-    <p class="about">覚如上人が、経釈の文を引いて、信心の定まるとき往生も定まることを述べられた書です。奥書に存覚上人の「先考御作也」の言葉があります。<small>説明：AI（Claude）による生成</small></p>
+    <div class="about"><p class="lead">覚如上人が、経釈の文を引いて、信心の定まるとき往生も定まることを述べられた書です。奥書に存覚上人の「先考御作也」の言葉があります。</p><p class="lead-note">説明：AI（Claude）による生成</p></div>
     <ul class="notices"><li>本文は、文如 編『真宗法要』（和語真宗法要）第2冊（巻五〜九）（護法館、1890年）巻六 p.31〜37（コマ56〜）によります。</li><li>本文は底本どおりに写しました（カタカナ交じり、漢字の字体、踊り字もそのまま）。読みだけの振り仮名と返り点は写していません。句点は底本の印を「。」としました。</li><li>現代仮名の欄は、読みやすくするために AI（Claude）が下書きしたものです（試作、2026-11-01）。現代仮名遣いのひらがなに改め、濁点・句読点・かぎ括弧を付け、踊り字は開き、漢字は新字にしました。漢文の引用と奥書は読み下しています。</li><li>段は AI が内容から区切りました（試作）。</li><li>本文は照合前です（検証段階0）。要確認の字や読みは注に赤字で示しました。</li></ul>
     <p class="legend"><span class="dq">赤字</span>は要確認（版面の読みに自信がない所など）。このページでは 2 か所。小さな数字は注。</p>
   </header>
-  <div class="controls"><label class="chk"><input type="checkbox" data-k="k" checked>本文</label><label class="chk"><input type="checkbox" data-k="y" checked>現代仮名</label><label class="chk"><input type="checkbox" data-k="ruby" checked>ふりがな</label><label class="chk"><input type="checkbox" data-k="n" checked>注</label><label class="chk"><input type="checkbox" data-k="c" checked>メモ</label></div>
+  <div class="controls" role="group" aria-label="表示の切り替え"><span class="seg"><button type="button" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" data-mode="all" aria-pressed="false">通して読む</button></span><label class="chk"><input type="checkbox" data-k="ruby" checked>ルビ</label><label class="chk"><input type="checkbox" data-k="k" checked>本文</label><label class="chk only-dan opt"><input type="checkbox" data-k="n" checked>注</label><label class="chk"><input type="checkbox" data-k="y" checked>現代仮名</label><label class="chk only-dan opt"><input type="checkbox" data-k="c" checked>メモ</label><select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option><option value="hongansho-01">段1　本願鈔　（経釈の文）</option><option value="hongansho-02">段2　本願鈔　（信心定まるとき往生定まる）</option><option value="hongansho-03">段3　本願鈔　（両聖人の御釈）</option><option value="hongansho-04">段4　本願鈔　（真実信心必具名号）</option><option value="hongansho-05">段5　本願鈔　（奥書）</option></select><button type="button" class="more" aria-expanded="false">その他</button></div>
+  <details class="tocd" id="tocd"><summary>段の目次</summary><nav class="toc" aria-label="段の目次"><ol><li><a href="#hongansho-01"><span>段1</span>本願鈔　（経釈の文）</a></li><li><a href="#hongansho-02"><span>段2</span>本願鈔　（信心定まるとき往生定まる）</a></li><li><a href="#hongansho-03"><span>段3</span>本願鈔　（両聖人の御釈）</a></li><li><a href="#hongansho-04"><span>段4</span>本願鈔　（真実信心必具名号）</a></li><li><a href="#hongansho-05"><span>段5</span>本願鈔　（奥書）</a></li></ol></nav></details>
+  <div class="dans">
   <section class="dan" id="hongansho-01">
     <div class="dh"><span class="no">段1</span><h2>本願鈔　（経釈の文）</h2><span class="ref">真宗法要 p.31〜32・<a href="https://dl.ndl.go.jp/pid/821717/1/56" target="_blank" rel="noopener">コマ56</a></span></div>
     <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>本願鈔<a class="nref" href="#n-hongansho-01-1" id="r-hongansho-01-1">1</a>大無量壽經言諸有衆生聞其名號信心歡喜乃至一念至心迴向願生彼國卽得往生住不退轉又言其佛本願力聞名欲往生皆悉到彼國自致不退轉同經流通言佛語弥勒其有得聞彼佛名號歡喜踊躍乃至一念當知此人爲得大利則是具足无上功徳又同經言設滿世界火必過要聞法會當成佛道廣濟生死流光明寺和尚曰設滿大千火直過聞佛名聞名歡喜讃皆當得生彼同御釋曰弥陀智願海深廣无涯底聞名欲往生皆悉到彼國</p></div></div>
-    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p><ruby>本願鈔<rt>ほんがんしょう</rt></ruby>　大無量寿経に言わく、「あらゆる衆生、その名号を聞きて、信心歓喜せんこと乃至一念せん。至心に回向したまえり。かの国に生ぜんと願ぜば、すなわち往生を得て不退転に住す」。また言わく、「その仏の本願力、名を聞きて往生せんと欲えば、みなことごとくかの国に到りて、おのずから不退転に致る」。同じき経の流通に言わく、「仏、弥勒に語りたまわく、それかの仏の名号を聞くことを得て、歓喜踊躍して乃至一念することあらん。まさに知るべし、この人は大利を得とす。すなわちこれ無上の功徳を具足するなり」。また同じき経に言わく、「たとい世界に満てらん火をも、必ず過ぎて<ruby>要<rt>かなら</rt></ruby>ず法を聞かば、かならずまさに仏道を成じて、広く生死の流れを<ruby>済<rt>わた</rt></ruby>すべし」。光明寺の和尚のいわく、「たとい大千に満てらん火にも、ただちに過ぎて仏の名を聞け。名を聞きて歓喜し讃ずれば、みなまさにかしこに生ずることを得べし」。同じく御釈にいわく、「弥陀の智願海は深広にして涯底なし。名を聞きて往生せんと欲えば、みなことごとくかの国に到る」。</p></div></div>
     <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-hongansho-01-1"><a class="back" href="#r-hongansho-01-1">1</a><span>首題。撰号はない（奥書に「先考御作也　存覺」とある）</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p><ruby>本願鈔<rt>ほんがんしょう</rt></ruby>　大無量寿経に言わく、「あらゆる衆生、その名号を聞きて、信心歓喜せんこと乃至一念せん。至心に回向したまえり。かの国に生ぜんと願ぜば、すなわち往生を得て不退転に住す」。また言わく、「その仏の本願力、名を聞きて往生せんと欲えば、みなことごとくかの国に到りて、おのずから不退転に致る」。同じき経の流通に言わく、「仏、弥勒に語りたまわく、それかの仏の名号を聞くことを得て、歓喜踊躍して乃至一念することあらん。まさに知るべし、この人は大利を得とす。すなわちこれ無上の功徳を具足するなり」。また同じき経に言わく、「たとい世界に満てらん火をも、必ず過ぎて<ruby>要<rt>かなら</rt></ruby>ず法を聞かば、かならずまさに仏道を成じて、広く生死の流れを<ruby>済<rt>わた</rt></ruby>すべし」。光明寺の和尚のいわく、「たとい大千に満てらん火にも、ただちに過ぎて仏の名を聞け。名を聞きて歓喜し讃ずれば、みなまさにかしこに生ずることを得べし」。同じく御釈にいわく、「弥陀の智願海は深広にして涯底なし。名を聞きて往生せんと欲えば、みなことごとくかの国に到る」。</p></div></div>
     <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
     <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
   </section>
   <section class="dan" id="hongansho-02">
     <div class="dh"><span class="no">段2</span><h2>本願鈔　（信心定まるとき往生定まる）</h2><span class="ref">真宗法要 p.33〜34・<a href="https://dl.ndl.go.jp/pid/821717/1/57" target="_blank" rel="noopener">コマ57</a></span></div>
     <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>ワタクシニイハク　コノ經釋ノ文ニ　マカスルニ　黒谷ノ聖人〔源空<a class="nref" href="#n-hongansho-02-1" id="r-hongansho-02-1">1</a>〕ヨリ　本願寺ノ聖人〔親鸞<a class="nref" href="#n-hongansho-02-2" id="r-hongansho-02-2">2</a>〕相承シマシマストコロノ　報土往生ノ　佗力<a class="nref" href="#n-hongansho-02-3" id="r-hongansho-02-3">3</a>不思議ノ　信心ヲ　善知識アリテ　ツタヘトキテ　サツクルヲ　行者キヽウルニヨリテ　文ノコトク　一念歡喜ノオモヒ　オコルニツキテ　往生タチトコロニ　サタマルヲ　正定聚ノクラヰニ住ストモイヒ　カナラス滅度ニイタルトモイヒ　攝取不捨ノ益ニアツカルトキトモイフナリ　コノトキヲスナハチ　凡夫自力ノ心ノツクルトキナレハ　コロノヲハリ<a class="nref" href="#n-hongansho-02-4" id="r-hongansho-02-4">4</a>トモイフヘシ　シカレハフタヽヒ　臨終ヲマツヘキニアラス　來迎ヲタノムヘキニアラス　信心ノサタマルトキ　往生マタサタマルユヘナリ　オホヨソ　來迎ハ　諸行往生ニアルヘシ　弥陀ノ本願ニアラス　シカレハ來迎アルヘシト　行者コ<span class="dq">レヲマツトモ</span><a class="nref dq" href="#n-hongansho-02-5" id="r-hongansho-02-5">5</a>　不定ナルヘシ　シカレハ本願ノ生起本末ヲ　キクトコロニテ　トキヲヘタテス　日ヲヘタテスシテ　タチトコロニ　往生サタマルナリ　シカレハ　キクトコロニテ　往生サタマルトキニヨリテ　經釋トモニ　キヽテ一念セヨトスヽメタマヘリ　シカレハ　黒谷　本願寺ノ兩聖人ノ御化導ヲ　經釋ニ符合セル條　文ニアリテアキラカナルモノヲヤ　シルヘシ</p></div></div>
-    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p>わたくしにいわく、この経釈の文にまかするに、黒谷の聖人（源空）より本願寺の聖人（親鸞）相承しましますところの報土往生の他力不思議の信心を、善知識ありてつたえときてさずくるを、行者ききうるによりて、文のごとく一念歓喜のおもいおこるにつきて、往生たちどころにさだまるを、正定聚のくらいに住すともいい、かならず滅度にいたるともいい、摂取不捨の益にあずかるときともいうなり。このときをすなわち凡夫自力の心のつくるときなれば、こころのおわりともいうべし。しかればふたたび臨終をまつべきにあらず、来迎をたのむべきにあらず。信心のさだまるとき、往生またさだまるゆえなり。おおよそ来迎は諸行往生にあるべし、弥陀の本願にあらず。しかれば、来迎あるべしと行者これをまつとも、不定なるべし。しかれば、本願の生起本末をきくところにて、ときをへだてず、日をへだてずして、たちどころに往生さだまるなり。しかれば、きくところにて往生さだまるときによりて、経釈ともに、ききて一念せよとすすめたまえり。しかれば、黒谷・本願寺の両聖人の御化導を、経釈に符合せる条、文にありてあきらかなるものをや。しるべし。</p></div></div>
     <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-hongansho-02-1"><a class="back" href="#r-hongansho-02-1">1</a><span>小字（割注）</span></li><li id="n-hongansho-02-2"><a class="back" href="#r-hongansho-02-2">2</a><span>小字（割注）</span></li><li id="n-hongansho-02-3"><a class="back" href="#r-hongansho-02-3">3</a><span>「佗」は「他」の異体</span></li><li id="n-hongansho-02-4"><a class="back" href="#r-hongansho-02-4">4</a><span>版面「コロノ」。「コヽロノ」の「ヽ」が見えない</span></li><li id="n-hongansho-02-5" class="dq"><a class="back" href="#r-hongansho-02-5">5</a><span>「マ」は小さくつぶれている</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p>わたくしにいわく、この経釈の文にまかするに、黒谷の聖人（源空）より本願寺の聖人（親鸞）相承しましますところの報土往生の他力不思議の信心を、善知識ありてつたえときてさずくるを、行者ききうるによりて、文のごとく一念歓喜のおもいおこるにつきて、往生たちどころにさだまるを、正定聚のくらいに住すともいい、かならず滅度にいたるともいい、摂取不捨の益にあずかるときともいうなり。このときをすなわち凡夫自力の心のつくるときなれば、こころのおわりともいうべし。しかればふたたび臨終をまつべきにあらず、来迎をたのむべきにあらず。信心のさだまるとき、往生またさだまるゆえなり。おおよそ来迎は諸行往生にあるべし、弥陀の本願にあらず。しかれば、来迎あるべしと行者これをまつとも、不定なるべし。しかれば、本願の生起本末をきくところにて、ときをへだてず、日をへだてずして、たちどころに往生さだまるなり。しかれば、きくところにて往生さだまるときによりて、経釈ともに、ききて一念せよとすすめたまえり。しかれば、黒谷・本願寺の両聖人の御化導を、経釈に符合せる条、文にありてあきらかなるものをや。しるべし。</p></div></div>
     <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
     <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
   </section>
@@ -111,19 +141,24 @@ footer.src p{margin:0}
   <section class="dan" id="hongansho-04">
     <div class="dh"><span class="no">段4</span><h2>本願鈔　（真実信心必具名号）</h2><span class="ref">真宗法要 p.35〜36・<a href="https://dl.ndl.go.jp/pid/821717/1/58" target="_blank" rel="noopener">コマ58</a></span></div>
     <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>顯淨土眞實信文類三曰〔本願寺聖人御製作<a class="nref" href="#n-hongansho-04-1" id="r-hongansho-04-1">1</a>〕眞實信心必具名號名號必不具願力信心也ワタクシニイハク　コノ文ノコヽロハ　眞實ノ信心ニハ　カナラス　名號ヲ具ストイフハ　本願ノヲコリヲ　善知識ノクチヨリキヽウルトキ　彌陀ノ心光ニ　攝取セラレタテマツリヌレハ　攝取ノチカラニテ名號ヲノツカラ　トナヘラルヽナリ　コレスナハチ　佛恩報謝ノツトメナリ　名號必不具願力信心也トイフハ　<span class="dq">名號ヲトナヘテ　コノ</span><a class="nref dq" href="#n-hongansho-04-2" id="r-hongansho-04-2">2</a>名號ノ　功力ヲモテ　淨土ニ往生セントオモフハ　名號ヲモテワカ善根ト　オモヒ　名號ヲモテ　ワカツクル功徳ト　タノムユヘニ　如來ノ他力ヲアフカサルトカニヨリテ　マコトノ報土ニ　ムマレサレハ　名號ハ　カナラスシモ　願力ノ　信心ヲ具セサルナリト　釋シタマヘリ　シルヘシ</p></div></div>
-    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p>顕浄土真実信文類三にいわく（本願寺聖人御製作）、「真実の信心はかならず名号を具す。名号はかならずしも願力の信心を具せざるなり」。わたくしにいわく、この文のこころは、真実の信心にはかならず名号を具すというは、本願のおこりを善知識のくちよりききうるとき、弥陀の心光に摂取せられたてまつりぬれば、摂取のちからにて名号おのずからとなえらるるなり。これすなわち仏恩報謝のつとめなり。「名号必不具願力信心也」というは、名号をとなえて、この名号の<ruby>功力<rt>くりき</rt></ruby>をもて浄土に往生せんとおもうは、名号をもてわが善根とおもい、名号をもてわがつくる功徳とたのむゆえに、如来の他力をあおがざるとがによりて、まことの報土にうまれざれば、名号はかならずしも願力の信心を具せざるなりと釈したまえり。しるべし。</p></div></div>
     <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-hongansho-04-1"><a class="back" href="#r-hongansho-04-1">1</a><span>小字（割注）</span></li><li id="n-hongansho-04-2" class="dq"><a class="back" href="#r-hongansho-04-2">2</a><span>行末の「コノ」は「ヲ」に近い字形</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p>顕浄土真実信文類三にいわく（本願寺聖人御製作）、「真実の信心はかならず名号を具す。名号はかならずしも願力の信心を具せざるなり」。わたくしにいわく、この文のこころは、真実の信心にはかならず名号を具すというは、本願のおこりを善知識のくちよりききうるとき、弥陀の心光に摂取せられたてまつりぬれば、摂取のちからにて名号おのずからとなえらるるなり。これすなわち仏恩報謝のつとめなり。「名号必不具願力信心也」というは、名号をとなえて、この名号の<ruby>功力<rt>くりき</rt></ruby>をもて浄土に往生せんとおもうは、名号をもてわが善根とおもい、名号をもてわがつくる功徳とたのむゆえに、如来の他力をあおがざるとがによりて、まことの報土にうまれざれば、名号はかならずしも願力の信心を具せざるなりと釈したまえり。しるべし。</p></div></div>
     <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
     <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
   </section>
   <section class="dan" id="hongansho-05">
     <div class="dh"><span class="no">段5</span><h2>本願鈔　（奥書）</h2><span class="ref">真宗法要 p.36〜37・<a href="https://dl.ndl.go.jp/pid/821717/1/59" target="_blank" rel="noopener">コマ59</a></span></div>
     <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>建武第四歳〔丁丑<a class="nref" href="#n-hongansho-05-1" id="r-hongansho-05-1">1</a>〕八月一日鈔之應安四年〔辛亥<a class="nref" href="#n-hongansho-05-2" id="r-hongansho-05-2">2</a>〕後三月晦日書寫信州善敎寺書與也先考御作也　存覺本願鈔一帖</p></div></div>
-    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p>建武第四歳（<ruby>丁丑<rt>ひのとうし</rt></ruby>）八月一日これを鈔す。応安四年（<ruby>辛亥<rt>かのとい</rt></ruby>）後三月晦日書写。信州善教寺に書き与うるなり。<ruby>先考<rt>せんこう</rt></ruby>の御作なり。存覚。　本願鈔一帖</p></div></div>
     <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-hongansho-05-1"><a class="back" href="#r-hongansho-05-1">1</a><span>小字（割注）</span></li><li id="n-hongansho-05-2"><a class="back" href="#r-hongansho-05-2">2</a><span>小字（割注）</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名遣い（読みやすい形・試作）</div><div class="yomi"><p>建武第四歳（<ruby>丁丑<rt>ひのとうし</rt></ruby>）八月一日これを鈔す。応安四年（<ruby>辛亥<rt>かのとい</rt></ruby>）後三月晦日書写。信州善教寺に書き与うるなり。<ruby>先考<rt>せんこう</rt></ruby>の御作なり。存覚。　本願鈔一帖</p></div></div>
     <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
     <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
   </section>
+  </div>
+  <div class="all">
+    <div class="layer Lk"><h3>本文（底本どおり）</h3><div class="kan"><p><sup>1</sup>本願鈔大無量壽經言諸有衆生聞其名號信心歡喜乃至一念至心迴向願生彼國卽得往生住不退轉又言其佛本願力聞名欲往生皆悉到彼國自致不退轉同經流通言佛語弥勒其有得聞彼佛名號歡喜踊躍乃至一念當知此人爲得大利則是具足无上功徳又同經言設滿世界火必過要聞法會當成佛道廣濟生死流光明寺和尚曰設滿大千火直過聞佛名聞名歡喜讃皆當得生彼同御釋曰弥陀智願海深廣无涯底聞名欲往生皆悉到彼國</p><p><sup>2</sup>ワタクシニイハク　コノ經釋ノ文ニ　マカスルニ　黒谷ノ聖人〔源空〕ヨリ　本願寺ノ聖人〔親鸞〕相承シマシマストコロノ　報土往生ノ　佗力不思議ノ　信心ヲ　善知識アリテ　ツタヘトキテ　サツクルヲ　行者キヽウルニヨリテ　文ノコトク　一念歡喜ノオモヒ　オコルニツキテ　往生タチトコロニ　サタマルヲ　正定聚ノクラヰニ住ストモイヒ　カナラス滅度ニイタルトモイヒ　攝取不捨ノ益ニアツカルトキトモイフナリ　コノトキヲスナハチ　凡夫自力ノ心ノツクルトキナレハ　コロノヲハリトモイフヘシ　シカレハフタヽヒ　臨終ヲマツヘキニアラス　來迎ヲタノムヘキニアラス　信心ノサタマルトキ　往生マタサタマルユヘナリ　オホヨソ　來迎ハ　諸行往生ニアルヘシ　弥陀ノ本願ニアラス　シカレハ來迎アルヘシト　行者コレヲマツトモ　不定ナルヘシ　シカレハ本願ノ生起本末ヲ　キクトコロニテ　トキヲヘタテス　日ヲヘタテスシテ　タチトコロニ　往生サタマルナリ　シカレハ　キクトコロニテ　往生サタマルトキニヨリテ　經釋トモニ　キヽテ一念セヨトスヽメタマヘリ　シカレハ　黒谷　本願寺ノ兩聖人ノ御化導ヲ　經釋ニ符合セル條　文ニアリテアキラカナルモノヲヤ　シルヘシ</p><p><sup>3</sup>黒谷聖人ノタマハク當知生死之家以疑爲所止涅槃之城以信爲能入本願寺聖人ノタマハク憶念弥陀佛本願　自然卽時入必定　唯能常稱如來號　應報大悲弘誓恩ワタクシニイハク　コノ御釋ノコヽロハ　弥陀佛ノ本願ヲ　善知識ヨリキクニツキテ　憶念スレハ　スナハチソノトキ　往生サタマルトナリ　唯能常稱トハ　往生ステニサタマリヌトシリテノチハ　御名ヲトナヘテ　如來ノ恩徳ヲムクヒ　タテマツルヘシトナリ　シルヘシ</p><p><sup>4</sup>顯淨土眞實信文類三曰〔本願寺聖人御製作〕眞實信心必具名號名號必不具願力信心也ワタクシニイハク　コノ文ノコヽロハ　眞實ノ信心ニハ　カナラス　名號ヲ具ストイフハ　本願ノヲコリヲ　善知識ノクチヨリキヽウルトキ　彌陀ノ心光ニ　攝取セラレタテマツリヌレハ　攝取ノチカラニテ名號ヲノツカラ　トナヘラルヽナリ　コレスナハチ　佛恩報謝ノツトメナリ　名號必不具願力信心也トイフハ　名號ヲトナヘテ　コノ名號ノ　功力ヲモテ　淨土ニ往生セントオモフハ　名號ヲモテワカ善根ト　オモヒ　名號ヲモテ　ワカツクル功徳ト　タノムユヘニ　如來ノ他力ヲアフカサルトカニヨリテ　マコトノ報土ニ　ムマレサレハ　名號ハ　カナラスシモ　願力ノ　信心ヲ具セサルナリト　釋シタマヘリ　シルヘシ</p><p><sup>5</sup>建武第四歳〔丁丑〕八月一日鈔之應安四年〔辛亥〕後三月晦日書寫信州善敎寺書與也先考御作也　存覺本願鈔一帖</p></div></div>
+    <div class="layer Ly"><h3>現代仮名遣い（読みやすい形・試作）</h3><div class="yomi"><p><sup>1</sup><ruby>本願鈔<rt>ほんがんしょう</rt></ruby>　大無量寿経に言わく、「あらゆる衆生、その名号を聞きて、信心歓喜せんこと乃至一念せん。至心に回向したまえり。かの国に生ぜんと願ぜば、すなわち往生を得て不退転に住す」。また言わく、「その仏の本願力、名を聞きて往生せんと欲えば、みなことごとくかの国に到りて、おのずから不退転に致る」。同じき経の流通に言わく、「仏、弥勒に語りたまわく、それかの仏の名号を聞くことを得て、歓喜踊躍して乃至一念することあらん。まさに知るべし、この人は大利を得とす。すなわちこれ無上の功徳を具足するなり」。また同じき経に言わく、「たとい世界に満てらん火をも、必ず過ぎて<ruby>要<rt>かなら</rt></ruby>ず法を聞かば、かならずまさに仏道を成じて、広く生死の流れを<ruby>済<rt>わた</rt></ruby>すべし」。光明寺の和尚のいわく、「たとい大千に満てらん火にも、ただちに過ぎて仏の名を聞け。名を聞きて歓喜し讃ずれば、みなまさにかしこに生ずることを得べし」。同じく御釈にいわく、「弥陀の智願海は深広にして涯底なし。名を聞きて往生せんと欲えば、みなことごとくかの国に到る」。</p><p><sup>2</sup>わたくしにいわく、この経釈の文にまかするに、黒谷の聖人（源空）より本願寺の聖人（親鸞）相承しましますところの報土往生の他力不思議の信心を、善知識ありてつたえときてさずくるを、行者ききうるによりて、文のごとく一念歓喜のおもいおこるにつきて、往生たちどころにさだまるを、正定聚のくらいに住すともいい、かならず滅度にいたるともいい、摂取不捨の益にあずかるときともいうなり。このときをすなわち凡夫自力の心のつくるときなれば、こころのおわりともいうべし。しかればふたたび臨終をまつべきにあらず、来迎をたのむべきにあらず。信心のさだまるとき、往生またさだまるゆえなり。おおよそ来迎は諸行往生にあるべし、弥陀の本願にあらず。しかれば、来迎あるべしと行者これをまつとも、不定なるべし。しかれば、本願の生起本末をきくところにて、ときをへだてず、日をへだてずして、たちどころに往生さだまるなり。しかれば、きくところにて往生さだまるときによりて、経釈ともに、ききて一念せよとすすめたまえり。しかれば、黒谷・本願寺の両聖人の御化導を、経釈に符合せる条、文にありてあきらかなるものをや。しるべし。</p><p><sup>3</sup>黒谷聖人のたまわく、「まさに知るべし、生死の家には疑をもって<ruby>所止<rt>しょし</rt></ruby>とし、涅槃の城には信をもって<ruby>能入<rt>のうにゅう</rt></ruby>とす」。本願寺聖人のたまわく、「弥陀仏の本願を憶念すれば、自然に即のとき必定に入る。ただよくつねに如来の号を称して、大悲弘誓の恩を報ずべし」。わたくしにいわく、この御釈のこころは、弥陀仏の本願を善知識よりきくにつきて憶念すれば、すなわちそのとき往生さだまるとなり。「唯能常称」とは、往生すでにさだまりぬとしりてのちは、御名をとなえて如来の恩徳をむくいたてまつるべしとなり。しるべし。</p><p><sup>4</sup>顕浄土真実信文類三にいわく（本願寺聖人御製作）、「真実の信心はかならず名号を具す。名号はかならずしも願力の信心を具せざるなり」。わたくしにいわく、この文のこころは、真実の信心にはかならず名号を具すというは、本願のおこりを善知識のくちよりききうるとき、弥陀の心光に摂取せられたてまつりぬれば、摂取のちからにて名号おのずからとなえらるるなり。これすなわち仏恩報謝のつとめなり。「名号必不具願力信心也」というは、名号をとなえて、この名号の<ruby>功力<rt>くりき</rt></ruby>をもて浄土に往生せんとおもうは、名号をもてわが善根とおもい、名号をもてわがつくる功徳とたのむゆえに、如来の他力をあおがざるとがによりて、まことの報土にうまれざれば、名号はかならずしも願力の信心を具せざるなりと釈したまえり。しるべし。</p><p><sup>5</sup>建武第四歳（<ruby>丁丑<rt>ひのとうし</rt></ruby>）八月一日これを鈔す。応安四年（<ruby>辛亥<rt>かのとい</rt></ruby>）後三月晦日書写。信州善教寺に書き与うるなり。<ruby>先考<rt>せんこう</rt></ruby>の御作なり。存覚。　本願鈔一帖</p></div></div>
+  </div>
   <footer class="src">
     <h3>本文の出典</h3>
     <p>文如 編『真宗法要』（和語真宗法要）第2冊（巻五〜九）（護法館、1890年）巻六 p.31〜37。　<a href="https://dl.ndl.go.jp/pid/821717/1/56" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>（DOI 10.11501/821717、コマ56）。</p>
@@ -134,6 +169,17 @@ footer.src p{margin:0}
 <script>
 (function(){
   var root=document.getElementById('root');
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      root.setAttribute('data-mode',b.getAttribute('data-mode'));
+      document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    });
+  });
+  var j=document.getElementById('jump');
+  if(j)j.addEventListener('change',function(){var t=document.getElementById(j.value);if(t){t.scrollIntoView();history.replaceState(null,'','#'+j.value);}j.value='';});
+  var m=document.querySelector('.controls .more');
+  if(m)m.addEventListener('click',function(){var c=m.closest('.controls');var o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他';});
+  try{if(matchMedia('(min-width:721px)').matches){var d=document.getElementById('tocd');if(d)d.open=true;}}catch(_){}
   document.querySelectorAll('.controls input[data-k]').forEach(function(c){
     c.addEventListener('change',function(){
       var k=c.getAttribute('data-k');
@@ -143,5 +189,6 @@ footer.src p{margin:0}
   });
 })();
 </script>
+<script src="/reader.js"></script>
 </body>
 </html>

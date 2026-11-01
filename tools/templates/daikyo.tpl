@@ -101,15 +101,6 @@ footer p{margin:0}
 /* 体裁の調整（2026-10-18）：注も本文と同じ幅に。文字を少し大きく、注の行間は詰める。装飾は細い罫だけ */
 body{font-size:16px}
 .lead{max-width:none}
-details.about{margin-top:10px}
-details.about summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);letter-spacing:.06em;padding:2px 0;user-select:none}
-details.about summary::-webkit-details-marker{display:none}
-details.about summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
-details.about[open] summary::before{transform:rotate(90deg)}
-details.about summary:hover{color:var(--accent)}
-details.about summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-details.about .lead{font-size:14.5px;line-height:1.75;color:var(--ink);margin:8px 0 0}
-details.about .lead-note{margin-top:6px}
 section.dan{padding-block:36px 30px;gap:20px}
 .dh .no{font-size:12.5px}
 .dh h2{font-size:20px}
@@ -215,7 +206,6 @@ section.dan .Lk .kan{padding-left:2.3em}
 .only{margin:14px 0 0;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:4px;font-size:13.5px;display:grid;gap:4px}.only b{font-weight:500;color:var(--accent)}.only p{margin:0}.only ul{margin:0;padding-left:1.2em}
 </style>
 <meta name="description" content="仏説無量寿経の本文・書き下し・本文の異同・書き下しの比較。">
-<style>/* 表示の切り替え欄：下へスクロールで隠れ、上へスクロールで出る（2026-10-18） */.controls{transition:transform .25s ease,box-shadow .25s ease}.controls.ctl-hide{transform:translateY(calc(-100% - 2px))}.controls.ctl-float{box-shadow:0 2px 8px rgba(0,0,0,.06)}@media (prefers-reduced-motion: reduce){.controls{transition:none}}</style>
 <style>/* 2026-10-22 */
 ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
 rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px}
@@ -243,14 +233,13 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
 <div class="wrap" id="root" data-mode="dan">
   <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>校閲中</span></div>
   <header class="sutra">
-    <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-sutras">浄土三部経</a><span class="sep">›</span><span aria-current="page">仏説無量寿経</span></nav>
+    <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#h-sanbukyo">浄土三部経</a><span class="sep">›</span><span aria-current="page">仏説無量寿経</span></nav>
     <h1>仏説無量寿経</h1>
     <p class="by">曹魏 天竺三蔵 康僧鎧 訳</p>
-    <details class="about">
-      <summary>この経について</summary>
+    <div class="about">
       <p class="lead">浄土三部経の一つで、上下二巻からなります。釈尊が王舎城の耆闍崛山で説かれた経で、阿弥陀仏がかつて法蔵菩薩であったときに四十八の願をおこし、長い修行を経てその願を成就して仏となったこと、その仏の国である極楽のありさま、そしてそこに生まれる道が説かれます。親鸞聖人は『教行信証』でこの経を「真実の教」とされ、なかでも第十八願をその中心に据えられました。漢訳は伝統的に曹魏の康僧鎧の訳とされますが、訳者については異説もあります。</p>
       <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#daikyo">凡例</a>へ</p>
-    </details>
+    </div>
     <div class="only" role="note"><ul><li>比べた相手：本願寺派（『浄土真宗聖典（註釈版）第二版』）・大谷派（『真宗聖典 第二版』）。</li><li>ここに挙げたのは、音にして読みが変わる所です。送りがな・仮名と漢字の書き分け・句読点など、表記だけの違いは挙げていません。</li></ul></div>
   </header>
   <div class="controls" role="group" aria-label="表示の切り替え">
@@ -338,7 +327,6 @@ mode(st.m==='all'?'all':'dan');
 .totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{.totop{display:none}}
 </style>
-<script>/* ctl-autohide */(()=>{const c=document.querySelector(".controls");if(!c)return;let last=scrollY,acc=0;const f=()=>{const y=scrollY,d=y-last;last=y;const top=c.parentElement.offsetTop;const start=document.querySelector("header.sutra");const lim=start?start.offsetTop+start.offsetHeight+c.offsetHeight:300;if(y<lim||c.contains(document.activeElement)){c.classList.remove("ctl-hide");c.classList.toggle("ctl-float",y>=lim);acc=0;return}c.classList.add("ctl-float");acc=(Math.sign(d)===Math.sign(acc))?acc+d:d;if(acc>24)c.classList.add("ctl-hide");else if(acc<-24)c.classList.remove("ctl-hide");};addEventListener("scroll",f,{passive:true});})();</script>
 <a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>
 <script>
 (()=>{const t=document.getElementById('totop');const f=()=>t.classList.toggle('on',scrollY>600);addEventListener('scroll',f,{passive:true});f();

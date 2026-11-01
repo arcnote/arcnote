@@ -65,7 +65,7 @@ footer{font-size:13px;line-height:1.7}
 </head>
 <body>
 <div class="wrap">
-  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>校閲中</span></div>
+  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
 
   <header class="top">
     <h1>用語集</h1>

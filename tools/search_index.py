@@ -48,7 +48,7 @@ def build():
             wi = len(works); works.append('御文章')
             for fn in sorted(f for f in os.listdir(d) if f.endswith('.json')):
                 x = load('data/gobunsho/' + fn)
-                rec = {'w': wi, 'u': '/gobunsho/' + fn[:-5], 'l': x['label'] + ' ' + (x.get('tsusho') or '')}
+                rec = {'w': wi, 'u': '/gobunsho/' + str(x['jo']) + '#gobunsho-' + fn[:-5], 'l': x['label'] + ' ' + (x.get('tsusho') or '')}
                 for k, v in (('h', clean(x.get('text'))), ('y', clean(x.get('yomi'))), ('m', clean(x.get('memo')))):
                     if v: rec[k] = v
                 recs.append(rec)

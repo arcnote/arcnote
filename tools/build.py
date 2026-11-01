@@ -60,85 +60,202 @@ def honbun_ids(kinds=('honbun',)):
 IYAKU = ['daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo']
 
 
-WABUN_GROUPS = [
-    ('源信僧都（第六祖）', ['ojoyoshu1','ojoyoshu2','ojoyoshu3','ojoyoshu4','ojoyoshu5','ojoyoshu6','ojoyoshu7','ojoyoshu8','ojoyoshu9','ojoyoshu10']),
-    ('法然聖人（第七祖）：選択集', ['senchakushu']),
-    ('法然聖人（第七祖）：起請文・法語・問答（『法然上人全集』による）', ['ichimaikishomon','shichikajo','junimondo','nenbutsuojogi','nenbutsudai','etchukomyobo','kurodashonin']),
-    ('法然聖人（第七祖）：和語灯録（『黒谷上人語燈録』護法館本）', ['wagotoroku1','wagotoroku2','wagotoroku3','wagotoroku4','wagotoroku5','shuiwagotoroku6','shuiwagotoroku7']),
-    ('法然聖人（第七祖）：教旨・法語・制誡（『法然上人全集』による、2026-11-01 追加）', ['jodoshuryakuyomon','shogakusho','genkyuhogo','gyakushuseppo','soosanmonkishomon','ichinengichojikishomon','nenbutsugyojakunjo','nikajogimonkanpu','motsugoyuikaimon']),
-]
-
-# 宗祖以降の祖師方（2026-11-01）
-SOSHI_GROUPS = [
-    ('宗祖ゆかりの書（『真宗法要』による）', ['tannisho','yuishinsho','goseimonogatari','ichinentanenfunbetsuji']),
-    ('覚如上人（『真宗法要』による）', ['kudensho','shujisho','gangansho','saiyosho','hongansho','kyogyoshinshotaii','shussegani','gaijasho']),
-    ('存覚上人（『真宗法要』による）', ['jimyosho','nyoninojokikigaki']),
-    ('蓮如上人の頃（『真宗法要』による）', ['anjinketsujosho']),
-]
-
-
 def publish_set():
     """環境変数 ARC_PUBLISH（カンマ区切りの作品ID）があれば、日本の祖師方の作品はその分だけを一覧・検索に出す（段階公開用）"""
     v = os.environ.get('ARC_PUBLISH')
     return set(x for x in v.split(',') if x) if v else None
 
 
-def wabun_section(groups=None, soshi=False):
-    ps = publish_set()
-    out = ''
-    for title, group in (groups or WABUN_GROUPS):
-        items = ''
-        for sid in group:
-            if ps is not None and sid not in ps:
-                continue
-            f = f'data/{sid}/sutra.json'
-            if not os.path.exists(os.path.join(ROOT, f)):
-                continue
-            sut = load(f)
-            items += ('      <li><a href="' + sut['page'] + '">\n'
-                      '        <span class="name">' + html.escape(sut['title']) + '</span>\n'
-                      '        <span class="count">全' + str(sut['dan_count']) + '段（試作）</span>\n'
-                      '        <span class="meta">' + html.escape(sut.get('author', '')) + '</span>\n'
-                      '        <span class="go">読む</span>\n      </a></li>\n')
-        if items:
-            out += '    <h3 style="margin-top:28px">' + title + '</h3>\n    <ol class="sutras">\n' + items + '    </ol>\n'
-    if out and soshi:
-        return ('\n    <h2 id="h-soshi" style="margin-top:40px">真宗の祖師方の書（試作）</h2>\n'
-                '    <p class="note" style="margin-top:0">国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。</p>\n' + out)
-    if out:
-        out = ('\n    <h2 id="h-nihon" style="margin-top:40px">七高僧のうち日本の二祖（試作）</h2>\n'
-               '    <p class="note" style="margin-top:0">源信僧都・法然聖人の著作です。国会図書館で公開されている刊本の版面から AI（Claude）が起こした試作で、照合前です。漢文の書き下しも AI の試作（歴史的仮名遣い）です。</p>\n' + out)
-    return out
+
+# ---------------- トップの目次（2026-11-01 慈海さん：聖典全書の流れで並べる） ----------------
+# 大項目（経典／七高僧／宗祖 親鸞聖人／本願寺の相承／蓮如上人／史料）→ 人・まとまり → 分類 → 書。
+# 表示は 大項目 h3.shelf ＞ 人・まとまり h4.grp ＞ 分類 h5.kind ＞ 書名（スタイルは index.html の「目次の階層」）。
+# 書は作品ID、または ('series', 書名, 添え書き, [作品ID…]) で巻ものを一行にまとめる。
+# 三部経・御文章は data/ からページを作らないので、一覧の行を STATIC_ITEMS に持つ。
+# 作品のパンくずの行き先もこの表から決める（crumb_of）。id は一度公開したら変えない。legacy は前に使っていた id（古いリンクのため残す）。
+# aka：書の撰者名がこれと同じなら、一覧の行に撰者を出さない（見出しで分かるため）。
+STATIC_ITEMS = {
+    'daikyo': ('      <li><a href="daikyo.html">\n        <span class="name">仏説無量寿経<small>大経</small></span>\n'
+               '        <span class="count">巻上・巻下　全48段</span>\n        <span class="meta">曹魏 天竺三蔵 康僧鎧 訳　／　大正蔵 第12巻 No.360</span>\n'
+               '        <span class="go">読む</span>\n      </a></li>\n'),
+    'kangyo': ('      <li><a href="kangyo.html">\n        <span class="name">仏説観無量寿経<small>観経</small></span>\n'
+               '        <span class="count">全33段</span>\n        <span class="meta">宋 畺良耶舎 訳　／　大正蔵 第12巻 No.365</span>\n'
+               '        <span class="go">読む</span>\n      </a></li>\n'),
+    'amida': ('      <li><a href="amida.html">\n        <span class="name">仏説阿弥陀経<small>小経</small></span>\n'
+              '        <span class="count">全14段</span>\n        <span class="meta">姚秦 三蔵法師 鳩摩羅什 奉詔訳　／　大正蔵 第12巻 No.366</span>\n'
+              '        <span class="go">読む</span>\n      </a></li>\n'),
+    'gobunsho': ('      <li class="series">\n        <div class="sh"><span class="name">帖内御文章<small>五帖八十通</small></span>'
+                 '<span class="count">5帖　全80通（試作）</span>'
+                 '<span class="meta">底本：『諸版対校 五帖御文定本』　／　<a href="gobunsho/">通の一覧（通称から探す）</a></span></div>\n'
+                 '        <ul class="vols">\n'
+                 + ''.join('          <li><a href="gobunsho/' + str(j) + '.html"><span class="vname">第' + k + '帖</span><span class="count">全' + str(n) + '通</span></a></li>\n'
+                           for j, k, n in [(1, '一', 15), (2, '二', 15), (3, '三', 13), (4, '四', 15), (5, '五', 22)])
+                 + '        </ul>\n      </li>\n'),
+}
+
+TOC = [
+    {'id': 'h-kyo', 'title': '経典', 'legacy': ['h-iyaku'],
+     'note': '浄土三部経は、CBETA 版『大正新脩大藏經』に同書の校勘記の流布本の読みを当てた本文に、書き下し・本文の異同・書き下しの比較・メモを重ねています。異訳は本文を先に載せ、書き下し（試作）を一本ずつ加えています。',
+     'groups': [
+         {'id': 'h-sanbukyo', 'title': '浄土三部経', 'kinds': [(None, ['daikyo', 'kangyo', 'amida'])]},
+         {'id': 'h-iyakukyo', 'title': '異訳', 'sub': '無量寿経・阿弥陀経の異訳',
+          'kinds': [(None, ['daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo'])]},
+     ]},
+    {'id': 'h-shichiso', 'title': '七高僧',
+     'note': 'インド・中国の五祖の論・釈は、CBETA 版『大正新脩大藏經』の本文に書き下し（試作）を加えています。源信和尚・源空聖人の書は、国会図書館で公開されている刊本の版面から AI（Claude）が起こした試作で、照合前です。漢文の書き下しも AI の試作（歴史的仮名遣い）です。',
+     'groups': [
+         {'id': 'h-ryuju', 'title': '龍樹菩薩', 'sub': '第一祖', 'kinds': [(None, ['igyobon'])]},
+         {'id': 'h-tenjin', 'title': '天親菩薩', 'sub': '第二祖', 'kinds': [(None, ['joron'])]},
+         {'id': 'h-donran', 'title': '曇鸞大師', 'sub': '第三祖', 'kinds': [(None, ['ronchu', 'sanamidabutsuge', 'ryakuron'])]},
+         {'id': 'h-doshaku', 'title': '道綽禅師', 'sub': '第四祖', 'kinds': [(None, ['anrakushu'])]},
+         {'id': 'h-zendo', 'title': '善導大師', 'sub': '第五祖', 'kinds': [(None, ['kangyosho', 'hojisan', 'kannenbomon', 'ojoraisan', 'hanjusan'])]},
+         {'id': 'h-genshin', 'title': '源信和尚', 'sub': '第六祖', 'legacy': ['h-nihon'], 'aka': ['源信僧都', '源信和尚'],
+          'kinds': [(None, [('series', '往生要集', '大文第一〜第十', ['ojoyoshu%d' % i for i in range(1, 11)])])]},
+         {'id': 'h-genku', 'title': '源空聖人', 'sub': '第七祖・法然聖人', 'aka': ['法然聖人', '源空聖人'],
+          'kinds': [
+              ('著述', ['senchakushu', 'jodoshuryakuyomon', 'shogakusho']),
+              ('起請文・制誡', ['ichimaikishomon', 'shichikajo', 'soosanmonkishomon', 'ichinengichojikishomon', 'nenbutsugyojakunjo', 'motsugoyuikaimon']),
+              ('法語・問答', ['junimondo', 'nenbutsuojogi', 'nenbutsudai', 'genkyuhogo', 'gyakushuseppo', 'nikajogimonkanpu']),
+              ('御消息', ['etchukomyobo', 'kurodashonin']),
+              ('語灯録', [('series', '和語灯録', '護法館本　巻第一〜第五', ['wagotoroku%d' % i for i in range(1, 6)]),
+                          ('series', '拾遺和語灯録', '護法館本　巻第六・第七', ['shuiwagotoroku6', 'shuiwagotoroku7'])]),
+          ]},
+     ]},
+    {'id': 'h-shuso', 'title': '宗祖 親鸞聖人', 'legacy': ['h-soshi'],
+     'note': '教行信証・和讃・宗祖の和文の聖教は準備中です。いまは、宗祖が書き写して門弟に勧められた書と、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。',
+     'groups': [
+         {'id': 'h-shuso-eyo', 'title': '宗祖が書写・依用された書', 'kinds': [(None, ['yuishinsho', 'ichinentanenfunbetsuji', 'goseimonogatari'])]},
+         {'id': 'h-shuso-shuhen', 'title': '宗祖の周辺', 'kinds': [(None, ['tannisho'])]},
+     ]},
+    {'id': 'h-sojo', 'title': '本願寺の相承',
+     'note': '国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。',
+     'groups': [
+         {'id': 'h-kakunyo', 'title': '覚如上人', 'sub': '本願寺第三代', 'aka': ['覚如上人'],
+          'kinds': [(None, ['shujisho', 'kudensho', 'hongansho', 'gaijasho', 'gangansho', 'saiyosho', 'shussegani', 'kyogyoshinshotaii'])]},
+         {'id': 'h-zonkaku', 'title': '存覚上人', 'aka': ['存覚上人'], 'kinds': [(None, ['jimyosho', 'nyoninojokikigaki'])]},
+     ]},
+    {'id': 'h-rennyo', 'title': '蓮如上人', 'sub': '本願寺第八代', 'aka': ['蓮如上人'],
+     'note': '御文章は帖内の八十通を載せています（試作）。帖外の御文章、聞書・言行録は準備中です。',
+     'groups': [
+         {'id': 'h-gobunsho', 'title': '御文章', 'kinds': [(None, ['gobunsho'])]},
+         {'id': 'h-rennyo-eyo', 'title': '蓮如上人が依用された書', 'kinds': [(None, ['anjinketsujosho'])]},
+     ]},
+    {'id': 'h-shiryo', 'title': '史料', 'note': '法然聖人の伝記と念仏の停止、大谷廟堂と門侶、本福寺の記録、葬送の記録、系図・目録などを載せる予定です。いまは準備中です。',
+     'groups': []},
+]
 
 
-def honbun_index_html():
-    """トップの「七高僧・お経の異訳」の一覧（2026-10-27 から自動で作る）"""
-    def li(sid):
-        sut = load(f'data/{sid}/sutra.json')
-        jn = len(sut['juans'])
-        st = '書き下し試作' if sut.get('kind') == 'full' else '本文のみ'
+def _toc_ids(x):
+    return x[3] if isinstance(x, tuple) else [x]
+
+
+def crumb_of(sid):
+    """作品のパンくず（トップの大項目への行き先と名前）"""
+    for sh in TOC:
+        for g in sh['groups']:
+            for _, items in g['kinds']:
+                if any(sid in _toc_ids(x) for x in items):
+                    return sh['id'], sh['title']
+    return 'h-sutras', '収録'
+
+
+def _shown(sid, ps):
+    """いま一覧に出す作品か（段階公開：ARC_PUBLISH があれば和文の作品はその分だけ）"""
+    if sid in STATIC_ITEMS:
+        return True
+    f = os.path.join(ROOT, 'data', sid, 'sutra.json')
+    if not os.path.exists(f):
+        return False
+    if ps is not None and load(f'data/{sid}/sutra.json').get('kind') == 'wabun' and sid not in ps:
+        return False
+    return True
+
+
+def _src_label(sut):
+    s = sut.get('source')
+    if isinstance(s, dict) and s.get('short'):
+        t = s['short']
+        return '底本：『' + t.split('（')[0] + '』' + (('（' + t.split('（', 1)[1]) if '（' in t else '')
+    return ''
+
+
+def _item_html(sid, aka):
+    if sid in STATIC_ITEMS:
+        return STATIC_ITEMS[sid]
+    sut = load(f'data/{sid}/sutra.json')
+    e = html.escape
+    if sut.get('kind') == 'wabun':
+        meta = []
+        if sut.get('author') and sut['author'] not in aka:
+            meta.append(sut['author'])
+        if _src_label(sut):
+            meta.append(_src_label(sut))
         return ('      <li><a href="' + sut['page'] + '">\n'
-                '        <span class="name">' + html.escape(sut['title']) + '<small>' + html.escape(sut['full_title']) + '</small></span>\n'
-                '        <span class="count">' + (f'{jn}巻　' if jn > 1 else '') + f'全{sut["dan_count"]}段（{st}）</span>\n'
-                '        <span class="meta">' + html.escape(sut['translator']) + '　／　大正蔵 第' + str(int(sut['taisho']['vol'])) + '巻 No.' + str(int(sut['taisho']['no'])) + '</span>\n'
+                '        <span class="name">' + e(sut['title']) + '</span>\n'
+                '        <span class="count">全' + str(sut['dan_count']) + '段（' + e(sut.get('state', '試作')) + '）</span>\n'
+                '        <span class="meta">' + e('　／　'.join(meta)) + '</span>\n'
                 '        <span class="go">読む</span>\n      </a></li>\n')
-    ids = honbun_ids(('honbun', 'full'))
-    # 2026-10-30：七高僧（論・釈）とお経の異訳（経）を別の大項目にした
-    def sec(hid, title, group, intro):
-        names = [load(f'data/{x}/sutra.json') for x in group]
-        fulls = [n['short'] for n in names if n.get('kind') == 'full']
-        now = ('いまは' + '・'.join(fulls) + 'に書き下し（試作）があり、ほかは本文だけです。') if fulls else 'いまは本文だけです。'
-        return ('\n    <h2 id="' + hid + '" style="margin-top:40px">' + title + '（準備中）</h2>\n'
-                '    <p class="note" style="margin-top:0">' + intro + now + '</p>\n'
-                '    <ol class="sutras">\n' + ''.join(li(x) for x in group) + '    </ol>\n')
-    out = (sec('h-shichiso', '七高僧の論・釈', [x for x in ids if x not in IYAKU],
-               'インド・中国の七高僧の論・釈です。原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下し・本文の異同・書き下しの比較を一本ずつ加えています。')
-           + wabun_section()
-           + wabun_section(SOSHI_GROUPS, True)
-           + sec('h-iyaku', 'お経の異訳', [x for x in ids if x in IYAKU],
-                 '浄土三部経の異訳などのお経です。原典の本文（CBETA 版『大正新脩大藏經』）を先に載せ、書き下しを一本ずつ加えます。')
-           + '    ')
-    return out
+    jn = len(sut['juans'])
+    st = '書き下し試作' if sut.get('kind') == 'full' else '本文のみ'
+    return ('      <li><a href="' + sut['page'] + '">\n'
+            '        <span class="name">' + e(sut['title']) + '<small>' + e(sut['full_title']) + '</small></span>\n'
+            '        <span class="count">' + (f'{jn}巻　' if jn > 1 else '') + f'全{sut["dan_count"]}段（{st}）</span>\n'
+            '        <span class="meta">' + e(sut['translator']) + '　／　大正蔵 第' + str(int(sut['taisho']['vol'])) + '巻 No.' + str(int(sut['taisho']['no'])) + '</span>\n'
+            '        <span class="go">読む</span>\n      </a></li>\n')
+
+
+def _series_html(name, sub, ids):
+    e = html.escape
+    vols, total, src = '', 0, ''
+    for sid in ids:
+        sut = load(f'data/{sid}/sutra.json')
+        total += sut['dan_count']
+        label = sut['title'].split('　', 1)[1] if '　' in sut['title'] else sut['title']
+        vols += ('          <li><a href="' + sut['page'] + '"><span class="vname">' + e(label) + '</span>'
+                 '<span class="count">全' + str(sut['dan_count']) + '段</span></a></li>\n')
+        src = src or _src_label(sut).split('（')[0]
+    return ('      <li class="series">\n        <div class="sh"><span class="name">' + e(name) + '<small>' + e(sub) + '</small></span>'
+            '<span class="count">' + str(len(ids)) + '巻　全' + str(total) + '段（試作）</span>'
+            '<span class="meta">' + e(src) + '</span></div>\n'
+            '        <ul class="vols">\n' + vols + '        </ul>\n      </li>\n')
+
+
+def toc_html():
+    """トップの「収録」の目次（2026-11-01 から TOC の表で作る）"""
+    ps = publish_set()
+    e = html.escape
+    body, jump = '', ''
+    for sh in TOC:
+        n_works, gout = 0, ''
+        for g in sh['groups']:
+            aka = sh.get('aka', []) + g.get('aka', [])
+            kout = ''
+            for kind, items in g['kinds']:
+                lis = ''
+                for x in items:
+                    if isinstance(x, tuple):
+                        ids = [s for s in x[3] if _shown(s, ps)]
+                        if ids:
+                            lis += _series_html(x[1], x[2], ids)
+                            n_works += 1
+                    elif _shown(x, ps):
+                        lis += _item_html(x, aka)
+                        n_works += 1
+                if lis:
+                    kout += (('    <h5 class="kind">' + e(kind) + '</h5>\n') if kind else '') + '    <ol class="sutras">\n' + lis + '    </ol>\n'
+            if kout:
+                gout += (''.join('    <span id="' + l + '"></span>\n' for l in g.get('legacy', []))
+                         + '    <h4 class="grp" id="' + g['id'] + '">' + e(g['title'])
+                         + (('<small>' + e(g['sub']) + '</small>') if g.get('sub') else '') + '</h4>\n' + kout)
+        body += ('\n' + ''.join('    <span id="' + l + '"></span>\n' for l in sh.get('legacy', []))
+                 + '    <h3 class="shelf" id="' + sh['id'] + '">' + e(sh['title'])
+                 + (('<small>' + e(sh['sub']) + '</small>') if sh.get('sub') else '') + '</h3>\n'
+                 + (('    <p class="note shelf-note">' + e(sh['note']) + '</p>\n') if sh.get('note') else '')
+                 + gout)
+        jump += ('      <a href="#' + sh['id'] + '"' + ('' if n_works else ' class="empty"') + '>' + e(sh['title'])
+                 + '<span>' + (str(n_works) if n_works else '準備中') + '</span></a>\n')
+    return ('\n    <nav class="toc-jump" aria-label="収録の目次">\n' + jump + '    </nav>\n'
+            '    <div class="toc">' + body + '    </div>\n    ')
 
 
 def full_page(sid, gl, tpl):
@@ -163,10 +280,10 @@ def full_page(sid, gl, tpl):
     meta = {'id': sid, 'title': sut['title'], 'taisho': sut['taisho'], 'bun': bun, 'k_tag': 'CBETA版',
             'v_empty': '大正蔵の校勘記に異同なし。', 'v_tag': '校勘記・各派の本文', 'y_tag': sut.get('state', '試作'), 'w_empty': '目立った分かれ目なし。', 'hk_book': '註釈版七祖篇'}
     e = html.escape
-    header = ('<nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#' + ('h-iyaku">お経の異訳' if sut['id'] in IYAKU else 'h-shichiso">七高僧の論・釈') + '</a><span class="sep">›</span><span aria-current="page">' + e(sut['title']) + '</span></nav>\n'
+    header = ('<nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#' + (crumb_of(sut['id'])[0] + '">' + crumb_of(sut['id'])[1]) + '</a><span class="sep">›</span><span aria-current="page">' + e(sut['title']) + '</span></nav>\n'
               '    <h1>' + e(sut['title']) + '</h1>\n    <p class="full">' + e(sut['full_title']) + '</p>\n    <p class="by">' + e(sut['translator']) + '</p>\n'
-              '    <details class="about">\n      <summary>この聖教について</summary>\n      <p class="lead">' + e(sut.get('about', '')) + '</p>\n'
-              '      <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#h-honbun">凡例</a>へ</p>\n    </details>\n'
+              '    <div class="about">\n      <p class="lead">' + e(sut.get('about', '')) + '</p>\n'
+              '      <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#h-honbun">凡例</a>へ</p>\n    </div>\n'
               '    <div class="only" role="note"><p><b>' + e(sut.get('state', '試作')) + '</b></p><ul>' + ''.join('<li>' + e(x) + '</li>' for x in sut.get('notices', [])) + '</ul></div>')
     colo = ''.join('<p>' + e(c['note']) + '（大正蔵 ' + e(c['ref']) + '）</p><p>' + e(c['text']).replace('\n', '<br>') + '</p>' for c in sut.get('colophon', []))
     if colo:
@@ -511,8 +628,87 @@ def today():
     return datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d')
 
 
+READER = ('<link rel="stylesheet" href="/reader.css">', '<script src="/reader.js"></script>')
+
+
+KANSUJI = '〇一二三四五六七八九'
+
+
+def _kan(n):
+    return KANSUJI[n] if n < 10 else ('十' if n == 10 else ('十' + KANSUJI[n - 10] if n < 20 else KANSUJI[n // 10] + '十' + (KANSUJI[n % 10] if n % 10 else '')))
+
+
+def crumb_items(path):
+    """パンくずの並び（トップ › 大項目 › 人・まとまり › 書名）。TOC から決める（2026-11-01）"""
+    sid = path.split('.html')[0]
+    if path.startswith('gobunsho/'):
+        base = [('/#h-rennyo', '蓮如上人'), ('/#h-gobunsho', '御文章')]
+        n = path[len('gobunsho/'):].split('.html')[0]
+        if n in ('', 'index'):
+            return base + [(None, '帖内御文章')]
+        if '-' not in n:  # 2026-11-01 一帖一ページ
+            return base + [('/gobunsho/', '帖内御文章'), (None, '第' + _kan(int(n)) + '帖')]
+        jo, tsu = n.split('-')
+        return base + [('/gobunsho/', '帖内御文章'), (None, '第' + _kan(int(jo)) + '帖　第' + _kan(int(tsu)) + '通')]
+    for sh in TOC:
+        for g in sh['groups']:
+            for _, items in g['kinds']:
+                if any(sid in _toc_ids(x) for x in items):
+                    f = os.path.join(ROOT, 'data', sid, 'sutra.json')
+                    lab = sid
+                    if os.path.exists(f):
+                        sut = load(f'data/{sid}/sutra.json')
+                        t = sut.get('title') or sid
+                        lab = (sut.get('short') or t) if '\u3000' in t else t  # 巻・副題のある書は略称（和語灯録 巻一など）
+                    return [('/#' + sh['id'], sh['title']), ('/#' + g['id'], g['title']), (None, lab)]
+    return None
+
+
+def crumb_nav(path):
+    items = crumb_items(path)
+    if not items:
+        return None
+    e = html.escape
+    out = '<nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a>'
+    for href, lab in items:
+        out += '<span class="sep">›</span>' + ('<a href="' + href + '">' + e(lab) + '</a>' if href else '<span aria-current="page">' + e(lab) + '</span>')
+    return out + '</nav>'
+
+
+BADGE = {'試作': 'b-shisaku', '校閲中': 'b-koetsu'}
+SITE_STATUS = re.compile(r'(<div class="site"><b>.*?</b>)<span>([^<]+)</span>(</div>)')
+
+
+def inject_reader(page, path=''):
+    """読み物ページ（表示の切り替え欄 .controls のあるページ）をそろえる（2026-11-01）：
+    共通の reader.css・reader.js を差し込み、パンくずを TOC から作り直し、状態（試作・校閲中）をヘッダーの右から書名の横の札へ移す"""
+    if 'class="controls"' not in page and path != 'gobunsho/index.html':
+        return page
+    if READER[0] not in page:
+        i = page.rfind('</head>'); page = page[:i] + READER[0] + '\n' + page[i:]
+        i = page.rfind('</body>'); page = page[:i] + READER[1] + '\n' + page[i:]
+    nav = crumb_nav(path)
+    if nav:
+        if re.search(r'<nav class="crumb"[^>]*>.*?</nav>', page, re.S):
+            page = re.sub(r'<nav class="crumb"[^>]*>.*?</nav>', lambda m: nav, page, count=1, flags=re.S)
+        else:  # 御文章の一覧など、パンくずのないページ
+            page = re.sub(r'(<div class="site">.*?</div>\n?)', lambda m: m.group(1) + '<header class="sutra" style="padding-block:24px 0">' + nav + '</header>\n', page, count=1, flags=re.S)
+    m = SITE_STATUS.search(page)
+    if m and 'class="badge' not in page:
+        st = m.group(2).strip()
+        page = page[:m.start()] + m.group(1) + m.group(3) + page[m.end():]
+        badge = '<span class="badge ' + BADGE.get(st, 'b-shisaku') + '">' + html.escape(st) + '</span>'
+        i = page.find('<h1')
+        j = page.find('</h1>', i)
+        k = page.find('<span class="sub">', i, j)
+        at = k if k != -1 else j
+        page = page[:at] + badge + page[at:]
+    return page
+
+
 def apply_footer(path, page, upd, foot=None):
     import hashlib
+    page = inject_reader(page, path)
     assert FOOT_RE.search(page), path + ' にフッターの差し込み口がない'
     bare = FOOT_RE.sub('<!--SITEFOOT--><!--/SITEFOOT-->', page)
     h = hashlib.sha256(bare.encode('utf-8')).hexdigest()
@@ -564,7 +760,7 @@ def main():
         for k in ('juans_label', 'about', 'notices', 'colophon'):
             if sut.get(k):
                 meta[k] = sut[k]
-        page = htpl.replace('__CRUMB__', ('<a href="index.html#h-iyaku">お経の異訳</a>' if sut['id'] in IYAKU else '<a href="index.html#h-shichiso">七高僧の論・釈</a>')).replace('__TITLE__', html.escape(sut['title'])).replace('__META__', json.dumps(meta, ensure_ascii=False)).replace('__DATA__', json.dumps(D, ensure_ascii=False))
+        page = htpl.replace('__CRUMB__', ('<a href="index.html#' + crumb_of(sut['id'])[0] + '">' + crumb_of(sut['id'])[1] + '</a>')).replace('__TITLE__', html.escape(sut['title'])).replace('__META__', json.dumps(meta, ensure_ascii=False)).replace('__DATA__', json.dumps(D, ensure_ascii=False))
         write(sut['page'], apply_footer(sut['page'], page, upd), check, results)
     # 2026-10-27：本文先行の作品に書き下しなどを足したもの（kind: full）。ひな形は full.tpl
     ftpl = open(os.path.join(ROOT, 'tools', 'templates', 'full.tpl'), encoding='utf-8').read()
@@ -575,6 +771,7 @@ def main():
     import wabun_page
     for sid in wabun_page.ids(ROOT):
         sut, recs = dan_records(sid)
+        sut['crumb_hid'], sut['crumb_group'] = crumb_of(sid)  # 2026-11-01 パンくずは TOC から
         page = wabun_page.render(sut, recs)
         wfoot = lambda d, s=sut: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', s['source_foot'])
         write(sut['page'], apply_footer(sut['page'], page, upd, wfoot), check, results)
@@ -584,8 +781,8 @@ def main():
         write('glossary.html', apply_footer('glossary.html', page, upd), check, results)
     for p in STATIC_PAGES:
         page = open(os.path.join(ROOT, p), encoding='utf-8').read()
-        if p == 'index.html':  # 2026-10-27 七高僧・お経の異訳の一覧は sutra.json から作る
-            page = re.sub(r'<!--HONBUN-->.*?<!--/HONBUN-->', lambda m: '<!--HONBUN-->' + honbun_index_html() + '<!--/HONBUN-->', page, flags=re.S)
+        if p == 'index.html':  # 2026-11-01 収録の目次はすべて TOC から作る（それまでは七高僧・異訳・和文だけ）
+            page = re.sub(r'<!--HONBUN-->.*?<!--/HONBUN-->', lambda m: '<!--HONBUN-->' + toc_html() + '<!--/HONBUN-->', page, flags=re.S)
         write(p, apply_footer(p, page, upd), check, results)
     import glob
     gfoot = lambda d: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', GOBUNSHO_SRC)

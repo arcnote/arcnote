@@ -101,15 +101,6 @@ footer p{margin:0}
 /* 体裁の調整（2026-10-18）：注も本文と同じ幅に。文字を少し大きく、注の行間は詰める。装飾は細い罫だけ */
 body{font-size:16px}
 .lead{max-width:none}
-details.about{margin-top:10px}
-details.about summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);letter-spacing:.06em;padding:2px 0;user-select:none}
-details.about summary::-webkit-details-marker{display:none}
-details.about summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
-details.about[open] summary::before{transform:rotate(90deg)}
-details.about summary:hover{color:var(--accent)}
-details.about summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-details.about .lead{font-size:14.5px;line-height:1.75;color:var(--ink);margin:8px 0 0}
-details.about .lead-note{margin-top:6px}
 section.dan{padding-block:36px 30px;gap:20px}
 .dh .no{font-size:12.5px}
 .dh h2{font-size:20px}
@@ -219,7 +210,6 @@ section.dan .Lk .kan{padding-left:2.3em}
 .full{font-family:var(--f-text);margin:0;letter-spacing:.04em}
 </style>
 <meta name="description" content="__TITLE__の本文・書き下し・本文の異同・書き下しの比較。">
-<style>/* 表示の切り替え欄：下へスクロールで隠れ、上へスクロールで出る（2026-10-18） */.controls{transition:transform .25s ease,box-shadow .25s ease}.controls.ctl-hide{transform:translateY(calc(-100% - 2px))}.controls.ctl-float{box-shadow:0 2px 8px rgba(0,0,0,.06)}@media (prefers-reduced-motion: reduce){.controls{transition:none}}</style>
 <style>/* 2026-10-22 */
 ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
 rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px}
@@ -332,7 +322,6 @@ mode(st.m==='all'?'all':'dan');
 .totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{.totop{display:none}}
 </style>
-<script>/* ctl-autohide */(()=>{const c=document.querySelector(".controls");if(!c)return;let last=scrollY,acc=0;const f=()=>{const y=scrollY,d=y-last;last=y;const top=c.parentElement.offsetTop;const start=document.querySelector("header.sutra");const lim=start?start.offsetTop+start.offsetHeight+c.offsetHeight:300;if(y<lim||c.contains(document.activeElement)){c.classList.remove("ctl-hide");c.classList.toggle("ctl-float",y>=lim);acc=0;return}c.classList.add("ctl-float");acc=(Math.sign(d)===Math.sign(acc))?acc+d:d;if(acc>24)c.classList.add("ctl-hide");else if(acc<-24)c.classList.remove("ctl-hide");};addEventListener("scroll",f,{passive:true});})();</script>
 <a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>
 <script>
 (()=>{const t=document.getElementById('totop');const f=()=>t.classList.toggle('on',scrollY>600);addEventListener('scroll',f,{passive:true});f();

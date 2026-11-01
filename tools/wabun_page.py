@@ -37,6 +37,14 @@ def ruby(s):
     return KANJI_RUN.sub(rep, s)
 
 
+def title_html(t):
+    """題を書名と巻・副題に分けて二段にする（最初の全角空白で切る。2026-11-01）"""
+    if '\u3000' in t:
+        a, b = t.split('\u3000', 1)
+        return e(a) + '<span class="sub">' + e(b) + '</span>'
+    return e(t)
+
+
 def paras(s):
     return ''.join('<p>' + line + '</p>' for line in s.split('\n') if line.strip())
 
@@ -75,8 +83,6 @@ header.sutra{padding-block:36px 20px;display:grid;gap:6px}
 .crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px}
 h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);font-weight:700;margin:0;letter-spacing:.08em}
 .by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
-.about{font-size:14.5px;line-height:1.85;margin:14px 0 0}
-.about small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 ul.notices{margin:14px 0 0;padding:12px 16px 12px 30px;border:1px solid var(--rule);border-radius:6px;font-size:13px;color:var(--muted);line-height:1.75;display:grid;gap:4px}
 .legend{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.7}
 .legend .dq{color:var(--doubt);font-weight:700}
@@ -119,12 +125,52 @@ footer.src p{margin:0}
 .foot{display:flex;justify-content:flex-end;font-size:12.5px}.foot .report{color:var(--muted)}
 @media (max-width:520px){.yomi{font-size:16.5px}.kan{font-size:16px}body{font-size:15.5px}section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
 @media print{section.dan .layer{background:none!important;border:0;padding:0}.controls{display:none}}
+/* 2026-11-01 三部経・七高僧と同じ仕様に：段ごと／通して読む・段の目次・段へ移動・その他 */
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;border:0;background:transparent;color:var(--muted);padding:4px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,.chk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls select{font:inherit;font-size:12.5px;color:var(--muted);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:2px 6px;max-width:16em}
+.controls .more{display:none;font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:2px 10px;cursor:pointer}
+details.tocd{border-bottom:1px solid var(--rule)}
+details.tocd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding-block:12px;font-size:13px;color:var(--muted);letter-spacing:.06em;user-select:none}
+details.tocd summary::-webkit-details-marker{display:none}
+details.tocd summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
+details.tocd[open] summary::before{transform:rotate(90deg)}
+details.tocd summary:hover{color:var(--accent)}
+nav.toc{font-size:13px;padding-block:0 18px}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+nav.toc li{break-inside:avoid}
+nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
+nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.6em}
+.all{display:none;padding-block:28px;gap:28px}
+.all .layer{padding:16px 18px;border-radius:6px;border:1px solid var(--l-line);display:grid;gap:8px}
+.all .Lk{border-color:var(--rule)}
+.all .Ly{background:var(--l-y)}
+.all h3{font-size:12px;color:var(--muted);letter-spacing:.1em;font-weight:500;margin:0 0 4px}
+.all p{margin:0 0 1em}
+.all sup{font-family:var(--f-ui);font-size:10px;color:var(--accent);margin-right:4px;vertical-align:.6em}
+#root[data-mode="all"] .all{display:grid}
+#root[data-mode="all"] .dans,#root[data-mode="all"] details.tocd,#root[data-mode="all"] .only-dan{display:none}
+@media (max-width:520px){nav.toc ol{columns:1}.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
 '''
 
 SCRIPT = r'''
 <script>
 (function(){
   var root=document.getElementById('root');
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      root.setAttribute('data-mode',b.getAttribute('data-mode'));
+      document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    });
+  });
+  var j=document.getElementById('jump');
+  if(j)j.addEventListener('change',function(){var t=document.getElementById(j.value);if(t){t.scrollIntoView();history.replaceState(null,'','#'+j.value);}j.value='';});
+  var m=document.querySelector('.controls .more');
+  if(m)m.addEventListener('click',function(){var c=m.closest('.controls');var o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他';});
+  try{if(matchMedia('(min-width:721px)').matches){var d=document.getElementById('tocd');if(d)d.open=true;}}catch(_){}
   document.querySelectorAll('.controls input[data-k]').forEach(function(c){
     c.addEventListener('change',function(){
       var k=c.getAttribute('data-k');
@@ -150,14 +196,14 @@ def render(sut, recs):
              '<title>' + e(sut['title']) + '</title>\n'
              '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
              '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">\n'
-             '<style>' + CSS + '</style>\n</head>\n<body>\n<div class="wrap" id="root" data-ruby="on">\n')
+             '<style>' + CSS + '</style>\n</head>\n<body>\n<div class="wrap" id="root" data-ruby="on" data-mode="dan">\n')
     o.append('  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>試作</span></div>\n')
     o.append('  <header class="sutra">\n'
              '    <nav class="crumb"><a href="/" style="color:inherit">トップ</a><span>›</span><a href="/#' + sut.get('crumb_hid','h-nihon') + '" style="color:inherit">' + e(sut.get('crumb_group','七高僧のうち日本の二祖')) + '</a><span>›</span><span>' + e(sut['crumb']) + '</span></nav>\n'
-             '    <h1>' + e(sut['title']) + '</h1>\n'
+             '    <h1>' + title_html(sut['title']) + '</h1>\n'
              '    <p class="by">' + e(sut['author']) + '</p>\n')
     if sut.get('about'):
-        o.append('    <p class="about">' + e(sut['about']) + '<small>説明：AI（Claude）による生成</small></p>\n')
+        o.append('    <div class="about"><p class="lead">' + e(sut['about']) + '</p><p class="lead-note">説明：AI（Claude）による生成</p></div>\n')
     if sut.get('notices'):
         o.append('    <ul class="notices">' + ''.join('<li>' + e(x) + '</li>' for x in sut['notices']) + '</ul>\n')
     _rel = sut.get('related') or []
@@ -166,15 +212,22 @@ def render(sut, recs):
         _rel = [r for r in _rel if r['href'].split('.html')[0] in _ps.split(',')]
     if _rel:
         o.append('    <ul class="notices related"><li>別本・関連：' + ' ／ '.join('<a href="' + e(r['href']) + '">' + e(r['label']) + '</a>' for r in _rel) + '</li></ul>\n')
-    o.append('    <p class="legend"><span class="dq">赤字</span>は要確認（版面の読みに自信がない所など）。'
-             + ('このページでは ' + str(ndq) + ' か所。' if ndq else 'このページでは なし。') + '小さな数字は注。</p>\n')
+    if ndq:
+        o.append('    <p class="legend"><span class="dq">赤字</span>は要確認（版面の読みに自信がない所など）。このページでは ' + str(ndq) + ' か所。小さな数字は注。</p>\n')
     o.append('  </header>\n')
-    o.append('  <div class="controls">'
+    o.append('  <div class="controls" role="group" aria-label="表示の切り替え">'
+             '<span class="seg"><button type="button" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" data-mode="all" aria-pressed="false">通して読む</button></span>'
+             '<label class="chk"><input type="checkbox" data-k="ruby" checked>ルビ</label>'
              '<label class="chk"><input type="checkbox" data-k="k" checked>本文</label>'
+             '<label class="chk only-dan opt"><input type="checkbox" data-k="n" checked>注</label>'
              '<label class="chk"><input type="checkbox" data-k="y" checked>' + e(sut.get('yomi_label','現代仮名')) + '</label>'
-             '<label class="chk"><input type="checkbox" data-k="ruby" checked>ふりがな</label>'
-             '<label class="chk"><input type="checkbox" data-k="n" checked>注</label>'
-             '<label class="chk"><input type="checkbox" data-k="c" checked>メモ</label></div>\n')
+             '<label class="chk only-dan opt"><input type="checkbox" data-k="c" checked>メモ</label>'
+             '<select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option>'
+             + ''.join('<option value="' + r['id'] + '">段' + str(r['no']) + '　' + e(r['title']) + '</option>' for r in recs) + '</select>'
+             '<button type="button" class="more" aria-expanded="false">その他</button></div>\n')
+    o.append('  <details class="tocd" id="tocd"><summary>段の目次</summary><nav class="toc" aria-label="段の目次"><ol>'
+             + ''.join('<li><a href="#' + r['id'] + '"><span>段' + str(r['no']) + '</span>' + e(r['title']) + '</a></li>' for r in recs)
+             + '</ol></nav></details>\n  <div class="dans">\n')
     for r in recs:
         did = r['id']
         notes = r.get('notes', [])
@@ -183,19 +236,25 @@ def render(sut, recs):
                  '    <div class="dh"><span class="no">段' + str(r['no']) + '</span><h2>' + e(r['title']) + '</h2>'
                  '<span class="ref">' + e(src['short']) + ' p.' + e(r['page']) + '・<a href="' + koma_url(r['koma']) + '" target="_blank" rel="noopener">コマ' + str(r['koma']) + '</a></span></div>\n')
         o.append('    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan">' + paras(kan) + '</div></div>\n')
-        if r.get('yomi'):
-            o.append('    <div class="layer Ly"><div class="lab">' + e(sut.get('yomi_label_long','現代仮名（読みやすい形・試作）')) + '</div><div class="yomi">' + paras(ruby(e(r['yomi']))) + '</div></div>\n')
         if notes:
             lis = []
             for k, nt in enumerate(notes, 1):
                 cls = ' class="dq"' if nt.get('dq') else ''
                 lis.append('<li id="n-' + did + '-' + str(k) + '"' + cls + '><a class="back" href="#r-' + did + '-' + str(k) + '">' + str(k) + '</a><span>' + e(nt['t']) + '</span></li>')
             o.append('    <div class="layer Ln"><div class="lab">注</div><ol class="notes">' + ''.join(lis) + '</ol></div>\n')
+        if r.get('yomi'):
+            o.append('    <div class="layer Ly"><div class="lab">' + e(sut.get('yomi_label_long','現代仮名（読みやすい形・試作）')) + '</div><div class="yomi">' + paras(ruby(e(r['yomi']))) + '</div></div>\n')
         memo = r.get('memo') or ''
         o.append('    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div>'
                  + ('<div class="yomi">' + paras(e(memo)) + '</div>' if memo else '<p class="com">まだありません。</p>') + '</div>\n')
         o.append('    <div class="foot"><a class="report" href="' + FORM + '" target="_blank" rel="noopener">この段の誤りを報告</a></div>\n'
                  '  </section>\n')
+    o.append('  </div>\n  <div class="all">\n'
+             '    <div class="layer Lk"><h3>本文（底本どおり）</h3><div class="kan">'
+             + ''.join(''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ln + '</p>' for i, ln in enumerate(x for x in e(r['text']).split('\n') if x.strip())) for r in recs) + '</div></div>\n'
+             '    <div class="layer Ly"><h3>' + e(sut.get('yomi_label_long','現代仮名（読みやすい形・試作）')) + '</h3><div class="yomi">'
+             + ''.join(''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ruby(ln) + '</p>' for i, ln in enumerate(x for x in e(r.get('yomi') or '').split('\n') if x.strip())) for r in recs) + '</div></div>\n'
+             '  </div>\n')
     o.append('  <footer class="src">\n    <h3>本文の出典</h3>\n'
              '    <p>' + e(src['citation']) + '　<a href="' + koma_url(src['koma']) + '" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>（DOI ' + e(src['doi']) + '、コマ' + str(src['koma']) + '）。</p>\n'
              '  </footer>\n')

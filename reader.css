@@ -1,0 +1,59 @@
+/* 読み物ページの共通の見た目と動き（2026-11-01）
+   三部経・七高僧・異訳（templates/*.tpl）、和文の作品（wabun_page.py）、御文章（teihon_page.py）のすべてに
+   build.py が <link rel="stylesheet" href="/reader.css"> と /reader.js を差し込む。各ページの中の style より後に読むので、ここが優先する。
+   ここに書くもの：パンくず／題の二段表示と状態の札／作品の説明／注意書き／赤字の一行／表示の切り替え欄／ページの先頭へ */
+
+/* パンくず（どのページも同じ形。build.py が TOC から作り直す） */
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline;font-feature-settings:"palt"}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--accent);text-decoration:underline}
+.crumb .sep{opacity:.6}
+
+/* 題：書名＋巻・副題を二段に。副題は小さく */
+h1 .sub{display:block;font-size:clamp(17px,3.6vw,21px);letter-spacing:.06em;line-height:1.5;margin-top:.3em;font-weight:700}
+
+/* 状態の札（試作・校閲中など）：書名の横に、角丸の小さな札で */
+h1 .badge{display:inline-block;vertical-align:.45em;margin-left:.6em;padding:1px 10px;border-radius:999px;border:1px solid currentColor;
+  font-family:var(--f-ui);font-size:12px;font-weight:500;letter-spacing:.08em;line-height:1.7;white-space:nowrap}
+h1 .badge.b-shisaku{color:#9c3d27;background:rgba(156,61,39,.07)}
+h1 .badge.b-koetsu{color:#284a8a;background:rgba(40,74,138,.07)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h1 .badge.b-shisaku{color:#e3907a;background:rgba(227,144,122,.1)}:root:not([data-theme="light"]) h1 .badge.b-koetsu{color:#9db4ea;background:rgba(157,180,234,.1)}}
+:root[data-theme="dark"] h1 .badge.b-shisaku{color:#e3907a;background:rgba(227,144,122,.1)}
+:root[data-theme="dark"] h1 .badge.b-koetsu{color:#9db4ea;background:rgba(157,180,234,.1)}
+
+/* 作品の説明：折りたたまずに出す（すべての作品で同じ形） */
+.about{margin:12px 0 0;display:grid;gap:4px}
+.about .lead{font-size:14.5px;line-height:1.85;color:var(--ink);margin:0;max-width:none}
+.about .lead-note{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+
+/* 注意書き（試作・比べた相手など）：小さく、控えめに */
+.only,ul.notices{margin:12px 0 0;padding:9px 14px;border:1px solid var(--rule);border-radius:4px;font-size:12px;line-height:1.65;color:var(--muted);display:grid;gap:2px}
+.only b{font-size:12px;font-weight:500;color:var(--accent)}
+.only ul,ul.notices{list-style:disc}
+.only ul{margin:0;padding-left:1.2em;display:grid;gap:2px}
+ul.notices{padding-left:28px}
+
+/* 赤字（要確認）の一行：赤字のあるページだけ */
+.legend{font-size:12px;line-height:1.65;color:var(--muted);margin:10px 0 0}
+.legend .dq{color:#c8102e;font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .legend .dq{color:#ff6b7d}}
+:root[data-theme="dark"] .legend .dq{color:#ff6b7d}
+
+/* 表示の切り替え欄：下へスクロールで隠れ、上へスクロールで出る。浮いている間は上に小さく書名を出す */
+.controls{transition:transform .25s ease,box-shadow .25s ease}
+.controls.ctl-hide{transform:translateY(calc(-100% - 2px))}
+.controls.ctl-float{box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.controls .ctl-title{display:none;flex:1 0 100%;min-width:0;margin:0 0 -4px;padding:0;border:0;background:none;text-align:left;cursor:pointer;
+  font-family:var(--f-text);font-size:12.5px;font-weight:700;letter-spacing:.06em;line-height:1.5;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.controls .ctl-title small{font-family:var(--f-ui);font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:.02em}
+.controls .ctl-title:hover{color:var(--accent)}
+.controls.ctl-float .ctl-title{display:block}
+@media (prefers-reduced-motion: reduce){.controls{transition:none}}
+
+/* ページの先頭へ（右下の丸いボタン） */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--muted);display:grid;place-items:center;text-decoration:none;font-size:18px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:5}
+.totop.on{opacity:1;visibility:visible}
+.totop:hover{color:var(--accent);border-color:var(--accent)}
+.totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.controls .ctl-title,.totop{display:none}}
