@@ -43,8 +43,11 @@ ul.notices{padding-left:28px}
 .controls{transition:transform .25s ease,box-shadow .25s ease}
 .controls.ctl-hide{transform:translateY(calc(-100% - 2px))}
 .controls.ctl-float{box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.controls .ctl-title{display:none;flex:1 0 100%;min-width:0;margin:0 0 -4px;padding:0;border:0;background:none;text-align:left;cursor:pointer;
-  font-family:var(--f-text);font-size:12.5px;font-weight:700;letter-spacing:.06em;line-height:1.5;color:var(--ink);
+/* 2026-11-01 夕：書名の行で欄の高さが変わると、下の本文が押されて画面が揺れた（浮く／沈むの境目で行ったり来たり）。
+   書名は欄の上の余白に重ねて置き、欄の高さはいつも同じにする */
+.controls{padding-block:17px}
+.controls .ctl-title{display:none;position:absolute;left:0;right:0;top:1px;min-width:0;margin:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;
+  font-family:var(--f-text);font-size:12px;font-weight:700;letter-spacing:.06em;line-height:15px;height:15px;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .controls .ctl-title small{font-family:var(--f-ui);font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:.02em}
 .controls .ctl-title:hover{color:var(--accent)}
