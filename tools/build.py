@@ -110,15 +110,15 @@ TOC = [
          {'id': 'h-doshaku', 'title': '道綽禅師', 'sub': '第四祖', 'kinds': [(None, ['anrakushu'])]},
          {'id': 'h-zendo', 'title': '善導大師', 'sub': '第五祖', 'kinds': [(None, ['kangyosho', 'hojisan', 'kannenbomon', 'ojoraisan', 'hanjusan'])]},
          {'id': 'h-genshin', 'title': '源信和尚', 'sub': '第六祖', 'legacy': ['h-nihon'], 'aka': ['源信僧都', '源信和尚'],
-          'kinds': [(None, [('series', '往生要集', '大文第一〜第十', ['ojoyoshu%d' % i for i in range(1, 11)])])]},
+          'kinds': [(None, [('series', '往生要集', '大文第一〜第十', ['ojoyoshu%d' % i for i in range(1, 11)], 'ojoyoshu')])]},
          {'id': 'h-genku', 'title': '源空聖人', 'sub': '第七祖・法然聖人', 'aka': ['法然聖人', '源空聖人'],
           'kinds': [
               ('著述', ['senchakushu', 'jodoshuryakuyomon', 'shogakusho']),
               ('起請文・制誡', ['ichimaikishomon', 'shichikajo', 'soosanmonkishomon', 'ichinengichojikishomon', 'nenbutsugyojakunjo', 'motsugoyuikaimon']),
               ('法語・問答', ['junimondo', 'nenbutsuojogi', 'nenbutsudai', 'genkyuhogo', 'gyakushuseppo', 'nikajogimonkanpu']),
               ('御消息', ['etchukomyobo', 'kurodashonin']),
-              ('語灯録', [('series', '和語灯録', '護法館本　巻第一〜第五', ['wagotoroku%d' % i for i in range(1, 6)]),
-                          ('series', '拾遺和語灯録', '護法館本　巻第六・第七', ['shuiwagotoroku6', 'shuiwagotoroku7'])]),
+              ('語灯録', [('series', '和語灯録', '護法館本　巻第一〜第五', ['wagotoroku%d' % i for i in range(1, 6)], 'wagotoroku'),
+                          ('series', '拾遺和語灯録', '護法館本　巻第六・第七', ['shuiwagotoroku6', 'shuiwagotoroku7'], 'shuiwagotoroku')]),
           ]},
      ]},
     {'id': 'h-shuso', 'title': '宗祖 親鸞聖人', 'legacy': ['h-soshi'],
@@ -147,6 +147,27 @@ TOC = [
 
 def _toc_ids(x):
     return x[3] if isinstance(x, tuple) else [x]
+
+
+def series_list():
+    """何ページかに分かれる書（巻もの）の一覧：[(slug, 書名, 添え書き, [作品ID…], 大項目, 人・まとまり)]。
+    2026-11-01 夜 慈海さん：何ページかに分かれる書は、書全体の一覧ページ（<slug>.html）を一つ持つ（編集方針 4）"""
+    out = []
+    for sh in TOC:
+        for g in sh['groups']:
+            for _, items in g['kinds']:
+                for x in items:
+                    if isinstance(x, tuple) and len(x) > 4:
+                        out.append((x[4], x[1], x[2], x[3], sh, g))
+    return out
+
+
+def series_of(sid):
+    """巻（作品ID）が属する巻ものの slug と書名。巻ものでなければ None"""
+    for slug, name, _, ids, _, _ in series_list():
+        if sid in ids:
+            return slug, name
+    return None
 
 
 def crumb_of(sid):
@@ -204,7 +225,7 @@ def _item_html(sid, aka):
             '        <span class="go">読む</span>\n      </a></li>\n')
 
 
-def _series_html(name, sub, ids):
+def _series_html(name, sub, ids, slug=None):
     e = html.escape
     vols, total, src = '', 0, ''
     for sid in ids:
@@ -216,7 +237,7 @@ def _series_html(name, sub, ids):
         src = src or _src_label(sut).split('（')[0]
     return ('      <li class="series">\n        <div class="sh"><span class="name">' + e(name) + '<small>' + e(sub) + '</small></span>'
             '<span class="count">' + str(len(ids)) + '巻　全' + str(total) + '段（試作）</span>'
-            '<span class="meta">' + e(src) + '</span></div>\n'
+            '<span class="meta">' + e(src) + (('　／　<a href="' + slug + '.html">段の一覧</a>') if slug else '') + '</span></div>\n'
             '        <ul class="vols">\n' + vols + '        </ul>\n      </li>\n')
 
 
@@ -236,7 +257,7 @@ def toc_html():
                     if isinstance(x, tuple):
                         ids = [s for s in x[3] if _shown(s, ps)]
                         if ids:
-                            lis += _series_html(x[1], x[2], ids)
+                            lis += _series_html(x[1], x[2], ids, x[4] if len(x) > 4 else None)
                             n_works += 1
                     elif _shown(x, ps):
                         lis += _item_html(x, aka)
@@ -650,6 +671,9 @@ def crumb_items(path):
             return base + [('/gobunsho/', '帖内御文章'), (None, '第' + _kan(int(n)) + '帖')]
         jo, tsu = n.split('-')
         return base + [('/gobunsho/', '帖内御文章'), (None, '第' + _kan(int(jo)) + '帖　第' + _kan(int(tsu)) + '通')]
+    for slug, name, _, _, sh, g in series_list():  # 2026-11-01 夜 書全体の一覧ページ
+        if sid == slug:
+            return [('/#' + sh['id'], sh['title']), ('/#' + g['id'], g['title']), (None, name)]
     for sh in TOC:
         for g in sh['groups']:
             for _, items in g['kinds']:
@@ -660,6 +684,10 @@ def crumb_items(path):
                         sut = load(f'data/{sid}/sutra.json')
                         t = sut.get('title') or sid
                         lab = (sut.get('short') or t) if '\u3000' in t else t  # 巻・副題のある書は略称（和語灯録 巻一など）
+                    so = series_of(sid)
+                    if so:  # 巻ものの巻は、書名（一覧ページ）を挟む
+                        lab = lab.replace(so[1], '').strip() or lab
+                        return [('/#' + sh['id'], sh['title']), ('/#' + g['id'], g['title']), ('/' + so[0], so[1]), (None, lab)]
                     return [('/#' + sh['id'], sh['title']), ('/#' + g['id'], g['title']), (None, lab)]
     return None
 
@@ -682,7 +710,7 @@ SITE_STATUS = re.compile(r'(<div class="site"><b>.*?</b>)<span>([^<]+)</span>(</
 def inject_reader(page, path=''):
     """読み物ページ（表示の切り替え欄 .controls のあるページ）をそろえる（2026-11-01）：
     共通の reader.css・reader.js を差し込み、パンくずを TOC から作り直し、状態（試作・校閲中）をヘッダーの右から書名の横の札へ移す"""
-    if 'class="controls"' not in page and path != 'gobunsho/index.html':
+    if 'class="controls"' not in page and path != 'gobunsho/index.html' and path.split('.html')[0] not in [x[0] for x in series_list()]:
         return page
     # 2026-11-01 夕：ブラウザが古い reader.* を4時間覚えるので（Cloudflare の設定）、中身の md5 を ?v= に付けて、直したらすぐ届くようにする
     page = re.sub(r'<link rel="stylesheet" href="/reader\.css[^"]*">\n?', '', page)
@@ -723,6 +751,71 @@ def apply_footer(path, page, upd, foot=None):
         rec = {'sha256': h, 'date': today()}
         upd[path] = rec
     return FOOT_RE.sub(lambda m: '<!--SITEFOOT-->' + (foot or footer_html)(rec['date']) + '<!--/SITEFOOT-->', page)
+
+
+SERIES_STYLE = (':root{--paper:#fff;--ink:#1c1c1c;--muted:#6f6f6f;--rule:#e7e7e7;--accent:#284a8a;--doubt:#c8102e;--f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif}\n'
+    '@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--doubt:#ff6b7d;color-scheme:dark}}\n'
+    ':root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--doubt:#ff6b7d;color-scheme:dark}\n'
+    '*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.8;padding:0 16px 72px}\n'
+    '.wrap{max-width:46rem;margin:0 auto}.site{display:flex;justify-content:space-between;padding:20px 0 14px;border-bottom:1px solid var(--rule);font-size:13px}.site b{font-family:var(--f-text);font-size:17px}.site span{color:var(--muted)}\n'
+    'h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);margin:36px 0 4px;letter-spacing:.08em}.by{font-family:var(--f-text);color:var(--muted);margin:0}.lead{font-size:14px;color:var(--muted);margin:10px 0 0}\n'
+    'section{padding-top:26px}h2{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:500;margin:0 0 6px;border-bottom:1px solid var(--rule);padding-bottom:4px}h2 a{color:inherit;text-underline-offset:3px}\n'
+    'ol{list-style:none;margin:0;padding:0}li a{display:grid;gap:2px;padding:8px 2px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)}li a:hover{color:var(--accent)}\n'
+    '.n{font-size:12.5px;color:var(--accent);min-width:2.6em;font-variant-numeric:tabular-nums}.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.f{font-family:var(--f-text);padding-left:44px;color:var(--muted);font-size:15px;line-height:1.7}.ts{font-family:var(--f-text);font-size:16px;color:var(--ink)}.nk{font-size:12.5px;color:var(--muted)}li a:hover .ts,li a:hover .f{color:var(--accent)}\n'
+    'footer{margin-top:32px;font-size:13px;color:var(--muted)}\n')
+
+
+def _plain_yomi(s):
+    s = re.sub(r'《[^》]*》', '', s or '').replace('｜', '')
+    s = re.sub(r'\s+', ' ', s).strip()
+    s = s.split('。')[0]
+    return s[:40] + '…' if len(s) > 40 else s
+
+
+def series_page(slug, name, sub, ids, ps):
+    """巻ものの書全体の一覧ページ（2026-11-01 夜 慈海さん。帖内御文章の八十通の一覧と同じ形）：
+    巻ごとに段の番号・題（と題の中の括弧の内容）・書き出しの一句を並べ、各巻のページのその段へ飛ぶ"""
+    e = html.escape
+    secs, total, src, cite, state, author = '', 0, '', '', '試作', ''
+    ids = [s for s in ids if _shown(s, ps)]
+    for sid in ids:
+        sut, recs = dan_records(sid)
+        total += len(recs)
+        src = src or sut.get('source_foot', '')
+        cite = cite or (sut.get('source') or {}).get('short', '')
+        author = author or sut.get('author', '')
+        state = sut.get('state', state)
+        vol = sut['title'].split('\u3000', 1)[1] if '\u3000' in sut['title'] else sut['title']
+        vhead = vol.split('（')[0].strip()
+        lis = ''
+        for r in recs:
+            t = (r.get('title') or '').strip()
+            if vhead and t.startswith(vhead):
+                t = t[len(vhead):].strip('\u3000 ')
+            m = re.match(r'^(.*?)[\u3000 ]*（([^（）]*)）$', t)
+            main, paren = (m.group(1).strip('\u3000 '), m.group(2)) if m else (t, '')
+            if not main:
+                main, paren = paren, ''
+            first = _plain_yomi(r.get('yomi') or r.get('text'))
+            if not main:
+                main = first
+            lis += ('<li><a href="' + sut['page'] + '#' + r['id'] + '"><span class="hd"><span class="n">' + str(r['n']) + '</span>'
+                    '<span class="ts">' + e(main) + '</span>' + (('<span class="nk">' + e(paren) + '</span>') if paren else '') + '</span>'
+                    + (('<span class="f">' + e(first) + '</span>') if first and first != main else '') + '</a></li>')
+        secs += ('<section><h2><a href="' + sut['page'] + '">' + e(vol) + '</a>　全' + str(len(recs)) + '段</h2><ol>' + lis + '</ol></section>')
+    lead = ('この書は ' + str(len(ids)) + ' ページに分けて載せています（全' + str(total) + '段）。段の題を押すと、その巻のページのその段へ移ります。'
+            '本文は国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。段の題に小さく添えた内容の見出しは、編者側で付けたものです。')
+    badge = '<span class="badge ' + BADGE.get(state, 'b-shisaku') + '">' + e(state) + '</span>'
+    page = ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">\n'
+            '<title>' + e(name) + '</title>\n'
+            '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">\n'
+            '<style>\n' + SERIES_STYLE + '</style>\n</head><body><div class="wrap">\n'
+            '<div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n'
+            '<h1>' + e(name) + badge + '</h1><p class="by">' + e('　／　'.join(x for x in (author, sub) if x)) + '</p>\n'
+            '<p class="lead">' + e(lead) + '</p>\n' + secs + '\n'
+            '<footer>' + e(('底本：' + cite) if cite else '') + '</footer>\n'
+            '<!--SITEFOOT--><!--/SITEFOOT--></div>\n</body></html>\n')
+    return page, src
 
 
 def main():
@@ -781,6 +874,14 @@ def main():
         page = wabun_page.render(sut, recs)
         wfoot = lambda d, s=sut: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', s['source_foot'])
         write(sut['page'], apply_footer(sut['page'], page, upd, wfoot), check, results)
+    # 2026-11-01 夜：巻ものの書全体の一覧ページ（<slug>.html）
+    ps = publish_set()
+    for slug, name, sub, ids, _, _ in series_list():
+        if not any(_shown(s, ps) for s in ids):
+            continue
+        page, src = series_page(slug, name, sub, ids, ps)
+        sfoot = lambda d, s=src: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', s) if s else footer_html(d)
+        write(slug + '.html', apply_footer(slug + '.html', page, upd, sfoot), check, results)
     if gl is not None:
         tpl = open(os.path.join(ROOT, 'tools', 'templates', 'glossary.tpl'), encoding='utf-8').read()
         page = tpl.replace('__TERMS__', json.dumps(glossary_page_data(gl, sutras), ensure_ascii=False))
