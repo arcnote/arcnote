@@ -48,13 +48,11 @@ ul.notices{padding-left:28px}
 #root[data-mode="all"] .controls .opt.only-dan{display:none!important}
 .controls #jump{display:none!important}
 
-/* 上に貼り付く細い帯：書名と「段へ移動」。題の下を過ぎたら出る（場所を取らない fixed。出し入れは透明度だけ） */
-/* 出し入れは上へずらすだけ（2026-11-01 夜）。透明度のアニメーションは、出るたびに描き分けの層を作り直すので、大きなページで引っかかった。
-   will-change で層を最初から作っておき、transform だけを切り替える（アニメーションなし） */
-.rbar{position:fixed;left:0;right:0;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 2px 8px rgba(0,0,0,.05);
-  transform:translateY(-120%);visibility:hidden;will-change:transform;padding-top:env(safe-area-inset-top,0px)}
-.rbar.on{transform:none;visibility:visible}
-.rbar .in{max-width:46rem;margin:0 auto;padding:7px 16px;display:flex;align-items:center;gap:6px 14px}
+/* 細い帯：書名と「段へ移動」。切り替え欄のすぐ下にあり、スクロールで上端に来たら貼り付く（sticky）。
+   2026-11-01 夜：画面の外から出し入れする形（fixed＋transform）は、帯の中の select を動かすたびにページ全体の配置のやり直しが起き、
+   選択集で帯が出入りする瞬間に引っかかったのでやめた。出し入れがないので、スクロールしても配置のやり直しは起きない */
+.rbar{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--rule);margin:10px -16px 0;padding:0 16px}
+.rbar .in{padding:7px 0;display:flex;align-items:center;gap:6px 14px}
 .rbar .t{flex:1 1 auto;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);
   font-family:var(--f-text);font-size:14px;font-weight:700;letter-spacing:.06em;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rbar .t small{font-family:var(--f-ui);font-size:12px;font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:.02em}
@@ -62,14 +60,16 @@ ul.notices{padding-left:28px}
 .rbar select{flex:0 1 auto;min-width:0;width:18em;max-width:45%;font:inherit;font-family:var(--f-ui);font-size:13px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:3px 6px}
 #root[data-mode="all"] ~ .rbar select,.rbar.all select{display:none}
 @media (max-width:600px){
-  .rbar .in{flex-wrap:wrap;padding:6px 16px 8px}
+  .rbar .in{flex-wrap:wrap;padding:6px 0 8px}
   .rbar .t{flex:1 0 100%}
   .rbar select{flex:1 0 100%;width:100%;max-width:100%}
 }
 
 /* ページの先頭へ（右下の丸いボタン） */
-.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--muted);display:grid;place-items:center;text-decoration:none;font-size:18px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;visibility:hidden;will-change:opacity;z-index:5}
-.totop.on{opacity:1;visibility:visible}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--muted);display:grid;place-items:center;text-decoration:none;font-size:18px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:5;
+  opacity:1!important;visibility:visible!important;transition:none!important;transform:translateY(calc(100% + 40px));will-change:transform}
+.totop.on{transform:translateY(0)}
+/* ↑ 先頭へボタンの出し入れは transform だけ（opacity・visibility を切り替えると配置のやり直しが起きるので。各ページのひな形の指定を打ち消す）。隠れているときは画面の外（下） */
 .totop:hover{color:var(--accent);border-color:var(--accent)}
 .totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{.rbar,.totop{display:none}}

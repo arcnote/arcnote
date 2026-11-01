@@ -1,5 +1,7 @@
 /* 読み物ページの共通の動き（2026-11-01 夕 改訂）。build.py がすべての読み物ページに差し込む（reader.css と対）。
-   1. 上に貼り付く細い帯（書名と「段へ移動」）。題の下を過ぎたら出す。出し入れは上へずらすだけ（アニメーションなし）で、本文の位置は動かさない
+   1. 細い帯（書名と「段へ移動」）。切り替え欄のすぐ下に置き、スクロールで上端に来たらそのまま貼り付く（position:sticky）。
+      2026-11-01 夜：前は画面の外から出し入れしていたが、帯の中の「段へ移動」（select）を動かすたびにブラウザがページ全体の配置をやり直し、
+      要素の多いページ（選択集）で帯が出入りする瞬間に引っかかった。出し入れそのものをやめた
    2. 右下の「ページの先頭へ」ボタン（ないページに足す）
    3. 赤字（要確認）があるページで、題の下に説明の一行がなければ足す
    表示の切り替え欄はページの頭に置くだけ（動かさない）。 */
@@ -53,13 +55,13 @@
   var j = document.getElementById('jump');
   if (j) inner.appendChild(j);           /* 「段へ移動」は帯へ移す（選ぶと、その段へ。動きは各ページのまま） */
   bar.appendChild(inner);
-  document.body.appendChild(bar);
+  c.parentNode.insertBefore(bar, c.nextSibling);   /* 切り替え欄のすぐ下に置き、スクロールで上に来たら貼り付く（sticky） */
 
   /* 通して読むのときは「段へ移動」を隠す */
   var syncMode = function(){ bar.classList.toggle('all', root.getAttribute('data-mode') === 'all'); };
   new MutationObserver(syncMode).observe(root, {attributes: true, attributeFilter: ['data-mode']}); syncMode();
 
-  /* 題の下（切り替え欄の終わり）を過ぎたら帯と先頭へボタンを出す。境目は読み込みとリサイズのときだけ測る */
+  /* 題の下（切り替え欄の終わり）を過ぎたら先頭へボタンを出す。境目は読み込みとリサイズのときだけ測る */
   var lim = 0;
   var measure = function(){ lim = c.getBoundingClientRect().bottom + scrollY; };
   measure();
@@ -67,7 +69,7 @@
   var shown = null;
   var f = function(){
     var on = scrollY > lim;
-    if (on !== shown) { shown = on; bar.classList.toggle('on', on); top.classList.toggle('on', on); }
+    if (on !== shown) { shown = on; top.classList.toggle('on', on); }
   };
   addEventListener('scroll', f, {passive: true}); f();
 
