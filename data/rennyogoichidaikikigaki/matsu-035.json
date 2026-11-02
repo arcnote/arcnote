@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-035",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 35,
+ "no": 35,
+ "kan": "matsu",
+ "title": "御一代聞書　（仏法をあるじとせよ）",
+ "page": "13",
+ "koma": 112,
+ "text": "一佛法ヲ　アルシトシ　世間ヲ客人トセヨト　イヘリ　佛法ノウヘヨリハ世間ノコトハ　時ニシタカヒ　相ハタラクヘキ　事ナリト云云",
+ "yomi": "一、仏法をあるじとし、世間を客人とせよといえり。仏法のうえよりは、世間のことは、時にしたがい相はたらくべき事なりと云々。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如編『真宗法要』第5冊（巻十九〜二十二）（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02、担当H）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-101"
+}

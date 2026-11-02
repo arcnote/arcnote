@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-039",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 39,
+ "no": 39,
+ "kan": "matsu",
+ "title": "御一代聞書　（井の水も仏法の御用）",
+ "page": "14",
+ "koma": 113,
+ "text": "一或人申サレ候ト云云　我ハ井ノ水ヲノムモ　佛法ノ御用ナレハ　水ノ一口モ　如來聖人ノ　御用ト存候由　申サレ候",
+ "yomi": "一、或る人申され候うと云々。我は井の水をのむも、仏法の御用なれば、水の一口も如来・聖人の御用と存じ候う由申され候う。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如編『真宗法要』第5冊（巻十九〜二十二）（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02、担当H）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-105"
+}

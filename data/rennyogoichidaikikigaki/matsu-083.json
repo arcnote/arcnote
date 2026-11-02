@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-083",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 83,
+ "no": 83,
+ "kan": "matsu",
+ "title": "御一代聞書　（御文をよむも報謝）",
+ "page": "32",
+ "koma": 122,
+ "text": "一御文ヲヨミテ　人ニ　聽聞サセントモ　報謝ト存スヘシ　一句一言モ　信ノ上ヨリ申セハ　人ノ信用モアリ　マタ報謝トモナルナリ",
+ "yomi": "一、御文をよみて人に聴聞させんとも、報謝と存ずべし。一句一言も信のうえより申せば、人の信用もあり、また報謝ともなるなり。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如編『真宗法要』第5冊（巻十九〜二十二）（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02、担当H）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-149"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-042",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 42,
+ "no": 42,
+ "kan": "matsu",
+ "title": "御一代聞書　（敵陣の火）",
+ "page": "15",
+ "koma": 113,
+ "text": "一敵陣ニ火ヲトモスヲ　火ニテナキトハ　思ハス　イカナル人ナリトモ　御コトハノトホリヲ申シ　御詞ヲヨミ申セハ　信仰シウヤマフヘキ事ナリト",
+ "yomi": "一、敵陣に火をともすを、火にてなきとは思わず。いかなる人なりとも、御ことばのとおりを申し、御詞をよみ申さば、信仰し、うやまうべき事なりと。",
+ "notes": [
+  {
+   "w": "トハノトホリ",
+   "t": "「ノ」は「イ」にも見える",
+   "dq": true
+  }
+ ],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如編『真宗法要』第5冊（巻十九〜二十二）（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02、担当H）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-108"
+}

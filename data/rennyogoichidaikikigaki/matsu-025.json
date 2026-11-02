@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-025",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 25,
+ "no": 25,
+ "kan": "matsu",
+ "title": "御一代聞書　（襁褓を御ひとりで洗う）",
+ "page": "9",
+ "koma": 110,
+ "text": "一人ヲモ甲斐〻敷　メシツカハレ候ハテ　アルウヘハ　幼童ノ襁褓ヲモヒトリ御洗候ナトヽ　被仰候",
+ "yomi": "一、人をもかいがいしく召しつかわれ候わで、あるうえは、幼童の襁褓《むつき》をも、ひとり御洗い候うなどと仰せられ候う。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如編『真宗法要』第5冊（巻十九〜二十二）（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02、担当H）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-91"
+}

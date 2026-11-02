@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-047",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 47,
+ "no": 47,
+ "kan": "matsu",
+ "title": "御一代聞書　（往生は一人のしのぎ）",
+ "page": "17",
+ "koma": 114,
+ "text": "一往生ハ一人ノシノキナリ　一人〻〻　佛法ヲ信シテ　後生ヲタスカル事ナリ　ヨソ事ノヤウニ思フ事ハ　且我身ヲ　シラヌコトナリ　圓如仰候ヒキ",
+ "yomi": "一、往生は一人のしのぎなり。一人一人、仏法を信じて後生をたすかる事なり。よそ事のように思う事は、かつは我が身をしらぬことなりと、円如《えんにょ》仰せ候いき。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如編『真宗法要』第5冊（巻十九〜二十二）（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02、担当H）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-113"
+}

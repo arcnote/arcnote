@@ -3,7 +3,7 @@
 巻の名（gengi・jo・1 など）は段ID（<書>-<巻>-NN）から取る。書全体の一覧ページは <書>.html（build.py の series_page）。"""
 
 # 分ける書（data は一つのまま。段IDはすでに <書>-<巻>-NN の形）
-SPLIT = ['daikyo', 'anjinketsujosho', 'kudensho', 'kangyosho', 'byodogakukyo', 'shogongyo', 'daiamidakyo', 'nyoraie', 'ronchu', 'anrakushu', 'hojisan']
+SPLIT = ['daikyo', 'anjinketsujosho', 'kudensho', 'kangyosho', 'byodogakukyo', 'shogongyo', 'daiamidakyo', 'nyoraie', 'ronchu', 'anrakushu', 'hojisan', 'jodoshinyosho', 'hajakenshosho', 'rennyogoichidaikikigaki']
 
 
 VOLNAME = {'jo': '巻上', 'chu': '巻中', 'ge': '巻下', 'hon': '本', 'matsu': '末'}  # 巻（juans）を持たない書の巻の名

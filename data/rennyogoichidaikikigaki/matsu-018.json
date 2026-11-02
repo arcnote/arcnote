@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-018",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 18,
+ "no": 18,
+ "kan": "matsu",
+ "title": "御一代聞書　（心根をたしなむ）",
+ "page": "7",
+ "koma": 109,
+ "text": "一クチト　身ノハタラキトハ　似スルモノナリ　心根カ　ヨクナリカタキモノナリ　涯分心ノ方ヲ　嗜ミ申スヘキ　コトナリト云云",
+ "yomi": "一、くちと身のはたらきとは似するものなり。心根《こころね》がよくなりがたきものなり。涯分《がいぶん》、心の方を嗜《たしな》み申すべきことなりと云々。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如編『真宗法要』第5冊（巻十九〜二十二）（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02、担当H）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-84"
+}

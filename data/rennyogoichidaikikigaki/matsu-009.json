@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-009",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 9,
+ "no": 9,
+ "kan": "matsu",
+ "title": "御一代聞書　（仏法には微細に心をはこぶ）",
+ "page": "4",
+ "koma": 108,
+ "text": "一法ニハ　アラヽナルカワロシ　世間ニハ　微細ナルトイヘトモ　佛法ニハ　微細ニ心ヲモチ　コマカニ心ヲ　ハコフヘキ由　仰ラレ候",
+ "yomi": "一、法には、あらあらなるがわろし。世間には微細なるといえども、仏法には微細に心をもち、こまかに心をはこぶべき由仰せられ候う。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如編『真宗法要』第5冊（巻十九〜二十二）（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02、担当H）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-75"
+}

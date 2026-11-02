@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-014",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 14,
+ "no": 14,
+ "kan": "matsu",
+ "title": "御一代聞書　（まいらせ心わろし）",
+ "page": "6",
+ "koma": 109,
+ "text": "一蓮如上人　仰ラレ候　佛法ニハマイラセ心ワロシ　是ヲシテ　御心ニ叶ハント　思フ心ナリ　佛法ノ上ハ　何事モ報謝ト　存スヘキナリト云云",
+ "yomi": "一、蓮如上人仰せられ候う。仏法にはまいらせ心わろし。これをして御心に叶わんと思う心なり。仏法のうえは、何事も報謝と存ずべきなりと云々。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如編『真宗法要』第5冊（巻十九〜二十二）（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02、担当H）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-80"
+}

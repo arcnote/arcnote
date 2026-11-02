@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-020",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 20,
+ "no": 20,
+ "kan": "matsu",
+ "title": "御一代聞書　（王法は額に、仏法は内心に）",
+ "page": "7",
+ "koma": 109,
+ "text": "一王法ハ額ニアテヨ　佛法ハ内心ニ深ク　蓄ヨトノ仰ニ候　仁義トイフ事モ　端正アルヘキ　コトナルヨシニ候",
+ "yomi": "一、王法は額にあてよ、仏法は内心に深く蓄えよとの仰せに候う。仁義ということも、端正《たんじょう》あるべきことなるよしに候う。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如編『真宗法要』第5冊（巻十九〜二十二）（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02、担当H）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-86"
+}
