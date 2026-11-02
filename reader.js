@@ -12,6 +12,21 @@
    - 出す・隠すの判断は IntersectionObserver、帯の高さは ResizeObserver に任せる（どちらもブラウザが配置を計算し終えた後に知らせてくる）。
    - 帯を画面の外から出し入れする形もやめた（帯の中の select が、出し入れのたびにページ全体の配置のやり直しを起こした）。 */
 (function(){
+  /* 4. 確認モード（編者だけ。2026-11-02）。#arcreview=合言葉 を付けて開くと、このブラウザに覚えて review.js を読み込む。
+     #arcreview=off で忘れる。合言葉のないブラウザ（ふつうの読者）には何も起きない */
+  try {
+    var hm = /(?:^#|&)arcreview=([^&]*)/.exec(location.hash);
+    if (hm) {
+      if (hm[1] === 'off') { localStorage.removeItem('arcReview'); } else { localStorage.setItem('arcReview', decodeURIComponent(hm[1])); }
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    if (localStorage.getItem('arcReview')) {
+      var rs = document.createElement('script');
+      rs.src = '/review.js?t=' + Math.floor(Date.now() / 36e5);
+      document.head.appendChild(rs);
+    }
+  } catch (e) {}
+
   var reduce = function(){ return matchMedia('(prefers-reduced-motion: reduce)').matches; };
   var toTop = function(e){ if (e) e.preventDefault(); scrollTo({top:0, behavior: reduce() ? 'auto' : 'smooth'}); };
   var root = document.getElementById('root') || document.body;
