@@ -109,7 +109,13 @@
       return r.json().then(function(j){ if (state !== 'ok') { state = 'ok'; setBadge(); } return j; }, function(){ return {ok: false, err: '返事が変です'}; });
     });
   }
-  function errMsg(j){ return (j && j.err) === 'login' ? 'ログインが切れています。左下の札から入り直してください' : (j && j.err) || '送れませんでした'; }
+  /* 受け口の中で失敗したとき（err:'server'）は、理由（msg）も出す（2026-11-03。入力規則で止まったのに「server」としか出なかったため） */
+  function errMsg(j){
+    if ((j && j.err) === 'login') return 'ログインが切れています。左下の札から入り直してください';
+    var m = (j && j.err) || '送れませんでした';
+    if (j && j.msg) m += '（' + String(j.msg).replace(/^Exception:\s*/, '').slice(0, 160) + '）';
+    return m;
+  }
 
   /* ---------- メモ欄（下書きを含めて描き、道具を付ける） ---------- */
   var memos = [];
@@ -304,7 +310,7 @@
       } else {
         setBadge();
         if (j && j.err === 'login') say('ログインが切れています。このブラウザに残しました。左下の札から入り直すと送ります', 6000);
-        else say('送れませんでした：' + ((j && j.err) === 'key' ? '受け口の合言葉が違います（Cloudflare の GAS_KEY）' : errMsg(j)), 6000);
+        else say('送れませんでした：' + ((j && j.err) === 'key' ? '受け口の合言葉が違います（Cloudflare の GAS_KEY）' : errMsg(j)), 10000);
       }
     }).catch(function(){
       busy = false; setBadge();
