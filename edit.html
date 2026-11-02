@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>編者の入口｜浄土真宗聖教ノート</title>
+<!-- 編者モードの入口（2026-11-02）。Cloudflare Access（Google ログイン）の関所の内側に置く。
+     ここを開くと、このブラウザに編者の印（localStorage の arcEditor）を付ける。印は秘密ではなく、
+     書き込めるかどうかは受け口（functions/api/edit/*）がログインの印を確かめて決める。 -->
+<style>
+:root{--paper:#ffffff;--ink:#1c1c1c;--muted:#6f6f6f;--rule:#e7e7e7;--accent:#284a8a;--ok:#2f5d50;--ng:#9f1239}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--ok:#8fc7b4;--ng:#fda4af;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--ok:#8fc7b4;--ng:#fda4af;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;font-size:15px;line-height:1.8;margin:0;padding:0 16px 64px}
+.wrap{max-width:32rem;margin:0 auto;padding-top:48px}
+h1{font-size:20px;margin:0 0 16px}
+p{margin:0 0 12px}
+.st{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:16px 0}
+.st.ok{border-color:var(--ok)}.st.ng{border-color:var(--ng)}
+.st b{display:block;margin-bottom:4px}
+.st.ok b{color:var(--ok)}.st.ng b{color:var(--ng)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btns a,.btns button{font:inherit;font-size:14px;padding:7px 16px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);text-decoration:none;cursor:pointer}
+.btns .main{background:var(--accent);color:var(--paper)}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>編者の入口</h1>
+<div class="st" id="st"><b>確かめています…</b></div>
+<div class="btns" id="btns"></div>
+<p style="margin-top:28px"><small>ここは編者だけの入口です。編者モードでは、語句を選んで「置き換え指示」を送ったり、段のメモを書いて公開したりできます。</small></p>
+</div>
+<script>
+(function(){
+  var st = document.getElementById('st'), btns = document.getElementById('btns');
+  var back = new URLSearchParams(location.search).get('back') || '';
+  if (!/^\/(?!\/)/.test(back)) back = '';           /* よそのサイトへは戻さない */
+  function show(cls, title, body, links){
+    st.className = 'st ' + cls;
+    st.innerHTML = '<b></b><span></span>';
+    st.querySelector('b').textContent = title; st.querySelector('span').textContent = body || '';
+    btns.innerHTML = links || '';
+  }
+  function off(){
+    try { localStorage.removeItem('arcEditor'); } catch (e) {}
+    show('', 'このブラウザの編者モードを止めました', 'ログインそのものを終えるときは「ログアウト」を。',
+      '<a href="/">トップへ</a><a href="/cdn-cgi/access/logout">ログアウト</a>');
+  }
+  fetch('/api/edit/whoami', {credentials: 'same-origin', redirect: 'manual', cache: 'no-store'})
+    .then(function(r){ return r.type === 'opaqueredirect' ? {ok: false} : r.json(); })
+    .then(function(j){
+      if (j && j.ok) {
+        try { localStorage.setItem('arcEditor', '1'); } catch (e) {}
+        show('ok', '編者モードを有効にしました', j.email + ' でログインしています。このブラウザで読み物のページを開くと、編者用のボタンが出ます。',
+          (back ? '<a class="main" href="' + back.replace(/"/g, '&quot;') + '">もとのページへ戻る</a>' : '<a class="main" href="/">トップへ</a>') +
+          '<button type="button" id="off">このブラウザで止める</button>');
+        document.getElementById('off').addEventListener('click', off);
+        if (back) setTimeout(function(){ location.replace(back); }, 1200);
+      } else {
+        show('ng', 'ログインできていません', 'このページを開き直すと、Google でのログインに進みます。',
+          '<a class="main" href="' + location.pathname + location.search + '">開き直す</a><button type="button" id="off">このブラウザで止める</button>');
+        document.getElementById('off').addEventListener('click', off);
+      }
+    })
+    .catch(function(){ show('ng', 'つながりませんでした', '少しして、開き直してください。', '<a class="main" href="">開き直す</a>'); });
+})();
+</script>
+</body>
+</html>

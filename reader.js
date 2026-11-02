@@ -12,20 +12,76 @@
    - 出す・隠すの判断は IntersectionObserver、帯の高さは ResizeObserver に任せる（どちらもブラウザが配置を計算し終えた後に知らせてくる）。
    - 帯を画面の外から出し入れする形もやめた（帯の中の select が、出し入れのたびにページ全体の配置のやり直しを起こした）。 */
 (function(){
-  /* 4. 確認モード（編者だけ。2026-11-02）。#arcreview=合言葉 を付けて開くと、このブラウザに覚えて review.js を読み込む。
-     #arcreview=off で忘れる。合言葉のないブラウザ（ふつうの読者）には何も起きない */
+  /* 4. メモ欄と編者モード（2026-11-02）
+     - 読む人：/api/memo からこのページの公開済みのメモを受け取り、段のメモ欄に出す。
+       このページのメモを受け口で扱っていない（known が false）ときと、つながらないときは、ページに組み込んだメモのまま。
+     - 編者：このブラウザに編者の印（localStorage の arcEditor。arcnote.org/edit で付く）があれば editor.js を読み込む。
+       editor.js が下書きを含めて描き直し、直す・消す・公開のボタンを付ける。印は秘密ではない（書けるかは受け口が決める）。
+     - 前の確認モード（#arcreview=合言葉）は 2026-11-02 にやめた。合言葉が残っていれば消す。 */
+  var memo = (function(){
+    var page = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/\//g, '-') || 'index';
+    var SECS = 'section.dan[id],section.tsu[id]';
+    var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+    var day = function(iso){ try { return new Date(iso).toLocaleDateString('sv-SE', {timeZone: 'Asia/Tokyo'}); } catch (e) { return String(iso).slice(0, 10); } };
+    function lcOf(sec, make){
+      var lc = sec.querySelector('.layer.Lc');
+      if (lc || !make) return lc;
+      lc = document.createElement('div');
+      lc.className = 'layer Lc';
+      lc.innerHTML = '<div class="lab">メモ（編者個人の理解）</div>';
+      var foot = sec.querySelector(':scope > .foot');
+      sec.insertBefore(lc, foot || null);
+      return lc;
+    }
+    function render(list, editable){
+      var by = {};
+      (list || []).forEach(function(m){ (by[m.dan] = by[m.dan] || []).push(m); });
+      document.querySelectorAll(SECS).forEach(function(sec){
+        var ms = by[sec.id] || [], lc = lcOf(sec, editable || ms.length);
+        if (!lc) return;
+        Array.prototype.slice.call(lc.children).forEach(function(x){ if (!x.classList.contains('lab')) x.remove(); });
+        var h = '';
+        if (!ms.length) h = '<p class="com empty">まだありません。</p>';
+        ms.forEach(function(m){
+          var ed = m.updated && day(m.updated) !== day(m.created) ? '（直し ' + day(m.updated) + '）' : '';
+          h += '<div class="memo' + (m.pub === false ? ' draft' : '') + '" data-id="' + esc(m.id) + '"><p class="com">' +
+               (m.pub === false ? '<span class="mz-draft">下書き・自分にだけ見えます</span>' : '') +
+               esc(m.text).replace(/\n/g, '<br>') + '<br><span class="src">— 編者　' + day(m.created) + ed + '</span></p>';
+          if (editable) {
+            h += '<div class="mz-tools"><button type="button" data-mz="edit" data-id="' + esc(m.id) + '">直す</button>' +
+                 (m.pub === false ? '<button type="button" data-mz="pub" data-id="' + esc(m.id) + '">公開する</button>'
+                                  : '<button type="button" data-mz="unpub" data-id="' + esc(m.id) + '">下書きに戻す</button>') +
+                 '<button type="button" class="warn" data-mz="del" data-id="' + esc(m.id) + '">消す</button></div>';
+          }
+          h += '</div>';
+        });
+        if (editable) h += '<div class="mz-tools mz-add"><button type="button" data-mz="add">＋ メモを書く</button></div>';
+        lc.insertAdjacentHTML('beforeend', h);
+      });
+    }
+    function loadPublic(){
+      if (!document.querySelector(SECS)) return;
+      fetch('/api/memo?page=' + encodeURIComponent(page)).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+        if (j && j.ok && j.known) render(j.memos, false);
+      }).catch(function(){});
+    }
+    return {page: page, render: render, loadPublic: loadPublic};
+  })();
+  window.arcMemo = memo;
   try {
-    var hm = /(?:^#|&)arcreview=([^&]*)/.exec(location.hash);
-    if (hm) {
-      if (hm[1] === 'off') { localStorage.removeItem('arcReview'); } else { localStorage.setItem('arcReview', decodeURIComponent(hm[1])); }
-      history.replaceState(null, '', location.pathname + location.search);
-    }
-    if (localStorage.getItem('arcReview')) {
-      var rs = document.createElement('script');
-      rs.src = '/review.js?t=' + Math.floor(Date.now() / 36e5);
-      document.head.appendChild(rs);
-    }
+    if (/(?:^#|&)arcreview=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    localStorage.removeItem('arcReview');
   } catch (e) {}
+  var isEditor = false;
+  try { isEditor = !!localStorage.getItem('arcEditor'); } catch (e) {}
+  if (isEditor && document.querySelector('section.dan[id],section.tsu[id]')) {
+    var rs = document.createElement('script');
+    rs.src = '/editor.js?t=' + Math.floor(Date.now() / 36e5);
+    rs.onerror = memo.loadPublic;
+    document.head.appendChild(rs);
+  } else {
+    memo.loadPublic();
+  }
 
   var reduce = function(){ return matchMedia('(prefers-reduced-motion: reduce)').matches; };
   var toTop = function(e){ if (e) e.preventDefault(); scrollTo({top:0, behavior: reduce() ? 'auto' : 'smooth'}); };
