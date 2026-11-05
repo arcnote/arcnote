@@ -452,7 +452,7 @@
     "date": "2026-11-03"
   },
   "gyakushuseppo.html": {
-    "sha256": "c1964035a4c7dcc1a5f3a79c2b737aa3a5f3a5ae90494b40ec8e66f8fa2d88b5",
+    "sha256": "bfc623c8fe7a014e588fb8cd2a60e449d093245aff8b29546aa457895ee7b759",
     "date": "2026-11-06"
   },
   "hajakenshosho-chu.html": {
@@ -564,8 +564,8 @@
     "date": "2026-11-03"
   },
   "kangyosho-sanzen.html": {
-    "sha256": "240506f403702b321f5538e582f01c63a5595fe398567bf5d039b139cafcbf3a",
-    "date": "2026-11-03"
+    "sha256": "ce81da6759f1b281a8268e824bcdf212d470484f788629de8dd604d7457a533d",
+    "date": "2026-11-06"
   },
   "kangyosho.html": {
     "sha256": "36932ff9733c9ec95dd9342cf459c00249de652cb98a1430e0338c0b466456cc",
@@ -780,7 +780,7 @@
     "date": "2026-11-01"
   },
   "senchakushu.html": {
-    "sha256": "147fc23baf742213e25b7f8a6f5603d07db0d2d292f29bf4dd5a45faabfa7916",
+    "sha256": "5d06f9bcb37324197e7827dc582289dd92381c60863b40f847f9f65864dc2ed2",
     "date": "2026-11-06"
   },
   "shichikajo.html": {
