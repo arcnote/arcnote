@@ -136,10 +136,10 @@ TOC = [
          {'id': 'h-zonkaku', 'title': '存覚上人', 'aka': ['存覚上人'], 'kinds': [(None, ['jimyosho', 'nyoninojokikigaki', ('series', '浄土真要鈔', '本・末', ['jodoshinyosho-hon', 'jodoshinyosho-matsu'], 'jodoshinyosho'), 'shojinhongaishu', ('series', '破邪顕正鈔', '巻上・巻中・巻下', ['hajakenshosho-jo', 'hajakenshosho-chu', 'hajakenshosho-ge'], 'hajakenshosho')])]},
      ]},
     {'id': 'h-rennyo', 'title': '蓮如上人', 'sub': '本願寺第八代', 'aka': ['蓮如上人'],
-     'note': '御文章は帖内の八十通を載せています（試作）。帖外の御文章は準備中です。',
+     'note': '御文章は帖内の八十通と、帖外の御文章（『蓮如上人遺文』による）を載せています（試作）。',
      'groups': [
-         {'id': 'h-gobunsho', 'title': '御文章', 'kinds': [(None, ['gobunsho'])]},
-         {'id': 'h-rennyo-sho', 'title': '蓮如上人の著述', 'kinds': [(None, ['shoshingetaii'])]},
+         {'id': 'h-gobunsho', 'title': '御文章', 'kinds': [(None, ['gobunsho', ('series', '帖外御文章', '年紀・年紀未詳・消息など・真偽未定', ['chogaigobunsho-nenki', 'chogaigobunsho-minen', 'chogaigobunsho-shosoku', 'chogaigobunsho-gi'], 'chogaigobunsho')])]},  # 2026-11-15 帖外
+         {'id': 'h-rennyo-sho', 'title': '蓮如上人の著述', 'kinds': [(None, ['shoshingetaii', 'rennyowakashu'])]},
          {'id': 'h-rennyo-kikigaki', 'title': '聞書・言行録', 'kinds': [(None, [('series', '蓮如上人御一代記聞書', '本・末', ['rennyogoichidaikikigaki-hon', 'rennyogoichidaikikigaki-matsu'], 'rennyogoichidaikikigaki'), ('series', '空善聞書', '本体・附', ['kuzenkikigaki-hon', 'kuzenkikigaki-fu'], 'kuzenkikigaki'), 'renjunki', 'jitsugokyuki', 'jitsugoki', 'honganjisahonoshidai', 'mukashimonogatariki', 'eigenkikigaki'])]},  # 2026-11-14 蓮如上人行実
          {'id': 'h-rennyo-eyo', 'title': '蓮如上人が依用された書', 'kinds': [(None, [('series', '安心決定鈔', '本・末', ['anjinketsujosho-hon', 'anjinketsujosho-matsu'], 'anjinketsujosho')])]},
      ]},

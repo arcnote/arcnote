@@ -55,6 +55,26 @@
     "sha256": "e4936055c0842a2a89facc97524a4f298d6b5ac719f712a3568573218103e148",
     "date": "2026-11-06"
   },
+  "chogaigobunsho-gi.html": {
+    "sha256": "5f7093f7b06a9fb2057157d9be434579146949877fd8a92e05db14403e82fa8c",
+    "date": "2026-11-15"
+  },
+  "chogaigobunsho-minen.html": {
+    "sha256": "37f006fc981ae6e98f632d486621f32a09f2eeb0c50f6adb632cd4ebc1a95089",
+    "date": "2026-11-15"
+  },
+  "chogaigobunsho-nenki.html": {
+    "sha256": "4d2dff46332a53494eb8ea762b4094188fda92af72d2bc5a6d57cb87e22f1bad",
+    "date": "2026-11-15"
+  },
+  "chogaigobunsho-shosoku.html": {
+    "sha256": "7e4779f09472f41e15489fced5871828ad3def8d21bbd638da03d9f6384f188c",
+    "date": "2026-11-15"
+  },
+  "chogaigobunsho.html": {
+    "sha256": "4a018efc009f0ab3fc7552674073a4bfc7e4dad7d58bcd69cc66c77c5f7b5b3a",
+    "date": "2026-11-15"
+  },
   "daiamidakyo-ge.html": {
     "sha256": "4b78f5b6507df5c372fb39daf1c5588fb9cc9dedff80898e0116ecbb9228675a",
     "date": "2026-11-06"
@@ -524,8 +544,8 @@
     "date": "2026-11-06"
   },
   "index.html": {
-    "sha256": "9c57732736272146b68f5598faa08b5eb11ba45cb38fe7d303342e2e4ac6ec5b",
-    "date": "2026-11-14"
+    "sha256": "d94792538f44605f9912002db92a798cf3fe8c9d7ac28ef297650c612ea753d6",
+    "date": "2026-11-15"
   },
   "jimyosho.html": {
     "sha256": "29dd3bfa993a82af0e87aa619a68aa76e1880abd1f161f00a86f29d158a9aaa4",
@@ -778,6 +798,10 @@
   "rennyogoichidaikikigaki.html": {
     "sha256": "135bf5c59b6475c8149b7dca13bd29f9b866f243322b66a18b9161f1db9db50f",
     "date": "2026-11-03"
+  },
+  "rennyowakashu.html": {
+    "sha256": "6fe7c6479816ea22d809d5a4c731d6520c439b808a952e834728ac335d400e71",
+    "date": "2026-11-14"
   },
   "ronchu-ge.html": {
     "sha256": "a5e17f4d30601cbef66164451ae5ff6933a041a5b913999102f43bdb5b15f98e",
