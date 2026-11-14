@@ -140,7 +140,7 @@ TOC = [
      'groups': [
          {'id': 'h-gobunsho', 'title': '御文章', 'kinds': [(None, ['gobunsho'])]},
          {'id': 'h-rennyo-sho', 'title': '蓮如上人の著述', 'kinds': [(None, ['shoshingetaii'])]},
-         {'id': 'h-rennyo-kikigaki', 'title': '聞書・言行録', 'kinds': [(None, [('series', '蓮如上人御一代記聞書', '本・末', ['rennyogoichidaikikigaki-hon', 'rennyogoichidaikikigaki-matsu'], 'rennyogoichidaikikigaki')])]},
+         {'id': 'h-rennyo-kikigaki', 'title': '聞書・言行録', 'kinds': [(None, [('series', '蓮如上人御一代記聞書', '本・末', ['rennyogoichidaikikigaki-hon', 'rennyogoichidaikikigaki-matsu'], 'rennyogoichidaikikigaki'), ('series', '空善聞書', '本体・附', ['kuzenkikigaki-hon', 'kuzenkikigaki-fu'], 'kuzenkikigaki'), 'renjunki', 'jitsugokyuki', 'jitsugoki', 'honganjisahonoshidai', 'mukashimonogatariki', 'eigenkikigaki'])]},  # 2026-11-14 蓮如上人行実
          {'id': 'h-rennyo-eyo', 'title': '蓮如上人が依用された書', 'kinds': [(None, [('series', '安心決定鈔', '本・末', ['anjinketsujosho-hon', 'anjinketsujosho-matsu'], 'anjinketsujosho')])]},
      ]},
     {'id': 'h-shiryo', 'title': '史料', 'note': '法然聖人の伝記と念仏の停止、大谷廟堂と門侶、本福寺の記録、葬送の記録、系図・目録などを載せる予定です。いまは準備中です。',
