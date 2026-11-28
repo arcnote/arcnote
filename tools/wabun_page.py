@@ -45,6 +45,14 @@ def title_html(t):
     return e(t)
 
 
+WN = re.compile(r'〔([^〔〕\n]*)〕')
+
+
+def wn(s):
+    """〔 〕（割注・小字の注・唱和の句）を少し小さく薄く見せる囲みにする（2026-11-28）"""
+    return WN.sub(lambda m: '<span class="wn">〔' + m.group(1) + '〕</span>', s)
+
+
 def paras(s):
     return ''.join('<p>' + line + '</p>' for line in s.split('\n') if line.strip())
 
@@ -242,7 +250,7 @@ def render(sut, recs):
                  + ''
                  '    <div class="dh"><span class="no">段' + str(r['no']) + '</span><h2>' + e(r['title']) + '</h2>'
                  '<span class="ref">' + e(src['short']) + ' p.' + e(r['page']) + '・<a href="' + koma_url(r['koma']) + '" target="_blank" rel="noopener">コマ' + str(r['koma']) + '</a></span></div>\n')
-        o.append('    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan">' + paras(kan) + '</div></div>\n')
+        o.append('    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan">' + paras(wn(kan)) + '</div></div>\n')
         if notes:
             lis = []
             for k, nt in enumerate(notes, 1):
@@ -250,7 +258,7 @@ def render(sut, recs):
                 lis.append('<li id="n-' + did + '-' + str(k) + '"' + cls + '><a class="back" href="#r-' + did + '-' + str(k) + '">' + str(k) + '</a><span>' + e(nt['t']) + '</span></li>')
             o.append('    <div class="layer Ln"><div class="lab">注</div><ol class="notes">' + ''.join(lis) + '</ol></div>\n')
         if r.get('yomi'):
-            o.append('    <div class="layer Ly"><div class="lab">' + e(sut.get('yomi_label_long','現代仮名（読みやすい形・試作）')) + '</div><div class="yomi">' + paras(ruby(e(r['yomi']))) + '</div></div>\n')
+            o.append('    <div class="layer Ly"><div class="lab">' + e(sut.get('yomi_label_long','現代仮名（読みやすい形・試作）')) + '</div><div class="yomi">' + paras(wn(ruby(e(r['yomi'])))) + '</div></div>\n')
         memo = r.get('memo') or ''
         o.append('    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div>'
                  + ('<div class="yomi">' + paras(e(memo)) + '</div>' if memo else '<p class="com">まだありません。</p>') + '</div>\n')

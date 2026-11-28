@@ -93,3 +93,7 @@ rt{position:static;left:auto;bottom:auto;transform:none;flex:none;display:flex;j
    各ページのひな形の .com・.src より強く効くように .Lc .memo を付ける（和文のページの .src は出典欄用の指定なので打ち消す） */
 .Lc .memo .com{font-family:var(--f-ui,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif);font-size:14px;line-height:1.8;color:var(--ink)}
 .Lc .memo .src{display:inline;padding:0;font-family:var(--f-ui,system-ui,sans-serif);font-size:11.5px;line-height:1.6;color:var(--muted);opacity:.75}
+
+/* 2026-11-28 〔 〕（割注・小字の注・唱和の句）は少し小さく薄く。文字のデータには〔 〕だけが残る */
+.wn{font-size:.82em;color:var(--muted)}
+.wn ruby rt{color:var(--muted)}
