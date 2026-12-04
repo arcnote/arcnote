@@ -544,8 +544,8 @@
     "date": "2026-11-29"
   },
   "index.html": {
-    "sha256": "d94792538f44605f9912002db92a798cf3fe8c9d7ac28ef297650c612ea753d6",
-    "date": "2026-11-15"
+    "sha256": "9ff1289d4d4fb017ac5ed4801f74a2f6ba0bd3fa181be538f31186cc06a51876",
+    "date": "2026-12-05"
   },
   "jimyosho.html": {
     "sha256": "cfb77c7d83ff8d214f7d8e2a017baf85f39948ecd066dddc1b46e4b89a3b858d",
@@ -643,13 +643,49 @@
     "sha256": "8dbd7688cf68f4ba3704e805e430a55ff37b39a16a21c54aea9f827fe273d747",
     "date": "2026-11-28"
   },
+  "kyogyo-butsu.html": {
+    "sha256": "0a3566d92db65a6966e8649134bb21daaff2342b255ca6faa85bb2b6b419b9a1",
+    "date": "2026-12-05"
+  },
+  "kyogyo-gyo.html": {
+    "sha256": "4bf497a490146c5f80454d0536db34c9c3a752f20f639cf0ffc44990a7380be8",
+    "date": "2026-12-05"
+  },
+  "kyogyo-kesin1.html": {
+    "sha256": "68fa937befd239561247fcd0d7f8bfeddaf3213300138c26a15c40bed4475059",
+    "date": "2026-12-05"
+  },
+  "kyogyo-kesin2.html": {
+    "sha256": "478667770b6dfbe0637df22ef0d3c40b9db9db0da7cc5b3fbd18c0627af5d590",
+    "date": "2026-12-05"
+  },
+  "kyogyo-kyo.html": {
+    "sha256": "12b02c3a63eef907246eb45fe860120d5486bf53cea033d0a774cc7a95aac81d",
+    "date": "2026-12-05"
+  },
+  "kyogyo-shin1.html": {
+    "sha256": "f7de5a1c8c6df299ce17181d347773988e86ee118643aae539ccf0bdbcb63ad5",
+    "date": "2026-12-05"
+  },
+  "kyogyo-shin2.html": {
+    "sha256": "598493a69639b20c7268161f61d24e2430dd7043a44ba069f493b07220f059d8",
+    "date": "2026-12-05"
+  },
+  "kyogyo-sho.html": {
+    "sha256": "cb6808c198d5cc2b73fb4b4e99af9c480bf2f6b2c3f0b56ecdd73e5cd4528bd7",
+    "date": "2026-12-05"
+  },
+  "kyogyo.html": {
+    "sha256": "67a8d7b4ec7c9176f23c6a1be2310ccd5504be7151b0df02d3ec77e4ac8f2004",
+    "date": "2026-12-05"
+  },
   "kyogyoshinshotaii.html": {
     "sha256": "9836ccf6e9b2cbf4ff5ee472eb691f1e448b81170f5c9512b54ea7e1df2f2e08",
     "date": "2026-11-28"
   },
   "log.html": {
-    "sha256": "912c8e635689f620d89f3c3692fa0f7b6a2fcd88414d5ac4d5e0ae07656bdcf5",
-    "date": "2026-11-29"
+    "sha256": "f84240d9cbe1c896ab341eebd6fb6211b2332bf968874c187bf39196d0377972",
+    "date": "2026-12-05"
   },
   "mattosho.html": {
     "sha256": "2d83985c29ba9e0c908af8e55ad06ec8bf436a8083ac620f69e70b74454944be",

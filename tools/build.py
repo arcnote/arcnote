@@ -89,6 +89,8 @@ STATIC_ITEMS = {  # 2026-11-02 一冊一行（書名・撰者／訳者・段数�
                '<span class="by">宋 畺良耶舎 訳</span><span class="count">33段</span></a></li>\n'),
     'amida': ('      <li><a href="amida.html"><span class="name">仏説阿弥陀経<small>小経</small></span>'
               '<span class="by">姚秦 鳩摩羅什 訳</span><span class="count">14段</span></a></li>\n'),
+    'kyogyo': ('      <li><a href="kyogyo.html"><span class="name">教行信証<small>顕浄土真実教行証文類</small></span>'
+               '<span class="by">親鸞聖人</span><span class="count">6巻（8ページ）　418段</span></a></li>\n'),  # 2026-12-05 高田本
     'gobunsho': ('      <li><a href="gobunsho/"><span class="name">帖内御文章<small>五帖八十通</small></span>'
                  '<span class="by">蓮如上人</span><span class="count">5帖　80通</span></a></li>\n'),
 }
@@ -122,8 +124,9 @@ TOC = [
           ]},
      ]},
     {'id': 'h-shuso', 'title': '宗祖 親鸞聖人', 'legacy': ['h-soshi'],
-     'note': '教行信証・和讃は準備中です。宗祖の和文の聖教、宗祖が書き写して門弟に勧められた書、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。',
+     'note': '教行信証は高田山専修寺刊の活字本（明治45年）の版面から、本文・訓点・書き下しを AI（Claude）が起こした試作です。和讃は準備中です。宗祖の和文の聖教、宗祖が書き写して門弟に勧められた書、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。',
      'groups': [
+         {'id': 'h-shuso-kyogyo', 'title': '教行信証', 'kinds': [(None, ['kyogyo'])]},  # 2026-12-05
          {'id': 'h-shuso-wabun', 'title': '宗祖の和文の聖教', 'kinds': [(None, ['sangyoojomonrui-ryaku', 'sangyoojomonrui-ko', 'songoshinzomeimon', 'ichinentanenmoni', 'yuishinshomoni', 'mattosho', 'goshosokushu'])]},  # 2026-11-02 真宗法要 第1冊
          {'id': 'h-shuso-eyo', 'title': '宗祖が書写・依用された書', 'kinds': [(None, ['yuishinsho', 'ichinentanenfunbetsuji', 'goseimonogatari'])]},
          {'id': 'h-shuso-shuhen', 'title': '宗祖の周辺', 'kinds': [(None, ['tannisho'])]},
@@ -702,6 +705,14 @@ def crumb_items(path):
             return base + [('/gobunsho/', '帖内御文章'), (None, '第' + _kan(int(n)) + '帖')]
         jo, tsu = n.split('-')
         return base + [('/gobunsho/', '帖内御文章'), (None, '第' + _kan(int(jo)) + '帖　第' + _kan(int(tsu)) + '通')]
+    if sid == 'kyogyo':  # 2026-12-05 教行信証の書全体の一覧
+        return [('/#h-shuso', '宗祖 親鸞聖人'), (None, '教行信証')]
+    if sid.startswith('kyogyo-'):  # 2026-12-05 教行信証の巻のページ
+        try:
+            k = next(x for x in json.load(open(os.path.join(ROOT, 'data', 'kyogyo', 'kans.json'), encoding='utf-8')) if 'kyogyo-' + x['page'] == path)
+            return [('/#h-shuso', '宗祖 親鸞聖人'), ('/kyogyo', '教行信証'), (None, k['short'])]
+        except StopIteration:
+            pass
     for slug, name, _, _, sh, g in series_list():  # 2026-11-01 夜 書全体の一覧ページ
         if sid == slug:
             return [('/#' + sh['id'], sh['title']), ('/#' + g['id'], g['title']), (None, name)]
@@ -741,7 +752,7 @@ SITE_STATUS = re.compile(r'(<div class="site"><b>.*?</b>)<span>([^<]+)</span>(</
 def inject_reader(page, path=''):
     """読み物ページ（表示の切り替え欄 .controls のあるページ）をそろえる（2026-11-01）：
     共通の reader.css・reader.js を差し込み、パンくずを TOC から作り直し、状態（試作・校閲中）をヘッダーの右から書名の横の札へ移す"""
-    if 'class="controls"' not in page and path != 'gobunsho/index.html' and path.split('.html')[0] not in [x[0] for x in series_list()]:
+    if 'class="controls"' not in page and path not in ('gobunsho/index.html', 'kyogyo.html') and path.split('.html')[0] not in [x[0] for x in series_list()]:
         return page
     # 2026-11-01 夕：ブラウザが古い reader.* を4時間覚えるので（Cloudflare の設定）、中身の md5 を ?v= に付けて、直したらすぐ届くようにする
     page = re.sub(r'<link rel="stylesheet" href="/reader\.css[^"]*">\n?', '', page)
@@ -935,6 +946,8 @@ def main():
         page = wabun_page.render(sut, recs)
         wfoot = lambda d, s=sut: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', s['source_foot'])
         write(sut['page'], apply_footer(sut['page'], page, upd, wfoot), check, results)
+    import kyogyo_page  # 2026-12-05 教行信証（巻ごとのページと書全体の一覧）
+    kyogyo_page.build(sys.modules[__name__], gl, upd, check, results)
     # 2026-11-01 夜：巻ものの書全体の一覧ページ（<slug>.html）
     ps = publish_set()
     for slug, name, sub, ids, _, _ in series_list():

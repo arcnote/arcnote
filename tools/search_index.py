@@ -13,7 +13,7 @@ FOLD = "乘乗 亂乱 來来 佛仏 傳伝 內内 兩両 勸勧 參参 國国 �
 RUBY = re.compile(r'《[^》]*》|｜')
 
 # 結果に出てくる作品の並び（トップの収録の順）
-ORDER = ['daikyo', 'kangyo', 'amida', 'gobunsho', 'igyobon', 'joron', 'ronchu', 'sanamidabutsuge', 'ryakuron', 'anrakushu',
+ORDER = ['daikyo', 'kangyo', 'amida', 'gobunsho', 'kyogyo', 'igyobon', 'joron', 'ronchu', 'sanamidabutsuge', 'ryakuron', 'anrakushu',
          'kangyosho', 'hojisan', 'kannenbomon', 'ojoraisan', 'hanjusan', 'daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo', 'ichimaikishomon', 'etchukomyobo', 'kurodashonin', 'shichikajo', 'junimondo', 'nenbutsuojogi', 'nenbutsudai', 'senchakushu', 'wagotoroku-1', 'wagotoroku-2', 'wagotoroku-3', 'wagotoroku-4', 'wagotoroku-5', 'shuiwagotoroku-6', 'shuiwagotoroku-7', 'ojoyoshu-jo-hon', 'ojoyoshu-jo-matsu', 'ojoyoshu-chu-hon', 'ojoyoshu-chu-matsu', 'ojoyoshu-ge-hon', 'ojoyoshu-ge-matsu']
 
 
@@ -46,6 +46,11 @@ def build():
             continue
         d = os.path.join(ROOT, 'data', w)
         if not os.path.isdir(d):
+            continue
+        if w == 'kyogyo':  # 2026-12-05 教行信証（data/kyogyo は巻の並び kans.json と一段一ファイル）
+            import kyogyo_page
+            wi = len(works); works.append('教行信証')
+            recs += kyogyo_page.search_recs(ROOT, wi, load, clean)
             continue
         if w == 'gobunsho':
             wi = len(works); works.append('御文章')
