@@ -58,17 +58,31 @@ def paras(s):
 
 
 def mark_notes(text_esc, notes, did):
-    """本文（エスケープ済み）に注の印を付ける"""
+    """本文（エスケープ済み）に注の印を付ける。
+    2026-12-07：注の語の位置を先にすべて決めてから、一度に差し込む（それまでは一つずつ差し込んだため、
+    前の注の印や赤字の囲みに重なる語の注が見つからず、本文に番号が出ないことがあった）。赤字の囲みは、ほかの囲みと交わらないものだけ"""
+    hits = []
     for k, nt in enumerate(notes, 1):
         w = e(nt.get('w', ''))
-        cls = 'nref dq' if nt.get('dq') else 'nref'
-        ref = '<a class="' + cls + '" href="#n-' + did + '-' + str(k) + '" id="r-' + did + '-' + str(k) + '">' + str(k) + '</a>'
-        if w and w in text_esc:
-            i = text_esc.index(w) + len(w)
-            head = text_esc[:i - len(w)]
-            body = ('<span class="dq">' + w + '</span>') if nt.get('dq') else w
-            text_esc = head + body + ref + text_esc[i:]
-    return text_esc
+        i = text_esc.find(w) if w else -1
+        if i >= 0:
+            hits.append((i, i + len(w), k, bool(nt.get('dq'))))
+    spans = []
+    for a, b, k, dq in hits:
+        if dq and (a, b) not in spans and all(b <= x or a >= y or (x <= a and b <= y) or (a <= x and y <= b) for x, y in spans):
+            spans.append((a, b))
+    ins = []
+    for a, b in spans:
+        ins.append((a, 2 - (b - a) / 1e6, '<span class="dq">'))
+        ins.append((b, 0, '</span>'))
+    for a, b, k, dq in hits:
+        ins.append((b, 1 + k / 1e5, '<a class="' + ('nref dq' if dq else 'nref') + '" href="#n-' + did + '-' + str(k) + '" id="r-' + did + '-' + str(k) + '">' + str(k) + '</a>'))
+    ins.sort(key=lambda x: (x[0], x[1]))
+    out, last = [], 0
+    for pos, _, h in ins:
+        out.append(text_esc[last:pos]); out.append(h); last = pos
+    out.append(text_esc[last:])
+    return ''.join(out)
 
 
 CSS = r'''
