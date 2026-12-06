@@ -97,14 +97,14 @@ STATIC_ITEMS = {  # 2026-11-02 一冊一行（書名・撰者／訳者・段数�
 
 TOC = [
     {'id': 'h-kyo', 'title': '経典', 'legacy': ['h-iyaku'],
-     'note': '浄土三部経は、CBETA 版『大正新脩大藏經』に同書の校勘記の流布本の読みを当てた本文に、書き下し・本文の異同・書き下しの比較・メモを重ねています。異訳は本文を先に載せ、書き下し（試作）を一本ずつ加えています。',
+     'note': '浄土三部経は、CBETA 版『大正新脩大藏經』に同書の校勘記の流布本の読みを当てた本文に、書き下し・本文の異同・書き下しの比較・メモを重ねています。異訳は本文を先に載せ、書き下し（下書き）を一本ずつ加えています。',
      'groups': [
          {'id': 'h-sanbukyo', 'title': '浄土三部経', 'kinds': [(None, [('series', '仏説無量寿経', '巻上・巻下', ['daikyo-jo', 'daikyo-ge'], 'daikyo'), 'kangyo', 'amida'])]},
          {'id': 'h-iyakukyo', 'title': '異訳', 'sub': '無量寿経・阿弥陀経の異訳',
           'kinds': [(None, [('series', '大阿弥陀経', '巻上・巻下', ['daiamidakyo-jo', 'daiamidakyo-ge'], 'daiamidakyo'), ('series', '平等覚経', '巻一・巻二・巻三・巻四', ['byodogakukyo-1', 'byodogakukyo-2', 'byodogakukyo-3', 'byodogakukyo-4'], 'byodogakukyo'), ('series', '無量寿如来会', '巻上・巻下', ['nyoraie-jo', 'nyoraie-ge'], 'nyoraie'), ('series', '荘厳経', '巻上・巻中・巻下', ['shogongyo-jo', 'shogongyo-chu', 'shogongyo-ge'], 'shogongyo'), 'shosankyo'])]},
      ]},
     {'id': 'h-shichiso', 'title': '七高僧',
-     'note': 'インド・中国の五祖の論・釈は、CBETA 版『大正新脩大藏經』の本文に書き下し（試作）を加えています。源信和尚・源空聖人の書は、国会図書館で公開されている刊本の版面から AI（Claude）が起こした試作で、照合前です。漢文の書き下しも AI（Claude）の試作（歴史的仮名遣い）です。',
+     'note': 'インド・中国の五祖の論・釈は、CBETA 版『大正新脩大藏經』の本文に書き下し（下書き）を加えています。源信和尚・源空聖人の書は、国会図書館で公開されている刊本の版面から AI（Claude）が起こした下書きで、照合前です。漢文の書き下しも AI（Claude）の下書き（歴史的仮名遣い）です。',
      'groups': [
          {'id': 'h-ryuju', 'title': '龍樹菩薩', 'sub': '第一祖', 'kinds': [(None, ['igyobon'])]},
          {'id': 'h-tenjin', 'title': '天親菩薩', 'sub': '第二祖', 'kinds': [(None, ['joron'])]},
@@ -124,7 +124,7 @@ TOC = [
           ]},
      ]},
     {'id': 'h-shuso', 'title': '宗祖 親鸞聖人', 'legacy': ['h-soshi'],
-     'note': '教行信証は高田山専修寺刊の活字本（明治45年）の版面から、本文・訓点・書き下しを AI（Claude）が起こした試作です。三帖和讃は文明本の系統の勤行本（明治26年）の版面から AI（Claude）が起こした試作です。宗祖の和文の聖教、宗祖が書き写して門弟に勧められた書、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。',
+     'note': '教行信証は高田山専修寺刊の活字本（明治45年）の版面から、本文・訓点・書き下しを AI（Claude）が起こした下書きです。三帖和讃は文明本の系統の勤行本（明治26年）の版面から AI（Claude）が起こした下書きです。宗祖の和文の聖教、宗祖が書き写して門弟に勧められた書、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。',
      'groups': [
          {'id': 'h-shuso-kyogyo', 'title': '教行信証', 'kinds': [(None, ['kyogyo'])]},  # 2026-12-05
          {'id': 'h-shuso-wasan', 'title': '三帖和讃', 'kinds': [(None, ['jodowasan', 'kosowasan', 'shozomatsuwasan'])]},  # 2026-12-06 文明本系（哲学書院本）
@@ -133,14 +133,14 @@ TOC = [
          {'id': 'h-shuso-shuhen', 'title': '宗祖の周辺', 'kinds': [(None, ['tannisho'])]},
      ]},
     {'id': 'h-sojo', 'title': '本願寺の相承',
-     'note': '国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。',
+     'note': '国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。',
      'groups': [
          {'id': 'h-kakunyo', 'title': '覚如上人', 'sub': '本願寺第三代', 'aka': ['覚如上人'],
           'kinds': [(None, ['shujisho', ('series', '口伝鈔', '巻上・巻中・巻下', ['kudensho-jo', 'kudensho-chu', 'kudensho-ge'], 'kudensho'), 'hongansho', 'gaijasho', 'gangansho', 'saiyosho', 'shussegani', 'kyogyoshinshotaii'])]},
          {'id': 'h-zonkaku', 'title': '存覚上人', 'aka': ['存覚上人'], 'kinds': [(None, ['jimyosho', 'nyoninojokikigaki', ('series', '浄土真要鈔', '本・末', ['jodoshinyosho-hon', 'jodoshinyosho-matsu'], 'jodoshinyosho'), 'shojinhongaishu', ('series', '破邪顕正鈔', '巻上・巻中・巻下', ['hajakenshosho-jo', 'hajakenshosho-chu', 'hajakenshosho-ge'], 'hajakenshosho')])]},
      ]},
     {'id': 'h-rennyo', 'title': '蓮如上人', 'sub': '本願寺第八代', 'aka': ['蓮如上人'],
-     'note': '御文章は帖内の八十通と、帖外の御文章（『蓮如上人遺文』による）を載せています（試作）。',
+     'note': '御文章は帖内の八十通と、帖外の御文章（『蓮如上人遺文』による）を載せています（下書き）。',
      'groups': [
          {'id': 'h-gobunsho', 'title': '御文章', 'kinds': [(None, ['gobunsho', ('series', '帖外御文章', '年紀・年紀未詳・消息など・真偽未定', ['chogaigobunsho-nenki', 'chogaigobunsho-minen', 'chogaigobunsho-shosoku', 'chogaigobunsho-gi'], 'chogaigobunsho')])]},  # 2026-11-15 帖外
          {'id': 'h-rennyo-sho', 'title': '蓮如上人の著述', 'kinds': [(None, ['shoshingetaii', 'rennyowakashu'])]},
@@ -331,23 +331,23 @@ def full_page(sid, gl, tpl):
             bun[r['id']] = ((bun.get(r['id']) + '・') if r['id'] in bun else '') + r['kamon']
             k = r.get('kamon')
     meta = {'id': sid, 'title': sut['title'], 'taisho': sut['taisho'], 'bun': bun, 'k_tag': 'CBETA版',
-            'v_empty': '大正蔵の校勘記に異同なし。', 'v_tag': '校勘記・各派の本文', 'y_tag': sut.get('state', '試作'), 'w_empty': '目立った分かれ目なし。', 'hk_book': '註釈版七祖篇'}
+            'v_empty': '大正蔵の校勘記に異同なし。', 'v_tag': '校勘記・各派の本文', 'y_tag': sut.get('state', '下書き'), 'w_empty': '目立った分かれ目なし。', 'hk_book': '註釈版七祖篇'}
     e = html.escape
     header = ('<nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><a href="index.html#' + (crumb_of(sut['id'])[0] + '">' + crumb_of(sut['id'])[1]) + '</a><span class="sep">›</span><span aria-current="page">' + e(sut['title']) + '</span></nav>\n'
               '    <h1>' + ((e(sut['title'].split('\u3000')[0]) + '<span class="sub">' + e(sut['vol']) + '</span>') if sut.get('vol') else e(sut['title'])) + '</h1>\n    <p class="full">' + e(sut['full_title']) + '</p>\n    <p class="by">' + e(sut['translator']) + '</p>\n'
               '    <div class="about">\n      <p class="lead">' + e(sut.get('about', '')) + '</p>\n'
               '      <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#h-honbun">凡例</a>へ</p>\n    </div>\n'
-              '    <div class="only" role="note"><p><b>' + e(sut.get('state', '試作')) + '</b></p><ul>' + ''.join('<li>' + e(x) + '</li>' for x in sut.get('notices', [])) + '</ul></div>')
+              '    <div class="only" role="note"><p><b>' + e(sut.get('state', '下書き')) + '</b></p><ul>' + ''.join('<li>' + e(x) + '</li>' for x in sut.get('notices', [])) + '</ul></div>')
     colo = ''.join('<p>' + e(c['note']) + '（大正蔵 ' + e(c['ref']) + '）</p><p>' + e(c['text']).replace('\n', '<br>') + '</p>' for c in sut.get('colophon', []))
     if colo:
         colo = '<section class="colo"><h3>底本の奥書・刊記など（本文には入れていないもの）</h3>' + colo + '</section>'
     src = ('<p>本文：『大正新脩大藏經』第' + str(int(sut['taisho']['vol'])) + '巻 No.' + str(int(sut['taisho']['no'])) + ' ' + e(sut['full_title']) + '（CBETA 版、CC BY-NC-SA 4.0）。句読点は CBETA 版により、新式の記号（？！：；——《》など）は除いて句点・読点に改めた。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にした。</p>\n'
-           '    <p>書き下し：AI（Claude）による下書き（試作）。各派の書き下しを見る前に起こし、比較のあとで直した所は原稿に記録した。</p>\n'
+           '    <p>書き下し：AI（Claude）による下書き。各派の書き下しを見る前に起こし、比較のあとで直した所は原稿に記録した。</p>\n'
            '    <p>本文の異同：大正蔵の校勘記（宋・元・明本など）による違いと、『浄土真宗聖典全書』（本願寺出版社）の本文との違い（巻-頁を付けて短く示す）。</p>\n'
            '    <p>書き下しの比較：音にして読みが変わる所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）七祖篇』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>\n'
            '    <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>')
     page = (tpl.replace('__TITLE__', e(sut['title'])).replace('__HEADER__', header).replace('__REL__', colo).replace('__SRC__', src)
-            .replace('__STATE__', e(sut.get('state', '試作'))).replace('__META__', json.dumps(meta, ensure_ascii=False))
+            .replace('__STATE__', e(sut.get('state', '下書き'))).replace('__META__', json.dumps(meta, ensure_ascii=False))
             .replace('__DATA__', json.dumps(D, ensure_ascii=False)))
     page = page.replace('__GLOSSARY__', json.dumps(card_data(gl), ensure_ascii=False) if gl is not None else '{}')
     return sut, page
@@ -642,7 +642,7 @@ FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiE
 # 各ページのヘッダー（.site）に小さな検索窓を足す。ページごとのひな形は直さず、フッターの小さなスクリプトで差し込む。
 HEAD_SEARCH = (
     '<style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}'
-    '.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.4;padding:3px 12px;border:1px solid var(--rule,#e7e7e7);'
+    '.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);'
     'border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}'
     '.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}'
     '@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style>'
@@ -650,6 +650,27 @@ HEAD_SEARCH = (
     'var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");'
     'f.innerHTML=\'<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">\';'
     's.insertBefore(f,s.children[1]||null)})()</script>')
+
+
+# 2026-12-06 全ページ共通の見やすさ（デジタル庁デザインシステムを参考）：操作する部品の枠は背景と 3:1 以上、入力欄は 16px、読んだリンクは色を変える
+SITE_A11Y = (':root{--line-ui:#767676;--visited:#5b3a8c}'
+             '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}'
+             ':root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}'
+             'input[type="search"],select{border-color:var(--line-ui)!important}'
+             '.tocq input{font-size:16px!important}'
+             '.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}'
+             '.toc ol.sutras a .count::after{content:" ›"}'
+             '.sitefoot,.sitefoot nav{font-size:14px!important}')
+
+
+def fix_title(page):
+    """題を「書名｜浄土真宗聖教ノート」にそろえる（2026-12-06）。状態は題に入れない"""
+    def f(m):
+        t = m.group(1).replace('（試作）', '').replace('（下書き）', '').strip()
+        if '浄土真宗聖教ノート' not in t:
+            t += '｜浄土真宗聖教ノート'
+        return '<title>' + t + '</title>'
+    return re.sub(r'<title>(.*?)</title>', f, page, count=1, flags=re.S)
 
 
 def footer_html(date):
@@ -666,13 +687,14 @@ def footer_html(date):
             '.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}'
             '@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}'
             '@media print{.sitefoot nav{display:none}}'
+            + SITE_A11Y +
             '</style>'
             '<footer class="sitefoot">'
             '<nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a>'
             '<a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a>'
             '<a href="' + FORM + '" target="_blank" rel="noopener">ご指摘・ご意見</a></nav>'
-            '<div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています（「試作」の札のあるページは、編者の確認前です）。</p>'
-            '<p>本文は CBETA 版『大正新脩大藏經』によります。このサイトの内容は '
+            '<div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。題の横の札が「下書き」のページは編者の確認前です。「編者通読済み」のページも、原典との一字ずつの照合はこれからです。</p>'
+            '<p>本文は CBETA 版『大正新脩大藏經』によります。このノートの内容は '
             '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。'
             '　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div>'
             '<p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 ' + date + '</span></p>'
@@ -746,13 +768,14 @@ def crumb_nav(path):
     return out + '</nav>'
 
 
-BADGE = {'試作': 'b-shisaku', '校閲中': 'b-koetsu'}
+BADGE = {'下書き': 'b-shisaku', '編者通読済み': 'b-koetsu'}
+STATE_NAME = {'試作': '下書き', '校閲中': '編者通読済み'}  # 2026-12-06 前の言い方 → 検証段階の名前
 SITE_STATUS = re.compile(r'(<div class="site"><b>.*?</b>)<span>([^<]+)</span>(</div>)')
 
 
 def inject_reader(page, path=''):
     """読み物ページ（表示の切り替え欄 .controls のあるページ）をそろえる（2026-11-01）：
-    共通の reader.css・reader.js を差し込み、パンくずを TOC から作り直し、状態（試作・校閲中）をヘッダーの右から書名の横の札へ移す"""
+    共通の reader.css・reader.js を差し込み、パンくずを TOC から作り直し、状態（下書き・校閲中）をヘッダーの右から書名の横の札へ移す"""
     if 'class="controls"' not in page and path not in ('gobunsho/index.html', 'kyogyo.html') and path.split('.html')[0] not in [x[0] for x in series_list()]:
         return page
     # 2026-11-01 夕：ブラウザが古い reader.* を4時間覚えるので（Cloudflare の設定）、中身の md5 を ?v= に付けて、直したらすぐ届くようにする
@@ -770,9 +793,13 @@ def inject_reader(page, path=''):
             page = re.sub(r'<nav class="crumb"[^>]*>.*?</nav>', lambda m: nav, page, count=1, flags=re.S)
         else:  # 御文章の一覧など、パンくずのないページ
             page = re.sub(r'(<div class="site">.*?</div>\n?)', lambda m: m.group(1) + '<header class="sutra" style="padding-block:24px 0">' + nav + '</header>\n', page, count=1, flags=re.S)
+    # 2026-12-06 状態の語を検証段階の名前にそろえる（すでに札になっているページも）。「本文へ移動」を足す
+    page = re.sub(r'(<span class="badge [^"]*">)(試作|校閲中)(</span>)', lambda m: m.group(1) + STATE_NAME[m.group(2)] + m.group(3), page)
+    if 'class="skip"' not in page and 'id="root"' in page:
+        page = page.replace('<body>', '<body>\n<a class="skip" href="#root">本文へ移動</a>', 1)
     m = SITE_STATUS.search(page)
     if m and 'class="badge' not in page:
-        st = m.group(2).strip()
+        st = STATE_NAME.get(m.group(2).strip(), m.group(2).strip())
         page = page[:m.start()] + m.group(1) + m.group(3) + page[m.end():]
         badge = '<span class="badge ' + BADGE.get(st, 'b-shisaku') + '">' + html.escape(st) + '</span>'
         i = page.find('<h1')
@@ -785,7 +812,7 @@ def inject_reader(page, path=''):
 
 def apply_footer(path, page, upd, foot=None):
     import hashlib
-    page = inject_reader(page, path)
+    page = fix_title(inject_reader(page, path))
     assert FOOT_RE.search(page), path + ' にフッターの差し込み口がない'
     bare = FOOT_RE.sub('<!--SITEFOOT--><!--/SITEFOOT-->', page)
     h = hashlib.sha256(bare.encode('utf-8')).hexdigest()
@@ -834,7 +861,7 @@ def series_page(slug, name, sub, ids, ps):
     """巻ものの書全体の一覧ページ（2026-11-01 夜 慈海さん。帖内御文章の八十通の一覧と同じ形）：
     巻ごとに段の番号・題（と題の中の括弧の内容）・書き出しの一句を並べ、各巻のページのその段へ飛ぶ"""
     e = html.escape
-    secs, total, src, cite, state, author, kind = '', 0, '', '', '試作', '', ''
+    secs, total, src, cite, state, author, kind = '', 0, '', '', '下書き', '', ''
     ids = [s for s in ids if _shown(s, ps)]
     for sid in ids:
         sut, recs = dan_records(sid)
@@ -845,7 +872,7 @@ def series_page(slug, name, sub, ids, ps):
         kind = kind or sut.get('kind', '')
         if not cite and sut.get('taisho'):
             cite = '『大正新脩大藏經』第' + str(int(sut['taisho']['vol'])) + '巻 No.' + str(int(sut['taisho']['no'])) + '（CBETA 版）'
-        state = sut.get('state') or ('校閲中' if sut.get('book') in SUTRAS else state)  # 三部経は校閲中
+        state = sut.get('state') or ('編者通読済み' if sut.get('book') in SUTRAS else state)  # 三部経は編者通読済み
         vol = sut['title'].split('\u3000', 1)[1] if '\u3000' in sut['title'] else sut['title']
         vhead = vol.split('（')[0].strip()
         lis = ''
@@ -869,7 +896,7 @@ def series_page(slug, name, sub, ids, ps):
         secs += ('<details class="vol"><summary><span class="vt">' + e(vol) + '</span><span class="vc">全' + str(len(recs)) + '段</span></summary>'
                  '<p class="vgo"><a href="' + sut['page'] + '">この巻を読む ›</a></p><ol>' + lis + '</ol></details>')
     lead = ('この書は ' + str(len(ids)) + ' ページに分けて載せています（全' + str(total) + '段）。巻の名を押すと段の一覧が開きます。段の題を押すと、その巻のページのその段へ移ります。'
-            + ('本文は国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。段の題に小さく添えた内容の見出しは、編者側で付けたものです。' if kind == 'wabun'
+            + ('本文は国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。段の題に小さく添えた内容の見出しは、編者側で付けたものです。' if kind == 'wabun'
                else '本文は CBETA 版『大正新脩大藏經』によります。段の題は AI（Claude）が付けたものです。'))
     badge = '<span class="badge ' + BADGE.get(state, 'b-shisaku') + '">' + e(state) + '</span>'
     page = ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">\n'

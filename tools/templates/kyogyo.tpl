@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>教行信証　__KSHORT__（試作）</title>
+<title>教行信証　__KSHORT__</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
@@ -215,7 +215,7 @@ section.dan .Lk .kan{padding-left:2.3em}
 .tcard .tw .sk{font-family:"Times New Roman",serif;font-size:13px;font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:.01em}
 .only{margin:14px 0 0;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:4px;font-size:13.5px;display:grid;gap:4px}.only b{font-weight:500;color:var(--accent)}.only p{margin:0}.only ul{margin:0;padding-left:1.2em}
 </style>
-<meta name="description" content="顕浄土真実教行証文類（教行信証）__KSHORT__の本文・訓点・書き下し・本文の異同・書き下しの比較（試作）。">
+<meta name="description" content="顕浄土真実教行証文類（教行信証）__KSHORT__の本文・訓点・書き下し・本文の異同・書き下しの比較（下書き）。">
 <style>/* 表示の切り替え欄：下へスクロールで隠れ、上へスクロールで出る（2026-10-18） */.controls{transition:transform .25s ease,box-shadow .25s ease}.controls.ctl-hide{transform:translateY(calc(-100% - 2px))}.controls.ctl-float{box-shadow:0 2px 8px rgba(0,0,0,.06)}@media (prefers-reduced-motion: reduce){.controls{transition:none}}</style>
 <style>/* 2026-10-22 */
 ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
@@ -240,7 +240,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
 @media (max-width:520px){.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
 </style>
 <style>
-/* 教行信証（試作 2026-10-18）：訓点の層 */
+/* 教行信証（下書き 2026-10-18）：訓点の層 */
 #root:not([data-kun="off"]) .Lk .kplain{display:none}
 #root[data-kun="off"] .Lk .kun,#root[data-kun="off"] .Lk .kc{display:none}
 .kun{line-height:2.2}
@@ -258,7 +258,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
 </head>
 <body>
 <div class="wrap" id="root" data-mode="dan">
-  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>試作</span></div>
+  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>下書き</span></div>
   <header class="sutra">
     <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">トップ</a><span class="sep">›</span><span>顕浄土真実教行証文類</span><span class="sep">›</span><span aria-current="page">__KSHORT__</span></nav>
     <h1>顕浄土真実教行証文類</h1>
@@ -266,7 +266,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
     <details class="about">
       <summary>この巻について</summary>
       <p class="lead">__KLEAD__</p>
-      <p class="lead-note">説明：AI（Claude）による生成　／　本文・訓点・書き下しとも AI（Claude）による試作で、照合前です</p>
+      <p class="lead-note">説明：AI（Claude）による生成　／　本文・訓点・書き下しとも AI（Claude）による下書きで、照合前です</p>
     </details>
     <div class="only" role="note"><ul><li>比べた相手：本願寺派（『浄土真宗聖典（註釈版）第二版』）・大谷派（『真宗聖典 第二版』）。</li><li>ここに挙げたのは、音にして読みが変わる所です。送りがな・仮名と漢字の書き分け・句読点など、表記だけの違いは挙げていません。</li></ul></div>
     <p class="kun-note">本文・訓点は高田山専修寺刊の活字本（明治45年）の版面から起こしたものです。字の下の小さな仮名は左訓、薄い字・仮名は読みの確かでない所です。大正蔵（SAT）との字の違いは本文の異同に記します。くわしくは<a href="hanrei.html#h-kyogyo">凡例</a>へ。</p>
@@ -298,7 +298,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
     <h3>出典と状態</h3>
     <p>本文：『教行信証』（高田山専修寺、明治45年刊の活字本。国立国会図書館デジタルコレクション）の版面から AI（Claude）が書き起こしたもの。句点・中点・改行は大正蔵（SAT大蔵経テキストデータベース2018）のものを字の合う所に写した。〔 〕は割注など小字の所。大正蔵（SAT）との字の違い（字体だけの違いは除く）と、大正蔵の校異（底本は西本願寺本、甲＝坂東本・乙＝高田本）を本文の異同に記す。</p>
     <p>訓点：同じ版面の返り点・送り仮名・振り仮名・左訓を AI（Claude）が書き起こしたもの。左訓は字の下に小さく出す。読みの確かでない字・仮名は薄く出し、見えない仮名は「…」とした。</p>
-    <p>書き下し：AI（Claude）による下書き。高田本の返り点・送り仮名に従う（送り仮名の読めない所は前の下書きを残した）。漢字は新字体、仮名づかいは歴史的仮名づかい（本文は版面の字体のまま）。試作で、編者の確認前。</p>
+    <p>書き下し：AI（Claude）による下書き。高田本の返り点・送り仮名に従う（送り仮名の読めない所は前の下書きを残した）。漢字は新字体、仮名遣いは歴史的仮名遣い（本文は版面の字体のまま）。編者の確認前。</p>
     <p>書き下しの比較：音にして読みが変わる所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）第二版』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>
     <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>
   </footer>
@@ -332,7 +332,7 @@ D.forEach(d=>{
    '<section class="dan" id="'+id+'"><div class="dh"><span class="no">'+esc(d.lab)+'</span><h2>'+d.t+'</h2><span class="kamon">科文：'+esc(d.kamon)+(d.tref?'　／　大正蔵 <a href="'+sat(d.tref)+'" target="_blank" rel="noopener" title="SAT大蔵経テキストデータベースで開く">'+d.tref+'</a>':'')+'　／　註釈版 '+d.hp+'頁・真宗聖典 <a href="https://shinshuseiten.higashihonganji.or.jp/contents.html?id=2&amp;page='+parseInt(d.op)+'" target="_blank" rel="noopener" title="真宗聖典検索（東本願寺）で開く">'+d.op+'頁</a></span></div>'+
    '<div class="layer Lk"><div class="lab">本文<span class="tag">高田本</span><span class="cpy"><button type="button" class="cb" data-t="k" data-n="'+d.n+'" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="'+d.n+'" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></div><div class="kan kplain">'+nr(kl(wn(tm(esc(d.kd||d.kt||d.k)))),id)+'</div><div class="kan kun">'+nr(kun(d.kn),id).replace(/ id="([^"]+)-r(\d+)"/g,' id="$1-rk$2"')+'</div></div>'+
    '<div class="layer Lv"><div class="lab">本文の異同<span class="tag">高田本と SAT の違い・大正蔵の校異</span></div>'+v+(d.fn?'<ul class="fnl">'+d.fn.map(x=>'<li><b>'+esc(x[0])+'</b>'+(x[0]==='梵語'?'<i>'+esc(x[1])+'</i>'+(x[2]?'（'+esc(x[2])+'）':''):esc(x[1]))+'</li>').join('')+'</ul>':'')+'</div>'+
-   '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+'試作'+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.n+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div><div class="yomi">'+paras(d.yt||d.y)+'</div></div>'+
+   '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+'下書き'+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.n+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div><div class="yomi">'+paras(d.yt||d.y)+'</div></div>'+
    '<div class="layer Lw"><div class="lab">書き下しの比較</div>'+w+'</div>'+
    '<div class="layer Lc"><div class="lab">メモ</div>'+(d.c?'<p class="com">'+esc(d.c)+'<br><span class="src">— 編者</span></p>':'<p class="com empty">まだありません。</p>')+'</div>'+
    '<div class="foot">'+pn(d.n)+'<span class="r"><button type="button" class="cp" data-id="'+id+'">この段へのリンクをコピー</button><a class="report" target="_blank" rel="noopener" href="'+REPORT+encodeURIComponent('教行信証 '+d.lab+'（'+d.t+'）')+'">この段の誤りを報告</a></span></div></section>');

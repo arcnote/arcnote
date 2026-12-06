@@ -67,9 +67,9 @@ def index_page(b, kans, recs_of):
         secs += ('<details class="vol"><summary><span class="vt">' + e(k['short']) + '</span><span class="vc">全' + str(len(R)) + '段</span></summary>'
                  '<p class="vgo"><a href="' + page_of(k) + '">この巻を読む ›</a></p><ol>' + lis + '</ol></details>')
     lead = ('親鸞聖人の主著。この書は ' + str(len(kans)) + ' ページに分けて載せています（全' + str(total) + '段）。巻の名を押すと段の一覧が開きます。'
-            '本文・訓点・書き下しは、高田山専修寺刊の活字本（明治45年、国立国会図書館デジタルコレクション）の版面から AI（Claude）が起こした試作で、照合前です。'
+            '本文・訓点・書き下しは、高田山専修寺刊の活字本（明治45年、国立国会図書館デジタルコレクション）の版面から AI（Claude）が起こした下書きで、照合前です。'
             '句点・改行は大正蔵（SAT大蔵経テキストデータベース）のものを写し、大正蔵との字の違いと大正蔵の校異を本文の異同に記しています。段の題は編者側で付けたものです。')
-    badge = '<span class="badge b-shisaku">試作</span>'
+    badge = '<span class="badge b-shisaku">下書き</span>'
     return ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">\n'
             '<title>教行信証</title>\n'
             '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">\n'

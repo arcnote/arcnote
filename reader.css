@@ -97,3 +97,36 @@ rt{position:static;left:auto;bottom:auto;transform:none;flex:none;display:flex;j
 /* 2026-11-28 〔 〕（割注・小字の注・唱和の句）は少し小さく薄く。文字のデータには〔 〕だけが残る */
 .wn{font-size:.82em;color:var(--muted)}
 .wn ruby rt{color:var(--muted)}
+
+/* 2026-12-06 見やすさ・押しやすさ（デジタル庁デザインシステムを参考。決まりは claude/言葉の表.md「見た目の決まり」）
+   字：地の文 16px、補足は 14px 以上（注意書き .only・ul.notices と説明の出所 .lead-note は 2026-11-01 の決まりで 12px のまま）。
+   枠：操作する部品（切り替え・段の選択・入力欄）の枠は背景と 3:1 以上（--line-ui）。段の区切りの罫（--rule）は薄いまま。
+   押しやすさ：切り替えは高さ 40px 前後、コピー・閉じるは 36〜44px。リンクは色だけにせず下線。 */
+:root{--line-ui:#767676}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b}}
+:root[data-theme="dark"]{--line-ui:#8f8f8b}
+body{font-size:16px}
+.skip{position:absolute;left:-9999px;top:0;z-index:30;background:var(--paper);color:var(--accent);padding:10px 16px;border:2px solid var(--accent);border-radius:4px;font-size:16px}
+.skip:focus{left:8px;top:8px}
+.crumb{font-size:14px}
+.crumb a{text-decoration:underline;text-underline-offset:3px}
+h1 .badge{font-size:13px}
+.controls{font-size:14px;gap:4px 16px}
+.lab{font-size:14px}
+.tag{font-size:12px}
+.dh .no,.dh .kamon,.dh .ref{font-size:14px}
+.w,ul.list,ol.notes{font-size:16px}
+ul.list .note,.w .note,.w .src,.w dt,ol.notes .back,ul.list.vn .back,ul.list.vn .nn{font-size:14px}
+a.nref{font-size:12px}
+.Lc .memo .src{font-size:12.5px;opacity:1}
+footer,footer.src,.foot,.report,.cp,.rel h3,.rel .k{font-size:14px}
+.seg{border-color:var(--line-ui)}
+.seg button{padding:8px 14px}
+.seg button+button{border-left-color:var(--line-ui)}
+.chk{padding:4px 2px;gap:7px}
+.chk input{width:18px;height:18px}
+.rbar select,#jump{font-size:16px;border-color:var(--line-ui);padding:6px 8px}
+.cp,.cb{min-height:36px;min-width:36px;font-size:14px}
+.cb{justify-content:center}
+.tcard .x{width:44px;height:44px;top:0;right:0}
+.pn,.pn a{text-decoration:underline;text-underline-offset:3px}
