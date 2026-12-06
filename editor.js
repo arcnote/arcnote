@@ -77,7 +77,7 @@
     '<div class="f-k"><label for="rv-after">直した後</label><input type="text" id="rv-after" autocomplete="off" autocapitalize="off" spellcheck="false">' +
     '<div class="hint">空にして送ると「削除」。文字を足すときは、隣の字ごと選んで打ち直す。</div>' +
     '<label for="rv-note">林へのメモ（なくてもよい）</label><textarea id="rv-note" rows="2"></textarea>' +
-    '<label class="q"><input type="checkbox" id="rv-q">？ 確かめてから（林が調べてから直す）</label></div>' +
+    '<label class="q"><input type="checkbox" id="rv-q">？ 確かめてから（調べてから直す）</label></div>' +
     '<div class="f-m"><label for="rv-memo">メモ（編者個人の理解）</label><textarea id="rv-memo" class="big"></textarea>' +
     '<label class="q pubq"><input type="checkbox" id="rv-pub">すぐ公開する（外すと下書き。自分にだけ見える）</label></div>' +
     '<div class="btns"><button type="button" class="cancel">やめる</button><button type="button" class="send">送る</button></div></div>');

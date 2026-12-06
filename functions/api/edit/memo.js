@@ -4,7 +4,7 @@
      op:'add'   dan, text, pub(なければ下書き)
      op:'edit'  id, text
      op:'pub'   id, pub(true＝公開／false＝下書きに戻す)
-     op:'del'   id   （消したものは trash に残す。林が戻せる）
+     op:'del'   id   （消したものは trash に残す。編集側で戻せる）
    直す・消すたびに、前の文は hist（5つまで）に残す。 */
 import { json, who, sameSite, loadPage, savePage, PAGE_RE, DAN_RE, MAX_TEXT } from '../../../lib/arc-edge.js';
 
