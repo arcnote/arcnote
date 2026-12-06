@@ -306,9 +306,11 @@ def toc_html():
         jump += ('      <a href="#' + sh['id'] + '"' + ('' if n_works else ' class="empty"') + '>' + e(sh['title'])
                  + '<span>' + (str(n_works) if n_works else '準備中') + '</span></a>\n')
     return ('\n    <nav class="toc-jump" aria-label="収録の目次">\n' + jump + '    </nav>\n'
-            '    <p class="tocq"><input type="search" id="tocq" placeholder="書名・撰者で絞り込む" aria-label="目次を書名・撰者で絞り込む" autocomplete="off"></p>\n'
+            '    <p class="tocq"><input type="search" id="tocq" placeholder="書名・巻・撰者で探す" aria-label="書名・巻・撰者で探す（候補から直接開けます）" autocomplete="off"></p>\n'
+            + SUG_CSS + '    <ul class="tocsug" id="tocsug" aria-label="書名・巻の候補" hidden></ul>\n'
+            '    <script type="application/json" id="tocdata">' + json.dumps(toc_entries(), ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
             '    <div class="toc">' + body + '    </div>\n'
-            '    <p class="note toc-none" id="toc-none" hidden>当てはまる書はありません。</p>\n' + TOC_JS + '    ')
+            '    <p class="note toc-none" id="toc-none" hidden>当てはまる書はありません。</p>\n' + TOC_JS + SUG_JS + '    ')
 
 
 def full_page(sid, gl, tpl):
@@ -773,6 +775,90 @@ STATE_NAME = {'試作': '下書き', '校閲中': '編者通読済み'}  # 2026-
 SITE_STATUS = re.compile(r'(<div class="site"><b>.*?</b>)<span>([^<]+)</span>(</div>)')
 
 
+_VG = None
+
+
+def vol_groups():
+    """巻ものの巻の並び（2026-12-07）：[{name, list（一覧ページ）, vols:[(巻の名, '/ページ')]}]。巻の切り替え・トップの候補に使う"""
+    global _VG
+    if _VG is not None:
+        return _VG
+    ps = publish_set(); out = []
+    for slug, name, sub, ids, _, _ in series_list():
+        ids = [x for x in ids if _shown(x, ps)]
+        if not ids:
+            continue
+        vs = []
+        for x in ids:
+            t = sut_of(x)['title']
+            vs.append((t.split('\u3000', 1)[1] if '\u3000' in t else t, '/' + sut_of(x)['page']))
+        out.append({'name': name, 'list': '/' + slug + '.html', 'vols': vs})
+    kf = os.path.join(ROOT, 'data', 'kyogyo', 'kans.json')
+    if os.path.exists(kf):
+        out.append({'name': '教行信証', 'list': '/kyogyo.html', 'vols': [(k['short'], '/kyogyo-' + k['page']) for k in json.load(open(kf, encoding='utf-8'))]})
+    out.append({'name': '帖内御文章', 'list': '/gobunsho/', 'vols': [('第' + _kan(i) + '帖', '/gobunsho/%d.html' % i) for i in range(1, 6)]})
+    _VG = out
+    return out
+
+
+def toc_entries():
+    """トップの絞り込みの候補（2026-12-07）：[表示, 行き先, 撰者, 添え書き]。巻ものは一覧ページと各巻"""
+    ps = publish_set(); out = []; u = html.unescape
+    vg = {g['list']: g for g in vol_groups()}
+    for sh in TOC:
+        for g in sh['groups']:
+            for _, items in g['kinds']:
+                for x in items:
+                    if isinstance(x, tuple):
+                        ids = [i for i in x[3] if _shown(i, ps)]
+                        if not ids:
+                            continue
+                        by = ''
+                        for i in ids:
+                            sut = sut_of(i); by = by or sut.get('author') or re.sub(r'\s+', ' ', sut.get('translator', '')).strip()
+                        if len(x) > 4:
+                            out.append([x[1] + '（全巻の一覧）', x[4] + '.html', by, x[2]])
+                        for i in ids:
+                            t = sut_of(i)['title']
+                            out.append([x[1] + '\u3000' + (t.split('\u3000', 1)[1] if '\u3000' in t else t), sut_of(i)['page'], by, x[2]])
+                    elif _shown(x, ps):
+                        if x in STATIC_ITEMS:
+                            h = STATIC_ITEMS[x]
+                            href = re.search(r'href="([^"]+)"', h).group(1)
+                            nm = re.search(r'<span class="name">(.*?)(?:<small>(.*?)</small>)?</span>', h)
+                            by = re.search(r'<span class="by">(.*?)</span>', h)
+                            name, small, by = u(nm.group(1)), u(nm.group(2) or ''), (u(by.group(1)) if by else '')
+                            g2 = vg.get('/' + href)
+                            out.append([name + (('（全帖の一覧）' if x == 'gobunsho' else '（全巻の一覧）') if g2 else ''), href, by, small])
+                            for l, hh in (g2['vols'] if g2 else []):
+                                out.append([name + '\u3000' + l, hh.lstrip('/'), by, small])
+                        else:
+                            sut = sut_of(x)
+                            by = sut.get('author') or re.sub(r'\s+', ' ', sut.get('translator', '')).strip()
+                            out.append([sut['title'], sut['page'], by, sut.get('full_title') or sut.get('short') or ''])
+    return out
+
+
+# トップの一番上の「続きから読む」（2026-12-07）：このブラウザで最後に開いた書（reader.js が localStorage の arcRecent に覚える）
+RECENT_HTML = ('<style>.recent{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:18px 0 0;padding:12px 16px;border:1px solid var(--line-ui,#767676);border-radius:8px}'
+               '.recent[hidden]{display:none}.recent .rl{width:100%;font-size:14px;color:var(--muted)}'
+               '.recent a{font-family:var(--f-text);font-size:17px;color:var(--accent);text-underline-offset:3px;padding:4px 0}</style>\n'
+               '<nav class="recent" id="recent" aria-label="続きから読む" hidden><span class="rl">続きから読む（このブラウザで最近開いた書）</span></nav>\n'
+               '<script>(function(){var n=document.getElementById("recent");if(!n)return;var L=[];try{L=JSON.parse(localStorage.getItem("arcRecent")||"[]")||[]}catch(e){}'
+               'L=L.filter(function(x){return x&&typeof x.u==="string"&&x.u.charAt(0)==="/"&&x.t}).slice(0,3);if(!L.length)return;'
+               'L.forEach(function(x){var a=document.createElement("a");a.href=x.u+(/^#[\\w-]+$/.test(x.h||"")?x.h:"");a.textContent=x.t;n.appendChild(a)});n.hidden=false})()</script>\n')
+
+# トップの絞り込みの窓に、書名・巻の候補を出す（2026-12-07）。選ぶとそのページへ。Enter で一つ目へ
+SUG_CSS = ('<style>.tocsug{list-style:none;margin:6px 0 0;padding:4px 0;border:1px solid var(--line-ui,#767676);border-radius:8px;max-width:28em;background:var(--paper)}'
+           '.tocsug[hidden]{display:none}.tocsug a{display:flex;flex-wrap:wrap;gap:0 .7em;align-items:baseline;padding:10px 14px;text-decoration:none;color:var(--ink);font-family:var(--f-text);font-size:16px}'
+           '.tocsug a:hover,.tocsug a:focus-visible{background:var(--soft,#f6f6f4);color:var(--accent)}.tocsug small{font-family:var(--f-ui);font-size:13px;color:var(--muted)}</style>\n')
+SUG_JS = ('<script>(function(){var q=document.getElementById("tocq"),ul=document.getElementById("tocsug"),d=document.getElementById("tocdata");if(!q||!ul||!d)return;var D=JSON.parse(d.textContent);'
+          'function show(){var v=q.value.trim();ul.innerHTML="";if(!v){ul.hidden=true;return}var n=0;'
+          'D.some(function(x){if((x[0]+" "+x[2]+" "+x[3]).indexOf(v)<0)return false;var li=document.createElement("li"),a=document.createElement("a");a.href=x[1];a.textContent=x[0];'
+          'if(x[2]){var s=document.createElement("small");s.textContent=x[2];a.appendChild(s)}li.appendChild(a);ul.appendChild(li);return ++n>=10});ul.hidden=!n}'
+          'q.addEventListener("input",show);q.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ul.hidden){var a=ul.querySelector("a");if(a){ev.preventDefault();location.href=a.href}}});show()})()</script>\n')
+
+
 def inject_reader(page, path=''):
     """読み物ページ（表示の切り替え欄 .controls のあるページ）をそろえる（2026-11-01）：
     共通の reader.css・reader.js を差し込み、パンくずを TOC から作り直し、状態（下書き・校閲中）をヘッダーの右から書名の横の札へ移す"""
@@ -807,6 +893,26 @@ def inject_reader(page, path=''):
         k = page.find('<span class="sub">', i, j)
         at = k if k != -1 else j
         page = page[:at] + badge + page[at:]
+    e = html.escape
+    # 2026-12-07 一覧ページ：題のすぐ下に巻のリンクを並べる（アコーディオンを開かずに巻へ）
+    if 'class="vgo"' in page:
+        page = re.sub(r'<nav class="vjump".*?</nav>\n?', '', page, flags=re.S)
+        vs = re.findall(r'<details class="vol"><summary><span class="vt">(.*?)</span>.*?<p class="vgo"><a href="([^"]+)"', page, re.S)
+        if len(vs) > 1:
+            nav = '<nav class="vjump" aria-label="巻へ移動">' + ''.join('<a href="' + h + '">' + l + '</a>' for l, h in vs) + '</nav>\n'
+            m = re.search(r'<p class="by">.*?</p>\n?', page, re.S) or re.search(r'</h1>\n?', page)
+            page = page[:m.end()] + nav + page[m.end():]
+    # 2026-12-07 巻のページ：帯に置く巻の切り替え（reader.js が帯へ移す）
+    page = re.sub(r'<select class="volsel".*?</select>\n?', '', page, flags=re.S)
+    me = '/' + path
+    for g in vol_groups():
+        if me in [h for _, h in g['vols']] and len(g['vols']) > 1:
+            sel = ('<select class="volsel" aria-label="巻を選ぶ" hidden>'
+                   + ''.join('<option value="' + e(h) + '"' + (' selected' if h == me else '') + '>' + e(l) + '</option>' for l, h in g['vols'])
+                   + '<option value="' + e(g['list']) + '">書全体の一覧</option></select>\n')
+            i = page.find('<script src="/reader.js')
+            page = page[:i] + sel + page[i:]
+            break
     return page
 
 
@@ -992,6 +1098,9 @@ def main():
         page = open(os.path.join(ROOT, p), encoding='utf-8').read()
         if p == 'index.html':  # 2026-11-01 収録の目次はすべて TOC から作る（それまでは七高僧・異訳・和文だけ）
             page = re.sub(r'<!--HONBUN-->.*?<!--/HONBUN-->', lambda m: '<!--HONBUN-->' + toc_html() + '<!--/HONBUN-->', page, flags=re.S)
+            if '<!--RECENT-->' not in page:  # 2026-12-07 続きから読む（トップの一番上）
+                page = page.replace('  <header class="top">', '<!--RECENT--><!--/RECENT-->\n  <header class="top">', 1)
+            page = re.sub(r'<!--RECENT-->.*?<!--/RECENT-->', lambda m: '<!--RECENT-->' + RECENT_HTML + '<!--/RECENT-->', page, flags=re.S)
         write(p, apply_footer(p, page, upd, lambda d: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', STATIC_SRC)), check, results)
     import glob
     gfoot = lambda d: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', GOBUNSHO_SRC)

@@ -172,3 +172,62 @@
     setMargin(bar.offsetHeight);
   }
 })();
+
+/* 2026-12-07 表示の切り替え（ルビ・本文・異同・書き下し・現代仮名・注・メモなど）を、ほかのページでも引き継ぐ。
+   このブラウザの中（localStorage の arcView）にだけ覚える。外へは送らない。欄の名前（「ルビ」「注」など）で覚えるので、
+   同じ名前の欄のあるページでは同じ状態で開く。「段ごと／通して読む」は引き継がない（重いページで通読が勝手に開かないように）。
+   各ページのひな形が自分で覚えている状態（arc-amida など）より、こちらを後から当てる。 */
+(function(){
+  var c = document.querySelector('.controls');
+  if (!c) return;
+  var KEY = 'arcView', st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  var name = function(b){ return (b.parentNode && b.parentNode.textContent || '').replace(/\s+/g, ''); };
+  var boxes = [].slice.call(c.querySelectorAll('label.chk input[type="checkbox"]'));
+  boxes.forEach(function(b){
+    var n = name(b);
+    if (n && Object.prototype.hasOwnProperty.call(st, n) && b.checked !== !!st[n]) b.click();
+  });
+  c.addEventListener('change', function(ev){
+    var b = ev.target;
+    if (!b || b.type !== 'checkbox') return;
+    var n = name(b);
+    if (!n) return;
+    st[n] = b.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  });
+})();
+
+/* 2026-12-07 巻の切り替え（帯）と「続きから読む」の記録。
+   - build.py が巻のページに置いた select.volsel を、帯の書名の右へ移す。選ぶとその巻へ。
+   - 読み物のページを開いたら、そのページ（と開いたときの段の #）をこのブラウザの中（localStorage の arcRecent）に5件まで覚える。
+     トップの一番上の「続きから読む」がこれを出す。外へは送らない。スクロールの見張りは置かない。 */
+(function(){
+  var inn = document.querySelector('.rbar .in'), sel = document.querySelector('select.volsel');
+  if (inn && sel) {
+    var t = inn.querySelector('.t');
+    inn.insertBefore(sel, t ? t.nextSibling : inn.firstChild);
+    sel.hidden = false;
+    inn.parentNode.classList.add('hasvol');
+    sel.addEventListener('change', function(){ if (sel.value) location.href = sel.value; });
+  }
+  if (!document.querySelector('.controls')) return;
+  var h = document.querySelector('h1');
+  if (!h) return;
+  var c = h.cloneNode(true);
+  [].forEach.call(c.querySelectorAll('.badge'), function(x){ x.parentNode.removeChild(x); });
+  var sub = c.querySelector('.sub'), st = sub ? sub.textContent.replace(/\s+/g, ' ').trim() : '';
+  if (sub) sub.parentNode.removeChild(sub);
+  var title = (document.title.split('｜')[0] || '').replace(/\s+$/, '') || (c.textContent.replace(/\s+/g, ' ').trim() + (st ? '\u3000' + st : ''));  /* ページの題（書名　巻）を使う */
+  var KEY = 'arcRecent';
+  var save = function(){
+    var L = [];
+    try { L = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { L = []; }
+    var k = location.pathname.replace(/\.html$/, '');
+    L = L.filter(function(x){ return x && typeof x.u === 'string' && x.u.replace(/\.html$/, '') !== k; });
+    L.unshift({u: location.pathname, h: location.hash || '', t: title});
+    try { localStorage.setItem(KEY, JSON.stringify(L.slice(0, 5))); } catch (e) {}
+  };
+  save();
+  addEventListener('hashchange', save);
+})();

@@ -130,3 +130,12 @@ footer,footer.src,.foot,.report,.cp,.rel h3,.rel .k{font-size:14px}
 .cb{justify-content:center}
 .tcard .x{width:44px;height:44px;top:0;right:0}
 .pn,.pn a{text-decoration:underline;text-underline-offset:3px}
+
+/* 2026-12-07 巻へ早く着く：一覧ページの頭の巻のリンク（.vjump）と、巻のページの帯の巻の切り替え（.volsel） */
+.vjump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.vjump a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--line-ui);border-radius:999px;font-family:var(--f-text);font-size:16px;color:var(--ink);text-decoration:none;background:var(--paper)}
+.vjump a:hover,.vjump a:focus-visible{color:var(--accent);border-color:var(--accent)}
+.vjump a:visited{color:var(--visited,#5b3a8c)}
+.rbar.hasvol .volsel{width:11em;max-width:35%}
+.rbar.all select.volsel{display:block!important}
+@media (max-width:600px){.rbar.hasvol select{flex:1 1 0!important;width:auto!important;max-width:none!important;min-width:0}}
