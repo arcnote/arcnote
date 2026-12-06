@@ -124,9 +124,10 @@ TOC = [
           ]},
      ]},
     {'id': 'h-shuso', 'title': '宗祖 親鸞聖人', 'legacy': ['h-soshi'],
-     'note': '教行信証は高田山専修寺刊の活字本（明治45年）の版面から、本文・訓点・書き下しを AI（Claude）が起こした試作です。和讃は準備中です。宗祖の和文の聖教、宗祖が書き写して門弟に勧められた書、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。',
+     'note': '教行信証は高田山専修寺刊の活字本（明治45年）の版面から、本文・訓点・書き下しを AI（Claude）が起こした試作です。三帖和讃は文明本の系統の勤行本（明治26年）の版面から AI（Claude）が起こした試作です。宗祖の和文の聖教、宗祖が書き写して門弟に勧められた書、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした試作で、照合前です。',
      'groups': [
          {'id': 'h-shuso-kyogyo', 'title': '教行信証', 'kinds': [(None, ['kyogyo'])]},  # 2026-12-05
+         {'id': 'h-shuso-wasan', 'title': '三帖和讃', 'kinds': [(None, ['jodowasan', 'kosowasan', 'shozomatsuwasan'])]},  # 2026-12-06 文明本系（哲学書院本）
          {'id': 'h-shuso-wabun', 'title': '宗祖の和文の聖教', 'kinds': [(None, ['sangyoojomonrui-ryaku', 'sangyoojomonrui-ko', 'songoshinzomeimon', 'ichinentanenmoni', 'yuishinshomoni', 'mattosho', 'goshosokushu'])]},  # 2026-11-02 真宗法要 第1冊
          {'id': 'h-shuso-eyo', 'title': '宗祖が書写・依用された書', 'kinds': [(None, ['yuishinsho', 'ichinentanenfunbetsuji', 'goseimonogatari'])]},
          {'id': 'h-shuso-shuhen', 'title': '宗祖の周辺', 'kinds': [(None, ['tannisho'])]},
