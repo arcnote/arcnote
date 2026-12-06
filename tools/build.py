@@ -384,8 +384,8 @@ def to_page_data(r, gl):
     if r.get('footnotes'):
         d['fn'] = [[x['kind'], x['text'], x.get('gloss', '')] for x in r['footnotes']]
     if gl is not None:
-        kt = gl.mark(r['text'], kanbun=True)
-        yt = gl.mark(r['yomi'], kanbun=False)
+        kt = gl.mark(r['text'], kanbun=True, dan=r.get('id'))
+        yt = gl.mark(r['yomi'], kanbun=False, dan=r.get('id'))
         if kt != r['text']:
             d['kt'] = kt
         if yt != r['yomi']:
@@ -533,7 +533,7 @@ class Glossary:
         for t in self.terms:
             for f in [t['term']] + t.get('variants', []):
                 if len(f) >= 2:  # 一字の語は自動リンクしない
-                    forms.append((f, t['id']))
+                    forms.append((f, t['id'], tuple(t.get('only') or ())))  # 2026-12-07 only：その段だけで拾う語（即得往生）
         forms.sort(key=lambda x: -len(x[0]))  # 長い語を先に
         self.forms = forms
         self.hits = {}  # 語ID -> [(段ID, 層)]
@@ -555,12 +555,14 @@ class Glossary:
             plain.append(s[j]); pos.append(j)
         return ''.join(plain), pos, units
 
-    def mark(self, s, kanbun):
+    def mark(self, s, kanbun, dan=None):
         plain, pos, units = self._plain(s)
         taken = [False] * len(plain)
         found = []
         seen = set()
-        for f, tid in self.forms:
+        for f, tid, only in self.forms:
+            if only and dan not in only:
+                continue
             start = 0
             while True:
                 k = plain.find(f, start)
