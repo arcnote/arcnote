@@ -523,6 +523,10 @@
     "sha256": "0c0c34e461002003c9bd771b2cea344fa41163f8ce102bac38ff0be328f04d0b",
     "date": "2026-12-07"
   },
+  "ichigotaiyohimitsushu.html": {
+    "sha256": "efe254b943ac69771e3434b7d63d29ded17bc7141460cbc1052957c1e47e9f7d",
+    "date": "2026-12-07"
+  },
   "ichimaikishomon.html": {
     "sha256": "0d5d3c49e8445e60aa0a67ede4e10f8d18c82eddc330a55fff5419a0e525f164",
     "date": "2026-12-07"
@@ -544,7 +548,7 @@
     "date": "2026-12-07"
   },
   "index.html": {
-    "sha256": "e1621a56da1a7a69d7081f8db3110f99bd7ac8ee4bdec3a30856b67b9f7961e6",
+    "sha256": "da9e352017c4cab1cd96c4f65cfed2fcb6a80df02cfe0b94fabd21f3b909dfc3",
     "date": "2026-12-07"
   },
   "jimyosho.html": {
@@ -692,7 +696,7 @@
     "date": "2026-12-07"
   },
   "log.html": {
-    "sha256": "e0650a06ad9591379074ac8cb5af59ab9b487a9d0c0a5c80f356808b600944bd",
+    "sha256": "586ef5561436265070779debd39ed191d73d4245e28d00b6c37bf5fa92ef9a62",
     "date": "2026-12-07"
   },
   "mattosho.html": {
@@ -717,6 +721,10 @@
   },
   "nenbutsuojogi.html": {
     "sha256": "5d1d76c6e7934937e591f63147a4bfa08067efd8ae88c0ebd868fe2d54eff9e0",
+    "date": "2026-12-07"
+  },
+  "nijugozanmaikisho.html": {
+    "sha256": "2a140d5a8462f726a95e04bb4e9906bbc3d2ae5ee94885fb51d01aa267b8d52f",
     "date": "2026-12-07"
   },
   "nikajogimonkanpu.html": {
@@ -845,6 +853,10 @@
   },
   "rennyowakashu.html": {
     "sha256": "bf9fcf76f0af0b2a124fb5c5f1e737abe1f7045c2c98bd008478765ce0fefdb5",
+    "date": "2026-12-07"
+  },
+  "rinjugyogi.html": {
+    "sha256": "ba6609fee14ddac32a465b262046c82d63000cce6ea24462857afe4e0c27631d",
     "date": "2026-12-07"
   },
   "ronchu-ge.html": {

@@ -1,0 +1,64 @@
+{
+ "id": "nijugozanmaikisho",
+ "kind": "wabun",
+ "title": "横川首楞厳院二十五三昧起請",
+ "short": "二十五三昧起請",
+ "author": "源信和尚（八箇条は慶滋保胤の草）",
+ "crumb": "源信和尚（八箇条は慶滋保胤の草）",
+ "page": "nijugozanmaikisho.html",
+ "dan_count": 23,
+ "dan_ids": [
+  "nijugozanmaikisho-01",
+  "nijugozanmaikisho-02",
+  "nijugozanmaikisho-03",
+  "nijugozanmaikisho-04",
+  "nijugozanmaikisho-05",
+  "nijugozanmaikisho-06",
+  "nijugozanmaikisho-07",
+  "nijugozanmaikisho-08",
+  "nijugozanmaikisho-09",
+  "nijugozanmaikisho-10",
+  "nijugozanmaikisho-11",
+  "nijugozanmaikisho-12",
+  "nijugozanmaikisho-13",
+  "nijugozanmaikisho-14",
+  "nijugozanmaikisho-15",
+  "nijugozanmaikisho-16",
+  "nijugozanmaikisho-17",
+  "nijugozanmaikisho-18",
+  "nijugozanmaikisho-19",
+  "nijugozanmaikisho-20",
+  "nijugozanmaikisho-21",
+  "nijugozanmaikisho-22",
+  "nijugozanmaikisho-23"
+ ],
+ "yomi_label": "書き下し",
+ "yomi_label_long": "書き下し（下書き）",
+ "about": "寛和二年（986）五月、比叡山横川の首楞厳院で、念仏によって極楽往生を期す僧たちが「二十五三昧会」を結びました。この書はその会の規則（起請）です。毎月十五日の夜の不断念仏、光明真言による土砂加持、結衆を父母兄弟と思うこと、病む者を往生院に移して番を結んで看取ること、墓所（安養廟・花台廟）と葬送の念仏、怠る者の扱いなどを定めています。底本には二つの起請が続けて収められています。前は「定起請」の十二箇条で、終わりに「永延二年六月十五日　首楞嚴院源信撰」とあります。後は「起請八箇條」で、奥書に「寛和二年九月十五日　慶保胤草」とあります。源信和尚の『往生要集』大文第六の臨終行儀を、会の決まりとして行うための規則で、臨終行儀の関係資料として載せました。",
+ "notices": [
+  "本文は『恵心僧都全集』第1巻（比叡山図書刊行所、1927年）所収「横川首楞嚴院二十五三昧起請」p.339〜358 によります。底本の編者の注によれば、原本は北河原公海師所蔵の写本一巻です。",
+  "本文は底本の字のまま写しました（字体は底本どおり、句読点は底本の印による）。返り点・送り仮名は写していません。上欄の頭注は、読めたものを段の注に入れました。",
+  "書き下しは AI（Claude）による下書きです（2026-12-07）。歴史的仮名遣いで、底本の返り点・送り仮名を手がかりにしています。他の書き下しとの突き合わせはしていません。",
+  "段は、十二箇条の起請（前文・各条・結文と年紀）と、八箇条の起請（各条・結び・奥書）に分けました（下書き）。",
+  "本文は照合前です（検証段階0）。"
+ ],
+ "source": {
+  "short": "恵心僧都全集",
+  "citation": "『恵心僧都全集』第1巻（比叡山図書刊行所、1927年）「横川首楞嚴院二十五三昧起請」p.339〜358。",
+  "pid": "1240639",
+  "doi": "10.11501/1240639",
+  "koma": 189
+ },
+ "source_foot": "本文は『恵心僧都全集』第1巻（国立国会図書館デジタルコレクション）によります。",
+ "made": {
+  "by": "AI（Claude）が版面から読み取り、tools/wabun_page.py でページを作成",
+  "date": "2026-12-07"
+ },
+ "state": "下書き",
+ "related": [
+  {
+   "label": "往生要集 巻中末　大文第六 別時念仏・臨終の行儀",
+   "href": "ojoyoshu-chu-matsu.html#ojoyoshu-chu-matsu-11"
+  }
+ ]
+}
