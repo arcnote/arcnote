@@ -11,7 +11,7 @@
   "shussegani-01"
  ],
  "yomi_label": "現代仮名",
- "yomi_label_long": "現代仮名（下書き）",
+ "yomi_label_long": "現代仮名（校閲中）",
  "about": "釈尊出世の本意が弥陀の本願を説くことにあるという、短い法語です。",
  "notices": [
   "本文は、文如 編『真宗法要』（和語真宗法要）第2冊（巻五〜九）（護法館、1890年）巻六 p.47〜48（コマ64〜）によります。",
@@ -32,7 +32,7 @@
   "by": "AI（Claude）が版面から読み取り、tools/wabun_page.py でページを作成",
   "date": "2026-11-01"
  },
- "state": "下書き",
+ "state": "校閲中",
  "crumb_group": "真宗の祖師方の書",
  "crumb_hid": "h-soshi"
 }
