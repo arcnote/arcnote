@@ -393,32 +393,32 @@ details.notes-acc ol.sutras a{padding:12px 10px}
 <script>(function(){var q=document.getElementById("tocq"),ul=document.getElementById("tocsug"),d=document.getElementById("tocdata");if(!q||!ul||!d)return;var D=JSON.parse(d.textContent);function show(){var v=q.value.trim();ul.innerHTML="";if(!v){ul.hidden=true;return}var n=0;D.some(function(x){if((x[0]+" "+x[2]+" "+x[3]).indexOf(v)<0)return false;var li=document.createElement("li"),a=document.createElement("a");a.href=x[1];a.textContent=x[0];if(x[2]){var s=document.createElement("small");s.textContent=x[2];a.appendChild(s)}li.appendChild(a);ul.appendChild(li);return ++n>=10});ul.hidden=!n}q.addEventListener("input",show);q.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ul.hidden){var a=ul.querySelector("a");if(a){ev.preventDefault();location.href=a.href}}});show()})()</script>
     <!--/HONBUN-->
     <p class="note toc-more">ほかの聖教も、順に加えていく予定です。</p>
-    <details class="notes-acc">
-      <summary class="notes-link"><span class="nl-t">学習ノート</span><span class="nl-d">編者が聖教を読みながら学んでいること・考えていること（編者個人のノート。聖教の本文・注とは別のものです）</span><span class="nl-go" aria-hidden="true">›</span></summary>
+    <details class="notes-acc" open>
+      <summary class="notes-link"><span class="nl-t"><a href="/notes/" style="color:inherit;text-decoration:none">学習ノート</a></span><span class="nl-d">編者が聖教を読みながら学んでいること・考えていること（編者個人のノート。聖教の本文・注とは別のものです）</span><span class="nl-go" aria-hidden="true">›</span></summary>
       <ol class="sutras">
         <li><a href="/notes/rinjugyogi"><span class="name">臨終行儀<small>臨終を整える教えと「臨終まつことなし」</small></span><span class="count">2026年12月7日</span></a></li>
       </ol>
-      <p class="nl-all"><a href="/notes/">学習ノートの入口へ ›</a></p>
     </details>
   </section>
 
   <section aria-labelledby="h-gloss">
     <h2 id="h-gloss">用語集</h2>
-    <p class="body">本文・書き下しの中で点線の付いた語は、タップすると説明が出ます。語の一覧と、その語が出てくる段は<a href="glossary.html">用語集</a>にまとめています。説明は順に加えていきます。</p>
+    <p class="body">本文・書き下しの中で点線の付いた語は、タップすると説明が出ます。語の一覧と、その語が出てくる段は<a href="glossary.html">用語集</a>にまとめています。いま説明があるのは18語で、どれも AI（Claude）が作った下書きです（作り方は<a href="hanrei.html#h-term">凡例</a>）。語は順に加えていきます。</p>
   </section>
 
   <section aria-labelledby="h-how">
     <h2 id="h-how">このノートの読み方</h2>
-    <p class="body">浄土三部経は『浄土真宗聖典（註釈版）』の段番号に合わせて段に分け、段ごとに次の五つを重ねています。「段ごと」と「通して読む」を切り替えられ、ルビや各層は表示を消すこともできます。</p>
+    <p class="body">どの書も、段に分けた本文に、読むための層を重ねています。「段ごと」と「通して読む」を切り替えられ、ルビや各層は表示を消すこともできます（切り替えは、お使いのブラウザの中に覚えます）。重ねている層は、書によって違います。</p>
     <dl class="layers">
-      <dt><span>一</span>本文</dt><dd>流布本の漢文。大正蔵に、同書の校勘記が記録する流布本の読みを当てて改めたものです。</dd>
-      <dt><span>二</span>書き下し</dt><dd>ルビ付きの書き下し。本願寺派・大谷派の書き下しを見る前に起こし、そのあと両派の読みと照らして整えました。</dd>
-      <dt><span>三</span>本文の異同</dt><dd>大正蔵の校勘記による宋・元・明本などとの違い。あわせて、本文と『真宗聖典』所載の漢文とで字が違う所を注しています。</dd>
-      <dt><span>四</span>書き下しの比較</dt><dd>本願寺派と大谷派で読みが分かれる所だけを短く引き、刊本の頁を付けています。</dd>
-      <dt><span>五</span>メモ</dt><dd>その段について編者が考えたこと。テーマごとのまとまった話は、学習ノートに書いていく予定です。</dd>
+      <dt><span>一</span>浄土三部経</dt><dd>流布本の本文・書き下し・本文の異同・書き下しの比較（本願寺派と大谷派で読みが分かれる所）・メモ。段は『浄土真宗聖典（註釈版）』の段番号に合わせています。</dd>
+      <dt><span>二</span>お経の異訳・七高僧（インド・中国）</dt><dd>大正蔵の本文・書き下し・本文の異同。両派の書き下しと比べたものには、書き下しの比較も付けています。</dd>
+      <dt><span>三</span>教行信証</dt><dd>高田本の本文と訓点（返り点・送り仮名・振り仮名・左訓）・書き下し・本文の異同。訓点は表示を消せます。</dd>
+      <dt><span>四</span>三帖和讃</dt><dd>一首を一段とし、底本どおりの本文（振り仮名つき）・左訓・現代仮名を重ねています。</dd>
+      <dt><span>五</span>帖内御文章</dt><dd>定本どおりの本文（欄番号つき）・注・現代仮名・メモ。一帖を一ページにしています。</dd>
+      <dt><span>六</span>刊本の版面から起こした書</dt><dd>源信和尚・源空聖人の書、宗祖の和文の聖教、本願寺の相承の書、蓮如上人の聞書・帖外御文章・和歌、史料など。底本どおりの本文・注・現代仮名（漢文の書は書き下し）・メモ。</dd>
     </dl>
-    <p class="body">お経の異訳と七高僧（インド・中国）の論釈は、大正蔵の本文に書き下し（下書き）を加えています。両派の書き下しと比べたものには、書き下しの比較も付けています。</p>
-    <p class="body">帖内御文章は、定本どおりの本文（欄番号つき）・注・現代仮名・メモを重ねています。刊本の版面から起こした書は、底本どおりの本文に、現代仮名（漢文の書は書き下し）・注・メモを重ねています（<a href="hanrei.html#h-wabun">凡例</a>）。くわしくは各ページの頭に書いています。</p>
+    <p class="body">現代仮名は、仮名遣いと字を改めたもので、訳ではありません。現代語訳は載せていません。メモは編者個人の理解で、テーマごとのまとまった話は<a href="/notes/">学習ノート</a>に書いています。</p>
+    <p class="body">題の横の札は、書き下し（和文の書は現代仮名）の状態です。「編者通読済み」は浄土三部経で、ほかは「下書き」です。くわしくは<a href="hanrei.html">凡例</a>と、各ページの頭に書いています。</p>
   </section>
 
   <section aria-labelledby="h-src">
@@ -426,8 +426,16 @@ details.notes-acc ol.sutras a{padding:12px 10px}
     <div class="body">
       <p>浄土三部経の本文：『大正新脩大藏經』第12巻（CBETA版、CC BY-NC-SA 4.0）に、同書の校勘記の流布本の読みを当てたもの。句読点は CBETA版によります。</p>
       <p>お経の異訳・七高僧（インド・中国）の本文：『大正新脩大藏經』（CBETA版、CC BY-NC-SA 4.0）のまま。</p>
-      <p>御文章：稲葉昌丸編『諸版対校 五帖御文定本』（1933、国立国会図書館デジタルコレクション）。版面から読み取り、本文は片仮名・旧字のまま、現代仮名の欄は新字で載せています。</p>
-      <p>刊本の版面から起こした書（国立国会図書館デジタルコレクション、保護期間満了）：源信和尚の書は『恵心僧都全集』第1巻（比叡山図書刊行所、1927）、法然聖人の書は黒田真洞・望月信亨 共編『法然上人全集』（宗粋社、1906）、和語灯録・拾遺和語灯録は『黒谷上人語燈録』（護法館、1881）、宗祖・本願寺の相承の書などは文如 編『真宗法要』（護法館、1890）。どの頁（コマ）によったかは各ページの頭に記しています。</p>
+      <p>以下は、国立国会図書館デジタルコレクションで公開されている刊本（保護期間満了）の版面から起こしたものです。どの頁（コマ）によったかは、各ページの頭に記しています。</p>
+      <p>教行信証：『教行信証』（高田山専修寺、1912。4冊）。句点・改行と校異の一部は『大正新脩大藏經』第83巻（SAT大蔵経テキストデータベース）によります。</p>
+      <p>三帖和讃：『三帖和讃』（哲学書院、1893）。</p>
+      <p>帖内御文章：稲葉昌丸編『諸版対校 五帖御文定本』（1933）。</p>
+      <p>帖外御文章・蓮如上人和歌集：稲葉昌丸編『蓮如上人遺文』（法蔵館、1937）。</p>
+      <p>蓮如上人の聞書・言行録：稲葉昌丸『蓮如上人行実』（大谷大学出版部、1928）。御一代記聞書は『真宗法要』。</p>
+      <p>源信和尚の書：『恵心僧都全集』第1巻（比叡山図書刊行所、1927）。</p>
+      <p>源空聖人（法然聖人）の書：黒田真洞・望月信亨 共編『法然上人全集』（宗粋社、1906）。和語灯録・拾遺和語灯録は『黒谷上人語燈録』（護法館、1881）。</p>
+      <p>宗祖の和文の聖教・本願寺の相承の書など：文如 編『真宗法要』（護法館、1890）。</p>
+      <p>史料（臨終行儀の関係資料）：『恵心僧都全集』第1巻（同上）、『興教大師全集』（加持世界支社、1909）。</p>
       <p>書き下しの比較：本願寺派『浄土真宗聖典（註釈版）第二版』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。読みが分かれる箇所だけを引用しています。</p>
     </div>
   </section>
