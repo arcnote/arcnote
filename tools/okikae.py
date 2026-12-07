@@ -10,7 +10,7 @@ TSV の列（見出しなし・タブ区切り）：行番号, 作品, 段ID, �
 
 使い方（site\\ で）：
   python3 tools/okikae.py ../_staging/okikae.tsv            # 探すだけ（前と後を見せる）
-  python3 tools/okikae.py ../_staging/okikae.tsv --apply    # 慈海さんの OK のあと
+  python3 tools/okikae.py ../_staging/okikae.tsv --apply    # 編者の OK のあと
 
 注意：site/data が正本でない作品がある（御文章は books\\rennyo\\gobunsho\\data\\gobunsho が正本。
 組み上げで作る作品は、組み上げの元も直すかを作品の README で確かめる）。直したら build し直す。

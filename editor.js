@@ -31,7 +31,7 @@
     '.rv-ui{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:15px;line-height:1.5;color:#222}' +
     '.rv-gos{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9998;display:none;gap:8px}' +
     '.rv-gos.on{display:flex}' +
-    '@media (max-width:600px){.rv-gos{bottom:120px}}' +   /* スマホは本文3行分ほど上に（2026-11-03 慈海さん） */
+    '@media (max-width:600px){.rv-gos{bottom:120px}}' +   /* スマホは本文3行分ほど上に（2026-11-03 編者） */
     '.rv-gos button{border:0;border-radius:999px;padding:12px 20px;background:#b45309;color:#fff;font-size:16px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}' +
     '.rv-gos button.m{background:#2f5d50}' +
     '.rv-badge{position:fixed;left:8px;bottom:8px;z-index:9997;background:#b45309;color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;opacity:.85;text-decoration:none}' +

@@ -255,7 +255,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kc{color:#ff8a80}}
 :root[data-theme="dark"] .kc{color:#ff8a80}
 </style>
-<link rel="stylesheet" href="/reader.css?v=1842ab58">
+<link rel="stylesheet" href="/reader.css?v=2f027b4c">
 </head>
 <body>
 <a class="skip" href="#root">本文へ移動</a>
@@ -408,6 +408,6 @@ document.addEventListener('click',e=>{hc();const a=e.target.closest('a.nref,a.ba
 const m=document.querySelector('.controls .more');if(m)m.addEventListener('click',()=>{const c=m.closest('.controls');const o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他'});})();</script>
 <script>document.addEventListener('click',e=>{const a=e.target.closest('a.back');if(!a)return;const h=a.getAttribute('href').slice(1).replace(/-rk(\d+)$/,'-r$1');const t=document.getElementById(h),k=document.getElementById(h.replace(/-r(\d+)$/,'-rk$1'));a.setAttribute('href','#'+((t&&t.offsetParent)||!k?h:k.id))},true)</script>
 <select class="volsel" aria-label="巻を選ぶ" hidden><option value="/kyogyo-kyo.html" selected>総序・教巻</option><option value="/kyogyo-gyo.html">行巻</option><option value="/kyogyo-shin1.html">信巻 本</option><option value="/kyogyo-shin2.html">信巻 末</option><option value="/kyogyo-sho.html">証巻</option><option value="/kyogyo-butsu.html">真仏土巻</option><option value="/kyogyo-kesin1.html">化身土巻 本</option><option value="/kyogyo-kesin2.html">化身土巻 末</option><option value="/kyogyo.html">書全体の一覧</option></select>
-<script src="/reader.js?v=91e9d189"></script>
+<script src="/reader.js?v=cf41e442"></script>
 </body>
 </html>

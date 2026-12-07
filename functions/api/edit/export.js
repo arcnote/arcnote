@@ -1,4 +1,4 @@
-/* 林の書き出し用（関所の内側）。公開済みのメモを全ページぶん返す。GET /api/edit/export
+/* AI の書き出し用（関所の内側）。公開済みのメモを全ページぶん返す。GET /api/edit/export
    サービストークン（読み出し専用）か編者のログインで通す。書き込みの受け口はサービストークンでは通らない。
    林はこれで受け取ったメモを site\data の memo 欄に書き写して commit する（GitHub に素のテキストで残すため）。 */
 import { json, who, publicView } from '../../../lib/arc-edge.js';

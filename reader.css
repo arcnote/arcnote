@@ -1,7 +1,7 @@
 /* 読み物ページの共通の見た目と動き（2026-11-01 夕 改訂）
    三部経・七高僧・異訳（templates/*.tpl）、和文の作品（wabun_page.py）、御文章（teihon_page.py）のすべてに
    build.py が ?v= 付きで差し込む。各ページの中の style より後に読むので、ここが優先する。
-   2026-11-01 夕 慈海さん：表示の切り替え欄はページの頭に置くだけ（開きっぱなし・ついてこない）。
+   2026-11-01 夕 編者：表示の切り替え欄はページの頭に置くだけ（開きっぱなし・ついてこない）。
    上に貼り付くのは、書名と「段へ移動」だけの細い帯（.rbar）。動く仕掛けは少なく。 */
 
 /* パンくず（どのページも同じ形。build.py が TOC から作り直す） */
@@ -89,7 +89,7 @@ rt{position:static;left:auto;bottom:auto;transform:none;flex:none;display:flex;j
 .Lc .memo+.memo{margin-top:.7em}
 .Lc .mz-draft{display:inline-block;font-family:var(--f-ui,system-ui,sans-serif);font-size:12px;line-height:1.6;color:#9f1239;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-right:.5em;vertical-align:.1em}
 @media (prefers-color-scheme:dark){.Lc .mz-draft{color:#fda4af}}
-/* 編者のメモの見た目（2026-11-03 慈海さん）：本文と分けてゴシック・やや小さく。署名（— 編者　日付）はさらに小さく薄く。
+/* 編者のメモの見た目（2026-11-03 編者）：本文と分けてゴシック・やや小さく。署名（— 編者　日付）はさらに小さく薄く。
    各ページのひな形の .com・.src より強く効くように .Lc .memo を付ける（和文のページの .src は出典欄用の指定なので打ち消す） */
 .Lc .memo .com{font-family:var(--f-ui,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif);font-size:14px;line-height:1.8;color:var(--ink)}
 .Lc .memo .src{display:inline;padding:0;font-family:var(--f-ui,system-ui,sans-serif);font-size:11.5px;line-height:1.6;color:var(--muted);opacity:.75}

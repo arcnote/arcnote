@@ -75,7 +75,7 @@ def publish_set():
 
 
 
-# ---------------- トップの目次（2026-11-01 慈海さん：聖典全書の流れで並べる） ----------------
+# ---------------- トップの目次（2026-11-01 編者：聖典全書の流れで並べる） ----------------
 # 大項目（経典／七高僧／宗祖 親鸞聖人／本願寺の相承／蓮如上人／史料）→ 人・まとまり → 分類 → 書。
 # 表示は 大項目 h3.shelf ＞ 人・まとまり h4.grp ＞ 分類 h5.kind ＞ 書名（スタイルは index.html の「目次の階層」）。
 # 書は作品ID、または ('series', 書名, 添え書き, [作品ID…]) で巻ものを一行にまとめる。
@@ -160,7 +160,7 @@ def _toc_ids(x):
 
 def series_list():
     """何ページかに分かれる書（巻もの）の一覧：[(slug, 書名, 添え書き, [作品ID…], 大項目, 人・まとまり)]。
-    2026-11-01 夜 慈海さん：何ページかに分かれる書は、書全体の一覧ページ（<slug>.html）を一つ持つ（編集方針 4）"""
+    2026-11-01 夜 編者：何ページかに分かれる書は、書全体の一覧ページ（<slug>.html）を一つ持つ（編集方針 4）"""
     out = []
     for sh in TOC:
         for g in sh['groups']:
@@ -212,13 +212,13 @@ def _src_label(sut):
 
 
 def _item_html(sid, aka):
-    """目次の一行（2026-11-02 慈海さん：一冊一行、撰者は残す）"""
+    """目次の一行（2026-11-02 編者：一冊一行、撰者は残す）"""
     if sid in STATIC_ITEMS:
         return STATIC_ITEMS[sid]
     sut = sut_of(sid)
     e = html.escape
     if sut.get('kind') == 'wabun':
-        by = sut.get('author') or ''  # 2026-11-02 撰者はいつも出す（慈海さん）
+        by = sut.get('author') or ''  # 2026-11-02 撰者はいつも出す（編者）
         cnt = str(sut['dan_count']) + '段'
         name = e(sut['title'])
     else:
@@ -231,7 +231,7 @@ def _item_html(sid, aka):
 
 
 def _series_html(name, sub, ids, slug=None, aka=()):
-    """目次の巻ものの行（2026-11-02 慈海さん：書のリンクだけにし、巻は書全体の一覧ページで選ぶ）"""
+    """目次の巻ものの行（2026-11-02 編者：書のリンクだけにし、巻は書全体の一覧ページで選ぶ）"""
     e = html.escape
     total, by = 0, ''
     for sid in ids:
@@ -933,7 +933,7 @@ def apply_footer(path, page, upd, foot=None):
     return FOOT_RE.sub(lambda m: '<!--SITEFOOT-->' + (foot or footer_html)(rec['date']) + '<!--/SITEFOOT-->', page)
 
 
-# 2026-11-02 慈海さん：書全体の一覧ページは巻ごとのアコーディオン（はじめは閉じる。「すべて開く」）
+# 2026-11-02 編者：書全体の一覧ページは巻ごとのアコーディオン（はじめは閉じる。「すべて開く」）
 VOL_CSS = ('details.vol{border-bottom:1px solid var(--rule)}details.vol summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;padding:14px 2px}'
            'details.vol summary::-webkit-details-marker{display:none}details.vol summary::before{content:"";align-self:center;width:0;height:0;border-left:6px solid var(--muted);border-block:5px solid transparent;transition:transform .15s}'
            'details.vol[open] summary::before{transform:rotate(90deg)}.vt{font-family:var(--f-text);font-size:19px;font-weight:700;letter-spacing:.06em}.vc{font-size:13px;color:var(--muted)}'
@@ -968,7 +968,7 @@ def _plain_yomi(s):
 
 
 def series_page(slug, name, sub, ids, ps):
-    """巻ものの書全体の一覧ページ（2026-11-01 夜 慈海さん。帖内御文章の八十通の一覧と同じ形）：
+    """巻ものの書全体の一覧ページ（2026-11-01 夜 編者。帖内御文章の八十通の一覧と同じ形）：
     巻ごとに段の番号・題（と題の中の括弧の内容）・書き出しの一句を並べ、各巻のページのその段へ飛ぶ"""
     e = html.escape
     secs, total, src, cite, state, author, kind = '', 0, '', '', '下書き', '', ''
