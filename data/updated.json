@@ -696,7 +696,7 @@
     "date": "2026-12-07"
   },
   "log.html": {
-    "sha256": "586ef5561436265070779debd39ed191d73d4245e28d00b6c37bf5fa92ef9a62",
+    "sha256": "68b77de458d81fd84c07ce174cd5fded530d535058aaee607a58da269135d8e2",
     "date": "2026-12-07"
   },
   "mattosho.html": {
@@ -732,8 +732,12 @@
     "date": "2026-12-07"
   },
   "notes/index.html": {
-    "sha256": "b3da5e945769cb55efd53c1a55423e5d172a7161551270e3248b47e54012da0f",
-    "date": "2026-11-02"
+    "sha256": "18ab6916f08bff2b8c171b2256db03c4209708e28fd1930ae5a014b28d47edca",
+    "date": "2026-12-07"
+  },
+  "notes/rinjugyogi.html": {
+    "sha256": "b50eb0f2587a09b9b1ef59f557bc1769c44f920e6b5183954b97076b7f792120",
+    "date": "2026-12-07"
   },
   "nyoninojokikigaki.html": {
     "sha256": "a4cc593ee301113cb3c3c971940cd046c20a182aaa8ffd65ae224d103bb303ed",
