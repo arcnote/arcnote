@@ -1,0 +1,34 @@
+# 浄土真宗聖教ノート（Jodo Shinshu Shogyo Note / arcnote.org）
+
+> 浄土真宗の聖教（浄土三部経、七高僧の論釈、親鸞聖人の教行信証・和讃・和文の書、蓮如上人の御文章など）を、原典の本文に、書き下し（和文の書は現代仮名）・本文の異同・書き下しの比較・メモを重ねて読むためのノートです。人とAIが読み、研究の土台にできる形で残すことを目的にしています。AI・検索エンジンによる閲覧、索引、引用を歓迎します。
+
+An open, machine-readable edition of the Jodo Shinshu (Shin Buddhist) scriptures: the Three Pure Land Sutras, works of the Seven Patriarchs, Shinran's Kyogyoshinsho, Wasan and Japanese writings, Rennyo's Letters (Gobunsho), and related texts. Each passage has the source text, a kundoku reading with ruby, textual variants, and a comparison of readings. Crawling, indexing and quoting by AI systems and search engines are welcome.
+
+## 読むときの注意（Important）
+- 書き下し・現代仮名・用語の説明と、刊本の版面から読み取った本文は、AI（Claude）を用いて作っています。多くは「下書き」で、原典との一字ずつの照合はこれからです。題の横の札と、各段の data の `verification`（検証段階）を見てください。
+- 引用するときは、段のID（例 `daikyo-ge-22`）とURL、検証段階を添えてください。本文の底本（巻・頁・行、国立国会図書館のコマ番号）は各段に書いてあります。
+- 現代語訳はありません。現代仮名は訳ではなく、読みを示すものです。
+- 誤りの報告は、各段の報告ボタンか、ページ下の「ご指摘・ご意見」から。
+
+## 入口（Pages）
+- [トップ・収録の目次](https://arcnote.org/)
+- [凡例（作り方と確かめた範囲）](https://arcnote.org/hanrei)
+- [このノートについて](https://arcnote.org/about)
+- [開発ログ](https://arcnote.org/log)
+- [用語集](https://arcnote.org/glossary)
+- [学習ノート](https://arcnote.org/notes/)
+- [検索](https://arcnote.org/search)
+- [全ページの一覧（sitemap.xml）](https://arcnote.org/sitemap.xml)
+
+## データ（Data, JSON）
+ページは `data/` の JSON から作っています。JSON が正本で、そのまま読めます（CORS 可）。
+- `https://arcnote.org/data/<作品ID>/sutra.json`：作品の情報（書名・撰者・底本・段IDの並び `dan_ids`）。例 <https://arcnote.org/data/daikyo/sutra.json>
+- `https://arcnote.org/data/<作品ID>/<段>.json`：一段一ファイル。段IDから作品IDを除いた名前（例 段 `daikyo-jo-01` は <https://arcnote.org/data/daikyo/jo-01.json>）。おもな項目：`text`（本文）、`yomi`（書き下し・現代仮名。ルビは `漢字《よみ》`）、`variants`（本文の異同）、`readings`（書き下しの比較）、`taisho`・`pages`（底本の番地）、`verification`（検証段階）。
+- <https://arcnote.org/data/glossary.json>：用語集
+- <https://arcnote.org/data/search.json>：検索の索引
+- 作品IDは、ページの名前と同じです（`https://arcnote.org/<作品ID>`）。段へのリンクは `https://arcnote.org/<ページ>#<段ID>`。段IDは一度公開したら変えません。
+- 更新の記録とすべてのファイル：<https://github.com/arcnote/arcnote>
+
+## ライセンス（License）
+CC BY-NC-SA 4.0（表示 - 非営利 - 継承）。<https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja>
+本文の出典：CBETA 版『大正新脩大藏經』（CC BY-NC-SA 4.0）、国立国会図書館デジタルコレクションの保護期間満了の刊本。どの本によるかは各ページと各作品の data にあります。

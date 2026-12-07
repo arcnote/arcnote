@@ -1,2 +1,9 @@
+# 浄土真宗聖教ノート（arcnote.org）
+# 検索エンジンも AI も、すべてのページとデータ（/data/）を読んでかまいません。
+# AI・機械向けの案内は /llms.txt にあります。
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /edit
+Disallow: /api/
+
+Sitemap: https://arcnote.org/sitemap.xml

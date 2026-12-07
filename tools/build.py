@@ -920,9 +920,47 @@ def inject_reader(page, path=''):
     return page
 
 
+# 2026-12-07 一般公開：検索よけ（meta robots の noindex）を外し、かわりに canonical（arcnote.org の住所）を入れる。
+# ひな形や道具（wabun_page.py・kyogyo_page.py・御文章の道具）が noindex を出していても、ここで置き換わる。
+# 404.html は検索に載せないので、そのまま。edit.html は build を通らないので noindex のまま。
+SITE_URL = 'https://arcnote.org/'
+NOINDEX_PAGES = ('404.html',)
+ROBOTS_RE = re.compile(r'<meta name="robots"[^>]*>|<link rel="canonical"[^>]*>')
+
+
+def canon_url(path):
+    p = path[:-5] if path.endswith('.html') else path
+    if p == 'index':
+        p = ''
+    elif p.endswith('/index'):
+        p = p[:-5]
+    return SITE_URL + p
+
+
+def set_canonical(page, path):
+    if path in NOINDEX_PAGES:
+        return page
+    tag = '<link rel="canonical" href="' + canon_url(path) + '">'
+    if ROBOTS_RE.search(page):
+        return ROBOTS_RE.sub(lambda m: tag, page, count=1)
+    i = page.find('</head>')
+    return page[:i] + tag + '\n' + page[i:]
+
+
+def sitemap_xml(upd):
+    """sitemap.xml（2026-12-07）。data/updated.json に載っているページから作る（404 は除く）"""
+    rows = []
+    for path, rec in sorted(upd.items()):
+        if path in NOINDEX_PAGES or not os.path.exists(os.path.join(ROOT, path)):
+            continue
+        rows.append('<url><loc>' + canon_url(path) + '</loc><lastmod>' + rec['date'] + '</lastmod></url>')
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + '\n'.join(rows) + '\n</urlset>\n')
+
+
 def apply_footer(path, page, upd, foot=None):
     import hashlib
-    page = fix_title(inject_reader(page, path))
+    page = set_canonical(fix_title(inject_reader(page, path)), path)
     assert FOOT_RE.search(page), path + ' にフッターの差し込み口がない'
     bare = FOOT_RE.sub('<!--SITEFOOT--><!--/SITEFOOT-->', page)
     h = hashlib.sha256(bare.encode('utf-8')).hexdigest()
@@ -1115,6 +1153,7 @@ def main():
     upd.pop('notes/negai.html', None)
     utext = json.dumps(dict(sorted(upd.items())), ensure_ascii=False, indent=2) + '\n'
     write('data/updated.json', utext, check, results)
+    write('sitemap.xml', sitemap_xml(upd), check, results)
     import search_index  # 検索用の索引 data/search.json（data/ から作る）
     write('data/search.json', search_index.build(), check, results)
     bad = [p for p, same in results if not same]

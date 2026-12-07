@@ -1,2 +1,13 @@
-/*
+# 2026-12-07 一般公開：検索よけを外した。同じ中身が二つの住所で検索に出ないよう、pages.dev の住所だけ検索よけを残す。
+https://arcnote.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.arcnote.pages.dev/*
+  X-Robots-Tag: noindex
+/edit*
   X-Robots-Tag: noindex, nofollow, noarchive
+/data/*
+  Access-Control-Allow-Origin: *
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/LICENSE
+  Content-Type: text/plain; charset=utf-8
