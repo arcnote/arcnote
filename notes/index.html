@@ -58,6 +58,14 @@ footer{font-size:13px;line-height:1.7}
 .voice p{margin:0}
 .who{font-family:var(--f-text);font-size:17px;letter-spacing:.06em}
 .who small{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin-left:.8em;letter-spacing:.02em}
+.nlist{list-style:none;margin:0;padding:0}
+.nlist li{border-top:1px solid var(--rule)}.nlist li:last-child{border-bottom:1px solid var(--rule)}
+.nlist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 10px;margin-inline:-10px;border-radius:4px;text-decoration:none;color:var(--ink);align-items:baseline}
+.nlist a:hover,.nlist a:focus-visible{background:var(--soft)}.nlist a:hover .name{color:var(--accent)}
+.nlist .name{font-family:var(--f-text);font-size:20px;font-weight:700;letter-spacing:.06em}
+.nlist .name small{display:block;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:.02em;margin-top:2px}
+.nlist .count{font-size:13px;color:var(--muted);white-space:nowrap}.nlist .count::after{content:" ›"}
+@media (max-width:520px){.nlist a{grid-template-columns:minmax(0,1fr)}}
 </style>
 <meta name="description" content="浄土真宗聖教ノートは何か、なぜ公開し、なぜ作り方を明かすのか。編者について。">
 </head>
@@ -81,9 +89,9 @@ footer{font-size:13px;line-height:1.7}
   <section aria-labelledby="h-list">
     <h2 id="h-list">ノート</h2>
     <div class="body">
-      <ul>
-        <li><a href="/notes/rinjugyogi">臨終行儀 ― 臨終を整える教えと「臨終まつことなし」</a>（2026年12月7日。AI〈Claude〉による下書き。聖教ノートの本文から臨終行儀にかかわる箇所を抜き出して並べたもの）</li>
-      </ul>
+      <ol class="nlist">
+        <li><a href="/notes/rinjugyogi"><span class="name">臨終行儀<small>臨終を整える教えと「臨終まつことなし」</small></span><span class="count">2026年12月7日</span></a></li>
+      </ol>
     </div>
   </section>
 

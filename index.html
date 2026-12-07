@@ -149,12 +149,22 @@ details.shelf>summary .n{margin-left:auto;font-size:12.5px;color:var(--muted);wh
 }
 /* 2026-11-02 学習ノートへの入口（聖教の目次とは別扱いの見た目） */
 .toc-more{margin:10px 0 0}
-a.notes-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:28px 0 0;padding:14px 18px;border:1px dashed var(--muted);border-radius:8px;background:var(--soft);text-decoration:none;color:var(--ink)}
-a.notes-link .nl-t{font-family:var(--f-text);font-size:19px;font-weight:700;letter-spacing:.1em}
-a.notes-link .nl-d{grid-column:1;font-size:13px;color:var(--muted);line-height:1.6}
-a.notes-link .nl-go{grid-column:2;grid-row:1/3;font-size:22px;color:var(--muted)}
-a.notes-link:hover .nl-t,a.notes-link:focus-visible .nl-t{color:var(--accent)}
-a.notes-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.notes-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:28px 0 0;padding:14px 18px;border:1px dashed var(--muted);border-radius:8px;background:var(--soft);text-decoration:none;color:var(--ink)}
+.notes-link .nl-t{font-family:var(--f-text);font-size:19px;font-weight:700;letter-spacing:.1em}
+.notes-link .nl-d{grid-column:1;font-size:13px;color:var(--muted);line-height:1.6}
+.notes-link .nl-go{grid-column:2;grid-row:1/3;font-size:22px;color:var(--muted)}
+.notes-link:hover .nl-t,.notes-link:focus-visible .nl-t{color:var(--accent)}
+.notes-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.notes-acc{margin:28px 0 0}
+details.notes-acc>summary{list-style:none;cursor:pointer;margin:0}
+details.notes-acc>summary::-webkit-details-marker{display:none}
+details.notes-acc>summary .nl-go{transition:transform .15s}
+details.notes-acc[open]>summary .nl-go{transform:rotate(90deg)}
+details.notes-acc ol.sutras{margin:6px 0 0 15px}
+details.notes-acc .name{font-size:18px}
+details.notes-acc .name small{font-size:13px}
+details.notes-acc ol.sutras a{padding:12px 10px}
+.nl-all{margin:8px 0 0 15px;font-size:14px}.nl-all a{color:var(--accent);text-underline-offset:3px}
 </style>
 <meta name="description" content="浄土真宗の聖教を、流布本の本文・書き下し・本文の異同・書き下しの比較・メモを重ねて読むノート。">
 </head>
@@ -383,7 +393,13 @@ a.notes-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <script>(function(){var q=document.getElementById("tocq"),ul=document.getElementById("tocsug"),d=document.getElementById("tocdata");if(!q||!ul||!d)return;var D=JSON.parse(d.textContent);function show(){var v=q.value.trim();ul.innerHTML="";if(!v){ul.hidden=true;return}var n=0;D.some(function(x){if((x[0]+" "+x[2]+" "+x[3]).indexOf(v)<0)return false;var li=document.createElement("li"),a=document.createElement("a");a.href=x[1];a.textContent=x[0];if(x[2]){var s=document.createElement("small");s.textContent=x[2];a.appendChild(s)}li.appendChild(a);ul.appendChild(li);return ++n>=10});ul.hidden=!n}q.addEventListener("input",show);q.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ul.hidden){var a=ul.querySelector("a");if(a){ev.preventDefault();location.href=a.href}}});show()})()</script>
     <!--/HONBUN-->
     <p class="note toc-more">ほかの聖教も、順に加えていく予定です。</p>
-    <a class="notes-link" href="/notes/"><span class="nl-t">学習ノート</span><span class="nl-d">編者が聖教を読みながら学んでいること・考えていること（編者個人のノート。聖教の本文・注とは別のものです）</span><span class="nl-go" aria-hidden="true">›</span></a>
+    <details class="notes-acc">
+      <summary class="notes-link"><span class="nl-t">学習ノート</span><span class="nl-d">編者が聖教を読みながら学んでいること・考えていること（編者個人のノート。聖教の本文・注とは別のものです）</span><span class="nl-go" aria-hidden="true">›</span></summary>
+      <ol class="sutras">
+        <li><a href="/notes/rinjugyogi"><span class="name">臨終行儀<small>臨終を整える教えと「臨終まつことなし」</small></span><span class="count">2026年12月7日</span></a></li>
+      </ol>
+      <p class="nl-all"><a href="/notes/">学習ノートの入口へ ›</a></p>
+    </details>
   </section>
 
   <section aria-labelledby="h-gloss">
