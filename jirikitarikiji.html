@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://arcnote.org/jirikitarikiji">
+<title>自力他力事｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4; --doubt:#c8102e; --doubt-bg:#fdecee;
+  --l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05);
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.sutra{padding-block:36px 20px;display:grid;gap:6px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px}
+h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);font-weight:700;margin:0;letter-spacing:.08em}
+.by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
+ul.notices{margin:14px 0 0;padding:12px 16px 12px 30px;border:1px solid var(--rule);border-radius:6px;font-size:13px;color:var(--muted);line-height:1.75;display:grid;gap:4px}
+.legend{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.legend .dq{color:var(--doubt);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-block:1px solid var(--rule);margin-top:18px;font-size:13px;position:sticky;top:0;background:var(--paper);z-index:2;font-feature-settings:"palt"}
+.chk{display:inline-flex;gap:5px;align-items:center;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--accent);margin:0}
+section.dan{padding-block:30px 26px;display:grid;gap:14px;border-bottom:1px solid var(--rule)}
+section.dan .layer{padding:14px 16px 16px;border-radius:6px;border:1px solid var(--l-line);display:grid;gap:8px}
+section.dan .Lk{background:none;border-color:var(--rule)}
+section.dan .Ly{background:var(--l-y)}
+section.dan .Ln{background:var(--l-v)}
+section.dan .Lc{background:var(--l-c)}
+.dh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dh .no{display:inline-block;font-size:12px;line-height:1.6;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 7px;letter-spacing:.04em;transform:translateY(-2px)}
+.dh h2{font-family:var(--f-text);font-size:20px;margin:0;font-weight:700}
+.dh .ref{font-size:12.5px;color:var(--muted)}
+.dh .ref a{color:inherit}
+.lab{font-size:12px;color:var(--muted);letter-spacing:.08em;border-left:3px solid var(--rule);padding-left:8px;line-height:1.4;font-feature-settings:"palt"}
+.kan{font-family:var(--f-text);font-size:17px;line-height:2.2;letter-spacing:.04em;overflow-wrap:anywhere}
+.yomi{font-family:var(--f-text);font-size:17.5px;line-height:2.4;margin:0}
+.kan p,.yomi p{margin:0 0 .5em}
+ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
+rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px;font-family:var(--f-ui);font-size:.5em;color:var(--muted);letter-spacing:0}
+[data-ruby="off"] rt{display:none}
+a.nref{font-family:var(--f-ui);font-size:10px;color:var(--accent);text-decoration:none;vertical-align:.9em;margin:0 1px;line-height:1;padding:0 1px}
+.dq{color:var(--doubt)}
+span.dq{background:var(--doubt-bg);border-radius:2px}
+a.nref.dq{font-weight:700}
+ol.notes{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.7}
+ol.notes li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px;padding-left:4px;border-left:1px solid rgba(0,0,0,.1)}
+ol.notes li.dq{border-left-color:var(--doubt)}
+ol.notes .back{font-size:12px;color:var(--muted);text-decoration:none;text-align:right;padding-right:6px}
+ol.notes li.dq .back{color:var(--doubt);font-weight:700}
+ol.notes li,a.nref{scroll-margin-top:35vh}
+.com{font-size:13.5px;color:var(--muted);margin:0}
+#root[data-hide-y] .Ly,#root[data-hide-k] .Lk,#root[data-hide-n] .Ln,#root[data-hide-c] .Lc{display:none}
+footer.src{padding-top:28px;font-size:13px;color:var(--muted);display:grid;gap:8px;line-height:1.7}
+footer.src h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
+footer.src p{margin:0}
+.foot{display:flex;justify-content:flex-end;font-size:12.5px}.foot .report{color:var(--muted)}
+@media (max-width:520px){.yomi{font-size:16.5px}.kan{font-size:16px}body{font-size:15.5px}section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
+@media print{section.dan .layer{background:none!important;border:0;padding:0}.controls{display:none}}
+/* 2026-11-01 三部経・七高僧と同じ仕様に：段ごと／通して読む・段の目次・段へ移動・その他 */
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;border:0;background:transparent;color:var(--muted);padding:4px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,.chk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls select{font:inherit;font-size:12.5px;color:var(--muted);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:2px 6px;max-width:16em}
+.controls .more{display:none;font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:2px 10px;cursor:pointer}
+details.tocd{border-bottom:1px solid var(--rule)}
+details.tocd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding-block:12px;font-size:13px;color:var(--muted);letter-spacing:.06em;user-select:none}
+details.tocd summary::-webkit-details-marker{display:none}
+details.tocd summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
+details.tocd[open] summary::before{transform:rotate(90deg)}
+details.tocd summary:hover{color:var(--accent)}
+nav.toc{font-size:13px;padding-block:0 18px}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+nav.toc li{break-inside:avoid}
+nav.toc li.tsec{font-weight:700;padding:8px 0 2px;break-after:avoid}
+.sec{font-family:var(--f-text);font-size:clamp(19px,4vw,22px);font-weight:700;letter-spacing:.06em;margin:34px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.all .sec{font-size:17px;margin:22px 0 6px;border-top:0;padding-top:0}
+nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
+nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.6em}
+.all{display:none;padding-block:28px;gap:28px}
+.all .layer{padding:16px 18px;border-radius:6px;border:1px solid var(--l-line);display:grid;gap:8px}
+.all .Lk{border-color:var(--rule)}
+.all .Ly{background:var(--l-y)}
+.all h3{font-size:12px;color:var(--muted);letter-spacing:.1em;font-weight:500;margin:0 0 4px}
+.all p{margin:0 0 1em}
+.all sup{font-family:var(--f-ui);font-size:10px;color:var(--accent);margin-right:4px;vertical-align:.6em}
+#root[data-mode="all"] .all{display:grid}
+#root[data-mode="all"] .dans,#root[data-mode="all"] details.tocd,#root[data-mode="all"] .only-dan{display:none}
+@media (max-width:520px){nav.toc ol{columns:1}.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
+</style>
+<link rel="stylesheet" href="/reader.css?v=2f027b4c">
+</head>
+<body>
+<a class="skip" href="#root">本文へ移動</a>
+<div class="wrap" id="root" data-ruby="on" data-mode="dan">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+  <header class="sutra">
+    <nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span class="sep">›</span><a href="/#h-shuso">宗祖 親鸞聖人</a><span class="sep">›</span><a href="/#h-shuso-eyo">宗祖が書写・依用された書</a><span class="sep">›</span><span aria-current="page">自力他力事</span></nav>
+    <h1>自力他力事<span class="badge b-shisaku">校閲中</span></h1>
+    <p class="by">隆寛律師</p>
+    <div class="about"><p class="lead">自力の念仏と他力の念仏の違いを示し、腰が折れ足の萎えた人が、たのみとする人の輿に乗せられて遠い道を行くたとえで、他力の行者を説かれた書です。撰号は「長楽寺隆寛律師作」。奥書に親鸞聖人の書写の識語（寛元四年、七十四歳）があります。</p><p class="lead-note">説明：AI（Claude）による生成</p></div>
+    <ul class="notices"><li>本文は、加藤智学 編『簡易真宗聖教 前篇』（無我山房、1913年）p.703〜706（コマ360〜362）によります。この書は『真宗法要』に収められていないため、ほかの和文の書と底本が違います（活字本）。</li><li>本文は底本どおりに写しました（平仮名交じり、漢字の字体、踊り字もそのまま）。振り仮名と返り点は写していません。句読点は底本のとおりです。</li><li>現代仮名の欄は、読みやすくするために AI（Claude）が下書きしたものです（2026-12-08）。現代仮名遣いのひらがなに改め、濁点・句読点を付け、踊り字は開き、漢字は新字にしました。奥書は書き下しています。</li><li>段は AI（Claude）が内容から区切りました（下書き）。</li><li>本文は照合前です（検証段階0）。要確認の字や読みは注に赤字で示しました。</li></ul>
+    <p class="legend"><span class="dq">赤字</span>は要確認（版面の読みに自信がない所など）。このページでは 1 か所。小さな数字は注。</p>
+  </header>
+  <div class="controls" role="group" aria-label="表示の切り替え"><span class="seg"><button type="button" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" data-mode="all" aria-pressed="false">通して読む</button></span><label class="chk"><input type="checkbox" data-k="ruby" checked>ルビ</label><label class="chk"><input type="checkbox" data-k="k" checked>本文</label><label class="chk only-dan opt"><input type="checkbox" data-k="n" checked>注</label><label class="chk"><input type="checkbox" data-k="y" checked>現代仮名</label><label class="chk only-dan opt"><input type="checkbox" data-k="c" checked>メモ</label><select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option><option value="jirikitarikiji-01">段1　自力他力事　（自力の行）</option><option value="jirikitarikiji-02">段2　自力他力事　（他力の行）</option><option value="jirikitarikiji-03">段3　自力他力事　（腰おれ足なえたる人のたとえ）</option><option value="jirikitarikiji-04">段4　自力他力事　（一向専修の念仏者・奥書）</option></select><button type="button" class="more" aria-expanded="false">その他</button></div>
+  <details class="tocd" id="tocd"><summary>段の目次</summary><nav class="toc" aria-label="段の目次"><ol><li><a href="#jirikitarikiji-01"><span>段1</span>自力他力事　（自力の行）</a></li><li><a href="#jirikitarikiji-02"><span>段2</span>自力他力事　（他力の行）</a></li><li><a href="#jirikitarikiji-03"><span>段3</span>自力他力事　（腰おれ足なえたる人のたとえ）</a></li><li><a href="#jirikitarikiji-04"><span>段4</span>自力他力事　（一向専修の念仏者・奥書）</a></li></ol></nav></details>
+  <div class="dans">
+  <section class="dan" id="jirikitarikiji-01">
+    <div class="dh"><span class="no">段1</span><h2>自力他力事　（自力の行）</h2><span class="ref">簡易真宗聖教 p.703〜704・<a href="https://dl.ndl.go.jp/pid/951714/1/360" target="_blank" rel="noopener">コマ360</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>念佛の行につきて<a class="nref" href="#n-jirikitarikiji-01-1" id="r-jirikitarikiji-01-1">1</a><a class="nref" href="#n-jirikitarikiji-01-2" id="r-jirikitarikiji-01-2">2</a>、自力他力といふことあり。これは、極樂をねがひて彌陀の名號をとなふる人の中に、自力のこゝろにて念佛する人あり。まづ、自力の心といふは、身にもわろきことをばせじ、口にもわろきことをばいはじ、心にもひがごとをばおもはじと、かやうにつゝしみて、念佛するものは、この念佛の力にて、よろづのつみをのぞきうしなひて、極樂へ必ずまいるぞと、思ひたる人をば、自力の行といふなり。かやうに、わが身をつゝしみとゝのへて、よからんとおもふは、めでたけれども、まづ世の人をみるに、いかにも〳〵、おもふさまにつゝしみえんことは、きはめて、ありがたきことなり。そのうへに、彌陀の本願をつや〳〵としらざるとがのあるなり。されば、さきのごとく身をも心をもいみじくしえて往生する人も、まさしき本願の極樂には、まいらずして、わづかに、そのほとりへまいりて、そのところにて、本願にそむきたる自力疑心のつみをつくのひて<a class="nref" href="#n-jirikitarikiji-01-3" id="r-jirikitarikiji-01-3">3</a>のちに、まさしき極樂には生ずる也。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-jirikitarikiji-01-1"><a class="back" href="#r-jirikitarikiji-01-1">1</a><span>この前に首題「自力他力事」と撰号「長樂寺隆寛律師作」がある（本文から外した）。底本は活字本で、柱に「第九篇　元祖高弟」とある</span></li><li id="n-jirikitarikiji-01-2"><a class="back" href="#r-jirikitarikiji-01-2">2</a><span>底本は漢字にも仮名にも振り仮名がほぼ全体に付く（本文には入れていない）</span></li><li id="n-jirikitarikiji-01-3"><a class="back" href="#r-jirikitarikiji-01-3">3</a><span>版面どおり（濁点なし）。現代仮名は「つぐのいて」（償いて）とした</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名（校閲中）</div><div class="yomi"><p>念仏の行につきて、自力他力ということあり。これは、極楽をねがいて弥陀の<ruby>名号<rt>みょうごう</rt></ruby>をとなうる人の中に、自力のこころにて念仏する人あり。まず、自力の心というは、身にもわろきことをばせじ、口にもわろきことをばいわじ、心にもひがごとをばおもわじと、かようにつつしみて念仏するものは、この念仏の力にて、よろずのつみをのぞきうしないて、極楽へ必ずまいるぞと思いたる人をば、自力の行というなり。かようにわが身をつつしみととのえて、よからんとおもうは、めでたけれども、まず世の人をみるに、いかにもいかにも、おもうさまにつつしみえんことは、きわめてありがたきことなり。そのうえに、弥陀の本願をつやつやとしらざるとがのあるなり。されば、さきのごとく身をも心をもいみじくしえて往生する人も、まさしき本願の極楽にはまいらずして、わずかにそのほとりへまいりて、そのところにて、本願にそむきたる<ruby>自力疑心<rt>じりきぎしん</rt></ruby>のつみをつぐのいてのちに、まさしき極楽には生ずるなり。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="jirikitarikiji-02">
+    <div class="dh"><span class="no">段2</span><h2>自力他力事　（他力の行）</h2><span class="ref">簡易真宗聖教 p.704・<a href="https://dl.ndl.go.jp/pid/951714/1/361" target="_blank" rel="noopener">コマ361</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>他力の念佛と申は、わが身の、をろかに、わろきにつけても、かゝる身にてこそ<a class="nref" href="#n-jirikitarikiji-02-1" id="r-jirikitarikiji-02-1">1</a>、たやすく、この娑婆世界を、いかゞはなるべき、つみは日々にそえてかさなり、妄念はつねにをこりてとゞまらず。かゝるにつけても、ひとへに彌陀の誓をたのみあふぎ、念佛をこたらざれば<a class="nref" href="#n-jirikitarikiji-02-2" id="r-jirikitarikiji-02-2">2</a>、阿彌陀佛、かたじけなく、遍照の光明をはなちて、この身をてらしまもらせたまへば、觀音勢至等の無量の聖衆ひき具して、行住坐臥、もしはひる、もしはよる、一切の時とところをきらはず、行者を護念して、目しばらくも、すてたまはず、まさしくいのちつき、いきたえんときには、よろづのつみをば、みなうちけして、めでたきものにつくりなして、極樂へゐてかへらせおはします也。されば、つみのきゆることも、南無阿彌陀佛の願力也。めでたき位をうることも、南無阿彌陀佛の弘誓の力也。ながくとをく三界を出んことも、阿彌陀佛の本願の力也。極樂へまいりて、のりをきゝ、さとりをひらき、やがて佛にならんとすることも、阿彌陀佛の御ちからなりければ、ひとあゆみも、わがちからにて極樂へまいることなしと、おもひて、餘行をまじへずして、一向に念佛するを、他力の行とは申なり。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-jirikitarikiji-02-1"><a class="back" href="#r-jirikitarikiji-02-1">1</a><span>版面どおり。文意は「かかる身にては」に近いが、字は改めていない</span></li><li id="n-jirikitarikiji-02-2"><a class="back" href="#r-jirikitarikiji-02-2">2</a><span>「をこたらざれば」は「おこたらざれば」（怠らざれば）。現代仮名は「念仏おこたらざれば」とした</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名（校閲中）</div><div class="yomi"><p>他力の念仏ともうすは、わが身のおろかにわろきにつけても、かかる身にてこそ、たやすくこの娑婆世界をいかがはなるべき、つみは日々にそえてかさなり、<ruby>妄念<rt>もうねん</rt></ruby>はつねにおこりてとどまらず。かかるにつけても、ひとえに弥陀の<ruby>誓<rt>ちかい</rt></ruby>をたのみあおぎ、念仏おこたらざれば、阿弥陀仏、かたじけなく<ruby>遍照<rt>へんじょう</rt></ruby>の光明をはなちて、この身をてらしまもらせたまえば、観音・勢至等の無量の<ruby>聖衆<rt>しょうじゅ</rt></ruby>ひき<ruby>具<rt>ぐ</rt></ruby>して、<ruby>行住坐臥<rt>ぎょうじゅうざが</rt></ruby>、もしはひる、もしはよる、一切の時とところをきらわず、行者を<ruby>護念<rt>ごねん</rt></ruby>して、目しばらくもすてたまわず、まさしくいのちつき、いきたえんときには、よろずのつみをばみなうちけして、めでたきものにつくりなして、極楽へいてかえらせおわしますなり。されば、つみのきゆることも、南無阿弥陀仏の願力なり。めでたき位をうることも、南無阿弥陀仏の<ruby>弘誓<rt>ぐぜい</rt></ruby>の力なり。ながくとおく三界を<ruby>出<rt>い</rt></ruby>でんことも、阿弥陀仏の本願の力なり。極楽へまいりて、のりをきき、さとりをひらき、やがて仏にならんとすることも、阿弥陀仏の御ちからなりければ、ひとあゆみもわがちからにて極楽へまいることなしとおもいて、余行をまじえずして、一向に念仏するを、他力の行とはもうすなり。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="jirikitarikiji-03">
+    <div class="dh"><span class="no">段3</span><h2>自力他力事　（腰おれ足なえたる人のたとえ）</h2><span class="ref">簡易真宗聖教 p.705〜706・<a href="https://dl.ndl.go.jp/pid/951714/1/361" target="_blank" rel="noopener">コマ361</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>たとへば、腰をれ足なへて、わがちからにて、たちあがるべき方もなし。まして、はるかならんところへゆくことは、かけてもおもひよらぬことなれども、たのみたる人の、いとをしとおもひて、さりぬべき人あまた具して、力者に輿をかゝせて、むかへにきたりて、やはらかにかきのせて、かへらんずる。十里二十里の道も、やすく、野をも山をも、ほどなくすぐるやうに、われらが極樂へまいらんとおもひたちたるは、つみふかく煩惱あつければ、腰をれ足なへたる人々にもすぐれたり。たゞいまにても死するものならば、あしたゆふべにつくりたるつみのおもければ、かうべをさかさまにして三惡道にこそはおちいらんずるものにてあれども、ひとすぢに阿彌陀佛のちかひをあふぎて、念佛して、うたがふ心だになければ、かならず〳〵、たゞいまひきいらんずる時、阿彌陀佛、目の前にあらはれて、つみと云つみをば、すこしものこることなく、功德と轉じかへなして、無漏無生の報佛報土へ、ゐてかへらせおはしますと、いふことを、釋迦如來、ねんごろに、すゝめおはしましたることを、ふかくたのみて、二心<a class="nref" href="#n-jirikitarikiji-03-1" id="r-jirikitarikiji-03-1">1</a>なく念佛するをば、他力の行者とまふすなり。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-jirikitarikiji-03-1"><a class="back" href="#r-jirikitarikiji-03-1">1</a><span>底本の振り仮名は「ふたごころ」</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名（校閲中）</div><div class="yomi"><p>たとえば、腰おれ足なえて、わがちからにてたちあがるべき<ruby>方<rt>かた</rt></ruby>もなし。まして、はるかならんところへゆくことは、かけてもおもいよらぬことなれども、たのみたる人の、いとおしとおもいて、さりぬべき人あまた具して、<ruby>力者<rt>りきしゃ</rt></ruby>に<ruby>輿<rt>こし</rt></ruby>をかかせて、むかえにきたりて、やわらかにかきのせて、かえらんずる。十里二十里の道も、やすく野をも山をも、ほどなくすぐるように、われらが極楽へまいらんとおもいたちたるは、つみふかく煩悩あつければ、腰おれ足なえたる人々にもすぐれたり。ただいまにても死するものならば、あしたゆうべにつくりたるつみのおもければ、こうべをさかさまにして三悪道にこそはおちいらんずるものにてあれども、ひとすじに阿弥陀仏のちかいをあおぎて、念仏して、うたがう心だになければ、かならずかならず、ただいまひきいらんずる時、阿弥陀仏、目の前にあらわれて、つみというつみをば、すこしものこることなく、功徳と転じかえなして、<ruby>無漏無生<rt>むろむしょう</rt></ruby>の<ruby>報仏報土<rt>ほうぶつほうど</rt></ruby>へいてかえらせおわしますということを、釈迦如来ねんごろにすすめおわしましたることを、ふかくたのみて、<ruby>二心<rt>ふたごころ</rt></ruby>なく念仏するをば、他力の行者ともうすなり。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="jirikitarikiji-04">
+    <div class="dh"><span class="no">段4</span><h2>自力他力事　（一向専修の念仏者・奥書）</h2><span class="ref">簡易真宗聖教 p.706・<a href="https://dl.ndl.go.jp/pid/951714/1/362" target="_blank" rel="noopener">コマ362</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>かゝるひとは、十人は十人ながら、百人は百人ながら、往生することにてさふらふなり。かゝる人を、やがて一向專修の念佛者とは、まふすなり。<span class="dq">おなぐく</span><a class="nref dq" href="#n-jirikitarikiji-04-1" id="r-jirikitarikiji-04-1">1</a>念佛をしながら、ひとへに自力をたのみたるは、ゆゝしきひがごとにてさふらふなり。あなかしこ〳〵。　寛元四歳<span class="wn">〔丙午〕</span><a class="nref" href="#n-jirikitarikiji-04-2" id="r-jirikitarikiji-04-2">2</a>三月十五日書之　愚禿釋親鸞<span class="wn">〔七十四歳〕</span><a class="nref" href="#n-jirikitarikiji-04-3" id="r-jirikitarikiji-04-3">3</a></p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-jirikitarikiji-04-1" class="dq"><a class="back" href="#r-jirikitarikiji-04-1">1</a><span>版面は「おなぐく」と見える。「おなじく」の誤植か。現代仮名は「おなじく」とした</span></li><li id="n-jirikitarikiji-04-2"><a class="back" href="#r-jirikitarikiji-04-2">2</a><span>奥書。親鸞聖人の書写奥書。「丙午」「七十四歳」は小字で、〔 〕で示した。「書之」には返り点（レ）があるが写していない</span></li><li id="n-jirikitarikiji-04-3"><a class="back" href="#r-jirikitarikiji-04-3">3</a><span>この後、同じ頁の左（p.707）から『一念多念分別事』</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名（校閲中）</div><div class="yomi"><p>かかるひとは、十人は十人ながら、百人は百人ながら、往生することにてそうろうなり。かかる人を、やがて<ruby>一向専修<rt>いっこうせんじゅ</rt></ruby>の念仏者とはもうすなり。おなじく念仏をしながら、ひとえに自力をたのみたるは、ゆゆしきひがごとにてそうろうなり。あなかしこ、あなかしこ。　寛元四歳（<ruby>丙午<rt>ひのえうま</rt></ruby>）三月十五日、これを書く。　愚禿釈親鸞（七十四歳）</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  </div>
+  <div class="all">
+    <div class="layer Lk"><h3>本文（底本どおり）</h3><div class="kan"><p><sup>1</sup>念佛の行につきて、自力他力といふことあり。これは、極樂をねがひて彌陀の名號をとなふる人の中に、自力のこゝろにて念佛する人あり。まづ、自力の心といふは、身にもわろきことをばせじ、口にもわろきことをばいはじ、心にもひがごとをばおもはじと、かやうにつゝしみて、念佛するものは、この念佛の力にて、よろづのつみをのぞきうしなひて、極樂へ必ずまいるぞと、思ひたる人をば、自力の行といふなり。かやうに、わが身をつゝしみとゝのへて、よからんとおもふは、めでたけれども、まづ世の人をみるに、いかにも〳〵、おもふさまにつゝしみえんことは、きはめて、ありがたきことなり。そのうへに、彌陀の本願をつや〳〵としらざるとがのあるなり。されば、さきのごとく身をも心をもいみじくしえて往生する人も、まさしき本願の極樂には、まいらずして、わづかに、そのほとりへまいりて、そのところにて、本願にそむきたる自力疑心のつみをつくのひてのちに、まさしき極樂には生ずる也。</p><p><sup>2</sup>他力の念佛と申は、わが身の、をろかに、わろきにつけても、かゝる身にてこそ、たやすく、この娑婆世界を、いかゞはなるべき、つみは日々にそえてかさなり、妄念はつねにをこりてとゞまらず。かゝるにつけても、ひとへに彌陀の誓をたのみあふぎ、念佛をこたらざれば、阿彌陀佛、かたじけなく、遍照の光明をはなちて、この身をてらしまもらせたまへば、觀音勢至等の無量の聖衆ひき具して、行住坐臥、もしはひる、もしはよる、一切の時とところをきらはず、行者を護念して、目しばらくも、すてたまはず、まさしくいのちつき、いきたえんときには、よろづのつみをば、みなうちけして、めでたきものにつくりなして、極樂へゐてかへらせおはします也。されば、つみのきゆることも、南無阿彌陀佛の願力也。めでたき位をうることも、南無阿彌陀佛の弘誓の力也。ながくとをく三界を出んことも、阿彌陀佛の本願の力也。極樂へまいりて、のりをきゝ、さとりをひらき、やがて佛にならんとすることも、阿彌陀佛の御ちからなりければ、ひとあゆみも、わがちからにて極樂へまいることなしと、おもひて、餘行をまじへずして、一向に念佛するを、他力の行とは申なり。</p><p><sup>3</sup>たとへば、腰をれ足なへて、わがちからにて、たちあがるべき方もなし。まして、はるかならんところへゆくことは、かけてもおもひよらぬことなれども、たのみたる人の、いとをしとおもひて、さりぬべき人あまた具して、力者に輿をかゝせて、むかへにきたりて、やはらかにかきのせて、かへらんずる。十里二十里の道も、やすく、野をも山をも、ほどなくすぐるやうに、われらが極樂へまいらんとおもひたちたるは、つみふかく煩惱あつければ、腰をれ足なへたる人々にもすぐれたり。たゞいまにても死するものならば、あしたゆふべにつくりたるつみのおもければ、かうべをさかさまにして三惡道にこそはおちいらんずるものにてあれども、ひとすぢに阿彌陀佛のちかひをあふぎて、念佛して、うたがふ心だになければ、かならず〳〵、たゞいまひきいらんずる時、阿彌陀佛、目の前にあらはれて、つみと云つみをば、すこしものこることなく、功德と轉じかへなして、無漏無生の報佛報土へ、ゐてかへらせおはしますと、いふことを、釋迦如來、ねんごろに、すゝめおはしましたることを、ふかくたのみて、二心なく念佛するをば、他力の行者とまふすなり。</p><p><sup>4</sup>かゝるひとは、十人は十人ながら、百人は百人ながら、往生することにてさふらふなり。かゝる人を、やがて一向專修の念佛者とは、まふすなり。おなぐく念佛をしながら、ひとへに自力をたのみたるは、ゆゝしきひがごとにてさふらふなり。あなかしこ〳〵。　寛元四歳〔丙午〕三月十五日書之　愚禿釋親鸞〔七十四歳〕</p></div></div>
+    <div class="layer Ly"><h3>現代仮名（校閲中）</h3><div class="yomi"><p><sup>1</sup>念仏の行につきて、自力他力ということあり。これは、極楽をねがいて弥陀の<ruby>名号<rt>みょうごう</rt></ruby>をとなうる人の中に、自力のこころにて念仏する人あり。まず、自力の心というは、身にもわろきことをばせじ、口にもわろきことをばいわじ、心にもひがごとをばおもわじと、かようにつつしみて念仏するものは、この念仏の力にて、よろずのつみをのぞきうしないて、極楽へ必ずまいるぞと思いたる人をば、自力の行というなり。かようにわが身をつつしみととのえて、よからんとおもうは、めでたけれども、まず世の人をみるに、いかにもいかにも、おもうさまにつつしみえんことは、きわめてありがたきことなり。そのうえに、弥陀の本願をつやつやとしらざるとがのあるなり。されば、さきのごとく身をも心をもいみじくしえて往生する人も、まさしき本願の極楽にはまいらずして、わずかにそのほとりへまいりて、そのところにて、本願にそむきたる<ruby>自力疑心<rt>じりきぎしん</rt></ruby>のつみをつぐのいてのちに、まさしき極楽には生ずるなり。</p><p><sup>2</sup>他力の念仏ともうすは、わが身のおろかにわろきにつけても、かかる身にてこそ、たやすくこの娑婆世界をいかがはなるべき、つみは日々にそえてかさなり、<ruby>妄念<rt>もうねん</rt></ruby>はつねにおこりてとどまらず。かかるにつけても、ひとえに弥陀の<ruby>誓<rt>ちかい</rt></ruby>をたのみあおぎ、念仏おこたらざれば、阿弥陀仏、かたじけなく<ruby>遍照<rt>へんじょう</rt></ruby>の光明をはなちて、この身をてらしまもらせたまえば、観音・勢至等の無量の<ruby>聖衆<rt>しょうじゅ</rt></ruby>ひき<ruby>具<rt>ぐ</rt></ruby>して、<ruby>行住坐臥<rt>ぎょうじゅうざが</rt></ruby>、もしはひる、もしはよる、一切の時とところをきらわず、行者を<ruby>護念<rt>ごねん</rt></ruby>して、目しばらくもすてたまわず、まさしくいのちつき、いきたえんときには、よろずのつみをばみなうちけして、めでたきものにつくりなして、極楽へいてかえらせおわしますなり。されば、つみのきゆることも、南無阿弥陀仏の願力なり。めでたき位をうることも、南無阿弥陀仏の<ruby>弘誓<rt>ぐぜい</rt></ruby>の力なり。ながくとおく三界を<ruby>出<rt>い</rt></ruby>でんことも、阿弥陀仏の本願の力なり。極楽へまいりて、のりをきき、さとりをひらき、やがて仏にならんとすることも、阿弥陀仏の御ちからなりければ、ひとあゆみもわがちからにて極楽へまいることなしとおもいて、余行をまじえずして、一向に念仏するを、他力の行とはもうすなり。</p><p><sup>3</sup>たとえば、腰おれ足なえて、わがちからにてたちあがるべき<ruby>方<rt>かた</rt></ruby>もなし。まして、はるかならんところへゆくことは、かけてもおもいよらぬことなれども、たのみたる人の、いとおしとおもいて、さりぬべき人あまた具して、<ruby>力者<rt>りきしゃ</rt></ruby>に<ruby>輿<rt>こし</rt></ruby>をかかせて、むかえにきたりて、やわらかにかきのせて、かえらんずる。十里二十里の道も、やすく野をも山をも、ほどなくすぐるように、われらが極楽へまいらんとおもいたちたるは、つみふかく煩悩あつければ、腰おれ足なえたる人々にもすぐれたり。ただいまにても死するものならば、あしたゆうべにつくりたるつみのおもければ、こうべをさかさまにして三悪道にこそはおちいらんずるものにてあれども、ひとすじに阿弥陀仏のちかいをあおぎて、念仏して、うたがう心だになければ、かならずかならず、ただいまひきいらんずる時、阿弥陀仏、目の前にあらわれて、つみというつみをば、すこしものこることなく、功徳と転じかえなして、<ruby>無漏無生<rt>むろむしょう</rt></ruby>の<ruby>報仏報土<rt>ほうぶつほうど</rt></ruby>へいてかえらせおわしますということを、釈迦如来ねんごろにすすめおわしましたることを、ふかくたのみて、<ruby>二心<rt>ふたごころ</rt></ruby>なく念仏するをば、他力の行者ともうすなり。</p><p><sup>4</sup>かかるひとは、十人は十人ながら、百人は百人ながら、往生することにてそうろうなり。かかる人を、やがて<ruby>一向専修<rt>いっこうせんじゅ</rt></ruby>の念仏者とはもうすなり。おなじく念仏をしながら、ひとえに自力をたのみたるは、ゆゆしきひがごとにてそうろうなり。あなかしこ、あなかしこ。　寛元四歳（<ruby>丙午<rt>ひのえうま</rt></ruby>）三月十五日、これを書く。　愚禿釈親鸞（七十四歳）</p></div></div>
+  </div>
+  <footer class="src">
+    <h3>出典と状態</h3>
+    <p>加藤智学 編『簡易真宗聖教 前篇』（無我山房、1913年）p.703〜706。　<a href="https://dl.ndl.go.jp/pid/951714/1/360" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>（DOI 10.11501/951714、コマ360）。</p>
+    <p>状態：本文は底本の版面から AI（Claude）が読み取った下書き、現代仮名も AI（Claude）による下書きです。照合前（検証段階0）で、編者の確認はこれからです。</p>
+  </footer>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。題の横に「校閲中」の札があるページは、編者の確認が済んでいません。札のないページも、原典との一字ずつの照合はこれからです。</p><p>本文は加藤智学 編『簡易真宗聖教 前篇』（無我山房、1913年、国立国会図書館デジタルコレクション）によります。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-08</span></p></footer><style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('root');
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      root.setAttribute('data-mode',b.getAttribute('data-mode'));
+      document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    });
+  });
+  var j=document.getElementById('jump');
+  if(j)j.addEventListener('change',function(){var t=document.getElementById(j.value);if(t){t.scrollIntoView();history.replaceState(null,'','#'+j.value);}j.value='';});
+  var m=document.querySelector('.controls .more');
+  if(m)m.addEventListener('click',function(){var c=m.closest('.controls');var o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他';});
+  try{if(matchMedia('(min-width:721px)').matches){var d=document.getElementById('tocd');if(d)d.open=true;}}catch(_){}
+  document.querySelectorAll('.controls input[data-k]').forEach(function(c){
+    c.addEventListener('change',function(){
+      var k=c.getAttribute('data-k');
+      if(k==='ruby'){root.setAttribute('data-ruby',c.checked?'on':'off');return;}
+      if(c.checked)root.removeAttribute('data-hide-'+k);else root.setAttribute('data-hide-'+k,'');
+    });
+  });
+})();
+</script>
+<script src="/reader.js?v=cf41e442"></script>
+</body>
+</html>

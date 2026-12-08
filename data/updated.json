@@ -548,12 +548,16 @@
     "date": "2026-12-07"
   },
   "index.html": {
-    "sha256": "05b6aac58d90c09bef4a1e9ab4bd616ac95f24e12b4e2b21a8c95cdc8628be35",
+    "sha256": "c09abe89f8586c33e351060d8a0d1e04801daf25b2a030686de403d77f961345",
     "date": "2026-12-08"
   },
   "jimyosho.html": {
     "sha256": "32672007f1003d19602461291c7ab9961b98a893905b69eb570e88c6354b1688",
     "date": "2026-12-07"
+  },
+  "jirikitarikiji.html": {
+    "sha256": "8159e000a25700afd87b97542f8a32cad3a7158f6955121079d674dccb1e8abf",
+    "date": "2026-12-08"
   },
   "jitsugoki.html": {
     "sha256": "fcf90721ca9508a57bdd5f4aad40da3dc6fdf1be2e91db393f18ceba574f63d4",

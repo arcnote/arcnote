@@ -129,7 +129,7 @@ TOC = [
          {'id': 'h-shuso-kyogyo', 'title': '顕浄土真実教行証文類', 'kinds': [(None, ['kyogyo'])]},  # 2026-12-05
          {'id': 'h-shuso-wasan', 'title': '三帖和讃', 'kinds': [(None, ['jodowasan', 'kosowasan', 'shozomatsuwasan'])]},  # 2026-12-06 文明本系（哲学書院本）
          {'id': 'h-shuso-wabun', 'title': '宗祖の和文の聖教', 'kinds': [(None, ['sangyoojomonrui-ryaku', 'sangyoojomonrui-ko', 'songoshinzomeimon', 'ichinentanenmoni', 'yuishinshomoni', 'mattosho', 'goshosokushu'])]},  # 2026-11-02 真宗法要 第1冊
-         {'id': 'h-shuso-eyo', 'title': '宗祖が書写・依用された書', 'kinds': [(None, ['yuishinsho', 'ichinentanenfunbetsuji', 'goseimonogatari'])]},
+         {'id': 'h-shuso-eyo', 'title': '宗祖が書写・依用された書', 'kinds': [(None, ['yuishinsho', 'jirikitarikiji', 'ichinentanenfunbetsuji', 'goseimonogatari'])]},
          {'id': 'h-shuso-shuhen', 'title': '宗祖の周辺', 'kinds': [(None, ['tannisho'])]},
      ]},
     {'id': 'h-sojo', 'title': '本願寺の相承',
