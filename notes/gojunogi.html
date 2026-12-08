@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://arcnote.org/notes/gojunogi">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>五重の義｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+.body li[id]{scroll-margin-top:12px}
+.body li:target{background:var(--soft)}
+/* このノートについて：誰が・なぜ作っているか。作り方は凡例へ。入口ページと同じ白地のノート。実際にやっていることだけを、仕組みが整った分から書き足す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px;gap:12px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.top{padding-block:44px 28px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--f-text);font-size:clamp(26px,5.6vw,36px);font-weight:700;margin:0;letter-spacing:.1em;line-height:1.35}
+.lead{font-size:14px;margin:0;max-width:40em}
+section{padding-block:28px 24px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+h2{font-family:var(--f-text);font-size:18px;font-weight:700;letter-spacing:.06em;margin:0}
+.body{font-size:14px;display:grid;gap:8px;max-width:40em}
+p.body{display:block}/* 2026-10-22 段落の中のリンクで行が割れないように */
+.body p,.body ul{margin:0}
+.body ul{padding-left:1.2em;display:grid;gap:4px}
+code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:3px}
+footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+footer p{margin:0}
+/* 体裁の調整（2026-10-18）：説明・注記も本文と同じ幅に。文字を少し大きく、注の行間は詰める */
+body{font-size:16px}
+.lead,.body,.phase,.entry .body,.lead p{max-width:none}
+.body{font-size:15px;line-height:1.8}
+.note{font-size:13.5px;line-height:1.7}
+.ai-note{max-width:none;font-size:13.5px;line-height:1.75}
+dl.layers dd{font-size:14.5px;line-height:1.75}
+.meta,.count,.go{font-size:13px}
+.entry .meta{font-size:13px;line-height:1.65}
+.refs{font-size:13.5px;line-height:1.7}
+ol.log p{font-size:14.5px;line-height:1.75}
+.body li{line-height:1.75}
+footer{font-size:13px;line-height:1.7}
+.body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
+.voice{font-family:var(--f-text);font-size:16px;line-height:2;display:grid;gap:10px;padding:16px 18px;background:var(--soft);border-radius:6px}
+.voice p{margin:0}
+.who{font-family:var(--f-text);font-size:17px;letter-spacing:.06em}
+.who small{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin-left:.8em;letter-spacing:.02em}
+</style>
+<meta name="description" content="『御文章』二帖目第十一通の「五重の義」（宿善・善知識・光明・信心・名号）について、もとになった聖教の文と、五つそれぞれについての聖教の言葉を、聖教ノートの本文から抜き出して並べた学習ノート。">
+<style>
+/* 学習ノートの記事（2026-12-07） */
+.crumb{font-size:14px;color:var(--muted);margin:18px 0 0}.crumb a{color:inherit;text-underline-offset:3px}
+header.top .sub{font-family:var(--f-text);font-size:17px;margin:6px 0 0;color:var(--muted)}
+header.top .meta{font-size:13px;color:var(--muted);margin:8px 0 0}
+.notice{border:1px solid var(--rule);border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.8;margin:20px 0;background:var(--soft)}
+.notice p{margin:0 0 4px}
+nav.ntoc{margin:24px 0}nav.ntoc h2{font-size:15px;margin:0 0 6px;font-family:var(--f-ui)}nav.ntoc ol{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9}
+article.note section{margin:36px 0}
+article.note h2{font-family:var(--f-text);font-size:21px;line-height:1.5;margin:0 0 14px;padding-top:6px;border-top:1px solid var(--rule)}
+article.note h3{font-family:var(--f-text);font-size:17px;margin:26px 0 8px}
+article.note p,article.note li{font-family:var(--f-text);font-size:16px;line-height:1.95}
+article.note blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--rule);background:var(--soft)}
+article.note blockquote p{margin:0 0 6px}
+article.note table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+article.note th,article.note td{border:1px solid var(--rule);padding:4px 8px;text-align:left;vertical-align:top}
+article.note a{color:var(--accent);text-underline-offset:3px}
+.ai-made{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+  <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> › <a href="/notes/">学習ノート</a> › 五重の義</nav>
+  <header class="top">
+    <h1>五重の義</h1>
+    <p class="sub">宿善・善知識・光明・信心・名号</p>
+    <p class="meta">2026年12月8日</p>
+  </header>
+  <nav class="ntoc" aria-label="目次"><h2>目次</h2>
+    <ol>
+      <li><a href="#s2">はじめに</a></li>
+      <li><a href="#s3">一　二帖目第十一通</a></li>
+      <li><a href="#s4">二　もとになった文</a></li>
+      <li><a href="#s5">三　宿善</a></li>
+      <li><a href="#s6">四　善知識</a></li>
+      <li><a href="#s7">五　光明</a></li>
+      <li><a href="#s8">六　信心</a></li>
+      <li><a href="#s9">七　名号</a></li>
+      <li><a href="#s10">八　五つの関係</a></li>
+      <li><a href="#s11">おわりに</a></li>
+      <li><a href="#s12">凡例</a></li>
+      <li><a href="#s13">引いた文</a></li>
+      <li><a href="#s14">参考</a></li>
+    </ol>
+  </nav>
+  <article class="note">
+  <section>
+<h2 id="s2">はじめに</h2>
+<p>『御文章』二帖目第十一通に、「五重の義」が出てくる。宿善（しゅくぜん）・善知識（ぜんぢしき）・光明（こうみょう）・信心・名号（みょうごう）。蓮如上人は、この五つが「成就せずば、往生はかなうべからず」とおっしゃる。</p>
+<p>字面だけ追うと、五つそろわないと往生できない、と読める。けれども浄土真宗で往生の因といえばご信心ひとつだ。五つの条件を並べた話なら、そこで食い違う。</p>
+<p>蓮如上人は最後に「とみえたり」と書いておられる。先の聖教にそう見える、ということだ。それなら、その先の聖教を読めばいい。このノートは、五重の義のもとになった文と、五つそれぞれについてほかの聖教が言っていることを、聖教ノートの本文から抜き出して並べたものである。</p>
+  </section>
+  <section>
+<h2 id="s3">一　二帖目第十一通</h2>
+<h3>本文</h3>
+<p>文明六年（1474）五月二十日、吉崎で書かれたお文。短いので全部引く。</p>
+<blockquote>
+<p>夫、当流親鸞聖人の勧化のおもむき、近年諸国において種々不同なり。これおおきにあさましき次第なり。そのゆえは、まず当流には、他力の信心をもって凡夫の往生をさきとせられたるところに、その信心のかたをばおしのけて沙汰せずして、そのすすむることばにいわく、「十劫正覚のはじめより、われらが往生を弥陀如来のさだめましましたまえることをわすれぬが、すなわち信心のすがたなり」といえり。これさらに弥陀に帰命して他力の信心をえたる分はなし。されば、いかに十劫正覚のはじめより、われらが往生をさだめたまえることをしりたりというとも、われらが往生すべき他力の信心のいわれをよくしらずば、極楽には往生すべからざるなり。また、あるひとのことばにいわく、「たとい弥陀に帰命すというとも、善知識なくばいたずらごとなり。このゆえに、われらにおいては善知識ばかりをたのむべし」と云。これもうつくしく当流の信心をえざるひとなりときこえたり。そもそも善知識の能というは、一心一向に弥陀に帰命したてまつるべしと、ひとをすすむべきばかりなり。これによりて五重の義をたてたり。一には宿善、二には善知識、三には光明、四には信心、五には名号。この五重の義成就せずば、往生はかなうべからずとみえたり。されば善知識というは、阿弥陀仏に帰命せよといえるつかいなり。宿善開発して善知識にあわずば、往生はかなうべからざるなり。しかれども、帰するところの弥陀をすてて、ただ善知識ばかりを本とすべきこと、おおきなるあやまりなりとこころうべきものなり。あなかしこ、あなかしこ。
+（『御文章』二帖目第十一通　<a href="/gobunsho/2#gobunsho-2-11">五重の義章</a>）</p>
+</blockquote>
+<h3>何を正しているか</h3>
+<p>このお文は、二つの言い分をしりぞけている。</p>
+<p>一つは、十劫の昔に阿弥陀仏が正覚を成られたとき、私たちの往生はもう定まった、それを忘れないのが信心だ、という言い分。のちに十劫安心（じっこうあんじん）と呼ばれるものだ。蓮如上人は、それでは「弥陀に帰命して他力の信心をえたる分はなし」とおっしゃる。知っているだけで、たのんではいない。</p>
+<p>もう一つは、弥陀に帰命しても善知識がいなければ無駄だから、善知識だけをたのめばいい、という言い分。善知識だのみ、知識帰命と呼ばれる。</p>
+<p>五重の義は、この二つめを受けて出てくる。善知識の役目（能）は、弥陀に帰命せよと人に勧めることだけだ、と言ったあとに「これによりて五重の義をたてたり」と続く。五つ並べてみると、善知識はそのうちの一つでしかない。しかも「阿弥陀仏に帰命せよといえるつかい」である。使いを本にするのは「おおきなるあやまり」だ、と結ばれる。</p>
+<p>一つめの十劫安心にも、五重は答えている。十劫の昔に成就されたのは光明と名号、つまり法のほうだ。それが私の信心になるには、宿善が開け、善知識にあって聞く、ということがいる。法があるということと、私がそれをいただいたということは別だ。</p>
+<h3>「みえたり」</h3>
+<p>三帖目第十二通にも「すでに宿善にかぎれりとみえたり」とある。蓮如上人がよく使う言い方で、自分の考えではなく前からそう説かれている、という含みがある。</p>
+<p>帖内の八十通で「五重」の語が出るのは、このお文だけだ。</p>
+  </section>
+  <section>
+<h2 id="s4">二　もとになった文</h2>
+<p>五重の義をさかのぼると、「光明と名号の因縁」という話に行き着く。古いほうから並べる。</p>
+<h3>善導大師『往生礼讃』</h3>
+<blockquote>
+<p>しかるに弥陀世尊は本、深重の誓願を発して、光明・名号をもつて十方を摂化したまふ、ただ信心をして求念せしむれば、上は一形を尽くし、下は十声・一声等に至るまで、仏の願力をもつて往生を得易し。
+（『往生礼讃』　<a href="/ojoraisan#ojoraisan-05">段5</a>）</p>
+</blockquote>
+<p>阿弥陀仏は光明と名号で十方の衆生をおさめとられる。衆生の側には「ただ信心をして求念せしむ」とだけある。光明・名号・信心の三つがここにそろっている。</p>
+<h3>法然聖人『三部経釈』</h3>
+<blockquote>
+<p>名号をもって因として衆生を引接し給うことを、一切衆生にあまねく聞かしめんがために、第十七の願に、「十方世界の無量の諸仏、ことごとく咨嗟して、我が名を称せずといわば、正覚を取らじ」という願を建て給いて……然れば、光明の縁と名号の因と和合せば、摂取不捨の益を蒙らんこと、疑うべからず。
+（『和語灯録』巻一　三部経釈　<a href="/wagotoroku-1#wagotoroku-1-05">段5</a>）</p>
+</blockquote>
+<p>光明は第十二願、名号は第十七願による。光明を「縁」、名号を「因」と呼ぶのはここから。</p>
+<h3>親鸞聖人『教行信証』行巻</h3>
+<blockquote>
+<p>まことに知んぬ、徳号の慈父ましまさずは能生の因闕けなん。光明の悲母まさずは所生の縁乖きなん。能所の因縁和合すべしといへども、信心の業識にあらずは光明土に到ることなし。真実信の業識、これすなはち内因とす。光明・名の父母、これすなはち外縁とす。内外の因縁和合して報土の真身を証することを得。ゆゑに宗師は〈光明名号をもつて十方を摂化したまふ、ただ信心をして求念せしむ〉とのたまへり。
+（『教行信証』行巻　<a href="/kyogyo-gyo#dan72">段72「両重の因縁」</a>）</p>
+</blockquote>
+<p>名号を父、光明を母にたとえ、そこに「信心の業識」を加えておられる。父と母がそろっても、信心がなければ浄土には到らない。光明と名号は外の縁、信心が内の因。五重の義の骨組みはもうここにある。</p>
+<h3>覚如上人『執持鈔』『口伝鈔』</h3>
+<p>覚如上人は、この因縁を和文で説かれた。宿善と善知識が入ってくるのはここからだ。</p>
+<blockquote>
+<p>弥陀如来四十八願のなかに、第十二の願は、わがひかりきわなからんとちかいたまえり。これすなわち念仏の衆生を摂取のためなり。かの願すでに成就して、あまねく無碍のひかりをもて十方微塵世界をてらしたまいて、衆生の煩悩悪業を長時にてらしまします。されば、このひかりの縁にあう衆生、ようやく無明の昏闇うすくなりて、宿善のたねきざすとき、まさしく報土にうまるべき第十八の念仏往生の願因の名号をきくなり。しかれば、名号執持すること、さらに自力にあらず。ひとえに光明にもよおさるるによりてなり。これによりて、光明の縁にきざして名号の因をうというなり。
+（『執持鈔』　<a href="/shujisho#shujisho-05">段5「光明名号の因縁」</a>）</p>
+</blockquote>
+<p>『執持鈔』（嘉暦元年・1326）では、光明に照らされて宿善のたねがきざす。光明が先で、宿善があと。このあと父母のたとえが続き、子になるたねがなければ父とも母とも呼べないように、「信のたね」がなければ光明の母も名号の父もない、とされる。</p>
+<blockquote>
+<p>十方衆生のなかに、浄土教を信受する機あり、信受せざる機あり。いかんとならば、『大経』のなかに説くがごとく、過去の宿善あつきものは、今生にこの教にあうて、まさに信楽す。宿福なきものは、この教にあうといえども念持せざれば、またあわざるがごとし。「欲知過去因（過去の因を知らんと欲わば）」の文のごとく、今生のありさまにて宿善の有無あきらかに知りぬべし。しかるに宿善開発する機のしるしには、善知識にあうて開悟せらるるとき、一念疑惑を生ぜざるなり。その疑惑を生ぜざることは、光明の縁にあうゆえなり。もし光明の縁もよおさずは、報土往生の真因たる名号の因をうべからず。いうこころは、十方世界を照曜する無碍光遍照の明朗なるにてらされて、無明沈没の煩惑漸々にとらけて、涅槃の真因たる信心の根芽わずかにきざすとき、報土得生の定聚のくらいに住す。すなわちこのくらいを「光明遍照十方世界念仏衆生摂取不捨（光明遍く十方世界を照らす、念仏の衆生を摂取して捨てたまわず）」と説けり。また光明寺の御釈には、「以光明名号摂化十方但使信心求念（光明・名号をもって十方を摂化したまう、ただ信心をして求念せしむ）」とものたまえり。しかれば、往生の信心のさだまることは、われらが智分にあらず、光明の縁にもよおしたてられて、名号信知の報土の因をうと知るべしとなり。これを他力というなり。
+（『口伝鈔』上　<a href="/kudensho-jo#kudensho-jo-04">段4「光明名号の因縁」</a>）</p>
+</blockquote>
+<p>『口伝鈔』（元弘元年・1331）は宿善から始まる。宿善があって善知識にあい、聞いて疑いが起こらない。それは光明の縁による。そうして名号の因、つまり信心をいただく。五重のうち四つまで、ほとんど同じ順で出ている。結びは「往生の信心のさだまることは、われらが智分にあらず」。</p>
+<p>『口伝鈔』の奥書には、文正二年（1467）に蓮如上人が書き写されたとある（<a href="/kudensho-ge#kudensho-ge-12">下・奥書</a>）。『正信偈大意』では『執持鈔』のこの段をほぼそのまま使っておられる（<a href="/shoshingetaii#shoshingetaii-42">段42</a>）。どちらもよく読んでおられた。</p>
+<h3>覚如上人『本願鈔』</h3>
+<p>建武四年（1337）。信巻の「真実の信心はかならず名号を具す」を、こう読んでおられる。</p>
+<blockquote>
+<p>この文のこころは、真実の信心にはかならず名号を具すというは、本願のおこりを善知識のくちよりききうるとき、弥陀の心光に摂取せられたてまつりぬれば、摂取のちからにて名号おのずからとなえらるるなり。これすなわち仏恩報謝のつとめなり。
+（『本願鈔』　<a href="/hongansho#hongansho-04">段4「真実信心必具名号」</a>）</p>
+</blockquote>
+<p>善知識に聞き、心光におさめとられ、名号がおのずから称えられる。名号が信心のあとに来ていて、報謝の称名になっている。五重の五つめと同じ置き方だ。</p>
+<h3>存覚上人と伝える『浄土見聞集』</h3>
+<p>五つが蓮如上人と同じ順でそろうのは、この書である。前半は臨終から中有、十王の裁きと地獄の苦しみを語り、そのあとで六道には善知識がいないと説く。</p>
+<blockquote>
+<p>これらの生処には、かつて善知識なし。なにによりてか出離をわきまえん。人中にも東州・西州・北州は、仏法の名字をしらず。これ善知識なきゆえなり。たまたま知識ありというとも、仏法を信ずる宿善の機なし。
+（『浄土見聞集』　<a href="/jodokenmonshu#jodokenmonshu-04">段4「六道に善知識なし」</a>）</p>
+</blockquote>
+<p>善知識がいなければ出離の道はわからない。善知識がいても、信じる宿善がなければ届かない。宿善と善知識が、ここで組になって出てくる。続く段で浄土真宗を勧め、宿善の人とは誰かを言う。</p>
+<blockquote>
+<p>まことにこれ希有最勝の要法、決定往生の業因なり。おぼろけの縁にては、たやすくききうべからず。もしききえて、よろこぶこころあらば、これ宿善の人なり。
+（『浄土見聞集』　<a href="/jodokenmonshu#jodokenmonshu-05">段5「浄土真宗と宿善」</a>）</p>
+</blockquote>
+<p>そして次の段がそのまま続く。</p>
+<blockquote>
+<p>善知識にあいて、本願相応のことわりをきくとき、一念もうたがうこころのなきは、これすなわち摂取の心光、行者の心中を照護して、すてたまわざるゆえなり。光明は智慧なり。この光明智相より信心を開発したまうゆえに、信心は仏智なり。仏智よりすすめられたてまつりて、くちに名号はとなえらるるなり。これさらに行者の心よりおこりてもうす念仏にはあらず。
+（『浄土見聞集』　<a href="/jodokenmonshu#jodokenmonshu-06">段6「善知識・光明・信心・名号」</a>）</p>
+</blockquote>
+<p>宿善（段5の結び）、善知識、光明、信心、名号。段をまたいで、五重の義と同じ順になっている。蓮如上人の「みえたり」が直接さしているのはこの文だろう、と言われてきた。</p>
+<p>段6はこのあと、「仏智より信心はおこり、信心より名号をとなうるなり」と言い直し、信巻の「願力の信心はかならず名号を具す」と、善導大師の「行者の信にあらず、行者の行にあらず」を引く。名号は信心のあとに出てくる称名で、その念仏も行者の心から起こしたものではない、という念押しだ。</p>
+<p>段7は、往生がいつ定まるかを言う。</p>
+<blockquote>
+<p>されば善知識にあいたてまつり、法をききて領解するとき、往生はさだまるなり。
+（『浄土見聞集』　<a href="/jodokenmonshu#jodokenmonshu-07">段7「他力の信心と正定聚」</a>）</p>
+</blockquote>
+<h3>帖外の「五重」の文</h3>
+<p>聖教ノートの帖外御文章に、五つを一つずつ説く文がある。稲葉昌丸編『蓮如上人遺文』が「真偽未定の分」に入れているもので、蓮如上人のお文と決まったものではない。そのつもりで読んでほしい。</p>
+<blockquote>
+<p>浄土の法門、念仏の一行をこころうるに、五重あり。この五重をはこばずして法門をのぶれば、衆生をあやまつなり。その五重というは、一には宿善なり。無宿善のものは浄土教にあわず。二には遇善知識なり。こころは、宿善のひとはかならず善知識にあうて法をきく。三には光明に摂取せらる。善知識にあうて本願のおこりをきくとき、弥陀如来もとより無碍光仏とあらわれたまうゆえに、行者の心想のうちに影現したまうなり。このとき無始已来輪転妄業の重罪、摂取の心光に照護せられて、転じて功徳となり、すなわち往生の大益を証得するなり。四には信心獲得す。さきの光明智相に行者の心身を摂取せらるるゆえに、はからざるに信心を生ず。これさらに行者の信にあらず。五にはさきの信心より催促せられて、くちに名号をとなう。これまたかつて行者の行にあらず。仏の無碍智より信心を生じ、信より名号を生ぜしむ。この信心と名号とは、仏恩報謝のために仏智よりもよおされたてまつりて行ずるなり。この念仏をもて往生のためとはおもうべからず。
+（帖外御文章　真偽未定　<a href="/chogaigobunsho-gi#chogaigobunsho-gi-10">段10</a>）</p>
+</blockquote>
+<p>「光明智相」「仏智よりもよおされ」など、『浄土見聞集』の段6とよく似た言葉が出てくる。五つのどれにも「行者の信にあらず」「行者の行にあらず」と付けているところも、段6の善導大師の引文と重なる。誰が書いたにしても、五重の義がこう受け取られていたことはわかる。</p>
+<h3>並べると</h3>
+<table>
+<thead>
+<tr>
+<th>書</th>
+<th>出てくるものと順</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>『往生礼讃』</td>
+<td>光明・名号 → 信心</td>
+</tr>
+<tr>
+<td>『三部経釈』</td>
+<td>光明（縁）・名号（因）</td>
+</tr>
+<tr>
+<td>行巻</td>
+<td>名号（父）・光明（母）・信心（内因）</td>
+</tr>
+<tr>
+<td>『執持鈔』</td>
+<td>光明 → 宿善 → 名号を聞く → 信心 → 称名</td>
+</tr>
+<tr>
+<td>『口伝鈔』</td>
+<td>宿善 → 善知識 → 光明 → 信心</td>
+</tr>
+<tr>
+<td>『本願鈔』</td>
+<td>善知識 → 信心・光明 → 名号（称名）</td>
+</tr>
+<tr>
+<td>『浄土見聞集』</td>
+<td>宿善 → 善知識 → 光明 → 信心 → 名号</td>
+</tr>
+<tr>
+<td>二帖目第十一通</td>
+<td>宿善 → 善知識 → 光明 → 信心 → 名号</td>
+</tr>
+</tbody>
+</table>
+<p>もとは光明・名号・信心の三つだった。そこに宿善と善知識が入る。名号は、信心の前（聞こえてくる名号）にも、信心のあと（口に出る名号）にも出てくる。五重の義で名号が最後にあるのは、あとのほうの名号だ。</p>
+  </section>
+  <section>
+<h2 id="s5">三　宿善</h2>
+<h3>『大経』と宗祖</h3>
+<p>宿善は、過去の世からの善のこと。いまこの教えに遇えたのは、遠い昔からの縁による、という。『大経』の東方偈にこうある。</p>
+<blockquote>
+<p>もし人、善本なくは、この経を聞くことを得ず。清浄に戒を有てるもの、いまし正法を聞くことを獲。かつてさらに世尊を見たてまつりしものは、すなはちよくこの事を信ず。謙敬にして聞きて奉行し、踊躍して大きに歓喜す。憍慢と弊と懈怠とは、もつてこの法を信ずること難し。宿世に諸仏を見たてまつりしものは、楽ひてかくのごときの教を聴く。
+（『大経』下　<a href="/daikyo-ge#dan27">段27「東方偈」</a>）</p>
+</blockquote>
+<p>三帖目第十二通は、この「若人無善本不得聞此経」を宿善の証文に引いておられる。</p>
+<p>親鸞聖人は「宿善」とはあまりおっしゃらない。おっしゃるのは「宿縁」だ。</p>
+<blockquote>
+<p>ああ、弘誓の強縁、多生にも値ひがたく、真実の浄信、億劫にも獲がたし。たまたま行信を獲ば、遠く宿縁を慶べ。もしまたこのたび疑網に覆蔽せられば、かへつてまた曠劫を逕歴せん。
+（『教行信証』総序　<a href="/kyogyo-kyo#dan01">段1</a>）</p>
+</blockquote>
+<p>行信をいただいてから、ふり返って慶ぶ言葉である。蓮如上人は四帖目第一通でこの文を引き、「弥陀に帰命すというも、信心獲得すというも、宿善にあらずということなし」とおっしゃる（<a href="/gobunsho/4#gobunsho-4-01">四帖目第一通</a>）。</p>
+<h3>宿善をあやぶむ心</h3>
+<p>宿善の話は、裏返すと「自分には宿善がないかもしれない」という不安になる。聖覚法印がもうそれに答えておられる。</p>
+<blockquote>
+<p>われら罪業おもしといえども、五逆をばつくらず。善根すくなしといえども、ふかく本願を信ぜり。逆者の十念すら宿善によるなり。いわんや尽形の称念、むしろ宿善によらざらんや。なにのゆえにか、逆者の十念をば宿善ふかしとおもい、われらが一生の称念をば宿善あさしとおもうべきや。小智は菩提のさまたげといえる、まことにこのたぐいか。
+（『唯信鈔』　<a href="/yuishinsho#yuishinsho-19">段19「宿善の疑い」</a>）</p>
+</blockquote>
+<p>いま本願を信じて念仏している、それが宿善のしるしだ、ということだ。</p>
+<p>『口伝鈔』も、宿善のあるなしは「今生のありさまにて」わかる、と言う。善知識にあって聞くとき疑いが起こらない、それがしるしである。『浄土見聞集』の「もしききえて、よろこぶこころあらば、これ宿善の人なり」も同じ向きだ。過去をのぞいて確かめるものではない。聞けたいまから、ふり返って言うものだ。</p>
+<p>『執持鈔』では、宿善は光明に照らしていただいてきざすものだった。私が積んで持っているものではない。光明にお育ていただいて開けてくるものだ。</p>
+<p>『改邪鈔』は、宿善と善知識をつなげている。</p>
+<blockquote>
+<p>かつはまた宿善のある機は正法をのぶる善知識にしたしむべきによりて、まねかざれどもひとをまよわすまじき法灯にはかならずむつぶべきいわれなり。
+（『改邪鈔』　<a href="/gaijasho#gaijasho-10">段10</a>）</p>
+</blockquote>
+<h3>蓮如上人</h3>
+<p>蓮如上人は宿善をくり返し説かれた。帖内八十通のうち十三通に「宿善」の語がある。</p>
+<p>一つは、信心の定まった人に向けて、それは自分の力ではなかった、と知らせる使い方。</p>
+<blockquote>
+<p>平生に弥陀如来の本願のわれらをたすけたまうことわりをききひらくことは、宿善の開発によるがゆえなりとこころえてのちは、わがちからにてはなかりけり、仏智他力のさずけによりて、本願の由来を存知するものなりとこころうるが、すなわち平生業成の義なり。
+（『御文章』一帖目第四通　<a href="/gobunsho/1#gobunsho-1-04">自問自答章</a>）</p>
+<p>しかるに、この光明の縁にもよおされて、宿善の機ありて、他力の信心ということをば、いますでにえたり。これしかしながら、弥陀如来の御かたよりさずけましましたる信心とは、やがてあらわにしられたり。かるがゆえに、行者のおこすところの信心にあらず、弥陀如来他力の大信心ということは、いまこそあきらかにしられたり。
+（『御文章』二帖目第十三通　<a href="/gobunsho/2#gobunsho-2-13">我宗名望章</a>）</p>
+</blockquote>
+<p>もう一つは、法を勧める側の心得として。三帖目第十二通、四帖目第一通・第五通は、宿善・無宿善を見て勧めよ、とおっしゃる。</p>
+<blockquote>
+<p>夫、当流の他力信心のひととおりをすすめんとおもわんには、まず宿善・無宿善の機を沙汰すべし。されば、いかにむかしより当門徒にその名をかけたるひとなりとも、無宿善の機は信心をとりがたし。まことに宿善開発の機は、おのずから信を決定すべし。されば、無宿善の機のまえにおいては、正雑二行の沙汰をするときは、かえりて誹謗のもといとなるべきなり。
+（『御文章』三帖目第十二通　<a href="/gobunsho/3#gobunsho-3-12">宿善有無章</a>）</p>
+</blockquote>
+<p>相手を見ずに他宗をそしるような勧め方をすると、かえって法を謗らせることになる、という戒めだ。人を選んで切り捨てよ、という話としては読めない。蓮如上人ご自身は、亡くなる年のお文にこう書いておられる。</p>
+<blockquote>
+<p>あわれあわれ、存命のうちに、みなみな信心決定あれかしと、朝夕おもいはんべり。まことに宿善まかせとはいいながら、述懐のこころしばらくもやむことなし。
+（『御文章』四帖目第十五通　<a href="/gobunsho/4#gobunsho-4-15">大坂建立章</a>）</p>
+</blockquote>
+<p>「宿善まかせ」とはわかっていても、願う心はやまない、と。</p>
+<p>『御一代記聞書』にも宿善の話がいくつか残っている。</p>
+<blockquote>
+<p>蓮如上人仰せられ候う。宿善めでたしというはわろし。御一流には宿善有り難しと申すがよく候う由仰せられ候う。一他宗には法にあいたるを宿縁という。当流には信をとることを宿善という。信心をうること肝要なり。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-102">段102</a>）</p>
+</blockquote>
+<p>「めでたし」と言うと、自分の手柄を祝うことになる。「有り難し」は、あるはずのないものをいただいた、という言葉だ。</p>
+<blockquote>
+<p>一陽気・陰気とてあり。されば陽気をうる花は早くひらくなり。陰気とて日陰の花は遅くさくなり。かように宿善も遅速あり。されば已今当の往生あり。弥陀の光明にあいて、はやくひらくる人もあり、遅くひらくる人もあり。とにかくに信・不信ともに、仏法を心に入れて聴聞申すべきなりと云々。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-134">段134</a>）</p>
+</blockquote>
+<p>宿善には遅い早いがあって、花を開かせるのは弥陀の光明。だから信じている人もそうでない人も聴聞せよ、と結ばれる。宿善がないなら聞いても仕方がない、とはおっしゃらない。</p>
+<blockquote>
+<p>聴聞を心がけてのうえの、宿善・無宿善ともいうことなり。ただ信心は、きくにきわまることなる由、仰せの由候う。
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-060">段60</a>）</p>
+</blockquote>
+<p>聞いてもいないうちから宿善を言うな、ということだろう。</p>
+  </section>
+  <section>
+<h2 id="s6">四　善知識</h2>
+<h3>遇いがたい</h3>
+<p>善知識は、仏法を説いて導いてくれる人。『大経』は、遇うこと自体がむずかしいと説く。</p>
+<blockquote>
+<p>如来の興世、値ひがたく見たてまつりがたし。諸仏の経道、得がたく聞きがたし。菩薩の勝法・諸波羅蜜、聞くことを得ることもまた難し。善知識に遇ひ、法を聞きてよく行ずること、これもまた難しとす。もしこの経を聞きて信楽受持すること、難のなかの難、これに過ぎたる難はなし。
+（『大経』下　<a href="/daikyo-ge#dan47">段47「弥勒付属」</a>）</p>
+</blockquote>
+<p>親鸞聖人の和讃。</p>
+<blockquote>
+<p>善知識にあうことも　おしうることもまたかたし　よくきくこともかたければ　信ずることもなおかたし
+（『浄土和讃』　<a href="/jodowasan#jodowasan-069">第69首</a>）</p>
+</blockquote>
+<p>『浄土見聞集』の段4では、六道のどこにも善知識はいない。人の世でも、仏法の名さえ知らない所がある。いまここで遇えたことが、それだけ稀なのだ。</p>
+<h3>道を示す人</h3>
+<p>化身土巻は、『大経』のこの文に続けて『涅槃経』と『華厳経』の善知識の文を引く（<a href="/kyogyo-kesin1#dan57">段57</a>〜）。『涅槃経』には「菩薩・諸仏はすなはちこれ真実の善知識なり」とある。</p>
+<blockquote>
+<p>なんぢ善知識を念ずるに、われを生ずる、父母のごとし。われを養ふ、乳母のごとし。菩提分を増長す、衆の疾を医療するがごとし。天の甘露を灑ぐがごとし。日の正道を示すがごとし。月の浄輪を転ずるがごとし
+（『教行信証』化身土巻　<a href="/kyogyo-kesin1#dan61">段61</a>）</p>
+</blockquote>
+<p>善知識は日のように正しい道を照らして見せる。道を照らすもので、道そのものではない。</p>
+<h3>存覚上人</h3>
+<p>存覚上人は、善知識がいなければ信心は伝わらない、とはっきりおっしゃる。</p>
+<blockquote>
+<p>釈尊・善導この法をときあらわしたまうとも、源空・親鸞出世したまわずは、われらいかでか浄土をねがわん。たといまた源空・親鸞世にいでたまうとも、次第相承の善知識ましまさずは、真実の信心をつたえがたし。
+（『浄土真要鈔』本　<a href="/jodoshinyosho-hon#jodoshinyosho-hon-03">段3</a>）</p>
+</blockquote>
+<p>同じ段に「知識のすすめなくしては浄土にうまるべからずとみえたり」とある。ここだけ抜き出すと、善知識だのみに近く聞こえる。けれども同じ書の終わりのほうで、善知識とは誰かを問うて、こう答えておられる。</p>
+<blockquote>
+<p>総じていうときは、真の善知識というは諸仏・菩薩なり。別していうときは、われらに法をあたえたまえる人なり。
+（『浄土真要鈔』末　<a href="/jodoshinyosho-matsu#jodoshinyosho-matsu-24">段24</a>）</p>
+</blockquote>
+<h3>知識を如来と仰ぐあやまり</h3>
+<p>善知識を阿弥陀仏と同じに仰ぐ動きは、蓮如上人より百年以上前からあった。覚如上人が『改邪鈔』で一条を立てて退けておられる。</p>
+<blockquote>
+<p>一本願寺の聖人の御門弟と号するひとびとのなかに、知識をあがむるをもて弥陀如来に擬し、知識所居の当体をもて別願真実の報土とすという、いわれなき事。
+（『改邪鈔』　<a href="/gaijasho#gaijasho-22">段22</a>）</p>
+</blockquote>
+<p>二帖目第十一通は、この流れの上にある。</p>
+<h3>帰命せよといえるつかい</h3>
+<p>蓮如上人の善知識は、二帖目第十一通の二つの文でほぼ言い尽くされている。「善知識の能というは、一心一向に弥陀に帰命したてまつるべしと、ひとをすすむべきばかりなり」。「善知識というは、阿弥陀仏に帰命せよといえるつかいなり」。</p>
+<p>いらない、とはおっしゃらない。「宿善開発して善知識にあわずば、往生はかなうべからざるなり」とまで言われる。名号は人の口から聞こえてくるものだからだ。一帖目第十五通にその聞き方がある。</p>
+<blockquote>
+<p>「その名号をきく」といえるは、南無阿弥陀仏の六字の名号を無名無実にきくにあらず。善知識にあいて、そのおしえをうけて、この南無阿弥陀仏の名号を、南無とたのめば、かならず阿弥陀仏のたすけたまうという道理なり。
+（『御文章』一帖目第十五通　<a href="/gobunsho/1#gobunsho-1-15">宗名章</a>）</p>
+</blockquote>
+<p>いる。けれども本ではない。たのむ相手は弥陀で、善知識ではない。</p>
+  </section>
+  <section>
+<h2 id="s7">五　光明</h2>
+<h3>母としての光明</h3>
+<p>光明は、阿弥陀如来の智慧のはたらき。二で見たとおり、名号の「因」に対して「縁」、父に対して母と呼ばれる。お育てくださるはたらきだ。</p>
+<p>『口伝鈔』は、光明名号の因縁の次の段で、日が出るのが先か、夜が明けるのが先か、という話を伝えている。</p>
+<blockquote>
+<p>日いでてまさに夜あくるものなり。そのゆえは、日輪まさに須弥の半腹を行度するとき、他州のひかりちかづくについて、この南州あきらかになれば、日いでて夜はあくというなり。……日輪の他力いたらざるほどは、われと無明を破すということあるべからず。無明を破せずは、また出離その期あるべからず。他力をもって無明を破するがゆえに、日いでてのち夜あくというなり。
+（『口伝鈔』上　<a href="/kudensho-jo#kudensho-jo-05">段5</a>）</p>
+</blockquote>
+<p>無明が晴れたから光が見えるのではない。光が届いたから無明が晴れる。五重の義で光明が信心の前にあるのは、この順だ。</p>
+<p>『浄土見聞集』の段6は、疑いが起こらないのは「摂取の心光、行者の心中を照護して、すてたまわざるゆえ」だと言い、続けて「光明は智慧なり。この光明智相より信心を開発したまうゆえに、信心は仏智なり」と言う。光明から信心が開かれる。だから信心は仏の智慧そのものだ、と。</p>
+<h3>おさめとる光明</h3>
+<p>光明には、信心の人をおさめとって、お捨てにならない、というはたらきもある。</p>
+<blockquote>
+<p>金剛堅固の信心の　さだまるときをまちえてぞ　弥陀の心光摂護して　ながく生死をへだてける
+（『高僧和讃』　<a href="/kosowasan#kosowasan-077">第77首</a>）</p>
+<p>弥陀の光明にてらされまいらするゆえに、一念発起するとき金剛の信心をたまわりぬれば、すでに定聚のくらいにおさめしめたまいて、命終すれば、もろもろの煩悩悪障を転じて、無生忍をさとらしめたまうなり。
+（『歎異抄』第十四条　<a href="/tannisho#tannisho-19">段19</a>）</p>
+</blockquote>
+<p>蓮如上人は三帖目第一通で、これを「摂取と光明というふたつのことわり」と分けておられる。</p>
+<blockquote>
+<p>しかるに弥陀如来には、すでに摂取と光明というふたつのことわりをもって、衆生をば済度したまうなり。まずこの光明に宿善の機のありててらされぬれば、つもるところの業障のつみみなきえぬるなり。さて摂取というはいかなるこころぞといえば、この光明の縁にあいたてまつれば、罪障ことごとく消滅するによりて、やがて衆生をこの光明のうちにおさめおかるるによりて、摂取とはもうすなり。
+（『御文章』三帖目第一通　<a href="/gobunsho/3#gobunsho-3-01">其名ばかり章</a>）</p>
+</blockquote>
+<p>照らして罪障を消してくださるはたらきと、光の中におさめとってくださるはたらき。</p>
+<p>『御一代記聞書』には、光明を物干しにたとえたお言葉がある。</p>
+<blockquote>
+<p>弥陀の光明は、たとえばぬれたる物をほすに、うえよりひて、下までひるごとくなる事なり。これは日の力なり。決定の心おこるは、これすなわち他力の御所作なり。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-084">段84</a>）</p>
+</blockquote>
+<p>ぬれた物が乾くのは日の力。決定の心が起こるのも同じだ、と。</p>
+  </section>
+  <section>
+<h2 id="s8">六　信心</h2>
+<h3>往生の因</h3>
+<p>五つのうち、往生の因と呼ばれるのは信心だけだ。行巻は「真実信の業識、これすなはち内因とす」、『口伝鈔』は「涅槃の真因たる信心」と言う。もとは『大経』の本願成就文。</p>
+<blockquote>
+<p>あらゆる衆生、その名号を聞きて、信心歓喜せんこと、乃至一念せん。至心に回向したまへり。かの国に生ぜんと願ずれば、すなはち往生を得て、不退転に住す。
+（『大経』下　<a href="/daikyo-ge#dan22">段22「本願成就」</a>）</p>
+</blockquote>
+<p>名号を聞いて、信心歓喜する。五重の義はこの一文を五つに開いたものだ、と説明されることがある。名号を聞かせるのが善知識、聞けるのが宿善、聞いて疑わないのが光明のはたらき、という割り振りだ。</p>
+<h3>起こすのではなく、いただく</h3>
+<p>十劫安心は「他力の信心をえたる分はなし」としりぞけられた。他力の信心とは何かを、蓮如上人はほかのお文でくり返しておられる。</p>
+<blockquote>
+<p>一念帰命の信心をおこせば、まことに宿善の開発にもよおされて、仏智より他力の信心をあたえたまうがゆえに、仏心と凡心とひとつになるところをさして、信心獲得の行者とはいうなり。
+（『御文章』二帖目第九通　<a href="/gobunsho/2#gobunsho-2-09">忠臣貞女章</a>）</p>
+</blockquote>
+<p>二帖目第十三通の「行者のおこすところの信心にあらず、弥陀如来他力の大信心」も同じことだ。『口伝鈔』は「われらが智分にあらず」、『浄土見聞集』は「信心は仏智なり」、帖外の五重の文は「これさらに行者の信にあらず」と言う。</p>
+<p>ご信心の前に宿善・善知識・光明の三つが置かれているのは、ご信心が私の内から湧いたものではなく、如来から賜るものであることを示すためだと思う。</p>
+<h3>信心の中身</h3>
+<p>その信心の中身を、蓮如上人は南無阿弥陀仏の六字で説かれる。</p>
+<blockquote>
+<p>しかれば、この信心をとるというも別のことにはあらず。南無阿弥陀仏の六つの字をこころえわけたるが、すなわち他力信心の体なり。
+（『御文章』二帖目第十五通　<a href="/gobunsho/2#gobunsho-2-15">九品長楽寺章</a>）</p>
+<p>信心獲得すというは、第十八の願をこころうるなり。この願をこころうるというは、南無阿弥陀仏のすがたをこころうるなり。
+（『御文章』五帖目第五通　<a href="/gobunsho/5#gobunsho-5-05">信心獲得章</a>）</p>
+</blockquote>
+<p>信心と名号は別々の二つではない。聞こえた名号が、そのまま信心の体になる。このことが、五つめの名号の読み方にかかわってくる。</p>
+  </section>
+  <section>
+<h2 id="s9">七　名号</h2>
+<h3>信心のあとの名号</h3>
+<p>五重の義では、名号が信心のあと、最後に置かれている。光明名号の因縁の話では、名号は信心の前にあった。聞こえてくる名号、信心の因としての名号だ。それが後ろに回っている。</p>
+<p>この順は『本願鈔』と『浄土見聞集』にあった。もとは信巻の文である。</p>
+<blockquote>
+<p>真実の信心はかならず名号を具す。名号はかならずしも願力の信心を具せざるなり。
+（『教行信証』信巻　<a href="/kyogyo-shin1#dan50">段50「三心結釈」</a>）</p>
+</blockquote>
+<p>真実の信心には、かならず名号がともなう。『本願鈔』はこれを「名号おのずからとなえらるるなり。これすなわち仏恩報謝のつとめなり」と読み、『浄土見聞集』は「仏智よりすすめられたてまつりて、くちに名号はとなえらるるなり」と言った。</p>
+<p>蓮如上人のお文でも、信心のあとには決まって報謝の称名が説かれる。</p>
+<blockquote>
+<p>このうえには、ただねてもおきてもへだてなく念仏をとなえて、大悲弘誓の御恩をふかく報謝すべきばかりなりとこころうべきものなり。
+（『御文章』二帖目第九通　<a href="/gobunsho/2#gobunsho-2-09">忠臣貞女章</a>）</p>
+<p>称名はいさみの念仏なり。信のうえは、うれしくいさみてもうす念仏なり。
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-034">段34</a>）</p>
+</blockquote>
+<p>こう読めば、五つめの名号は信心のあとの称名で、信心が因、称名は報謝、という筋が順序に出ていることになる。安心論題の「五重義相」でも、ふつうはこう読む。</p>
+<h3>もう一つの読み</h3>
+<p>五つめの名号を称名に限らず、信心の体としての名号と読む人もいる。六で見たとおり、蓮如上人には「南無阿弥陀仏の六つの字をこころえわけたるが、すなわち他力信心の体」という言い方がある。信心と別に名号があるのではない、というほうを取れば、五つめは四つめの中身を言ったものになる。</p>
+<p>どちらに読んでも、名号を称えた功で往生しようとするのではない。『本願鈔』は、そう思って称える名号を「かならずしも願力の信心を具せざるなり」の側に入れている。帖外の五重の文は「この念仏をもて往生のためとはおもうべからず」と言う。</p>
+  </section>
+  <section>
+<h2 id="s10">八　五つの関係</h2>
+<h3>順序</h3>
+<p>二の表のとおり、書によって順は違う。『執持鈔』は光明から宿善へ、『口伝鈔』と五重の義は宿善から光明へ。蓮如上人ご自身も、二帖目第十三通では「光明の縁にもよおされて、宿善の機ありて」、四帖目第一通では「宿善開発の行者、一念弥陀に帰命せんとおもうこころの一念おこるきざみ、仏の心光、かの一念帰命の行者を摂取したまう」と、両方の言い方をされる。</p>
+<p>宿善をお育てくださるはたらきとして光明を見れば、光明が先になる。ご信心の人をおさめとってくださるはたらきとして見れば、光明は宿善と善知識のあと、ご信心と同じときになる。見ているはたらきが違うのだと思う。五つが時間の順に一つずつ起こる、という話ではなさそうだ。</p>
+<h3>「成就せずば」</h3>
+<p>五つは同じ重さではない。宿善・善知識・光明は、ご信心をいただくまでの縁。ご信心が往生の因。お名号（称名）は、ご信心からおのずと出る報謝。</p>
+<p>そして五つとも、私が用意するものとしては説かれていない。宿善は光明のお育てにより、善知識は弥陀の使いで、ご信心は仏智で、お名号は仏智にすすめられて口に出る。帖外の五重の文は「この信行はかつて行者の信にあらず、行者の行にあらず」と言い切っている。</p>
+<p>だから「この五重の義成就せずば」は、五つを自分でそろえよ、という意味にはならないだろう。いまご信心があるなら、そこにはもう宿善も善知識も光明もはたらいてくださっていて、称名もそこから出てくる。逆に、どれかが抜けたもの、帰命のない十劫の知識や、弥陀を置き去りにした善知識だのみは、当流のご信心ではない。そう見分けるための言葉として読める。</p>
+<p>十劫安心は、光明とお名号があるということだけを言って、宿善も善知識もご信心も飛ばしている。善知識だのみは、二つめだけを取り出して、ほかの四つの主である弥陀を捨てている。五重の義は、その二つを一枚の絵の中に置いて、何が抜けているかを見せている。</p>
+  </section>
+  <section>
+<h2 id="s11">おわりに</h2>
+<p>並べてみて、まだわからないことを書いておく。</p>
+<ul>
+<li>『執持鈔』の「光明 → 宿善」と、五重の義の「宿善 → 光明」を、蓮如上人ご自身はどう重ねておられたのか。二帖目第十三通と四帖目第一通の言い方の違いを、もう少し読みたい。</li>
+<li>本願は「十方衆生」に向けられている。そのことと「無宿善の機は信心をとりがたし」とは、どうつながるのか。『御一代記聞書』の「宿善も遅速あり」「信・不信ともに…聴聞申すべきなり」が手がかりになりそうだ。</li>
+<li>五つめの名号を称名と読むか、信心の体と読むか。蓮如上人の「名号」の用例を全部拾って確かめたい。</li>
+<li>『浄土見聞集』の段6と帖外の五重の文は、言葉づかいがよく似ている。どちらがどちらを受けたのか、同じもとがあるのか。</li>
+<li>善知識とは誰か。『浄土真要鈔』の「総じては諸仏・菩薩、別してはわれらに法をあたえたまえる人」を、いま聴聞の場でどう受け取るか。</li>
+</ul>
+  </section>
+  <section>
+<h2 id="s12">凡例</h2>
+<ul>
+<li>引用は、聖教ノートに収めた本文の「現代仮名」または「書き下し」の欄による。引用のあとに作品名と段へのリンクを付けた。</li>
+<li>引用の中の「……」は、このノートで略した所。</li>
+<li>聖教ノートの本文には、刊本の版面から AI（Claude）が読み取った下書きが含まれる。「校閲中」の札のある作品は、編者の確認がまだである。字句は各段のページで底本と合わせて確かめてほしい。</li>
+<li>『浄土見聞集』段5には、読みの定まらない字が二か所ある（「〔？〕法を信ぜずは」「〔ひて〕この法を」）。引用はその前後を避けた。</li>
+<li>祖師方には敬称を付けた。引用の中はもとのまま。</li>
+</ul>
+  </section>
+  <section>
+<h2 id="s13">引いた文</h2>
+<table>
+<thead>
+<tr>
+<th>項</th>
+<th>書</th>
+<th>段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全体</td>
+<td>『御文章』</td>
+<td><a href="/gobunsho/2#gobunsho-2-11">2-11</a></td>
+<td>五重の義</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>『往生礼讃』</td>
+<td><a href="/ojoraisan#ojoraisan-05">段5</a></td>
+<td>光明・名号をもって十方を摂化す</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>『和語灯録』巻一 三部経釈</td>
+<td><a href="/wagotoroku-1#wagotoroku-1-05">段5</a></td>
+<td>光明の縁と名号の因</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>行巻</td>
+<td><a href="/kyogyo-gyo#dan72">段72</a></td>
+<td>両重の因縁</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>『執持鈔』</td>
+<td><a href="/shujisho#shujisho-05">段5</a></td>
+<td>光明名号の因縁</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>『口伝鈔』上</td>
+<td><a href="/kudensho-jo#kudensho-jo-04">段4</a>・<a href="/kudensho-jo#kudensho-jo-05">段5</a></td>
+<td>光明名号の因縁、日輪のたとえ</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>『本願鈔』</td>
+<td><a href="/hongansho#hongansho-04">段4</a></td>
+<td>真実信心必具名号</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>『浄土見聞集』</td>
+<td><a href="/jodokenmonshu#jodokenmonshu-04">段4</a>〜<a href="/jodokenmonshu#jodokenmonshu-07">段7</a></td>
+<td>六道に善知識なし、宿善、善知識・光明・信心・名号</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>『正信偈大意』</td>
+<td><a href="/shoshingetaii#shoshingetaii-42">段42</a></td>
+<td>光明名号顕因縁</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>帖外御文章 真偽未定</td>
+<td><a href="/chogaigobunsho-gi#chogaigobunsho-gi-10">段10</a></td>
+<td>五重を一つずつ説く</td>
+</tr>
+<tr>
+<td>宿善</td>
+<td>『大経』下</td>
+<td><a href="/daikyo-ge#dan27">段27</a></td>
+<td>もし人、善本なくは</td>
+</tr>
+<tr>
+<td>宿善</td>
+<td>総序</td>
+<td><a href="/kyogyo-kyo#dan01">段1</a></td>
+<td>遠く宿縁を慶べ</td>
+</tr>
+<tr>
+<td>宿善</td>
+<td>『唯信鈔』</td>
+<td><a href="/yuishinsho#yuishinsho-19">段19</a></td>
+<td>宿善の疑い</td>
+</tr>
+<tr>
+<td>宿善</td>
+<td>『改邪鈔』</td>
+<td><a href="/gaijasho#gaijasho-10">段10</a></td>
+<td>宿善のある機は善知識にしたしむ</td>
+</tr>
+<tr>
+<td>宿善</td>
+<td>『御文章』</td>
+<td><a href="/gobunsho/1#gobunsho-1-04">1-4</a>・<a href="/gobunsho/2#gobunsho-2-13">2-13</a>・<a href="/gobunsho/3#gobunsho-3-12">3-12</a>・<a href="/gobunsho/4#gobunsho-4-01">4-1</a>・<a href="/gobunsho/4#gobunsho-4-15">4-15</a></td>
+<td>宿善開発、宿善・無宿善、宿善まかせ</td>
+</tr>
+<tr>
+<td>宿善</td>
+<td>『御一代記聞書』</td>
+<td><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-060">本60</a>・<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-102">末102</a>・<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-134">末134</a></td>
+<td>宿善ありがたし、宿善の遅速</td>
+</tr>
+<tr>
+<td>善知識</td>
+<td>『大経』下</td>
+<td><a href="/daikyo-ge#dan47">段47</a></td>
+<td>善知識に遇ひ、法を聞き</td>
+</tr>
+<tr>
+<td>善知識</td>
+<td>『浄土和讃』</td>
+<td><a href="/jodowasan#jodowasan-069">第69首</a></td>
+<td>善知識にあうことも</td>
+</tr>
+<tr>
+<td>善知識</td>
+<td>化身土巻</td>
+<td><a href="/kyogyo-kesin1#dan57">段57</a>〜<a href="/kyogyo-kesin1#dan61">段61</a></td>
+<td>『涅槃経』『華厳経』の善知識の文</td>
+</tr>
+<tr>
+<td>善知識</td>
+<td>『浄土真要鈔』</td>
+<td><a href="/jodoshinyosho-hon#jodoshinyosho-hon-03">本3</a>・<a href="/jodoshinyosho-matsu#jodoshinyosho-matsu-24">末24</a></td>
+<td>相承の善知識、真の善知識</td>
+</tr>
+<tr>
+<td>善知識</td>
+<td>『改邪鈔』</td>
+<td><a href="/gaijasho#gaijasho-22">段22</a></td>
+<td>知識を如来に擬すること</td>
+</tr>
+<tr>
+<td>善知識</td>
+<td>『御文章』</td>
+<td><a href="/gobunsho/1#gobunsho-1-15">1-15</a></td>
+<td>善知識にあいて名号をきく</td>
+</tr>
+<tr>
+<td>光明</td>
+<td>『高僧和讃』</td>
+<td><a href="/kosowasan#kosowasan-077">第77首</a></td>
+<td>弥陀の心光摂護して</td>
+</tr>
+<tr>
+<td>光明</td>
+<td>『歎異抄』</td>
+<td><a href="/tannisho#tannisho-19">段19</a></td>
+<td>弥陀の光明にてらされ</td>
+</tr>
+<tr>
+<td>光明</td>
+<td>『御文章』</td>
+<td><a href="/gobunsho/3#gobunsho-3-01">3-1</a></td>
+<td>摂取と光明</td>
+</tr>
+<tr>
+<td>光明</td>
+<td>『御一代記聞書』</td>
+<td><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-084">末84</a></td>
+<td>ぬれたる物をほす</td>
+</tr>
+<tr>
+<td>信心</td>
+<td>『大経』下</td>
+<td><a href="/daikyo-ge#dan22">段22</a></td>
+<td>本願成就文</td>
+</tr>
+<tr>
+<td>信心</td>
+<td>『御文章』</td>
+<td><a href="/gobunsho/2#gobunsho-2-09">2-9</a>・<a href="/gobunsho/2#gobunsho-2-15">2-15</a>・<a href="/gobunsho/5#gobunsho-5-05">5-5</a></td>
+<td>仏智よりあたえたまう、信心の体</td>
+</tr>
+<tr>
+<td>名号</td>
+<td>信巻</td>
+<td><a href="/kyogyo-shin1#dan50">段50</a></td>
+<td>真実の信心はかならず名号を具す</td>
+</tr>
+<tr>
+<td>名号</td>
+<td>『御一代記聞書』</td>
+<td><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-034">本34</a></td>
+<td>称名はいさみの念仏</td>
+</tr>
+</tbody>
+</table>
+  </section>
+  <section>
+<h2 id="s14">参考</h2>
+<ul>
+<li>灘本愛慈『やさしい安心論題の話』本願寺出版社（「五重義相」）</li>
+<li>稲葉昌丸編『蓮如上人遺文』法蔵館、1937年（帖外御文章の底本）</li>
+</ul>
+  </section>
+  </article>
+  <p class="ai-made">このノートは AI（Claude）を使用してまとめました。</p>
+
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。題の横に「校閲中」の札があるページは、編者の確認が済んでいません。札のないページも、原典との一字ずつの照合はこれからです。</p><p>本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-08</span></p></footer><style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+</body>
+</html>
