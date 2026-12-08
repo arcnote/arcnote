@@ -89,7 +89,7 @@ STATIC_ITEMS = {  # 2026-11-02 一冊一行（書名・撰者／訳者・段数�
                '<span class="by">宋 畺良耶舎 訳</span><span class="count">33段</span></a></li>\n'),
     'amida': ('      <li><a href="amida.html"><span class="name">仏説阿弥陀経<small>小経</small></span>'
               '<span class="by">姚秦 鳩摩羅什 訳</span><span class="count">14段</span></a></li>\n'),
-    'kyogyo': ('      <li><a href="kyogyo.html"><span class="name">教行信証<small>顕浄土真実教行証文類</small></span>'
+    'kyogyo': ('      <li><a href="kyogyo.html"><span class="name">顕浄土真実教行証文類</span>'
                '<span class="by">親鸞聖人</span><span class="count">6巻（8ページ）　418段</span></a></li>\n'),  # 2026-12-05 高田本
     'gobunsho': ('      <li><a href="gobunsho/"><span class="name">帖内御文章<small>五帖八十通</small></span>'
                  '<span class="by">蓮如上人</span><span class="count">5帖　80通</span></a></li>\n'),
@@ -124,9 +124,9 @@ TOC = [
           ]},
      ]},
     {'id': 'h-shuso', 'title': '宗祖 親鸞聖人', 'legacy': ['h-soshi'],
-     'note': '教行信証は高田山専修寺刊の活字本（明治45年）の版面から、本文・訓点・書き下しを AI（Claude）が起こした下書きです。三帖和讃は文明本の系統の勤行本（明治26年）の版面から AI（Claude）が起こした下書きです。宗祖の和文の聖教、宗祖が書き写して門弟に勧められた書、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。',
+     'note': '顕浄土真実教行証文類は高田山専修寺刊の活字本（明治45年）の版面から、本文・訓点・書き下しを AI（Claude）が起こした下書きです。三帖和讃は文明本の系統の勤行本（明治26年）の版面から AI（Claude）が起こした下書きです。宗祖の和文の聖教、宗祖が書き写して門弟に勧められた書、宗祖の周辺の書を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。',
      'groups': [
-         {'id': 'h-shuso-kyogyo', 'title': '教行信証', 'kinds': [(None, ['kyogyo'])]},  # 2026-12-05
+         {'id': 'h-shuso-kyogyo', 'title': '顕浄土真実教行証文類', 'kinds': [(None, ['kyogyo'])]},  # 2026-12-05
          {'id': 'h-shuso-wasan', 'title': '三帖和讃', 'kinds': [(None, ['jodowasan', 'kosowasan', 'shozomatsuwasan'])]},  # 2026-12-06 文明本系（哲学書院本）
          {'id': 'h-shuso-wabun', 'title': '宗祖の和文の聖教', 'kinds': [(None, ['sangyoojomonrui-ryaku', 'sangyoojomonrui-ko', 'songoshinzomeimon', 'ichinentanenmoni', 'yuishinshomoni', 'mattosho', 'goshosokushu'])]},  # 2026-11-02 真宗法要 第1冊
          {'id': 'h-shuso-eyo', 'title': '宗祖が書写・依用された書', 'kinds': [(None, ['yuishinsho', 'ichinentanenfunbetsuji', 'goseimonogatari'])]},
@@ -735,11 +735,11 @@ def crumb_items(path):
         jo, tsu = n.split('-')
         return base + [('/gobunsho/', '帖内御文章'), (None, '第' + _kan(int(jo)) + '帖　第' + _kan(int(tsu)) + '通')]
     if sid == 'kyogyo':  # 2026-12-05 教行信証の書全体の一覧
-        return [('/#h-shuso', '宗祖 親鸞聖人'), (None, '教行信証')]
+        return [('/#h-shuso', '宗祖 親鸞聖人'), (None, '顕浄土真実教行証文類')]
     if sid.startswith('kyogyo-'):  # 2026-12-05 教行信証の巻のページ
         try:
             k = next(x for x in json.load(open(os.path.join(ROOT, 'data', 'kyogyo', 'kans.json'), encoding='utf-8')) if 'kyogyo-' + x['page'] == path)
-            return [('/#h-shuso', '宗祖 親鸞聖人'), ('/kyogyo', '教行信証'), (None, k['short'])]
+            return [('/#h-shuso', '宗祖 親鸞聖人'), ('/kyogyo', '顕浄土真実教行証文類'), (None, k['short'])]
         except StopIteration:
             pass
     for slug, name, _, _, sh, g in series_list():  # 2026-11-01 夜 書全体の一覧ページ
@@ -815,7 +815,7 @@ def vol_groups():
         out.append({'name': name, 'list': '/' + slug + '.html', 'vols': vs})
     kf = os.path.join(ROOT, 'data', 'kyogyo', 'kans.json')
     if os.path.exists(kf):
-        out.append({'name': '教行信証', 'list': '/kyogyo.html', 'vols': [(k['short'], '/kyogyo-' + k['page']) for k in json.load(open(kf, encoding='utf-8'))]})
+        out.append({'name': '顕浄土真実教行証文類', 'list': '/kyogyo.html', 'vols': [(k['short'], '/kyogyo-' + k['page']) for k in json.load(open(kf, encoding='utf-8'))]})
     out.append({'name': '帖内御文章', 'list': '/gobunsho/', 'vols': [('第' + _kan(i) + '帖', '/gobunsho/%d.html' % i) for i in range(1, 6)]})
     _VG = out
     return out

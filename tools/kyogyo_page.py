@@ -1,4 +1,4 @@
-"""教行信証（顕浄土真実教行証文類）のページ（2026-12-05 公開。元は books\\shinran\\kyogyo\\tools\\build_preview.py）。
+"""顕浄土真実教行証文類のページ（2026-12-05 公開。元は books\\shinran\\kyogyo\\tools\\build_preview.py）。
 data/kyogyo/<巻>-NN.json（一段一ファイル）と data/kyogyo/kans.json（巻の並び）から、
 巻ごとのページ kyogyo-<巻>.html（ひな形 templates/kyogyo.tpl）と、書全体の一覧 kyogyo.html を作る。
 本文・訓点・書き下しは高田山専修寺刊の活字本（明治45年）の版面から起こしたもの（作業は books\\shinran\\kyogyo\\takada）。
@@ -71,11 +71,11 @@ def index_page(b, kans, recs_of):
             '句点・改行は大正蔵（SAT大蔵経テキストデータベース）のものを写し、大正蔵との字の違いと大正蔵の校異を本文の異同に記しています。段の題は編者側で付けたものです。')
     badge = '<span class="badge b-shisaku">校閲中</span>'
     return ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">\n'
-            '<title>教行信証</title>\n'
+            '<title>顕浄土真実教行証文類</title>\n'
             '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">\n'
             '<style>\n' + b.SERIES_STYLE + '</style>\n</head><body><div class="wrap">\n'
             '<div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n'
-            '<h1>教行信証' + badge + '</h1><p class="by">' + e('親鸞聖人　／　顕浄土真実教行証文類　総序・教・行・信・証・真仏土・化身土') + '</p>\n'
+            '<h1>顕浄土真実教行証文類' + badge + '</h1><p class="by">' + e('親鸞聖人　／　総序・教・行・信・証・真仏土・化身土') + '</p>\n'
             '<p class="lead">' + e(lead) + '</p>\n' + b.VOL_TOOLS + secs + '\n'
             '<footer>' + e('底本：『教行信証』（高田山専修寺、明治45年刊。4冊）') + '</footer>\n'
             '<!--SITEFOOT--><!--/SITEFOOT--></div>\n' + b.VOL_JS + '</body></html>\n')
@@ -103,7 +103,7 @@ def build(b, gl, upd, check, results):
         for did, name in k.get('bun', {}).items():
             if did in k['dan_ids']:
                 bun[str(load('data/kyogyo/' + did.split('-', 1)[1] + '.json')['n'])] = name  # 2026-12-05 ページは段の n で引く（別序 0・標挙 h があるので並びの番号ではずれる）
-        rel = '<section class="rel" aria-labelledby="h-rel"><h3 id="h-rel">教行信証の巻</h3><ul>' + ''.join(
+        rel = '<section class="rel" aria-labelledby="h-rel"><h3 id="h-rel">顕浄土真実教行証文類の巻</h3><ul>' + ''.join(
             ('<li><a href="' + page_of(x) + '">' + html.escape(x['short']) + '</a></li>') if x['id'] != k['id'] else ('<li><b>' + html.escape(x['short']) + '</b></li>')
             for x in kans) + '</ul></section>'
         page = (tpl.replace('__DATA__', json.dumps(D, ensure_ascii=False))

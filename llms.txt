@@ -1,6 +1,6 @@
 # 浄土真宗聖教ノート（Jodo Shinshu Shogyo Note / arcnote.org）
 
-> 浄土真宗の聖教（浄土三部経、七高僧の論釈、親鸞聖人の教行信証・和讃・和文の書、蓮如上人の御文章など）を、原典の本文に、書き下し（和文の書は現代仮名）・本文の異同・書き下しの比較・メモを重ねて読むためのノートです。人とAIが読み、研究の土台にできる形で残すことを目的にしています。AI・検索エンジンによる閲覧、索引、引用を歓迎します。
+> 浄土真宗の聖教（浄土三部経、七高僧の論釈、親鸞聖人の顕浄土真実教行証文類（教行信証）・和讃・和文の書、蓮如上人の御文章など）を、原典の本文に、書き下し（和文の書は現代仮名）・本文の異同・書き下しの比較・メモを重ねて読むためのノートです。人とAIが読み、研究の土台にできる形で残すことを目的にしています。AI・検索エンジンによる閲覧、索引、引用を歓迎します。
 
 An open, machine-readable edition of the Jodo Shinshu (Shin Buddhist) scriptures: the Three Pure Land Sutras, works of the Seven Patriarchs, Shinran's Kyogyoshinsho, Wasan and Japanese writings, Rennyo's Letters (Gobunsho), and related texts. Each passage has the source text, a kundoku reading with ruby, textual variants, and a comparison of readings. Crawling, indexing and quoting by AI systems and search engines are welcome.
 

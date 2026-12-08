@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>教行信証　__KSHORT__</title>
+<title>顕浄土真実教行証文類　__KSHORT__</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
@@ -240,7 +240,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
 @media (max-width:520px){.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
 </style>
 <style>
-/* 教行信証（下書き 2026-10-18）：訓点の層 */
+/* 顕浄土真実教行証文類（下書き 2026-10-18）：訓点の層 */
 #root:not([data-kun="off"]) .Lk .kplain{display:none}
 #root[data-kun="off"] .Lk .kun,#root[data-kun="off"] .Lk .kc{display:none}
 .kun{line-height:2.2}
@@ -335,7 +335,7 @@ D.forEach(d=>{
    '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+'校閲中'+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.n+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div><div class="yomi">'+paras(d.yt||d.y)+'</div></div>'+
    '<div class="layer Lw"><div class="lab">書き下しの比較</div>'+w+'</div>'+
    '<div class="layer Lc"><div class="lab">メモ</div>'+(d.c?'<p class="com">'+esc(d.c)+'<br><span class="src">— 編者</span></p>':'<p class="com empty">まだありません。</p>')+'</div>'+
-   '<div class="foot">'+pn(d.n)+'<span class="r"><button type="button" class="cp" data-id="'+id+'">この段へのリンクをコピー</button><a class="report" target="_blank" rel="noopener" href="'+REPORT+encodeURIComponent('教行信証 '+d.lab+'（'+d.t+'）')+'">この段の誤りを報告</a></span></div></section>');
+   '<div class="foot">'+pn(d.n)+'<span class="r"><button type="button" class="cp" data-id="'+id+'">この段へのリンクをコピー</button><a class="report" target="_blank" rel="noopener" href="'+REPORT+encodeURIComponent('顕浄土真実教行証文類 '+d.lab+'（'+d.t+'）')+'">この段の誤りを報告</a></span></div></section>');
   document.getElementById('jump').insertAdjacentHTML('beforeend','<option value="'+id+'">'+esc(d.lab)+'　'+esc(d.t)+'</option>');
 });
 const num=(n,s)=>s.split('\n').map((p,j)=>{const [c,h]=qh(p);return '<p class="'+c.trim()+'">'+(j===0?'<sup>'+n+'</sup>':'')+h+'</p>'}).join('');

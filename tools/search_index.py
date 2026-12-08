@@ -49,7 +49,7 @@ def build():
             continue
         if w == 'kyogyo':  # 2026-12-05 教行信証（data/kyogyo は巻の並び kans.json と一段一ファイル）
             import kyogyo_page
-            wi = len(works); works.append('教行信証')
+            wi = len(works); works.append('顕浄土真実教行証文類')
             recs += kyogyo_page.search_recs(ROOT, wi, load, clean)
             continue
         if w == 'gobunsho':
