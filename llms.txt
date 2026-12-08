@@ -16,6 +16,7 @@ An open, machine-readable edition of the Jodo Shinshu (Shin Buddhist) scriptures
 - [このノートについて](https://arcnote.org/about)
 - [開発ログ](https://arcnote.org/log)
 - [用語集](https://arcnote.org/glossary)
+- [顕浄土真実教行証文類（教行信証）・親鸞聖人（全巻の段の一覧。各巻は kyogyo-kyo・gyo・shin1・shin2・sho・butsu・kesin1・kesin2）](https://arcnote.org/kyogyo)
 - [学習ノート](https://arcnote.org/notes/)
 - [検索](https://arcnote.org/search)
 - [全ページの一覧（sitemap.xml）](https://arcnote.org/sitemap.xml)

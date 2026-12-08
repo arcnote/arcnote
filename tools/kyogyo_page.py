@@ -6,6 +6,22 @@ data の正本は books\\shinran\\kyogyo\\data\\kyogyo（直したらここへ�
 import json, os, re, html
 
 FOOT_SRC = '本文は高田山専修寺刊『教行信証』（明治45年。国立国会図書館デジタルコレクション）の版面によります。'
+# 2026-12-08 書名は「顕浄土真実教行証文類」。検索・AI に「教行信証」と同じ書だと伝えるため、説明文と JSON-LD に別名を書く
+SITE_URL = 'https://arcnote.org'
+INDEX_DESC = '親鸞聖人の顕浄土真実教行証文類（教行信証）。総序・教・行・信・証・真仏土・化身土の全6巻の本文・訓点・書き下し・本文の異同（校閲中）。段の一覧から各巻へ。'
+BOOK = {'@context': 'https://schema.org', '@type': 'Book', 'name': '顕浄土真実教行証文類', 'alternateName': ['教行信証'],
+        'author': {'@type': 'Person', 'name': '親鸞', 'alternateName': ['親鸞聖人']}, 'url': SITE_URL + '/kyogyo',
+        'isPartOf': {'@type': 'WebSite', 'name': '浄土真宗聖教ノート', 'url': SITE_URL + '/'}}
+
+
+def page_ld(k):
+    """巻のページの JSON-LD（この巻のページと、書全体）"""
+    book = {x: v for x, v in BOOK.items() if x not in ('@context', 'isPartOf')}
+    return json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'name': '顕浄土真実教行証文類　' + k['short'],
+                       'url': SITE_URL + '/' + page_of(k).replace('.html', ''), 'about': book,
+                       'isPartOf': {'@type': 'WebSite', 'name': '浄土真宗聖教ノート', 'url': SITE_URL + '/'}}, ensure_ascii=False)
+
+
 KM = re.compile(r'‹[^›]*›|｛[^｝]*｝|《[^》]*》|〖[^〗]*〗|\[\?\]')
 
 
@@ -72,6 +88,8 @@ def index_page(b, kans, recs_of):
     badge = '<span class="badge b-shisaku">校閲中</span>'
     return ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">\n'
             '<title>顕浄土真実教行証文類</title>\n'
+            '<meta name="description" content="' + e(INDEX_DESC) + '">\n'
+            '<script type="application/ld+json">' + json.dumps(BOOK, ensure_ascii=False) + '</script>\n'
             '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">\n'
             '<style>\n' + b.SERIES_STYLE + '</style>\n</head><body><div class="wrap">\n'
             '<div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n'
@@ -110,7 +128,8 @@ def build(b, gl, upd, check, results):
                    .replace('__GLOSSARY__', json.dumps(b.card_data(gl), ensure_ascii=False) if gl is not None else '{}')
                    .replace('__KSHORT__', html.escape(k['short'])).replace('__KBY__', html.escape(k['by']))
                    .replace('__KLEAD__', html.escape(k['lead'])).replace('__KID__', k['id'])
-                   .replace('__BUN__', json.dumps(bun, ensure_ascii=False)).replace('__REL__', rel))
+                   .replace('__BUN__', json.dumps(bun, ensure_ascii=False)).replace('__REL__', rel)
+                   .replace('__LDJSON__', page_ld(k)))
         p = page_of(k)
         b.write(p, b.apply_footer(p, page, upd, foot), check, results)
     page = index_page(b, kans, recs_of)
