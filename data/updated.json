@@ -548,8 +548,8 @@
     "date": "2026-12-07"
   },
   "index.html": {
-    "sha256": "503a023b4705b504e310686d521d70ecfd916a24ffb28ccbaf975d90539c0a1d",
-    "date": "2026-12-07"
+    "sha256": "7337ec4f5b8e164e669694e9b1c35bc50b5bffefe8361231efb41ea2e93224ab",
+    "date": "2026-12-08"
   },
   "jimyosho.html": {
     "sha256": "32672007f1003d19602461291c7ab9961b98a893905b69eb570e88c6354b1688",
@@ -562,6 +562,10 @@
   "jitsugokyuki.html": {
     "sha256": "7c060d135cf5ac875ad4336c733ed2e413ee83fde47056a07ac1d1ea24e3e236",
     "date": "2026-12-07"
+  },
+  "jodokenmonshu.html": {
+    "sha256": "ed3dce92d3cbbc11704ae2e888aa5b7564633d271d7fab897c410c0e10e9fa1c",
+    "date": "2026-12-08"
   },
   "jodoshinyosho-hon.html": {
     "sha256": "d31fcd7484241c23a36b17b30c44170a25294e05b8158ea259181e60f3a67a52",
@@ -696,8 +700,8 @@
     "date": "2026-12-07"
   },
   "log.html": {
-    "sha256": "752048cd2190ef490632f40da9487ba9a16cb77d2ad7ce2d4882c4e76826d4f1",
-    "date": "2026-12-07"
+    "sha256": "28f7543c79124730eae36f45ea138766f13ba60118224a925f8d47abb7c3e5a5",
+    "date": "2026-12-08"
   },
   "mattosho.html": {
     "sha256": "33ebb142cc4c853f7ab4b7cfdcaff7b5cfefa26f11bd5989dce7a34697ed5f7d",
