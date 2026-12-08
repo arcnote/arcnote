@@ -548,7 +548,7 @@
     "date": "2026-12-07"
   },
   "index.html": {
-    "sha256": "c09abe89f8586c33e351060d8a0d1e04801daf25b2a030686de403d77f961345",
+    "sha256": "014326a932dd37c0e1d2eb0fb4493ef02fd3935b17223bf0e6e8a8bc2dfebc4e",
     "date": "2026-12-08"
   },
   "jimyosho.html": {
@@ -704,7 +704,7 @@
     "date": "2026-12-07"
   },
   "log.html": {
-    "sha256": "0cd8e843fdadfbbb79debee03cc770b394e07200c082df73803d5fea7ac84667",
+    "sha256": "14db110da247f39effe2722232635e4b57f7b8064329cbfc239a8cde8962e550",
     "date": "2026-12-08"
   },
   "mattosho.html": {
@@ -744,11 +744,15 @@
     "date": "2026-12-08"
   },
   "notes/index.html": {
-    "sha256": "eb674c30e8b9cc3ef1213727956a682a7771e1dcb0cc5394e8f6ec97ab317538",
+    "sha256": "bcf463d94afda143e155db416c2c3427328e29aaea454c86ed4787bb672c6871",
     "date": "2026-12-08"
   },
   "notes/rinjugyogi.html": {
     "sha256": "38d642f7aa130d80275135f50fb38157301031a7576d1cea366d72805ea6eb16",
+    "date": "2026-12-08"
+  },
+  "notes/seikakuhoin.html": {
+    "sha256": "291f23aec4012f7dc7c230c7135b1e269f511d21f2bf62b49dde6f8349f5e754",
     "date": "2026-12-08"
   },
   "nyoninojokikigaki.html": {

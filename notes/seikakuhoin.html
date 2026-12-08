@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://arcnote.org/notes/seikakuhoin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>聖覚法印の言葉｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+.body li[id]{scroll-margin-top:12px}
+.body li:target{background:var(--soft)}
+/* このノートについて：誰が・なぜ作っているか。作り方は凡例へ。入口ページと同じ白地のノート。実際にやっていることだけを、仕組みが整った分から書き足す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px;gap:12px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.top{padding-block:44px 28px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--f-text);font-size:clamp(26px,5.6vw,36px);font-weight:700;margin:0;letter-spacing:.1em;line-height:1.35}
+.lead{font-size:14px;margin:0;max-width:40em}
+section{padding-block:28px 24px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+h2{font-family:var(--f-text);font-size:18px;font-weight:700;letter-spacing:.06em;margin:0}
+.body{font-size:14px;display:grid;gap:8px;max-width:40em}
+p.body{display:block}/* 2026-10-22 段落の中のリンクで行が割れないように */
+.body p,.body ul{margin:0}
+.body ul{padding-left:1.2em;display:grid;gap:4px}
+code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:3px}
+footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+footer p{margin:0}
+/* 体裁の調整（2026-10-18）：説明・注記も本文と同じ幅に。文字を少し大きく、注の行間は詰める */
+body{font-size:16px}
+.lead,.body,.phase,.entry .body,.lead p{max-width:none}
+.body{font-size:15px;line-height:1.8}
+.note{font-size:13.5px;line-height:1.7}
+.ai-note{max-width:none;font-size:13.5px;line-height:1.75}
+dl.layers dd{font-size:14.5px;line-height:1.75}
+.meta,.count,.go{font-size:13px}
+.entry .meta{font-size:13px;line-height:1.65}
+.refs{font-size:13.5px;line-height:1.7}
+ol.log p{font-size:14.5px;line-height:1.75}
+.body li{line-height:1.75}
+footer{font-size:13px;line-height:1.7}
+.body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
+.voice{font-family:var(--f-text);font-size:16px;line-height:2;display:grid;gap:10px;padding:16px 18px;background:var(--soft);border-radius:6px}
+.voice p{margin:0}
+.who{font-family:var(--f-text);font-size:17px;letter-spacing:.06em}
+.who small{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin-left:.8em;letter-spacing:.02em}
+</style>
+<meta name="description" content="親鸞聖人が正像末和讃（第36首・第37首）と恩徳讃に用いられた聖覚法印の言葉について、もとの文、親鸞聖人が聖覚法印をどう呼ばれたか、『口伝鈔』の伝え、嘉禄三年のこと、『唯信鈔』と後序の結び、続く和讃を、聖教ノートの本文から抜き出して並べた学習ノート。">
+<style>
+/* 学習ノートの記事（2026-12-07） */
+.crumb{font-size:14px;color:var(--muted);margin:18px 0 0}.crumb a{color:inherit;text-underline-offset:3px}
+header.top .sub{font-family:var(--f-text);font-size:17px;margin:6px 0 0;color:var(--muted)}
+header.top .meta{font-size:13px;color:var(--muted);margin:8px 0 0}
+.notice{border:1px solid var(--rule);border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.8;margin:20px 0;background:var(--soft)}
+.notice p{margin:0 0 4px}
+nav.ntoc{margin:24px 0}nav.ntoc h2{font-size:15px;margin:0 0 6px;font-family:var(--f-ui)}nav.ntoc ol{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9}
+article.note section{margin:36px 0}
+article.note h2{font-family:var(--f-text);font-size:21px;line-height:1.5;margin:0 0 14px;padding-top:6px;border-top:1px solid var(--rule)}
+article.note h3{font-family:var(--f-text);font-size:17px;margin:26px 0 8px}
+article.note p,article.note li{font-family:var(--f-text);font-size:16px;line-height:1.95}
+article.note blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--rule);background:var(--soft)}
+article.note blockquote p{margin:0 0 6px}
+article.note table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+article.note th,article.note td{border:1px solid var(--rule);padding:4px 8px;text-align:left;vertical-align:top}
+article.note a{color:var(--accent);text-underline-offset:3px}
+.ai-made{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+  <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> › <a href="/notes/">学習ノート</a> › 聖覚法印の言葉</nav>
+  <header class="top">
+    <h1>聖覚法印の言葉</h1>
+    <p class="sub">正像末和讃 第36首・第37首と恩徳讃のもとになった文</p>
+    <p class="meta">2026年12月8日</p>
+  </header>
+  <nav class="ntoc" aria-label="目次"><h2>目次</h2>
+    <ol>
+      <li><a href="#s2">はじめに</a></li>
+      <li><a href="#s3">一　和讃と、もとの文</a></li>
+      <li><a href="#s4">二　親鸞聖人は聖覚法印をどう呼ばれたか</a></li>
+      <li><a href="#s5">三　『口伝鈔』の聖覚法印</a></li>
+      <li><a href="#s6">四　嘉禄三年</a></li>
+      <li><a href="#s7">五　『唯信鈔』の結びと後序の結び</a></li>
+      <li><a href="#s8">六　続く和讃</a></li>
+      <li><a href="#s9">おわりに</a></li>
+      <li><a href="#s10">凡例</a></li>
+      <li><a href="#s11">引いた文</a></li>
+      <li><a href="#s12">参考</a></li>
+    </ol>
+  </nav>
+  <article class="note">
+  <section>
+<h2 id="s2">はじめに</h2>
+<p>親鸞聖人の正像末和讃に、聖覚法印（せいかくほういん）の言葉をもとにした和讃がある。「無明長夜の灯炬なり」の第36首と、「願力無窮にましませば」の第37首。報恩講でうたう恩徳讃も、もとをたどると聖覚法印の文に行き当たる。</p>
+<p>聖覚法印は『唯信鈔』を書かれた方だ。親鸞聖人はこの書を書き写し、関東の門弟に読むよう何度も勧められた。</p>
+<p>その聖覚法印が、嘉禄三年（1227）に専修念仏の停止を朝廷に求める側におられた、という記録がある。隆寛律師が流罪になった年である。隆寛律師も、親鸞聖人が著作を門弟に勧められた方だった。</p>
+<p>書かれたことと、なさったことが合わないように見える。親鸞聖人はそれをどうご覧になっていたのか、と考えたくなる。ただ、考える前に、聖教の本文で確かめられることと確かめられないことを分けておきたい。このノートは、聖教ノートに収めた本文から関係する文を抜き出して、その順に並べたものである。</p>
+  </section>
+  <section>
+<h2 id="s3">一　和讃と、もとの文</h2>
+<h3>第36首</h3>
+<blockquote>
+<p>無明長夜の灯炬なり　智眼くらしとかなしむな　生死大海の船筏なり　罪障おもしとなげかざれ
+（『正像末和讃』　<a href="/shozomatsuwasan#shozomatsuwasan-036">第36首</a>）</p>
+</blockquote>
+<p>もとになったのは、聖覚法印が法然聖人の徳を讃えられた文である。親鸞聖人は『尊号真像銘文』にこの文を収め、一句ずつ和語で釈しておられる。</p>
+<p>文は、聖道門は難行で浄土門は易行だ、というところから始まる（<a href="/songoshinzomeimon#songoshinzomeimon-16">段16</a>）。そこから法然聖人のことに移る。</p>
+<blockquote>
+<p>「然我大師聖人」というは、聖覚和尚は、聖人をわが大師聖人とあおぎたのみたまう御ことばなり。「為釈尊之使者　弘念仏一門」というは、聖人は釈迦如来の御つかいとして、念仏一門をひろめたまうとしるべしとなり。「為善導之再誕　勧称名之一行」というは、聖人は善導和尚の後身として、称名の一行をすすめたまうなりとしるべしとなり。「専修専念之行　自此漸弘　無間無余之勤　在今始知」というは、一向専修ともうすことは、これよりひろまるとしるべしとなり。「然則破戒罪根之輩　加肩入往生之道」というは、破戒・無戒の人、罪業ふかきもの、みな往生すとしるべしとなり。「下智浅才之類　振臂赴浄土之門」というは、無智無才のものは、浄土門におもむくべしとなり。
+（『尊号真像銘文』　<a href="/songoshinzomeimon#songoshinzomeimon-17">段17</a>）</p>
+</blockquote>
+<p>戒を破った者、罪の深い者、智慧も才もない者が浄土の門に入っていく。和讃のもとの句は、このすぐあとに出る。</p>
+<blockquote>
+<p>「誠知無明長夜之大灯炬也　何悲智眼闇」というは、まことにしりぬ、弥陀の誓願は無明長夜のおおきなるともしびなり、なんぞ智慧のまなこくらしとかなしまんやとおもえとなり。「生死大海之大船筏也　豈煩業障重」というは、弥陀の願力は生死大海のおおきなるふねいかだなり、極悪深重の身なりとも、なげくべからずとのたまえるなり。「倩思教授恩徳　実等弥陀悲願者歟」というは、師主のおしえをおもうに、弥陀の悲願にひとしとなり。大師聖人のおしえの恩、おもくふかきことをおもいしるべしとなり。「粉骨可報之　摧身可謝之」というは、大師聖人の御おしえの恩徳のおもきことをしりて、ほねをこにしても報ずべしとなり。身をくだきても恩をむくうべしとなり。よくよくこの和尚のこのおしえを御覧ずべしと。
+（『尊号真像銘文』　<a href="/songoshinzomeimon#songoshinzomeimon-18">段18</a>）</p>
+</blockquote>
+<p>聖覚法印の文の流れでは、「大灯炬」「大船筏」は、法然聖人が弘められた念仏の一門を指して言われているように読める。親鸞聖人の釈では、灯は「弥陀の誓願」、船は「弥陀の願力」と言い直されている。</p>
+<p>和讃は「大」の字を取って「灯炬」「船筏」とし、「何悲」（なんぞ悲しまん）を「かなしむな」、「豈煩」（あに煩わんや）を「なげかざれ」と、呼びかける形にしておられる。</p>
+<p>第36首には左訓がある。聖教ノートの底本では読みの定まらない字があるが、灯を本願にたとえる、という訓である。</p>
+<h3>第37首</h3>
+<blockquote>
+<p>願力無窮にましませば　罪業深重もおもからず　仏智無辺にましませば　散乱放逸もすてられず
+（『正像末和讃』　<a href="/shozomatsuwasan#shozomatsuwasan-037">第37首</a>）</p>
+</blockquote>
+<p>「散乱放逸」には左訓が付く。「ちりみたるほしきまゝのこゝろといふ」。散り乱れる、ほしいままの心、ということだ。</p>
+<p>もとの文は『唯信鈔』にある。深心を説いたあとに出る、岸のたとえだ。</p>
+<blockquote>
+<p>たとえば人ありて、たかききしのしもにありて、のぼることあたわざらんに、ちからつよき人、きしのうえにありて、つなをおろして、このつなにとりつかせて、「われきしのうえにひきのぼせん」といわんに、ひく人のちからをうたがい、つなのよわからんことをあやぶみて、てをおさめてこれをとらずは、さらにきしのうえにのぼることうべからず。ひとえにそのことばにしたがうて、たなごころをのべてこれをとらんには、すなわちのぼることをうべし。仏力をうたがい、願力をたのまざる人は、菩提のきしにのぼることかたし。ただ信心のてをのべて、誓願のつなをとるべし。仏力無窮なり、罪障深重のみをおもしとせず。仏智無辺なり、散乱放逸のものをもすつることなし。ただ信心を要とす、そのほかをばかえりみざるなり。
+（『唯信鈔』　<a href="/yuishinsho#yuishinsho-14">段14</a>）</p>
+</blockquote>
+<p>「仏力無窮」が和讃では「願力無窮」、「罪障深重」が「罪業深重」になっている。「おもしとせず」「すつることなし」は仏の側から言う形で、和讃の「おもからず」「すてられず」は受ける側から言う形である。</p>
+<h3>恩徳讃</h3>
+<blockquote>
+<p>如来大悲の恩徳は　自（み）を粉にしても報ずべし　師主知識の恩徳も　ほねをくだきても謝すべし
+（『正像末和讃』　<a href="/shozomatsuwasan#shozomatsuwasan-059">第59首</a>）</p>
+</blockquote>
+<p>銘文の段18の終わりに「粉骨可報之　摧身可謝之」とある。親鸞聖人の釈は「ほねをこにしても報ずべしとなり。身をくだきても恩をむくうべしとなり」。</p>
+<p>聖覚法印の文では、粉にするのは骨で、くだくのは身。和讃では身を粉にし、骨をくだく。和讃と同じ組み合わせは、善導大師の『観念法門』に出ている。</p>
+<blockquote>
+<p>また敬ひて一切の往生人等に白す、もしこの語を聞かば、すなはち声に応じて悲しみ涙を雨らし、劫を連ね劫を累ねて身を粉にし骨を砕きて、仏恩を報謝すべし。
+（『観念法門』　<a href="/kannenbomon#kannenbomon-44">段44</a>）</p>
+</blockquote>
+<p>親鸞聖人が聖覚法印の文と善導大師の文のどちらを直接に受けられたのかは、聖教ノートの本文からは決められない。</p>
+<p>聖覚法印の文には「倩思教授恩徳　実等弥陀悲願者歟」とあり、親鸞聖人は「師主のおしえをおもうに、弥陀の悲願にひとしとなり」と釈しておられる。恩徳讃が「如来大悲の恩徳」と「師主知識の恩徳」を並べるのは、ここと重なっている。</p>
+<p>第36首と恩徳讃は、同じ文の続いた二句からできている。「かなしむな」「なげかざれ」のすぐあとに、「報ずべし」「謝すべし」が来る。</p>
+  </section>
+  <section>
+<h2 id="s4">二　親鸞聖人は聖覚法印をどう呼ばれたか</h2>
+<h3>『尊号真像銘文』</h3>
+<p>銘文では「法印聖覚和尚」「聖覚和尚」と呼ばれている。段18の結びは「よくよくこの和尚のこのおしえを御覧ずべしと」。</p>
+<h3>『唯信鈔』の書写</h3>
+<p>『唯信鈔』の終わりに、親鸞聖人の奥書がある。</p>
+<blockquote>
+<p>草本にいわく、承久三歳仲秋中旬第四日、安居院法印聖覚作。寛喜二歳仲夏下旬第五日、かの真筆の草本をもって、これを写すなり。　愚禿釈親鸞
+（『唯信鈔』　<a href="/yuishinsho#yuishinsho-21">段21</a>）</p>
+</blockquote>
+<p>聖覚法印が書かれたのが承久三年（1221）八月十四日。親鸞聖人が「かの真筆の草本」から写されたのが寛喜二年（1230）五月二十五日。底本の頭注には、仁治二年（1241）と寛元四年（1246）の年紀をもつ本があることも記されている。書写は一度ではなかった。</p>
+<h3>御消息</h3>
+<p>関東の門弟に宛てたお手紙に、聖覚法印の名は出ないが、『唯信鈔』の名が出る。</p>
+<blockquote>
+<p>さきにくだしまいらせそうらいし『唯信鈔』『自力他力』なんどのふみにて御覧そうろうべし。それこそこの世にとりてはよきひとびとにておわします。すでに往生をもしておわしますひとびとにてそうらえば、そのふみどもにかかれてそうろうには、なにごともなにごともすぐべくもそうらわず。法然聖人の御おしえをよくよく御こころえたるひとびとにておわしますにそうらいき。さればこそ往生もめでたくしておわしましそうらえ。
+（『末灯鈔』　<a href="/mattosho#mattosho-25">段25</a>）</p>
+</blockquote>
+<p>『自力他力』は隆寛律師の『自力他力事』である。「よきひとびと」は、この二つの書を書かれたお二人のことだ。「すでに往生をもしておわしますひとびと」とあるから、お二人が亡くなられたあとのお手紙である。聖覚法印は嘉禎元年（1235）に亡くなられた。</p>
+<p>『自力他力事』の終わりにも、親鸞聖人の書写の奥書がある。</p>
+<blockquote>
+<p>寛元四歳（丙午）三月十五日、これを書く。　愚禿釈親鸞（七十四歳）
+（『自力他力事』　<a href="/jirikitarikiji#jirikitarikiji-04">段4</a>）</p>
+</blockquote>
+<p>寛元四年は1246年。聖教ノートの『唯信鈔』の底本には、上欄の頭注に、別の本の奥書として「寛元四歳丙午三月十四日」とある（<a href="/yuishinsho#yuishinsho-21">段21</a> の注）。この二つが同じときのものなら、親鸞聖人は『唯信鈔』と『自力他力事』を一日違いで続けて写されたことになる。二つの奥書が同じ写本の系統のものかどうかは確かめていない。</p>
+<p>「法然聖人の御おしえをよくよく御こころえたるひとびと」「往生もめでたくしておわしまし」。親鸞聖人が聖覚法印について書かれた言葉として、これがいちばんはっきりしている。</p>
+<p>『御消息集』にも『唯信鈔』が何度も出る。</p>
+<blockquote>
+<p>ただ詮ずるところは、『唯信鈔』・『後世物語』・『自力他力』、この御文どもを、よくよくつねにみて、その御こころにたがえずおわしますべし。
+（『親鸞聖人御消息集』　<a href="/goshosokushu#goshosokushu-01">段1</a>）</p>
+</blockquote>
+<p>段4・段5・段11・段14にも名が見える。慈信房のことで関東の門弟が揺れたときのお手紙にも、「よくよく唯信鈔・後世物語なんどを御覧あるべくそうろう」とある（<a href="/goshosokushu#goshosokushu-14">段14</a>）。</p>
+<h3>『唯信鈔文意』</h3>
+<p>『唯信鈔』に引かれた経釈の文を、「いなかの人々」のために和語で解かれた書。奥書は「正嘉元歳〔丁巳〕八月十九日　愚禿親鸞、八十五歳これを書く」（<a href="/yuishinshomoni#yuishinshomoni-27">段27</a>）。正嘉元年は1257年。</p>
+<p>寛喜二年の書写から数えても二十七年たっている。いま引いた書の中に、聖覚法印を責める言葉や、留保をつける言葉は見当たらない。</p>
+  </section>
+  <section>
+<h2 id="s5">三　『口伝鈔』の聖覚法印</h2>
+<p>覚如上人の『口伝鈔』は、第一条に聖覚法印の話を置いている。宮中で七日の逆修が行われたときのこと。</p>
+<blockquote>
+<p>安居院の法印聖覚を唱導として、聖道の諸宗のほかに別して浄土宗あるべからざるよし、これを申しみだらるべきよし勅請あり。しかりといえども、勅喚に応じながら、師範空聖人の本懐さえぎりて覚悟のあいだ、申しみだらるるに及ばず。あまさえ聖道のほかに浄土の一宗興して、凡夫直入の大益あるべきよしを、ついでをもってことに申し立てられけり。
+（『口伝鈔』上　<a href="/kudensho-jo#kudensho-jo-01">段1</a>）</p>
+</blockquote>
+<p>浄土宗という別の宗はあるべきでない、と説くよう勅命を受けながら、聖覚法印は逆に浄土の一宗が立つことを申し立てられた。法然聖人はこの勅請のことを聞かれ、善信御房（親鸞聖人）を安居院へ使いに立てられる。</p>
+<blockquote>
+<p>法印申されていわく、「このこと年来の御宿念たり。聖覚いかでか疎簡を存ぜん。たとい勅定たりというとも、師範の命をやぶるべからず。よりて仰せをこうぶらざるさきに、聖道・浄土の二門を混乱せず、あまさえ浄土の宗義を申したてはんべりき。これしかしながら王命よりも師孝をおもくするがゆえなり。御こころやすかるべきよし申さしめたまうべし」と云々。
+（『口伝鈔』上　<a href="/kudensho-jo#kudensho-jo-02">段2</a>）</p>
+</blockquote>
+<p>『口伝鈔』は元弘元年（1331）、覚如上人が如信上人から聞かれた話として書かれたものだ。親鸞聖人が亡くなられて七十年ほどたっている。本文の割注にも「時代不審」とあって、いつのことかは覚如上人にもはっきりしていない。史実としてそのまま受け取ることはできない。</p>
+<p>それでも、本願寺で聖覚法印がどういう方として語り伝えられていたかは、ここからわかる。「王命よりも師孝をおもくする」方である。</p>
+  </section>
+  <section>
+<h2 id="s6">四　嘉禄三年</h2>
+<p>この章は、聖教ノートに収めていない史料の話になる。編者は原文を見ていない。</p>
+<p>日蓮宗の日向（1253〜1314）が著した『金綱集』に、嘉禄三年（1227）、聖覚法印が朝廷に念仏の停止を求められたことが記されているという（『日蓮宗宗学全書』第13巻、214〜220頁）。平雅行氏は周りの史料と突き合わせて、この記事は疑えないと論じた。そののちの聖覚法印の研究は、この説を避けて通れなくなっている。以上は西河唯氏の博士論文「聖覚の多角的研究」の要旨による。</p>
+<p>この年、延暦寺の訴えによって専修念仏の停止が宣下され、隆寛律師・幸西・空阿の流罪が決まった（辞典類による。未照合）。</p>
+<p>『唯信鈔』を書かれてから六年後のことだ。親鸞聖人が真筆の草本から『唯信鈔』を写されたのは、その三年後になる。</p>
+<p>わからないことが二つある。</p>
+<p>一つは、親鸞聖人がこのことをご存じだったかどうか。嘉禄三年のことに触れた親鸞聖人の言葉は、聖教ノートの本文の中には見つからない。</p>
+<p>もう一つは、聖覚法印がどういうお考えで動かれたのか。西河氏は、弾圧する側とされる側に分けて見るから食い違って見えるのであり、唱導家として見れば矛盾は解ける、と論じている。『唯信鈔』にも、専修念仏を名のる人々の一部をきびしく退ける言葉がある。</p>
+<blockquote>
+<p>まず専修念仏というて、もろもろの大乗の修行をすてて、つぎに一念の義をたてて、みずから念仏の行をやめつ。まことにこれ、魔界たよりをえて末世の衆生をたぶろかすなり。
+（『唯信鈔』　<a href="/yuishinsho#yuishinsho-20">段20</a>）</p>
+</blockquote>
+<p>一念の義を立てて念仏をやめてしまう人々のことだ。聖覚法印はそのすぐあとで、多念をあざける人も一念を信じない人もともに退け、「一念に決定しぬと信じて、しかも一生おこたりなくもうすべきなり」を正義としておられる。これを嘉禄三年のことと結びつけてよいのかどうかは、わからない。</p>
+<p>二で引いた御消息は、嘉禄三年よりあと、聖覚法印が亡くなられてから書かれている。親鸞聖人が嘉禄三年のことをご存じだったとしても、ご存じなかったとしても、親鸞聖人が聖覚法印について書き残されたのは「法然聖人の御おしえをよくよく御こころえたるひとびと」という言葉である。</p>
+  </section>
+  <section>
+<h2 id="s7">五　『唯信鈔』の結びと後序の結び</h2>
+<p>『唯信鈔』はこう結ばれる。</p>
+<blockquote>
+<p>これをみん人、さだめてあざけりをなさんか。しかれども、信謗ともに因として、みなまさに浄土にうまるべし。今生ゆめのうちのちぎりをしるべとして、来世のさとりのまえの縁をむすばんとなり。われおくれば人にみちびかれ、われさきだたば人をみちびかん。生々に善友となりて、たがいに仏道を修せしめ、世々に知識として、ともに迷執をたたん。
+（『唯信鈔』　<a href="/yuishinsho#yuishinsho-21">段21</a>）</p>
+</blockquote>
+<p>『顕浄土真実教行証文類』の後序の結び。</p>
+<blockquote>
+<p>ただ仏恩の深きことを念うて、人倫の嘲りを恥ぢず。もしこの書を見聞せんもの、信順を因とし、疑謗を縁として、信楽を願力に彰し、妙果を安養に顕さんと。
+（『顕浄土真実教行証文類』化身土巻　<a href="/kyogyo-kesin2#dan118">段118「後序」</a>）</p>
+</blockquote>
+<blockquote>
+<p>『安楽集』にいはく、「真言を採り集めて、往益を助修せん。いかんとなれば、前きに生ぜんものは後を導き、後に生ぜんひとは前を訪ひ、連続無窮にして、願はくは休止せざらしめんと欲す。無辺の生死海を尽さんがためのゆゑなり」と。（已上）
+（同　<a href="/kyogyo-kesin2#dan119">段119</a>）</p>
+</blockquote>
+<p>並べると似ている。『唯信鈔』は「あざけりをなさんか」と言い、後序は「人倫の嘲りを恥ぢず」と言う。『唯信鈔』は「信謗ともに因として」、後序は「信順を因とし、疑謗を縁として」。『唯信鈔』は「われおくれば人にみちびかれ、われさきだたば人をみちびかん」、後序は『安楽集』の「前きに生ぜんものは後を導き、後に生ぜんひとは前を訪ひ」を引く。</p>
+<p>親鸞聖人が『唯信鈔』の結びを踏まえて後序を書かれたのかどうかは、わからない。このことを論じた研究があるかどうかも調べていない。</p>
+<p>聖覚法印は、この書をあざける人も謗る人も、それを因として浄土に生まれる、と書いておられる。謗る人を数に入れてある。嘉禄三年のことをこの句に重ねて読みたくなるが、二で見たとおり、親鸞聖人は聖覚法印を謗る側の人とは書いておられない。重ねて読むなら、それは編者の読みであって、親鸞聖人の言葉ではない。</p>
+  </section>
+  <section>
+<h2 id="s8">六　続く和讃</h2>
+<p>第37首のあとに、こう続く。</p>
+<blockquote>
+<p>如来の作願をたずぬれば　苦悩の有情をすてずして　回向を首としたまいて　大悲心をば成就せり
+（『正像末和讃』　<a href="/shozomatsuwasan#shozomatsuwasan-038">第38首</a>）</p>
+</blockquote>
+<blockquote>
+<p>真実信心の称名は　弥陀回向の法なれば　不回向となづけてぞ　自力の称念きらわるる
+（『正像末和讃』　<a href="/shozomatsuwasan#shozomatsuwasan-039">第39首</a>）</p>
+</blockquote>
+<p>第38首のもとは天親菩薩の『浄土論』。</p>
+<blockquote>
+<p>いかんが回向する。一切苦悩の衆生を捨てずして、心につねに作願し、回向を首となして、大悲心を成就せんとするがゆゑなり。
+（『浄土論』　<a href="/joron#joron-09">段9「五念門」</a>）</p>
+</blockquote>
+<p>『浄土論』では、五念門を修める人の回向として説かれている。和讃は「如来の作願をたずぬれば」で、作願し回向されるのは如来である。</p>
+<p>第39首の「不回向」は、法然聖人の『選択集』による。</p>
+<blockquote>
+<p>第四の不回向回向対とは、正助二行を修する者は、縦令別に回向を用ゐざれども、自然に往生の業と成る。
+（『選択本願念仏集』　<a href="/senchakushu#senchakushu-12">段12</a>）</p>
+</blockquote>
+<p>念仏は、別に回向を用いなくても往生の業になる。和讃はそれを「弥陀回向の法なれば」と受ける。こちらから差し向けるものではないから不回向と名づける、ということだ。</p>
+<p>第39首の「自力の称念」について、隆寛律師の『自力他力事』は、自力の念仏とはどういうものかを書いている。</p>
+<blockquote>
+<p>まず、自力の心というは、身にもわろきことをばせじ、口にもわろきことをばいわじ、心にもひがごとをばおもわじと、かようにつつしみて念仏するものは、この念仏の力にて、よろずのつみをのぞきうしないて、極楽へ必ずまいるぞと思いたる人をば、自力の行というなり。
+（『自力他力事』　<a href="/jirikitarikiji#jirikitarikiji-01">段1</a>）</p>
+</blockquote>
+<p>身も口も心もつつしみ、その念仏の力で罪を除いて極楽へ参ろうと思うのが、自力の行だという。他力の行のほうは、こう結ばれる。</p>
+<blockquote>
+<p>極楽へまいりて、のりをきき、さとりをひらき、やがて仏にならんとすることも、阿弥陀仏の御ちからなりければ、ひとあゆみもわがちからにて極楽へまいることなしとおもいて、余行をまじえずして、一向に念仏するを、他力の行とはもうすなり。
+（『自力他力事』　<a href="/jirikitarikiji#jirikitarikiji-02">段2</a>）</p>
+</blockquote>
+<p>ひとあゆみも自分の力では参れないと思って念仏する。第39首の不回向と同じところを、別の言葉で言っているように読める。</p>
+<p>第36首からここまで、灯は弥陀の誓願であり、散乱放逸の者も捨てられず、回向は如来がなさる、と続いている。そう読んでくると、恩徳讃の「報ずべし」「謝すべし」を、こちらから何かを差し出してお返しする話として受け取るのは、この並びに合わないと思う。少し前の第34首にはこうある。</p>
+<blockquote>
+<p>釈迦弥陀の慈悲よりぞ　願作仏心はえしめたる　信心の智慧にいりてこそ　仏恩報ずる身とはなれ
+（『正像末和讃』　<a href="/shozomatsuwasan#shozomatsuwasan-034">第34首</a>）</p>
+</blockquote>
+<p>報ずる身に「なる」と書かれている。</p>
+  </section>
+  <section>
+<h2 id="s9">おわりに</h2>
+<p>『唯信鈔文意』は親鸞聖人八十五歳の書である。聖覚法印の文の釈も、和讃も、晩年のものとされる。『唯信鈔』は関東の門弟に勧め続けられた。聖覚法印その人については、法然聖人の教えをよく心得た方、往生を遂げられた方、と書いておられる。</p>
+<p>嘉禄三年のことは、親鸞聖人の言葉の中に出てこない。『唯信鈔』を書かれた方がなぜ停止を求める側におられたのか。親鸞聖人はそれをご存じだったのか。聖教の本文からは答えが出なかった。</p>
+<p>まだ確かめていないことを挙げておく。</p>
+<ul>
+<li>『金綱集』の記事そのものと、平雅行氏の論文を読むこと。</li>
+<li>聖覚法印の文が読まれた場。親鸞聖人が書き写された表白文が伝わっているが、聖教ノートにはまだ収めていない。</li>
+<li>『尊号真像銘文』と正像末和讃の書かれた年の前後。聖教ノートの銘文の底本には奥書がない。</li>
+<li>恩徳讃が、『観念法門』と聖覚法印の文のどちらを受けているのか。</li>
+<li>『唯信鈔』の結びと後序の結びの関係を論じた研究があるか。</li>
+</ul>
+  </section>
+  <section>
+<h2 id="s10">凡例</h2>
+<ul>
+<li>引用は、聖教ノートに収めた本文の「現代仮名」または「書き下し」の欄による。引用のあとに作品名と段へのリンクを付けた。</li>
+<li>聖教ノートの本文には、刊本の版面から AI（Claude）が読み取った下書きが含まれる。「校閲中」の札のある作品は、編者の確認がまだである。字句は各段のページで底本と合わせて確かめてほしい。</li>
+<li>和讃の番号は聖教ノートの番号による。恩徳讃は第59首。底本（『三帖和讃』哲学書院、明治26年）は「自を粉にしても」と刷り、「自」に「み」と振り仮名がある。引用では「自（み）」とした。</li>
+<li>第36首の左訓は、底本の字が読み切れていない。ここでは意味だけを書いた。</li>
+<li>四の章は、聖教ノートに収めていない史料と研究による。編者は『金綱集』も平雅行氏の論文も見ていない。</li>
+<li>祖師方には敬称を付けた。引用の中はもとのまま。</li>
+</ul>
+  </section>
+  <section>
+<h2 id="s11">引いた文</h2>
+<table>
+<thead>
+<tr>
+<th>章</th>
+<th>書</th>
+<th>段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一</td>
+<td>『正像末和讃』</td>
+<td><a href="/shozomatsuwasan#shozomatsuwasan-036">第36首</a>・<a href="/shozomatsuwasan#shozomatsuwasan-037">第37首</a>・<a href="/shozomatsuwasan#shozomatsuwasan-059">第59首</a></td>
+<td>無明長夜の灯炬なり、願力無窮にましませば、恩徳讃</td>
+</tr>
+<tr>
+<td>一</td>
+<td>『尊号真像銘文』</td>
+<td><a href="/songoshinzomeimon#songoshinzomeimon-16">段16</a>〜<a href="/songoshinzomeimon#songoshinzomeimon-18">段18</a></td>
+<td>法印聖覚和尚の文と釈</td>
+</tr>
+<tr>
+<td>一</td>
+<td>『唯信鈔』</td>
+<td><a href="/yuishinsho#yuishinsho-14">段14</a></td>
+<td>岸のたとえ、仏力無窮・仏智無辺</td>
+</tr>
+<tr>
+<td>一</td>
+<td>『観念法門』</td>
+<td><a href="/kannenbomon#kannenbomon-44">段44</a></td>
+<td>身を粉にし骨を砕きて</td>
+</tr>
+<tr>
+<td>二</td>
+<td>『唯信鈔』</td>
+<td><a href="/yuishinsho#yuishinsho-21">段21</a></td>
+<td>親鸞聖人の書写の奥書</td>
+</tr>
+<tr>
+<td>二</td>
+<td>『末灯鈔』</td>
+<td><a href="/mattosho#mattosho-25">段25</a></td>
+<td>この世にとりてはよきひとびと</td>
+</tr>
+<tr>
+<td>二</td>
+<td>『親鸞聖人御消息集』</td>
+<td><a href="/goshosokushu#goshosokushu-01">段1</a>・<a href="/goshosokushu#goshosokushu-04">段4</a>・<a href="/goshosokushu#goshosokushu-05">段5</a>・<a href="/goshosokushu#goshosokushu-11">段11</a>・<a href="/goshosokushu#goshosokushu-14">段14</a></td>
+<td>『唯信鈔』を勧める</td>
+</tr>
+<tr>
+<td>二</td>
+<td>『唯信鈔文意』</td>
+<td><a href="/yuishinshomoni#yuishinshomoni-27">段27</a></td>
+<td>奥書</td>
+</tr>
+<tr>
+<td>二</td>
+<td>『自力他力事』</td>
+<td><a href="/jirikitarikiji#jirikitarikiji-04">段4</a></td>
+<td>親鸞聖人の書写の奥書</td>
+</tr>
+<tr>
+<td>三</td>
+<td>『口伝鈔』上</td>
+<td><a href="/kudensho-jo#kudensho-jo-01">段1</a>・<a href="/kudensho-jo#kudensho-jo-02">段2</a></td>
+<td>聖覚法印の唱導、師範の命をやぶるべからず</td>
+</tr>
+<tr>
+<td>四</td>
+<td>『唯信鈔』</td>
+<td><a href="/yuishinsho#yuishinsho-20">段20</a></td>
+<td>一念と多念</td>
+</tr>
+<tr>
+<td>五</td>
+<td>『唯信鈔』</td>
+<td><a href="/yuishinsho#yuishinsho-21">段21</a></td>
+<td>信謗ともに因として</td>
+</tr>
+<tr>
+<td>五</td>
+<td>化身土巻</td>
+<td><a href="/kyogyo-kesin2#dan118">段118</a>・<a href="/kyogyo-kesin2#dan119">段119</a></td>
+<td>後序の結び、『安楽集』の文</td>
+</tr>
+<tr>
+<td>六</td>
+<td>『正像末和讃』</td>
+<td><a href="/shozomatsuwasan#shozomatsuwasan-034">第34首</a>・<a href="/shozomatsuwasan#shozomatsuwasan-038">第38首</a>・<a href="/shozomatsuwasan#shozomatsuwasan-039">第39首</a></td>
+<td>仏恩報ずる身、如来の作願、不回向</td>
+</tr>
+<tr>
+<td>六</td>
+<td>『浄土論』</td>
+<td><a href="/joron#joron-09">段9</a></td>
+<td>回向門</td>
+</tr>
+<tr>
+<td>六</td>
+<td>『選択本願念仏集』</td>
+<td><a href="/senchakushu#senchakushu-12">段12</a></td>
+<td>不回向回向対</td>
+</tr>
+<tr>
+<td>六</td>
+<td>『自力他力事』</td>
+<td><a href="/jirikitarikiji#jirikitarikiji-01">段1</a>・<a href="/jirikitarikiji#jirikitarikiji-02">段2</a></td>
+<td>自力の行、他力の行</td>
+</tr>
+</tbody>
+</table>
+  </section>
+  <section>
+<h2 id="s12">参考</h2>
+<ul>
+<li>西河唯「聖覚の多角的研究」（龍谷大学 博士論文）の要旨</li>
+<li>平雅行『日本中世の社会と仏教』塙書房、1992年（未見）</li>
+<li>日向『金綱集』（『日蓮宗宗学全書』第13巻。未見）</li>
+</ul>
+  </section>
+  </article>
+  <p class="ai-made">このノートは AI（Claude）を使用してまとめました。</p>
+
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。題の横に「校閲中」の札があるページは、編者の確認が済んでいません。札のないページも、原典との一字ずつの照合はこれからです。</p><p>本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-08</span></p></footer><style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+</body>
+</html>
