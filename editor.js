@@ -10,6 +10,11 @@
    - 段のメモ欄：「＋ メモを書く」、各メモの「直す」「消す」「公開する／下書きに戻す」
    - メモは、はじめは下書き（自分にだけ見える）。「公開する」を押すと読む人にも出る。
    - 置き換え指示は、送れなかったらこのブラウザに残し、あとで送り直す（左下の札に「送信待ち n」）。
+   - マーカー（2026-12-10）：語句を選ぶ →「🖍 引く」で線を引く。引いた所を押すと、色を変える・消す。
+     印は受け口（/api/edit/mark）に置くので、同じログインの PC でもスマホでも見える。読む人には出ない。
+     印は段・層・引いた文字・前後の文字で持ち、本文が直っても引いた文字を探し直して付け直す。見つからない印は左下の札に出す。
+     一覧は /edit（左下の札を押す）。一覧から開くと、その印の所へ移る（?hl=<印の id>）。
+   - しおり（2026-12-10）：段の見出しの右の「🔖」で挟む・外す。/api/edit/shiori に置く。一覧は /edit。
 
    reader.js の教訓どおり、スクロール・リサイズの見張りは置かない（selectionchange だけ。配置は読まない）。 */
 (function(){
@@ -63,13 +68,32 @@
     '.mz-tools button.warn{border-color:#9f1239;color:#9f1239}' +
     '.mz-tools button.warn.armed{background:#9f1239;color:#fff}' +
     '.mz-add{margin-top:8px}' +
+    '.rv-gos{left:0;right:0;margin:0 auto;transform:none;width:max-content;max-width:96vw;flex-wrap:wrap;justify-content:center}' +
+    '@media (max-width:600px){.rv-gos button{padding:10px 14px;font-size:15px}}' +
+    '.rv-gos button.h{background:#a16207}' +
+    '.rv-bm{font-size:13px;line-height:1.4;padding:1px 8px;border-radius:999px;border:1px solid #c9bfa8;background:transparent;color:#8a7f69;cursor:pointer;white-space:nowrap;opacity:.7}' +
+    '.rv-bm.on{border-color:#b45309;background:#b45309;color:#fff;opacity:1}' +
+    '@media (prefers-color-scheme:dark){.rv-bm{border-color:#555;color:#aaa}.rv-bm.on{border-color:#d97706;background:#d97706;color:#111}}' +
+    'mark.arc-hl{color:inherit;padding:0;border-radius:2px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}' +
+    'mark.arc-hl.c-y{background:#fde68a}mark.arc-hl.c-g{background:#bbf7d0}mark.arc-hl.c-b{background:#bfdbfe}mark.arc-hl.c-p{background:#fbcfe8}' +
+    'mark.arc-hl.flash{outline:2px solid #b45309;outline-offset:2px}' +
+    '.rv-hlbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9998;display:none;align-items:center;gap:10px;background:#fffdf7;border:1px solid #c9bfa8;border-radius:999px;padding:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.2)}' +
+    '.rv-hlbar.on{display:flex}' +
+    '@media (max-width:600px){.rv-hlbar{bottom:120px}}' +
+    '.rv-hlbar .dot{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}' +
+    '.rv-hlbar .dot.now{border-color:#7c2d12}' +
+    '.rv-hlbar .dot.c-y{background:#fde68a}.rv-hlbar .dot.c-g{background:#bbf7d0}.rv-hlbar .dot.c-b{background:#bfdbfe}.rv-hlbar .dot.c-p{background:#fbcfe8}' +
+    '.rv-hlbar .tx{font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid #9f1239;background:transparent;color:#9f1239;cursor:pointer;white-space:nowrap}' +
+    '.rv-hlbar .tx.armed{background:#9f1239;color:#fff}' +
+    '.rv-hlbar .tx.x{border-color:#888;color:#555}' +
+    '@media (prefers-color-scheme:dark){mark.arc-hl.c-y{background:rgba(250,204,21,.38)}mark.arc-hl.c-g{background:rgba(74,222,128,.32)}mark.arc-hl.c-b{background:rgba(96,165,250,.36)}mark.arc-hl.c-p{background:rgba(244,114,182,.34)}.rv-hlbar{background:#1f1d1a;border-color:#555}.rv-hlbar .tx{color:#fda4af;border-color:#fda4af}.rv-hlbar .tx.x{color:#ccc;border-color:#777}.rv-hlbar .dot.now{border-color:#fff}}' +
     '@media (prefers-color-scheme:dark){.rv-sheet{background:#1f1d1a;color:#eee}.rv-sheet .ctx{background:#2d2a24}.rv-sheet .meta,.rv-sheet label{color:#aaa}.rv-sheet input[type=text],.rv-sheet textarea{background:#111;color:#eee;border-color:#555}.rv-sheet .btns button{background:#1f1d1a}.rv-sheet .q{color:#ccc}.mz-tools button{color:#8fc7b4;border-color:#8fc7b4}.mz-tools button.warn{color:#fda4af;border-color:#fda4af}}';
   document.head.appendChild(css);
 
   function el(tag, cls, html){ var e = document.createElement(tag); e.className = 'rv-ui ' + (cls || ''); if (html != null) e.innerHTML = html; return e; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-  var gos = el('div', 'rv-gos', '<button type="button" class="k">✎ 直す</button><button type="button" class="m">＋ メモ</button>');
+  var gos = el('div', 'rv-gos', '<button type="button" class="h">🖍 引く</button><button type="button" class="k">✎ 直す</button><button type="button" class="m">＋ メモ</button>');
   var badge = el('a', 'rv-badge', '編者モード');
   var toast = el('div', 'rv-toast');
   var sheet = el('div', 'rv-sheet',
@@ -84,7 +108,7 @@
   document.body.appendChild(gos); document.body.appendChild(badge); document.body.appendChild(toast); document.body.appendChild(sheet);
   var fAfter = sheet.querySelector('#rv-after'), fNote = sheet.querySelector('#rv-note'), fQ = sheet.querySelector('#rv-q');
   var fMemo = sheet.querySelector('#rv-memo'), fPub = sheet.querySelector('#rv-pub'), bSend = sheet.querySelector('.send');
-  var bK = gos.querySelector('.k'), bM = gos.querySelector('.m');
+  var bK = gos.querySelector('.k'), bM = gos.querySelector('.m'), bH = gos.querySelector('.h');
 
   var tt;
   function say(msg, ms){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('on'); }, ms || 3500); }
@@ -95,8 +119,9 @@
       badge.className = 'rv-ui rv-badge login'; badge.href = loginUrl;
       badge.textContent = 'ログインが切れています（押して入り直す）' + (n ? '・送信待ち ' + n : '');
     } else {
-      badge.className = 'rv-ui rv-badge'; badge.removeAttribute('href');
-      badge.textContent = '編者モード' + (state === 'checking' ? '…' : '') + (n ? '・送信待ち ' + n : '');
+      badge.className = 'rv-ui rv-badge'; badge.href = '/edit#shiori';
+      var lost = hlLost || 0;
+      badge.textContent = '編者モード' + (state === 'checking' ? '…' : '') + (n ? '・送信待ち ' + n : '') + (lost ? '・見つからない印 ' + lost : '');
     }
   }
 
@@ -213,21 +238,25 @@
   }
 
   /* ---------- 「✎ 直す」「＋ メモ」の出し入れ ---------- */
-  var cur = null, hideT;
+  var cur = null, curH = null, hideT;
   document.addEventListener('selectionchange', function(){
     if (sheet.classList.contains('on')) return;
-    var c = capture();
-    if (c) {
-      cur = c; clearTimeout(hideT);
-      bK.textContent = '✎ 直す（' + (c.orig.length > 6 ? c.orig.slice(0, 6) + '…' : c.orig) + '）';
-      bM.style.display = c.layer === 'メモ' ? 'none' : '';
+    var c = capture(), h = hlCapture();
+    if (c || h) {
+      cur = c; curH = h; clearTimeout(hideT);
+      hlBarOff();
+      bK.style.display = c ? '' : 'none';
+      if (c) bK.textContent = '✎ 直す（' + (c.orig.length > 6 ? c.orig.slice(0, 6) + '…' : c.orig) + '）';
+      bM.style.display = c && c.layer !== 'メモ' ? '' : 'none';
+      bH.style.display = h ? '' : 'none';
       gos.classList.add('on');
     }
     else { clearTimeout(hideT); hideT = setTimeout(function(){ gos.classList.remove('on'); }, 600); }   /* スマホでボタンを押す間に選択が消えても間に合うように */
   });
-  [bK, bM].forEach(function(b){ b.addEventListener('pointerdown', function(e){ e.preventDefault(); }); });   /* 押したときに選択を消さない */
+  [bK, bM, bH].forEach(function(b){ b.addEventListener('pointerdown', function(e){ e.preventDefault(); }); });   /* 押したときに選択を消さない */
   bK.addEventListener('click', function(){ if (cur) openFix(cur); });
   bM.addEventListener('click', function(){ if (cur) openMemo({dan: cur.dan, text: '「' + cur.orig + '」\n'}); });
+  bH.addEventListener('click', function(){ if (curH) { hlAdd(curH); gos.classList.remove('on'); } });
 
   var editing = null;
   function show(kind){
@@ -327,6 +356,274 @@
     localStorage.removeItem('arcReviewQ');
   } catch (e) {}
 
+  /* ---------- マーカー（2026-12-10。編者だけ。印は /api/edit/mark に置く） ---------- */
+  /* 層の文字の数え方：ルビ・段の札・注の番号・ボタン類は数えない（用語のボタンの字は本文なので数える） */
+  var HL_SKIP = '.lab,rt,rp,a.nref,a.back,a.ban,.cpy,script,style,.rv-ui,.mz-tools';
+  var HL_COLORS = {y: '黄', g: '緑', b: '青', p: '桃'};
+  var HK = 'arcHlColor';
+  var marks = [], hlLost = 0, hlAt = 0, hlChain = Promise.resolve();
+
+  function hlLayers(){ return document.querySelectorAll('section.dan[id] .layer, section.tsu[id] .layer'); }
+  function hlKeyOf(layer){
+    var cls = (layer.className.match(/\bL[a-z]\b/) || [])[0];
+    var sec = layer.closest('section[id]');
+    if (!cls || cls === 'Lc' || !sec) return null;
+    var same = Array.prototype.filter.call(sec.querySelectorAll('.layer'), function(x){ return x.classList.contains(cls); });
+    return {dan: sec.id, layer: cls + ':' + same.indexOf(layer)};
+  }
+  function hlFind(dan, key){
+    var sec = document.getElementById(dan);
+    if (!sec) return null;
+    var p = key.split(':'), same = Array.prototype.filter.call(sec.querySelectorAll('.layer'), function(x){ return x.classList.contains(p[0]); });
+    return same[+p[1]] || null;
+  }
+  /* 層の文字を、数える文字のノードの並びとして読む */
+  function hlModel(layer){
+    var nodes = [], text = '', w = document.createTreeWalker(layer, NodeFilter.SHOW_TEXT, {acceptNode: function(n){
+      var e = n.parentNode;
+      return e && e.closest && e.closest(HL_SKIP) && layer.contains(e.closest(HL_SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    }});
+    for (var n = w.nextNode(); n; n = w.nextNode()) { nodes.push({n: n, s: text.length}); text += n.nodeValue; }
+    return {nodes: nodes, text: text};
+  }
+  /* 選択の端（ノードと位置）を、層の文字の何字目かに直す */
+  function hlPos(model, c, o){
+    var r = document.createRange(); r.setStart(c, o); r.collapse(true);
+    for (var i = 0; i < model.nodes.length; i++) {
+      var x = model.nodes[i];
+      if (x.n === c) return x.s + o;
+      try { if (r.comparePoint(x.n, 0) >= 0) return x.s; } catch (e) {}
+    }
+    return model.text.length;
+  }
+  /* 空白を除いた文字と、もとの位置の対応 */
+  function hlSqueeze(s){
+    var t = '', idx = [];
+    for (var i = 0; i < s.length; i++) if (!/\s/.test(s[i])) { t += s[i]; idx.push(i); }
+    return {t: t, idx: idx};
+  }
+  function sq(s){ return String(s || '').replace(/\s+/g, ''); }
+
+  function hlCapture(){
+    var sel = getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+    var r = sel.getRangeAt(0);
+    var layer = closest(r.startContainer, '.layer');
+    if (!layer || closest(r.endContainer, '.layer') !== layer) return null;
+    if (closest(r.startContainer, '.lab') || closest(r.startContainer, '.mz-tools')) return null;
+    var k = hlKeyOf(layer);
+    if (!k) return null;
+    var m = hlModel(layer), s = hlPos(m, r.startContainer, r.startOffset), e = hlPos(m, r.endContainer, r.endOffset);
+    if (e <= s) return null;
+    var text = m.text.slice(s, e);
+    if (!sq(text) || text.length > 2000) return null;
+    return {dan: k.dan, layer: k.layer, text: text, start: s,
+            pre: sq(m.text.slice(Math.max(0, s - 80), s)).slice(-20), post: sq(m.text.slice(e, e + 80)).slice(0, 20)};
+  }
+
+  /* 印の場所を探す：引いた文字の出てくる所のうち、前後の字がよく合い、もとの位置に近い所 */
+  function hlResolve(mk, model){
+    var S = hlSqueeze(model.text), t = sq(mk.text);
+    if (!t) return null;
+    var pre = sq(mk.pre), post = sq(mk.post), best = null;
+    for (var i = S.t.indexOf(t), guard = 0; i >= 0 && guard < 500; i = S.t.indexOf(t, i + 1), guard++) {
+      var a = 0, b = 0;
+      while (a < pre.length && i - a - 1 >= 0 && S.t[i - a - 1] === pre[pre.length - a - 1]) a++;
+      while (b < post.length && S.t[i + t.length + b] === post[b]) b++;
+      var raw = S.idx[i], score = (a + b) * 1e7 - Math.abs(raw - (mk.start || 0));
+      if (!best || score > best.score) best = {score: score, s: raw, e: S.idx[i + t.length - 1] + 1};
+    }
+    return best;
+  }
+  function hlWrap(layer, s, e, mk){
+    var model = hlModel(layer), first = null;
+    model.nodes.forEach(function(x){
+      var len = x.n.nodeValue.length, ls = Math.max(s, x.s) - x.s, le = Math.min(e, x.s + len) - x.s;
+      if (ls >= le) return;
+      var node = x.n;
+      if (!/\S/.test(node.nodeValue.slice(ls, le))) return;           /* 字のない所（行の区切りなど）は包まない */
+      if (le < len) node.splitText(le);
+      if (ls > 0) node = node.splitText(ls);
+      var w = document.createElement('mark');
+      w.className = 'arc-hl c-' + (HL_COLORS[mk.color] ? mk.color : 'y');
+      w.setAttribute('data-hl', mk.id);
+      node.parentNode.insertBefore(w, node); w.appendChild(node);
+      if (!first) first = w;
+    });
+    return first;
+  }
+  function hlClear(){
+    document.querySelectorAll('mark.arc-hl').forEach(function(w){
+      var p = w.parentNode;
+      while (w.firstChild) p.insertBefore(w.firstChild, w);
+      p.removeChild(w); p.normalize();
+    });
+  }
+  function hlRender(){
+    hlClear();
+    var lost = 0;
+    marks.forEach(function(mk){
+      var layer = hlFind(mk.dan, mk.layer), hit = layer && hlResolve(mk, hlModel(layer));
+      if (!hit) { lost++; return; }
+      hlWrap(layer, hit.s, hit.e, mk);
+    });
+    hlLost = lost; setBadge();
+  }
+
+  function hlApi(body){
+    var p = hlChain.then(function(){
+      body.page = PAGE;
+      body.title = document.title.replace(/｜.*$/, '');
+      body.path = location.pathname;
+      return api('/api/edit/mark', body);
+    }).then(function(j){
+      if (j && j.ok) { marks = j.marks || []; return j; }
+      throw j || {};
+    });
+    hlChain = p.catch(function(){});                  /* 一つずつ送る（同じページの印を二か所から同時に書き換えないように） */
+    return p;
+  }
+  function hlFail(j){
+    marks = marks.filter(function(x){ return !/^tmp-/.test(x.id); }); hlRender();
+    hlLoad(true);
+    say((j && j.err) === 'login' ? 'ログインが切れています。左下の札から入り直してください' : '印を保存できませんでした：' + errMsg(j), 6000);
+  }
+  function hlAdd(c){
+    if (state === 'login') { say('ログインが切れています。左下の札から入り直してください', 6000); return; }
+    var color = 'y';
+    try { color = localStorage.getItem(HK) || 'y'; } catch (e) {}
+    if (!HL_COLORS[color]) color = 'y';
+    var tmp = {id: 'tmp-' + Date.now().toString(36), dan: c.dan, layer: c.layer, text: c.text, pre: c.pre, post: c.post, start: c.start, color: color};
+    marks.push(tmp); hlRender();                         /* 先に引いて見せ、保存の返事で正にする */
+    try { getSelection().removeAllRanges(); } catch (e) {}
+    hlApi({op: 'add', mark: tmp}).then(function(){ hlRender(); }, hlFail);
+  }
+
+  /* 引いた所を押すと、色を変える・消す */
+  var hlBar = el('div', 'rv-hlbar',
+    Object.keys(HL_COLORS).map(function(c){ return '<button type="button" class="dot c-' + c + '" data-c="' + c + '" aria-label="' + HL_COLORS[c] + '"></button>'; }).join('') +
+    '<button type="button" class="tx del">消す</button><button type="button" class="tx x">閉じる</button>');
+  document.body.appendChild(hlBar);
+  var hlCur = null;
+  function hlBarOff(){ hlBar.classList.remove('on'); hlCur = null; }
+  function hlBarOn(id){
+    var mk = marks.filter(function(x){ return x.id === id; })[0];
+    if (!mk || /^tmp-/.test(id)) return;
+    hlCur = mk;
+    hlBar.querySelectorAll('.dot').forEach(function(d){ d.classList.toggle('now', d.getAttribute('data-c') === mk.color); });
+    var del = hlBar.querySelector('.del'); del.classList.remove('armed'); del.textContent = '消す';
+    gos.classList.remove('on'); hlBar.classList.add('on');
+  }
+  hlBar.addEventListener('pointerdown', function(e){ e.preventDefault(); });
+  hlBar.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b || !hlCur) return;
+    var mk = hlCur;
+    if (b.classList.contains('x')) { hlBarOff(); return; }
+    if (b.classList.contains('dot')) {
+      var c = b.getAttribute('data-c');
+      try { localStorage.setItem(HK, c); } catch (e2) {}
+      if (c === mk.color) { hlBarOff(); return; }
+      mk.color = c; hlRender(); hlBarOff();
+      hlApi({op: 'color', id: mk.id, color: c}).then(function(){ hlRender(); }, hlFail);
+      return;
+    }
+    if (b.classList.contains('del')) {
+      if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'もう一度押すと消す'; return; }
+      marks = marks.filter(function(x){ return x !== mk; }); hlRender(); hlBarOff();
+      hlApi({op: 'del', id: mk.id}).then(function(){ hlRender(); say('印を消しました'); }, hlFail);
+    }
+  });
+  document.addEventListener('click', function(e){
+    var w = e.target.closest && e.target.closest('mark.arc-hl');
+    if (!w) { if (hlCur && !(e.target.closest && e.target.closest('.rv-hlbar'))) hlBarOff(); return; }
+    if (e.target.closest('a,button')) return;            /* 注の番号・用語のボタンはそのまま */
+    var sel = getSelection();
+    if (sel && !sel.isCollapsed) return;                 /* 選んでいる最中は出さない */
+    hlBarOn(w.getAttribute('data-hl'));
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && hlCur) hlBarOff(); });
+
+  /* 読み込み。quiet でなければ、見つからない印を知らせ、?hl= の印の所へ移る */
+  function hlLoad(quiet){
+    hlAt = Date.now();
+    return api('/api/edit/mark?page=' + encodeURIComponent(PAGE)).then(function(j){
+      if (!j || !j.ok) return;
+      var same = JSON.stringify(j.marks || []) === JSON.stringify(marks);
+      marks = j.marks || [];
+      if (!same || !quiet) hlRender();
+      if (quiet) return;
+      if (hlLost) say('見つからない印が ' + hlLost + ' 本あります（本文が直った所かもしれません）。一覧は左下の札から', 6000);
+      var go = new URLSearchParams(location.search).get('hl');
+      if (go) {
+        var w = document.querySelector('mark.arc-hl[data-hl="' + go.replace(/[^A-Za-z0-9-]/g, '') + '"]');
+        if (w) { w.scrollIntoView({block: 'center'}); document.querySelectorAll('mark.arc-hl[data-hl="' + w.getAttribute('data-hl') + '"]').forEach(function(x){ x.classList.add('flash'); }); setTimeout(function(){ document.querySelectorAll('mark.flash').forEach(function(x){ x.classList.remove('flash'); }); }, 4000); }
+        else say('その印はこのページで見つかりませんでした', 5000);
+        try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+      }
+    }).catch(function(){});
+  }
+  /* ほかの端末で引いた印：このタブに戻ってきたとき、30秒以上たっていれば読み直す（選んでいる最中・窓を開いている最中は待つ） */
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState !== 'visible' || Date.now() - hlAt < 30e3 || state === 'login') return;
+    var sel = getSelection();
+    if (sheet.classList.contains('on') || hlCur || (sel && !sel.isCollapsed)) return;
+    hlLoad(true); bmLoad();
+  });
+
+  /* ---------- しおり（2026-12-10。編者だけ。/api/edit/shiori に置く） ---------- */
+  /* 段の見出しの右に 🔖。押すと挟む、もう一度押すと外す。一覧は /edit */
+  var shiori = [], bmChain = Promise.resolve();
+  function bmLabel(sec){
+    var no = sec.querySelector('.dh .no'), h = sec.querySelector('h2, h3'), t = sec.id;
+    if (h) { h = h.cloneNode(true); h.querySelectorAll('.ts').forEach(function(x){ x.insertAdjacentText('beforebegin', '　'); }); t = h.textContent.trim(); }
+    return ((no ? no.textContent.trim() + '　' : '') + t).slice(0, 80);
+  }
+  function bmDraw(){
+    document.querySelectorAll('section.dan[id], section.tsu[id]').forEach(function(sec){
+      var b = sec.querySelector(':scope > .dh > .rv-bm, :scope > .rv-bm');
+      if (!b) {
+        b = document.createElement('button');
+        b.type = 'button'; b.className = 'rv-ui rv-bm';
+        var dh = sec.querySelector(':scope > .dh'), no = dh && dh.querySelector(':scope > .no');
+        if (no) dh.insertBefore(b, no.nextSibling); else if (dh) dh.insertBefore(b, dh.firstChild); else sec.insertBefore(b, sec.firstChild);   /* 段の番号のすぐ右 */
+      }
+      var on = shiori.some(function(x){ return x.page === PAGE && x.dan === sec.id; });
+      b.classList.toggle('on', on);
+      b.textContent = on ? '🔖 しおり' : '🔖';
+      b.title = on ? 'しおりを外す' : 'この段にしおりを挟む';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function bmApi(body){
+    var p = bmChain.then(function(){ return api('/api/edit/shiori', body); }).then(function(j){
+      if (j && j.ok) { shiori = j.items || []; return j; }
+      throw j || {};
+    });
+    bmChain = p.catch(function(){});
+    return p;
+  }
+  function bmLoad(){
+    return api('/api/edit/shiori').then(function(j){ if (j && j.ok) { shiori = j.items || []; bmDraw(); } }).catch(function(){});
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.rv-bm');
+    if (!b) return;
+    e.preventDefault();
+    if (state === 'login') { say('ログインが切れています。左下の札から入り直してください', 6000); return; }
+    var sec = b.closest('section[id]'), cur = shiori.filter(function(x){ return x.page === PAGE && x.dan === sec.id; })[0];
+    var before = shiori.slice();
+    if (cur) {
+      shiori = shiori.filter(function(x){ return x !== cur; }); bmDraw();
+      bmApi({op: 'del', id: cur.id}).then(function(){ bmDraw(); say('しおりを外しました'); }, function(j){ shiori = before; bmDraw(); say('外せませんでした：' + errMsg(j), 6000); });
+    } else {
+      shiori = [{id: 'tmp', page: PAGE, dan: sec.id}].concat(shiori); bmDraw();
+      bmApi({op: 'add', page: PAGE, path: location.pathname, title: document.title.replace(/｜.*$/, ''), dan: sec.id, label: bmLabel(sec)})
+        .then(function(){ bmDraw(); say('しおりを挟みました（一覧は左下の札から）'); }, function(j){ shiori = before; bmDraw(); say('挟めませんでした：' + errMsg(j), 6000); });
+    }
+  });
+
   setBadge();
-  refresh().then(function(){ flush(false); });
+  bmDraw();
+  refresh().then(function(){ flush(false); bmLoad(); return hlLoad(false); });
 })();
