@@ -1,8 +1,8 @@
 /* 読み物ページの共通の動き（2026-11-01 夜 改訂）。build.py がすべての読み物ページに差し込む（reader.css と対）。
-   1. 細い帯（書名と「段へ移動」）。切り替え欄のすぐ下に置き、スクロールで上端に来たらそのまま貼り付く（position:sticky）。
+   1. 細い帯（書名・「段へ移動」・「表示」）。題の下に置き、スクロールで上端に来たらそのまま貼り付く（position:sticky）。
+      表示の切り替え欄は帯の中にあり、「表示」を押すと帯の下に開く（2026-12-10）。
    2. 右下の「ページの先頭へ」ボタン（ないページに足す）。切り替え欄が画面の上へ抜けたら出す
    3. 赤字（要確認）があるページで、題の下に説明の一行がなければ足す
-   表示の切り替え欄はページの頭に置くだけ（動かさない）。
 
    2026-11-01 夜の教訓（選択集がスマホでカクついた件。編者の実機で ?dbg= の切り分けをして確かめた）：
    - スクロールやリサイズの見張り（addEventListener('scroll'/'resize')）を置かない。見張りの中で scrollY や大きさを読むと、
@@ -155,11 +155,42 @@
   inner.appendChild(t);
   var j = document.getElementById('jump');
   if (j) inner.appendChild(j);           /* 「段へ移動」は帯へ移す（選ぶと、その段へ。動きは各ページのまま） */
+  /* 2026-12-10 表示の切り替え欄を帯の中へ（編者：本文までを近く。スクロールした先でも切り替えられるように）。
+     帯に「表示」のボタンを置き、押すと切り替え欄が帯のすぐ下に重なって開く（position:absolute。開閉でページの配置は動かない）。
+     押したときだけ動く。スクロールの見張りは置かない。JS が動かないときは、切り替え欄はページの頭に出たまま。 */
+  var vb = document.createElement('button');
+  vb.type = 'button'; vb.className = 'vb'; vb.textContent = '表示'; vb.setAttribute('aria-expanded', 'false');
+  inner.appendChild(vb);
   bar.appendChild(inner);
-  c.parentNode.insertBefore(bar, c.nextSibling);
+  var sent = document.createElement('div'); sent.className = 'rsent'; sent.setAttribute('aria-hidden', 'true');
+  c.parentNode.insertBefore(sent, c);
+  c.parentNode.insertBefore(bar, c);
+  bar.appendChild(c);
+  mark = sent;                           /* 先頭へボタンの目印は、切り替え欄のあった場所に */
+  if (!c.id) c.id = 'rview';
+  vb.setAttribute('aria-controls', c.id);
+  var setOpen = function(o){ bar.classList.toggle('open', o); vb.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+  vb.addEventListener('click', function(){ setOpen(!bar.classList.contains('open')); });
+  document.addEventListener('click', function(ev){ if (bar.classList.contains('open') && !bar.contains(ev.target)) setOpen(false); });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && bar.classList.contains('open')) { setOpen(false); vb.focus(); } });
+  /* 隠している層があることを、帯のすぐ下に一行で知らせる（表示の切り替えのたびに書き換える） */
+  var hint = document.createElement('p'); hint.className = 'vhint'; hint.hidden = true;
+  bar.parentNode.insertBefore(hint, bar.nextSibling);
+  window.arcViewHint = function(){
+    var all = root.getAttribute('data-mode') === 'all', off = [];
+    [].forEach.call(c.querySelectorAll('label.chk'), function(l){
+      var b = l.querySelector('input[type="checkbox"]');
+      if (!b || b.checked || (all && l.classList.contains('only-dan'))) return;
+      off.push(l.textContent.replace(/\s+/g, ''));
+    });
+    hint.hidden = !off.length;
+    hint.textContent = off.length ? '隠している層：' + off.join('・') + '（帯の「表示」で出せます）' : '';
+  };
+  c.addEventListener('change', window.arcViewHint);
+  window.arcViewHint();
 
   /* 通して読むのときは「段へ移動」を隠す */
-  var syncMode = function(){ bar.classList.toggle('all', root.getAttribute('data-mode') === 'all'); };
+  var syncMode = function(){ bar.classList.toggle('all', root.getAttribute('data-mode') === 'all'); window.arcViewHint(); };
   new MutationObserver(syncMode).observe(root, {attributes: true, attributeFilter: ['data-mode']}); syncMode();
 
   /* 段へ飛んだとき、見出しが帯に隠れないように（帯の高さが変わったときだけ書き換える） */
@@ -168,9 +199,8 @@
   var setMargin = function(h){ h = Math.round(h) + 12; if (h !== mt) { mt = h; st.textContent = 'section.dan,section.tsu{scroll-margin-top:' + h + 'px}'; } };
   if ('ResizeObserver' in window) {
     new ResizeObserver(function(es){ var e = es[es.length - 1]; var b = e.borderBoxSize && e.borderBoxSize[0]; setMargin(b ? b.blockSize : e.target.offsetHeight); }).observe(bar);
-  } else {
-    setMargin(bar.offsetHeight);
   }
+  setMargin(bar.offsetHeight);           /* はじめに一度（# 付きで開いたときの位置合わせに間に合うように） */
 })();
 
 /* 2026-12-07 表示の切り替え（ルビ・本文・異同・書き下し・現代仮名・注・メモなど）を、ほかのページでも引き継ぐ。
@@ -183,11 +213,22 @@
   var KEY = 'arcView', st = {};
   try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
   var name = function(b){ return (b.parentNode && b.parentNode.textContent || '').replace(/\s+/g, ''); };
+  /* 2026-12-10 はじめて開いたときは、本文・書き下し（現代仮名）・ルビを出し、下の層は隠しておく（編者）。
+     読む人が一度でも切り替えた欄は、その選びのほうを使う。 */
+  var OFF = {'異同': 1, '書き下しの比較': 1, '注': 1, 'メモ': 1, '欄番号': 1};
   var boxes = [].slice.call(c.querySelectorAll('label.chk input[type="checkbox"]'));
   boxes.forEach(function(b){
     var n = name(b);
-    if (n && Object.prototype.hasOwnProperty.call(st, n) && b.checked !== !!st[n]) b.click();
+    if (!n) return;
+    var want = Object.prototype.hasOwnProperty.call(st, n) ? !!st[n] : !OFF[n];
+    if (b.checked !== want) b.click();
   });
+  if (window.arcViewHint) window.arcViewHint();
+  /* 層を隠すと段の位置が上へずれるので、# 付きで開いたときはその段へ合わせ直す */
+  try {
+    var hid = decodeURIComponent(location.hash.slice(1)), tg = hid && document.getElementById(hid);
+    if (tg) tg.scrollIntoView();
+  } catch (e) {}
   c.addEventListener('change', function(ev){
     var b = ev.target;
     if (!b || b.type !== 'checkbox') return;
@@ -220,14 +261,33 @@
   if (sub) sub.parentNode.removeChild(sub);
   var title = (document.title.split('｜')[0] || '').replace(/\s+$/, '') || (c.textContent.replace(/\s+/g, ' ').trim() + (st ? '\u3000' + st : ''));  /* ページの題（書名　巻）を使う */
   var KEY = 'arcRecent';
+  var curH = '', curD = '';
   var save = function(){
     var L = [];
     try { L = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { L = []; }
     var k = location.pathname.replace(/\.html$/, '');
     L = L.filter(function(x){ return x && typeof x.u === 'string' && x.u.replace(/\.html$/, '') !== k; });
-    L.unshift({u: location.pathname, h: location.hash || '', t: title});
+    L.unshift({u: location.pathname, h: curH || location.hash || '', t: title, d: curD});
     try { localStorage.setItem(KEY, JSON.stringify(L.slice(0, 5))); } catch (e) {}
   };
   save();
-  addEventListener('hashchange', save);
+  addEventListener('hashchange', function(){ curH = ''; curD = ''; save(); });
+  /* 2026-12-10 読んでいる段を覚える（「続きから読む」がその段へ戻る）。画面の上寄りの帯に入った段を、
+     IntersectionObserver が知らせてくる（配置の計算が済んだ後。スクロールの見張りは置かない）。書き込みは少し待ってまとめる。 */
+  if ('IntersectionObserver' in window) {
+    var tm = 0;
+    var io = new IntersectionObserver(function(es){
+      var hit = null;
+      es.forEach(function(e){ if (e.isIntersecting) hit = e.target; });
+      if (!hit) return;
+      var no = hit.querySelector('.dh .no');
+      curH = '#' + hit.id; curD = no ? no.textContent.replace(/\s+/g, '').slice(0, 12) : '';
+      clearTimeout(tm); tm = setTimeout(save, 800);
+    }, {rootMargin: '-12% 0px -70% 0px'});
+    /* 段を描き直すページ（表示を切り替えると段を作り直すひな形）があるので、段の入れ物を見張って、新しい段も見る */
+    var watch = function(){ [].forEach.call(document.querySelectorAll('section.dan[id],section.tsu[id]'), function(x){ if (!x.arcIO) { x.arcIO = 1; io.observe(x); } }); };
+    watch();
+    var box = document.getElementById('dans');
+    if (box && 'MutationObserver' in window) new MutationObserver(watch).observe(box, {childList: true});
+  }
 })();

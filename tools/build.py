@@ -310,9 +310,18 @@ def toc_html():
                  + gout + '    </details>\n')
         jump += ('      <a href="#' + sh['id'] + '"' + ('' if n_works else ' class="empty"') + '>' + e(sh['title'])
                  + '<span>' + (str(n_works) if n_works else '準備中') + '</span></a>\n')
-    return ('\n    <nav class="toc-jump" aria-label="収録の目次">\n' + jump + '    </nav>\n'
-            '    <p class="tocq"><input type="search" id="tocq" placeholder="書名・巻・撰者で探す" aria-label="書名・巻・撰者で探す（候補から直接開けます）" autocomplete="off"></p>\n'
+    # 2026-12-10 巻ものの行に巻の札を出す（一覧ページを通らずに巻へ）。探す窓は棚の札より上に
+    for g in vol_groups():
+        a = '<li><a href="' + g['list'].lstrip('/') + '">'
+        i = body.find(a)
+        if i == -1 or len(g['vols']) < 2:
+            continue
+        j = body.find('</a></li>', i) + len('</a>')
+        body = (body[:j] + '<ul class="vols" aria-label="' + e(g['name']) + 'の巻">'
+                + ''.join('<li><a href="' + e(h.lstrip('/')) + '">' + e(l) + '</a></li>' for l, h in g['vols']) + '</ul>' + body[j:])
+    return ('\n    <p class="tocq"><input type="search" id="tocq" placeholder="書名・巻・撰者で探す" aria-label="書名・巻・撰者で探す（候補から直接開けます）" autocomplete="off"></p>\n'
             + SUG_CSS + '    <ul class="tocsug" id="tocsug" aria-label="書名・巻の候補" hidden></ul>\n'
+            '    <nav class="toc-jump" aria-label="収録の目次">\n' + jump + '    </nav>\n'
             '    <script type="application/json" id="tocdata">' + json.dumps(toc_entries(), ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
             '    <div class="toc">' + body + '    </div>\n'
             '    <p class="note toc-none" id="toc-none" hidden>当てはまる書はありません。</p>\n' + TOC_JS + SUG_JS + '    ')
@@ -867,11 +876,11 @@ def toc_entries():
 # トップの一番上の「続きから読む」（2026-12-07）：このブラウザで最後に開いた書（reader.js が localStorage の arcRecent に覚える）
 RECENT_HTML = ('<style>.recent{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:18px 0 0;padding:12px 16px;border:1px solid var(--line-ui,#767676);border-radius:8px}'
                '.recent[hidden]{display:none}.recent .rl{width:100%;font-size:14px;color:var(--muted)}'
-               '.recent a{font-family:var(--f-text);font-size:17px;color:var(--accent);text-underline-offset:3px;padding:4px 0}</style>\n'
+               '.recent a{font-family:var(--f-text);font-size:17px;color:var(--accent);text-underline-offset:3px;padding:4px 0}.recent a small{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin-left:.5em}</style>\n'
                '<nav class="recent" id="recent" aria-label="続きから読む" hidden><span class="rl">続きから読む（このブラウザで最近開いた書）</span></nav>\n'
                '<script>(function(){var n=document.getElementById("recent");if(!n)return;var L=[];try{L=JSON.parse(localStorage.getItem("arcRecent")||"[]")||[]}catch(e){}'
                'L=L.filter(function(x){return x&&typeof x.u==="string"&&x.u.charAt(0)==="/"&&x.t}).slice(0,3);if(!L.length)return;'
-               'L.forEach(function(x){var a=document.createElement("a");a.href=x.u+(/^#[\\w-]+$/.test(x.h||"")?x.h:"");a.textContent=x.t;n.appendChild(a)});n.hidden=false})()</script>\n')
+               'L.forEach(function(x){var a=document.createElement("a");a.href=x.u+(/^#[\\w-]+$/.test(x.h||"")?x.h:"");a.textContent=x.t;if(x.d&&x.h){var s=document.createElement("small");s.textContent=String(x.d).slice(0,12);a.appendChild(s)}n.appendChild(a)});n.hidden=false})()</script>\n')
 
 # トップの絞り込みの窓に、書名・巻の候補を出す（2026-12-07）。選ぶとそのページへ。Enter で一つ目へ
 SUG_CSS = ('<style>.tocsug{list-style:none;margin:6px 0 0;padding:4px 0;border:1px solid var(--line-ui,#767676);border-radius:8px;max-width:28em;background:var(--paper)}'
@@ -921,15 +930,26 @@ def inject_reader(page, path=''):
         page = page[:at] + badge + page[at:]
     e = html.escape
     # 2026-12-07 一覧ページ：題のすぐ下に巻のリンクを並べる（アコーディオンを開かずに巻へ）
+    # 2026-12-10 編者「本文までが遠い」：巻の札を大きくして主役にし（段の数を添える）、段の一覧は「段から探す」に一つにまとめてたたむ
     if 'class="vgo"' in page:
         page = re.sub(r'<nav class="vjump".*?</nav>\n?', '', page, flags=re.S)
-        vs = re.findall(r'<details class="vol"><summary><span class="vt">(.*?)</span>.*?<p class="vgo"><a href="([^"]+)"', page, re.S)
+        page = re.sub(r'<!--VFIND-->.*?<!--/VFIND-->\n?', '', page, flags=re.S).replace('<!--VFINDEND--></details>', '')
+        vs = re.findall(r'<details class="vol"><summary><span class="vt">(.*?)</span><span class="vc">(.*?)</span>.*?<p class="vgo"><a href="([^"]+)"', page, re.S)
         if len(vs) > 1:
-            nav = '<nav class="vjump" aria-label="巻へ移動">' + ''.join('<a href="' + h + '">' + l + '</a>' for l, h in vs) + '</nav>\n'
+            nav = '<nav class="vjump" aria-label="巻を読む">' + ''.join('<a href="' + h + '"><span>' + l + '</span><small>' + n + '</small></a>' for l, n, h in vs) + '</nav>\n'
             m = re.search(r'<p class="by">.*?</p>\n?', page, re.S) or re.search(r'</h1>\n?', page)
             page = page[:m.end()] + nav + page[m.end():]
+            unit = '通' if vs[0][1].endswith('通') else '段'
+            i = page.find('<div class="vtools">')
+            j = page.rfind('</details>', 0, page.find('<!--SITEFOOT-->')) + len('</details>')
+            if 0 <= i < j:
+                page = (page[:i] + '<!--VFIND--><details class="vfind"><summary>' + unit + 'から探す<small>（' + ('帖' if unit == '通' else '巻') + 'ごとの' + unit + 'の一覧）</small></summary><!--/VFIND-->\n'
+                        + page[i:j] + '<!--VFINDEND--></details>' + page[j:])
+    # 2026-12-10 段の目次は、はじめは閉じておく（広い画面で自動で開いていた仕掛けを、できているページからも外す）
+    page = re.sub(r"try\{if\(matchMedia\('\(min-width:721px\)'\)\.matches(?:(?!catch).)*?open=true;?\}*catch\(_\)\{\}", '', page)
     # 2026-12-07 巻のページ：帯に置く巻の切り替え（reader.js が帯へ移す）
     page = re.sub(r'<select class="volsel".*?</select>\n?', '', page, flags=re.S)
+    page = re.sub(r'<nav class="volnext".*?</nav>\n?', '', page, flags=re.S)
     me = '/' + path
     for g in vol_groups():
         if me in [h for _, h in g['vols']] and len(g['vols']) > 1:
@@ -938,6 +958,16 @@ def inject_reader(page, path=''):
                    + '<option value="' + e(g['list']) + '">書全体の一覧</option></select>\n')
             i = page.find('<script src="/reader.js')
             page = page[:i] + sel + page[i:]
+            # 2026-12-10 巻のページの末尾に、前の巻・次の巻
+            vs_ = g['vols']; k = [h for _, h in vs_].index(me)
+            nx = ''
+            if k > 0:
+                nx += '<a class="pv" href="' + e(vs_[k - 1][1]) + '"><small>‹ 前</small>' + e(vs_[k - 1][0]) + '</a>'
+            if k < len(vs_) - 1:
+                nx += '<a class="nx" href="' + e(vs_[k + 1][1]) + '"><small>次</small>' + e(vs_[k + 1][0]) + ' ›</a>'
+            f = page.find('<!--SITEFOOT-->'); i = page.rfind('<footer', 0, f)
+            i = i if i != -1 else f
+            page = page[:i] + '<nav class="volnext" aria-label="前の巻・次の巻">' + nx + '</nav>\n' + page[i:]
             break
     return page
 
@@ -1065,7 +1095,7 @@ def series_page(slug, name, sub, ids, ps):
                     + (('<span class="f">' + e(first) + '</span>') if first and first != main else '') + '</a></li>')
         secs += ('<details class="vol"><summary><span class="vt">' + e(vol) + '</span><span class="vc">全' + str(len(recs)) + '段</span></summary>'
                  '<p class="vgo"><a href="' + sut['page'] + '">この巻を読む ›</a></p><ol>' + lis + '</ol></details>')
-    lead = ('この書は ' + str(len(ids)) + ' ページに分けて載せています（全' + str(total) + '段）。巻の名を押すと段の一覧が開きます。段の題を押すと、その巻のページのその段へ移ります。'
+    lead = ('この書は ' + str(len(ids)) + ' ページに分けて載せています（全' + str(total) + '段）。巻の名を押すと、その巻のページが開きます。段の題から探すときは、下の「段から探す」を開いてください。'
             + ('本文は国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。段の題に小さく添えた内容の見出しは、編者側で付けたものです。' if kind == 'wabun'
                else '本文は CBETA 版『大正新脩大藏經』によります。段の題は AI（Claude）が付けたものです。'))
     badge = st_badge(state)

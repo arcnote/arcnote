@@ -17,10 +17,8 @@ h1 .sub{display:block;font-size:clamp(17px,3.6vw,21px);letter-spacing:.06em;line
 h1 .badge{display:inline-block;vertical-align:.45em;margin-left:.6em;padding:1px 10px;border-radius:999px;border:1px solid currentColor;
   font-family:var(--f-ui);font-size:12px;font-weight:500;letter-spacing:.08em;line-height:1.7;white-space:nowrap}
 h1 .badge.b-shisaku{color:#9c3d27;background:rgba(156,61,39,.07)}
-h1 .badge.b-koetsu{color:#284a8a;background:rgba(40,74,138,.07)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h1 .badge.b-shisaku{color:#e3907a;background:rgba(227,144,122,.1)}:root:not([data-theme="light"]) h1 .badge.b-koetsu{color:#9db4ea;background:rgba(157,180,234,.1)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h1 .badge.b-shisaku{color:#e3907a;background:rgba(227,144,122,.1)}}
 :root[data-theme="dark"] h1 .badge.b-shisaku{color:#e3907a;background:rgba(227,144,122,.1)}
-:root[data-theme="dark"] h1 .badge.b-koetsu{color:#9db4ea;background:rgba(157,180,234,.1)}
 
 /* 作品の説明：折りたたまずに出す */
 .about{margin:12px 0 0;display:grid;gap:4px}
@@ -139,3 +137,51 @@ footer,footer.src,.foot,.report,.cp,.rel h3,.rel .k{font-size:14px}
 .rbar.hasvol .volsel{width:11em;max-width:35%}
 .rbar.all select.volsel{display:block!important}
 @media (max-width:600px){.rbar.hasvol select{flex:1 1 0!important;width:auto!important;max-width:none!important;min-width:0}}
+
+/* 2026-12-10 本文までを近く（編者）。決まりは claude/言葉の表.md「道案内の決まり」
+   - 表示の切り替え欄（.controls）は reader.js が帯（.rbar）の中へ移す。「表示」のボタン（.vb）で、帯のすぐ下に重ねて開く。
+     position:absolute なので、開閉でページの配置は動かない。JS が動かないときは、ページの頭に出たまま。
+   - 帯のすぐ下の一行（.vhint）：隠している層の名前。
+   - 一覧ページ：巻の札（.vjump）を大きくして主役に。段の一覧は「段から探す」（details.vfind）にまとめてたたむ。
+   - 巻のページの末尾：前の巻・次の巻（nav.volnext）。 */
+.rbar>.controls{position:absolute!important;top:100%;left:0;right:0;z-index:7;display:none!important;margin:0;padding:10px 16px 12px;
+  background:var(--paper);border:1px solid var(--line-ui);border-top:0;border-radius:0 0 8px 8px;box-shadow:0 8px 18px rgba(0,0,0,.14)!important;max-height:70vh;overflow:auto}
+.rbar.open>.controls{display:flex!important;flex-wrap:wrap;align-items:center}
+.rbar .vb{flex:none;font:inherit;font-family:var(--f-ui);font-size:14px;line-height:1.4;color:var(--ink);background:var(--paper);border:1px solid var(--line-ui);border-radius:4px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.rbar .vb::after{content:"";display:inline-block;margin-left:7px;border-top:5px solid currentColor;border-inline:4px solid transparent;vertical-align:2px;transition:transform .15s}
+.rbar.open .vb{color:var(--accent);border-color:var(--accent)}
+.rbar.open .vb::after{transform:rotate(180deg)}
+.rbar .vb:hover{color:var(--accent);border-color:var(--accent)}
+.rbar .vb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rsent{height:0}
+.vhint{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.vhint[hidden]{display:none}
+@media (max-width:600px){
+  .rbar .t{flex:1 1 calc(100% - 6.5em)}
+  .rbar .vb{order:1;padding:5px 10px}
+  .rbar .t{order:0}
+  .rbar select{order:2}
+}
+@media print{.vhint{display:none}}
+
+.vjump{display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:10px;margin:18px 0 6px}
+.vjump a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:56px;padding:12px 16px;border:1px solid var(--line-ui);border-radius:8px;font-family:var(--f-text);font-size:19px;font-weight:700;letter-spacing:.04em;color:var(--ink);text-decoration:none;background:var(--paper)}
+.vjump a small{font-family:var(--f-ui);font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0;white-space:nowrap}
+.vjump a small::after{content:"\3000›";color:var(--accent)}
+.vjump a:hover,.vjump a:focus-visible{color:var(--accent);border-color:var(--accent)}
+details.vfind{margin:22px 0 0;border-top:1px solid var(--rule)}
+details.vfind>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:14px 2px;font-size:16px;color:var(--ink)}
+details.vfind>summary::-webkit-details-marker{display:none}
+details.vfind>summary::before{content:"";width:0;height:0;border-left:6px solid var(--muted);border-block:5px solid transparent;transition:transform .15s}
+details.vfind[open]>summary::before{transform:rotate(90deg)}
+details.vfind>summary small{font-size:14px;color:var(--muted)}
+details.vfind>summary:hover{color:var(--accent)}
+details.vfind .vtools{margin-top:0}
+nav.volnext{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:36px 0 0}
+nav.volnext a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid var(--line-ui);border-radius:8px;font-family:var(--f-text);font-size:17px;color:var(--ink);text-decoration:none}
+nav.volnext a.nx{margin-left:auto;font-weight:700}
+nav.volnext a small{font-family:var(--f-ui);font-size:13px;font-weight:400;color:var(--muted);margin-right:.7em}
+nav.volnext a:hover,nav.volnext a:focus-visible{color:var(--accent);border-color:var(--accent)}
+@media print{nav.volnext{display:none}}
+/* 異同・注の層を隠しているあいだは、本文の中の注番号も隠す（押しても行き先が見えないので） */
+[data-hide-v] a.nref,[data-hide-n] a.nref{display:none}

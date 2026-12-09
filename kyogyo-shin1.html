@@ -274,7 +274,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kc{color:#ff8a80}}
 :root[data-theme="dark"] .kc{color:#ff8a80}
 </style>
-<link rel="stylesheet" href="/reader.css?v=2f027b4c">
+<link rel="stylesheet" href="/reader.css?v=d6aba03f">
 </head>
 <body>
 <a class="skip" href="#root">本文へ移動</a>
@@ -308,14 +308,15 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
   <details class="tocd" id="tocd"><summary>段の目次</summary>
   <nav class="toc" aria-label="段の目次"><ol id="toc"></ol></nav>
   </details>
-<script>(()=>{const d=document.getElementById('tocd');try{if(matchMedia('(min-width:721px)').matches)d.open=true}catch(_){}})();</script>
+<script>(()=>{const d=document.getElementById('tocd');})();</script>
   <main class="dans" id="dans"></main>
   <div class="all" id="all">
     <div class="Lk"><h3>本文（高田本）<span class="cpy"><button type="button" class="cb" data-t="k" data-n="all" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="all" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></h3><div class="kan" id="all-k"></div></div>
     <div class="Ly"><h3>書き下し<span class="cpy"><button type="button" class="cb" data-t="y" data-n="all" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></h3><div class="yomi" id="all-y"></div></div>
   </div>
 <!--REL--><section class="rel" aria-labelledby="h-rel"><h3 id="h-rel">顕浄土真実教行証文類の巻</h3><ul><li><a href="kyogyo-kyo.html">総序・教巻</a></li><li><a href="kyogyo-gyo.html">行巻</a></li><li><b>信巻 本</b></li><li><a href="kyogyo-shin2.html">信巻 末</a></li><li><a href="kyogyo-sho.html">証巻</a></li><li><a href="kyogyo-butsu.html">真仏土巻</a></li><li><a href="kyogyo-kesin1.html">化身土巻 本</a></li><li><a href="kyogyo-kesin2.html">化身土巻 末</a></li></ul></section><!--/REL-->
-  <footer>
+  <nav class="volnext" aria-label="前の巻・次の巻"><a class="pv" href="/kyogyo-gyo.html"><small>‹ 前</small>行巻</a><a class="nx" href="/kyogyo-shin2.html"><small>次</small>信巻 末 ›</a></nav>
+<footer>
     <h3>出典と状態</h3>
     <p>本文：『教行信証』（高田山専修寺、明治45年刊の活字本。国立国会図書館デジタルコレクション）の版面から AI（Claude）が書き起こしたもの。句点・中点・改行は大正蔵（SAT大蔵経テキストデータベース2018）のものを字の合う所に写した。〔 〕は割注など小字の所。大正蔵（SAT）との字の違い（字体だけの違いは除く）と、大正蔵の校異（底本は西本願寺本、甲＝坂東本・乙＝高田本）を本文の異同に記す。</p>
     <p>訓点：同じ版面の返り点・送り仮名・振り仮名・左訓を AI（Claude）が書き起こしたもの。左訓は字の下に小さく出す。読みの確かでない字・仮名は薄く出し、見えない仮名は「…」とした。</p>
@@ -426,6 +427,6 @@ document.addEventListener('click',e=>{hc();const a=e.target.closest('a.nref,a.ba
 const m=document.querySelector('.controls .more');if(m)m.addEventListener('click',()=>{const c=m.closest('.controls');const o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他'});})();</script>
 <script>document.addEventListener('click',e=>{const a=e.target.closest('a.back');if(!a)return;const h=a.getAttribute('href').slice(1).replace(/-rk(\d+)$/,'-r$1');const t=document.getElementById(h),k=document.getElementById(h.replace(/-r(\d+)$/,'-rk$1'));a.setAttribute('href','#'+((t&&t.offsetParent)||!k?h:k.id))},true)</script>
 <select class="volsel" aria-label="巻を選ぶ" hidden><option value="/kyogyo-kyo.html">総序・教巻</option><option value="/kyogyo-gyo.html">行巻</option><option value="/kyogyo-shin1.html" selected>信巻 本</option><option value="/kyogyo-shin2.html">信巻 末</option><option value="/kyogyo-sho.html">証巻</option><option value="/kyogyo-butsu.html">真仏土巻</option><option value="/kyogyo-kesin1.html">化身土巻 本</option><option value="/kyogyo-kesin2.html">化身土巻 末</option><option value="/kyogyo.html">書全体の一覧</option></select>
-<script src="/reader.js?v=cf41e442"></script>
+<script src="/reader.js?v=6d1d8a0f"></script>
 </body>
 </html>

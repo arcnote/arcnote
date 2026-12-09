@@ -75,7 +75,7 @@ footer.src p{margin:0}
 @media (max-width:520px){nav.toc ol{columns:1}.kan{font-size:17px}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
-<link rel="stylesheet" href="/reader.css?v=2f027b4c">
+<link rel="stylesheet" href="/reader.css?v=d6aba03f">
 </head>
 <body>
 <a class="skip" href="#root">本文へ移動</a>
@@ -144,8 +144,8 @@ jump.addEventListener('change',()=>{if(jump.value){location.hash=jump.value;jump
 const root=document.getElementById('root');
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{root.dataset.mode=b.dataset.mode;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));try{localStorage.setItem('hb-mode',b.dataset.mode)}catch(_){}}));
 try{const m=localStorage.getItem('hb-mode');if(m==='all'&&!location.hash)document.querySelector('.seg button[data-mode="all"]').click()}catch(_){}
-try{if(matchMedia('(min-width:721px)').matches&&D.length<=80)document.getElementById('tocd').open=true}catch(_){}
+
 </script>
-<script src="/reader.js?v=cf41e442"></script>
+<script src="/reader.js?v=6d1d8a0f"></script>
 </body>
 </html>
