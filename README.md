@@ -1,37 +1,43 @@
 # 浄土真宗聖教ノート（arcnote）
 
-浄土真宗の聖教を、原典の本文に、書き下し（和文の書は現代仮名の読みやすい形）・本文の異同・書き下しの比較・メモを重ねて読むノートです。
+浄土真宗の聖教を、原典の本文に、書き下し（和文の書は現代仮名）・本文の異同・書き下しの比較・メモを重ねて読むノートです。公開している場所は <https://arcnote.org/> です。
+
+このリポジトリには、公開しているページと、そのもとになるデータ、ページを作る道具がすべて入っています。AI や検索エンジンが読むための案内は `llms.txt` にあります。
+
+## 読むときの注意
+- 書き下し・現代仮名・用語の説明と、刊本の版面から読み取った本文は、AI（Claude）を用いて作っています。多くは編者の確認が済んでおらず（題の横に「校閲中」の札）、原典との一字ずつの照合はこれからです。
+- 現代語訳はありません。現代仮名は訳ではなく、読みを示すものです。
+- 作り方と確かめた範囲は凡例（`hanrei.html`）に、何のために誰が作っているかは `about.html` に書いてあります。
 
 ## ページ
-- 入口：`index.html`（トップの目次。聖典全書の流れ：経典／七高僧／宗祖 親鸞聖人／本願寺の相承／蓮如上人／史料）
-- 浄土三部経：`daikyo.html`（仏説無量寿経）、`kangyo.html`（仏説観無量寿経）、`amida.html`（仏説阿弥陀経）
-- お経の異訳：`daiamidakyo.html`・`byodogakukyo.html`・`nyoraie.html`・`shogongyo.html`・`shosankyo.html`
-- 七高僧（インド・中国）：`igyobon.html`・`joron.html`・`ronchu.html`・`sanamidabutsuge.html`・`ryakuron.html`・`anrakushu.html`・`kangyosho.html`・`hojisan.html`・`kannenbomon.html`・`ojoraisan.html`・`hanjusan.html`
-- 源信和尚：往生要集 `ojoyoshu1.html`〜`ojoyoshu10.html`（大文第一〜第十）と書全体の段の一覧 `ojoyoshu.html`
-- 源空聖人（法然聖人）：選択集 `senchakushu.html`、起請文・法語・問答・御消息など、和語灯録 `wagotoroku1.html`〜`wagotoroku5.html`・拾遺和語灯録 `shuiwagotoroku6.html`・`shuiwagotoroku7.html` と、それぞれの一覧 `wagotoroku.html`・`shuiwagotoroku.html`
-- 宗祖が書写・依用された書、宗祖の周辺、本願寺の相承（覚如上人・存覚上人）、蓮如上人が依用された書：作品ID の名のページ（`tannisho.html` など。一覧はトップの目次）
-- 帖内御文章：`gobunsho/`（八十通の一覧 `gobunsho/index.html`、一帖一ページ `gobunsho/1.html`〜`gobunsho/5.html`）
-- 検索：`search.html`（索引は `data/search.json`）
-- 用語集：`glossary.html`
-- 凡例：`hanrei.html`（作り方と確かめた範囲。実際にやっていることだけを書き、仕組みが整った分から書き足す）
-- 開発ログ：`log.html`（区切りの出来事）
-- このノートについて：`about.html`（何のために・誰が作っているか。編者）
-- 見つからないページ：`404.html`（Cloudflare Pages が存在しないURLに対して返す）
+ページの名前は作品IDと同じです（`https://arcnote.org/<作品ID>`）。何ページかに分かれる書は、巻ごとのページ（`<作品ID>-<巻>.html`）と、書全体の一覧のページ（`<作品ID>.html`）があります。すべてのページの一覧は `sitemap.xml` にあります。
+
+- 入口：`index.html`（トップの目次。経典／七高僧／宗祖 親鸞聖人／本願寺の相承／蓮如上人／史料）
+- 経典：浄土三部経 `daikyo.html`（巻上 `daikyo-jo.html`・巻下 `daikyo-ge.html`）・`kangyo.html`・`amida.html`、お経の異訳 `daiamidakyo.html`・`byodogakukyo.html`・`nyoraie.html`・`shogongyo.html`・`shosankyo.html`
+- 七高僧：`igyobon.html`・`joron.html`・`ronchu.html`・`sanamidabutsuge.html`・`ryakuron.html`・`anrakushu.html`・`kangyosho.html`・`hojisan.html`・`kannenbomon.html`・`ojoraisan.html`・`hanjusan.html`、源信和尚の往生要集 `ojoyoshu.html`（巻の本・末ごとに `ojoyoshu-jo-hon.html` など6ページ）、源空聖人（法然聖人）の選択集 `senchakushu.html`、起請文・法語・問答・御消息、和語灯録 `wagotoroku.html`（`wagotoroku-1.html`〜）・拾遺和語灯録 `shuiwagotoroku.html`
+- 宗祖 親鸞聖人：顕浄土真実教行証文類 `kyogyo.html`（各巻 `kyogyo-kyo.html`・`kyogyo-gyo.html`・`kyogyo-shin1.html`・`kyogyo-shin2.html`・`kyogyo-sho.html`・`kyogyo-butsu.html`・`kyogyo-kesin1.html`・`kyogyo-kesin2.html`）と引文の一覧 `kyogyo-inmon.html`、三帖和讃 `jodowasan.html`・`kosowasan.html`・`shozomatsuwasan.html`、和文の聖教・御消息、宗祖が書写・依用された書、宗祖の周辺（`tannisho.html` など）
+- 本願寺の相承：覚如上人・存覚上人の書
+- 蓮如上人：帖内御文章 `gobunsho/`（八十通の一覧 `gobunsho/index.html`、一帖一ページ `gobunsho/1.html`〜`gobunsho/5.html`）、帖外御文章 `chogaigobunsho.html`、著述、聞書・言行録、蓮如上人が依用された書
+- 史料：臨終行儀の関係資料、顕浄土真実教行証文類に引かれる書（引かれている所とその前後の抜き出し）
+- 学習ノート：`notes/`（編者個人の理解を書いた文章）
+- 検索 `search.html`（索引は `data/search.json`）、用語集 `glossary.html`、凡例 `hanrei.html`、開発ログ `log.html`、このノートについて `about.html`、見つからないページ `404.html`
 
 ## データと作り方
-- 正本は `data/` の JSON（一段一ファイル）。書物のページと用語集のページは、そこから `tools/build.py` で作る。HTML を直接直さない。
-  - `data/<作品ID>/sutra.json`：作品ごとの情報（書名・撰者・底本・段IDの並びなど）。`kind` は、三部経は専用、本文に書き下しなどを足した作品は `full`、刊本の版面から起こした和文・漢文の作品は `wabun`。
-  - `data/<作品ID>/NN.json`（巻のある作品は `jo-001.json` など、段IDから作品IDを除いたもの）：段ID（例 `amida-03`、`ronchu-jo-001`、`tannisho-05`）・底本の番地（大正蔵の巻・頁・段・行、刊本の頁・コマ）・本文・書き下し（現代仮名）・本文の異同・書き下しの比較・注・メモ・検証段階・作成記録
-  - `data/gobunsho/`：帖内御文章（一通一ファイル）
-  - `data/glossary.json`：用語集（語・読み・別の書き方・説明・確認の状態）
-  - `data/search.json`：検索の索引（`tools/search_index.py` が作る。`build.py` だけでは作り直されない）
-  - `data/updated.json`：ページごとの最終更新日
-- トップの目次とパンくずは `tools/build.py` の `TOC` から作る（大項目 → 人・まとまり → 分類 → 書）。何ページかに分かれる書は `TOC` の巻もの（`('series', 書名, 添え書き, [作品ID…], slug)`）にまとめ、書全体の段の一覧のページ（`<slug>.html`）も `build.py` が作る。
-- 書物のページの共通の見た目と動きは `reader.css`・`reader.js`。`build.py` が `?v=<中身のmd5の8桁>` 付きで各ページに差し込む（中身を変えるとブラウザの古いキャッシュを読まないように）。
-- 共通のヘッダー・フッターも `build.py` が全ページに入れる（各ページの `<!--SITEFOOT--><!--/SITEFOOT-->`）。
-- 段IDは一度公開したら変えない。
-- 作り直し：`python3 tools/build.py`、続けて `python3 tools/search_index.py`。作り直した結果が今のページと同じかだけを見るときは `python3 tools/build.py --check`。
+- 正本は `data/` の JSON（一段一ファイル）。書物のページと用語集のページは、そこから `tools/build.py` で作ります。HTML を直接直しません。
+  - `data/<作品ID>/sutra.json`：作品ごとの情報（書名・撰者・底本・段IDの並びなど）。`kind` は、三部経はなし（専用のひな形）、本文だけの書は `honbun`、本文に書き下しなどを足した書は `full`、刊本の版面から起こした書は `wabun`。
+  - `data/<作品ID>/NN.json`（巻のある作品は `jo-001.json` など、段IDから作品IDを除いた名前）：段ID（例 `amida-03`、`ronchu-jo-001`、`tannisho-05`）・底本の番地（大正蔵の巻・頁・段・行、刊本の頁・コマ）・本文・書き下し（現代仮名）・本文の異同・書き下しの比較・注・メモ・検証段階・作成記録。
+  - `data/kyogyo/`：顕浄土真実教行証文類（一段一ファイルと、巻の並び `kans.json`）。`data/gobunsho/`：帖内御文章（一通一ファイル）。
+  - `data/glossary.json`：用語集。`data/search.json`：検索の索引。`data/updated.json`：ページごとの最終更新日。
+- 道具（`tools/`）：`build.py`（全体を作る。目次 `TOC`、共通のヘッダー・フッター、canonical、説明と共有の印、`sitemap.xml`、検索の索引も）、`wabun_page.py`（刊本から起こした書のページ）、`kyogyo_page.py`（顕浄土真実教行証文類のページ）、`vols.py`（巻ごとのページ）、`search_index.py`（検索の索引）、`kotoba_lint.py`（公開される文の言い方の点検）、`templates/`（ひな形）。
+- 書物のページの共通の見た目と動きは `reader.css`・`reader.js`。`build.py` が `?v=<中身のmd5の8桁>` 付きで各ページに差し込みます。
+- 段IDは一度公開したら変えません。なくなったページの住所は `_redirects` で新しいページへ移します。
+- 作り直し：`python3 tools/build.py`。作り直した結果が今のページと同じかだけを見るときは `python3 tools/build.py --check`。言い方の点検は `python3 tools/kotoba_lint.py`。
+- 読む人のページはすべて静的な HTML です。編者がメモや修正の指示を書くための仕組み（`edit.html`・`editor.js`・`functions/`・`lib/`）だけ、Cloudflare Pages の Functions を使います。これがなくても、ページは読めます。
+- 検索エンジンと AI のための案内：`robots.txt`・`sitemap.xml`・`llms.txt`。応答の見出しは `_headers`。
+
+## 誤りの報告
+各段の「この段の誤りを報告」か、ページ下の「ご指摘・ご意見」からお知らせください。
 
 ## ライセンス
-CC BY-NC-SA 4.0（https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja）
-三部経・お経の異訳・七高僧（インド・中国）の本文は『大正新脩大藏經』（CBETA版、CC BY-NC-SA 4.0）による。刊本の版面から起こした書の本文は、国立国会図書館デジタルコレクションで公開されている保護期間満了の刊本による（どの刊本かは各ページに記す）。書き下しの比較は、読みが分かれる箇所だけを短く引用しています。
+CC BY-NC-SA 4.0（<https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja>）
+三部経・お経の異訳・七高僧（インド・中国）の本文と、史料の抜き出しは『大正新脩大藏經』（CBETA版、CC BY-NC-SA 4.0）によります。刊本の版面から起こした書の本文は、国立国会図書館デジタルコレクションで公開されている保護期間満了の刊本によります（どの刊本かは各ページに記しています）。書き下しの比較は、読みが分かれる箇所だけを短く引用しています。

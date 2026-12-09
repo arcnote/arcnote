@@ -659,7 +659,7 @@ FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiE
 
 # 各ページのヘッダー（.site）に小さな検索窓を足す。ページごとのひな形は直さず、フッターの小さなスクリプトで差し込む。
 HEAD_SEARCH = (
-    '<style>.site{gap:12px}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}'
+    '<style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}'
     '.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);'
     'border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}'
     '.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}'
@@ -999,6 +999,67 @@ def set_canonical(page, path):
     return page[:i] + tag + '\n' + page[i:]
 
 
+# 2026-12-10 検索と共有の印：meta description（ないページだけ）・OG の印・favicon を、全ページの </head> の前に入れる。
+# 毎回 <!--META-->…<!--/META--> を外してから置き直す。ページに手で書いた description があれば、それを使う。
+SITE_NAME = '浄土真宗聖教ノート'
+META_RE = re.compile(r'<!--META-->.*?<!--/META-->\n?', re.S)
+DESC_RE = re.compile(r'<meta name="description" content="([^"]*)">')
+ICON_TAGS = ('<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">'
+             '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
+OG_IMAGE = SITE_URL + 'og.png'
+DESC_STATIC = {
+    '404.html': '',
+    'search.html': 'このノートに載せているすべての聖教の本文・書き下し（和文の書は現代仮名）・メモ・書き下しの比較を、まとめて探せます。',
+    'gobunsho/index.html': '帖内御文章（蓮如上人）の帖の一覧と、五帖八十通の一覧。',
+}
+DESC_LAYERS = (('訓点', '訓点'), ('左訓', '左訓'), ('異同', '本文の異同'), ('書き下し', '書き下し'), ('現代仮名', '現代仮名'), ('書き下しの比較', '書き下しの比較'), ('注', '注'))
+
+
+def meta_desc(page, path):
+    """description のないページの説明を、ページの題・撰者・層の名前から作る"""
+    if path in DESC_STATIC:
+        return DESC_STATIC[path]
+    t = re.search(r'<title>(.*?)</title>', page, re.S).group(1).replace('｜' + SITE_NAME, '').strip()
+    by = re.search(r'<p class="by">([^<]*)</p>', page) or re.search(r'"translator": ?"([^"]*)"', page)
+    who = by.group(1).split('\u3000／\u3000')[0].strip() if by else ''
+    head = t + ('（' + who + '）' if who else '')
+    if 'class="vjump"' in page:
+        return head + 'の巻の一覧と、段の一覧。'
+    labs = set(x.strip() for x in re.findall(r'<label[^>]*>(?:<input[^>]*>)?\s*(?:<span[^>]*>)?([^<]{1,12})', page))
+    if '本文' not in labs:
+        if '引かれている所' in page:
+            return head + 'の本文。顕浄土真実教行証文類に引かれている所と、その前後の抜き出し。'
+        return head + 'の本文。'
+    layers = ['本文'] + [name for lab, name in DESC_LAYERS if lab in labs]
+    return head + 'の' + '・'.join(layers) + ('（校閲中）' if '>校閲中</span>' in page else '') + '。'
+
+
+def set_meta(page, path):
+    page = META_RE.sub('', page)
+    m = DESC_RE.search(page)
+    desc = html.unescape(m.group(1)) if m else meta_desc(page, path)
+    tags = []
+    if not m and desc:
+        tags.append('<meta name="description" content="' + html.escape(desc, quote=True) + '">')
+    if path not in NOINDEX_PAGES:
+        t = re.search(r'<title>(.*?)</title>', page, re.S).group(1)
+        name = t.replace('｜' + SITE_NAME, '').strip() or SITE_NAME
+        og = [('og:type', 'website'), ('og:site_name', SITE_NAME), ('og:locale', 'ja_JP'), ('og:title', name), ('og:description', desc),
+              ('og:url', canon_url(path)), ('og:image', OG_IMAGE)]
+        tags += ['<meta property="' + k + '" content="' + html.escape(v, quote=True) + '">' for k, v in og if v]
+        tags.append('<meta name="twitter:card" content="summary_large_image">')
+    tags.append(ICON_TAGS)
+    i = page.find('</head>')
+    return page[:i] + '<!--META-->' + '\n'.join(tags) + '<!--/META-->\n' + page[i:]
+
+
+def note_title(page, path):
+    """学習ノートの記事の題に「｜学習ノート」を入れる（史料と同じ題の記事があるため。2026-12-10）"""
+    if path.startswith('notes/') and path != 'notes/index.html':
+        return re.sub(r'<title>([^<｜]*)｜' + SITE_NAME + '</title>', lambda m: '<title>' + m.group(1) + '｜学習ノート｜' + SITE_NAME + '</title>', page, count=1)
+    return page
+
+
 def sitemap_xml(upd):
     """sitemap.xml（2026-12-07）。data/updated.json に載っているページから作る（404 は除く）"""
     rows = []
@@ -1012,7 +1073,7 @@ def sitemap_xml(upd):
 
 def apply_footer(path, page, upd, foot=None):
     import hashlib
-    page = set_canonical(fix_title(inject_reader(page, path)), path)
+    page = set_meta(set_canonical(note_title(fix_title(inject_reader(page, path)), path), path), path)
     assert FOOT_RE.search(page), path + ' にフッターの差し込み口がない'
     bare = FOOT_RE.sub('<!--SITEFOOT--><!--/SITEFOOT-->', page)
     h = hashlib.sha256(bare.encode('utf-8')).hexdigest()

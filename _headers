@@ -11,3 +11,7 @@ https://:version.arcnote.pages.dev/*
   Content-Type: text/plain; charset=utf-8
 /LICENSE
   Content-Type: text/plain; charset=utf-8
+# 2026-12-10 よそのページの枠（iframe）の中に入れられないようにする（編者の入口があるため）。
+/*
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
