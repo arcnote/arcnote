@@ -70,7 +70,7 @@ def _first(r):
     return (y[:28] + '…') if len(y) > 28 else y
 
 
-def index_page(b, kans, recs_of):
+def index_page(b, kans, recs_of, has_inbun=False):
     e = html.escape
     secs, total = '', 0
     for k in kans:
@@ -94,9 +94,135 @@ def index_page(b, kans, recs_of):
             '<style>\n' + b.SERIES_STYLE + '</style>\n</head><body><div class="wrap">\n'
             '<div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n'
             '<h1>顕浄土真実教行証文類' + badge + '</h1><p class="by">' + e('親鸞聖人　／　総序・教・行・信・証・真仏土・化身土') + '</p>\n'
-            '<p class="lead">' + e(lead) + '</p>\n' + b.VOL_TOOLS + secs + '\n'
+            '<p class="lead">' + e(lead) + '</p>\n'
+            + ('<p class="vgo"><a href="kyogyo-inbun.html">引文の一覧（聖人が引かれている書と、その所在）›</a></p>\n' if has_inbun else '')
+            + b.VOL_TOOLS + secs + '\n'
             '<footer>' + e('底本：『教行信証』（高田山専修寺、明治45年刊。4冊）') + '</footer>\n'
             '<!--SITEFOOT--><!--/SITEFOOT--></div>\n' + b.VOL_JS + '</body></html>\n')
+
+
+# ---- 引文の一覧と出典のリンク（2026-12-09 試作。表は data/kyogyo/inbun.tsv、外の書の名は data/kyogyo/inbun_src.json） ----
+INBUN_PAGE = 'kyogyo-inbun.html'
+_SUT = {}
+
+
+def _site_dan(root, did):
+    """arcnote 内の段ID → (書の名, 段の札, 住所)。search_index.py と同じ決まり"""
+    import vols
+    w = next((x for x in sorted(os.listdir(os.path.join(root, 'data')), key=len, reverse=True) if did.startswith(x + '-')), None)
+    if w not in _SUT:
+        _SUT[w] = json.load(open(os.path.join(root, 'data', w, 'sutra.json'), encoding='utf-8'))
+    s = _SUT[w]
+    x = json.load(open(os.path.join(root, 'data', w, did[len(w) + 1:] + '.json'), encoding='utf-8'))
+    anchor = ('dan%02d' % int(x['n'])) if w in ('daikyo', 'kangyo', 'amida') else x['id']
+    page = '/' + (w + '-' + vols.vol_slug(w, did) if w in vols.SPLIT else s['page'].replace('.html', ''))
+    name = (s.get('title') or w).replace('　', ' ')
+    vol = ''
+    if w in vols.SPLIT:  # 巻ごとのページの書は、段の札に巻の名を添える
+        slug = vols.vol_slug(w, did)
+        vol = ((s.get('juans') or {}).get(str(x.get('juan')), {}).get('title') or vols.VOLNAME.get(slug, slug)) + ' '
+    return name, vol + '段' + str(x.get('no') or x.get('n')), page + '#' + anchor, '/' + s['page'].replace('.html', '')
+
+
+def _ext(src, work, loc):
+    """外の書の番地 → (文字, 住所)。大正蔵は SAT、続蔵は CBETA Online"""
+    m = src[work]; a = loc.split('–')[0]
+    show = '–'.join(re.sub(r'^0+', '', x) for x in loc.split('–'))
+    if m['canon'] == 'T':
+        return show, 'https://21dzk.l.u-tokyo.ac.jp/SAT2018/T' + m['no'] + '_.' + m['vol'] + '.' + a + '.html'
+    return show, 'https://cbetaonline.dila.edu.tw/zh/' + work + '_p' + a
+
+
+def load_inbun(root):
+    """表を読み、行ごとに出典の名とリンクを作る。表がなければ空"""
+    f = os.path.join(root, 'data', 'kyogyo', 'inbun.tsv')
+    if not os.path.exists(f):
+        return []
+    src = json.load(open(os.path.join(root, 'data', 'kyogyo', 'inbun_src.json'), encoding='utf-8'))
+    L = open(f, encoding='utf-8').read().split('\n'); cols = L[0].split('\t'); out = []
+    for ln in L[1:]:
+        if not ln: continue
+        r = dict(zip(cols, ln.split('\t'))); w = r['所在の書']; r['links'] = []; r['ext'] = False; r['wname'] = ''; r['whref'] = ''
+        if w and w in src:
+            m = src[w]; r['ext'] = True
+            r['wname'] = m['title']; r['wsub'] = ('大正蔵' if m['canon'] == 'T' else '続蔵') + ' 第' + str(int(m['vol'])) + '巻'
+            for loc in r['所在'].split('、'):
+                r['links'].append(_ext(src, w, loc))
+        elif w:
+            for loc in r['所在'].split('、'):
+                a, _, z = loc.partition('–')
+                name, lab, url, wurl = _site_dan(root, a)
+                if z: lab += '–' + _site_dan(root, z)[1].split('段')[-1]
+                r['wname'] = name; r['whref'] = wurl; r['links'].append((lab, url))
+        out.append(r)
+    return out
+
+
+def inbun_of(rows):
+    """段ID → ページに渡す出典の並び（nm 書名、x 外の書か、h [文字, 住所] の並び、s 確かさ、k 備考、q 聖人の書名）"""
+    by = {}
+    for r in rows:
+        by.setdefault(r['段ID'], []).append({'nm': r['wname'] + ('（' + r['wsub'] + '）' if r['ext'] else ''), 'x': 1 if r['ext'] else 0,
+                                             'h': [list(x) for x in r['links']], 's': r['確かさ'], 'k': r['備考'], 'q': r['聖人の書名']})
+    return by
+
+
+INBUN_STYLE = ('.ib-sec h2{font-family:var(--f-ui);font-size:15px;margin:34px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}'
+               '.ib-w{margin:18px 0 0}.ib-w h3{font-size:17px;margin:0 0 4px}.ib-w h3 a{color:inherit}.ib-w h3 small{font-family:var(--f-ui);font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}'
+               '.ib-w ul{list-style:none;margin:0;padding:0}.ib-w li{padding:7px 0;border-bottom:1px solid var(--rule);font-family:var(--f-ui);font-size:14px;line-height:1.7}'
+               '.ib-w li a{display:inline;padding:0;border:0}.ib-w li .to{color:var(--muted);font-size:13px}.ib-w li .to a{color:var(--accent)}.ib-w li .sure{font-size:12px;color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}'
+               '.ib-w li .k{display:block;color:var(--muted);font-size:12.5px}\n')
+
+
+def inbun_page(b, kans, recs_of, rows):
+    e = html.escape
+    pg = {}; rec = {}
+    for k in kans:
+        for r in recs_of[k['id']]:
+            pg[r['id']] = '/' + page_of(k).replace('.html', '') + '#dan' + str(r['n']).zfill(2); rec[r['id']] = r
+    groups = {'in': {}, 'ex': {}, 'no': {}}
+    for r in rows:
+        g = 'no' if not r['所在の書'] else ('ex' if r['ext'] else 'in')
+        key = r['wname'] if g != 'no' else re.sub(r'〔[^〕]*〕', '', r['聖人の書名'])
+        groups[g].setdefault(key, []).append(r)
+
+    def item(r):
+        d = rec[r['段ID']]
+        to = '、'.join('<a href="' + e(u) + '"' + (' target="_blank" rel="noopener"' if r['ext'] else '') + '>' + e(t) + '</a>' for t, u in r['links'])
+        return ('<li><a href="' + pg[r['段ID']] + '">' + e(d['lab']) + '　' + e(d['title']) + '</a>'
+                + ('<span class="sure">確かさ：' + e(r['確かさ']) + '</span>' if r['確かさ'] != '高' else '')
+                + '<br><span class="to">聖人の挙げられる名「' + e(r['聖人の書名']) + '」' + ('　→　' + to if to else '') + '</span>'
+                + ('<span class="k">' + e(r['備考']) + '</span>' if r['備考'] else '') + '</li>')
+
+    def sec(title, g, note):
+        if not groups[g]: return ''
+        s = '<section class="ib-sec"><h2>' + e(title) + '</h2><p class="lead">' + e(note) + '</p>'
+        for name, rs in groups[g].items():
+            r0 = rs[0]
+            h = ('<a href="' + r0['whref'] + '">' + e(name) + '</a>') if g == 'in' else e(name)
+            sub = ('<small>' + e(r0['wsub']) + '</small>') if g == 'ex' else ''
+            s += '<div class="ib-w"><h3>' + h + sub + '<small>' + str(len(rs)) + '文</small></h3><ul>' + ''.join(item(r) for r in rs) + '</ul></div>'
+        return s + '</section>'
+
+    n_all = len(rows); n_hi = sum(1 for r in rows if r['確かさ'] == '高')
+    lead = ('顕浄土真実教行証文類の中で親鸞聖人が引かれている文を、もとの書ごとに並べた一覧です。いまは教巻・行巻の分だけを載せています（' + str(n_all) + '文）。'
+            'この一覧は、聖人の引文ともとの書の本文とを AI（Claude）が字で突き合わせて作った下書きで、編者の確認前です。'
+            '聖人は文を略し、意を取り、字を改めて引かれることがあるので、もとの書と字が合わない所があります。合い方は「確かさ」（高・中・低）で示し、高（' + str(n_hi) + '文）は印を省いています。'
+            'このノートに無い書は、大正蔵は SAT大蔵経テキストデータベース、続蔵は CBETA Online の該当の行へつなぎます。')
+    body = (sec('このノートにある書', 'in', '書の名を押すとその書へ、段を押すと引かれている所へ移ります。')
+            + sec('このノートに無い書', 'ex', '番地は巻の中の頁・段・行です（例 25c03 は 25頁下段3行）。リンクは外のサイトが開きます。')
+            + sec('所在のわからないもの', 'no', 'もとの書が伝わらないか、手元の本文では当たらなかったものです。'))
+    badge = '<span class="badge b-shisaku">校閲中</span>'
+    return ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">\n'
+            '<title>顕浄土真実教行証文類　引文の一覧</title>\n'
+            '<meta name="description" content="' + e('親鸞聖人が顕浄土真実教行証文類（教行信証）に引かれている経・論・釈の一覧。もとの書ごとに、引かれている段と、もとの書の該当箇所へのリンクを示す（校閲中）。') + '">\n'
+            '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">\n'
+            '<style>\n' + b.SERIES_STYLE + INBUN_STYLE + '</style>\n</head><body><div class="wrap">\n'
+            '<div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n'
+            '<h1>引文の一覧' + badge + '</h1><p class="by">' + e('顕浄土真実教行証文類　／　教巻・行巻') + '</p>\n'
+            '<p class="lead">' + e(lead) + '</p>\n' + body + '\n'
+            '<footer>' + e('もとの書の本文：このノートの公開データと、CBETA 版『大正新脩大藏經』『卍新纂續藏經』（CC BY-NC-SA 4.0）') + '</footer>\n'
+            '<!--SITEFOOT--><!--/SITEFOOT--></div>\n</body></html>\n')
 
 
 def build(b, gl, upd, check, results):
@@ -108,6 +234,7 @@ def build(b, gl, upd, check, results):
     tpl = open(os.path.join(root, 'tools', 'templates', 'kyogyo.tpl'), encoding='utf-8').read()
     foot = lambda dt: b.footer_html(dt).replace('本文は CBETA 版『大正新脩大藏經』によります。', FOOT_SRC)
     recs_of = {}
+    ib_rows = load_inbun(root); ib_by = inbun_of(ib_rows)
     for k in kans:
         D, R = [], []
         for did in k['dan_ids']:
@@ -115,6 +242,7 @@ def build(b, gl, upd, check, results):
             d = b.to_page_data(r, gl)
             d['lab'] = r['lab']; d['kn'] = r['kunten']
             place_notes(b, d, r)
+            if r['id'] in ib_by: d['ib'] = ib_by[r['id']]
             D.append(d)
         recs_of[k['id']] = R
         bun = {}
@@ -132,8 +260,11 @@ def build(b, gl, upd, check, results):
                    .replace('__LDJSON__', page_ld(k)))
         p = page_of(k)
         b.write(p, b.apply_footer(p, page, upd, foot), check, results)
-    page = index_page(b, kans, recs_of)
+    page = index_page(b, kans, recs_of, bool(ib_rows))
     b.write('kyogyo.html', b.apply_footer('kyogyo.html', page, upd, foot), check, results)
+    if ib_rows:
+        page = inbun_page(b, kans, recs_of, ib_rows)
+        b.write(INBUN_PAGE, b.apply_footer(INBUN_PAGE, page, upd, foot), check, results)
 
 
 def search_recs(root, wi, load, clean):
