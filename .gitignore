@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# 書きかけの一時ファイル（.NN.json.XXXXXX の形）
+.*.json.*
