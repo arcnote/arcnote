@@ -225,6 +225,90 @@ def inmon_page(b, kans, recs_of, rows):
             '<!--SITEFOOT--><!--/SITEFOOT--></div>\n</body></html>\n')
 
 
+# ---- 原典との比較（2026-12-09 試作。data/kyogyo/inmon_hikaku.json。聖人の引文と原典の字を並べる） ----
+_PUN = re.compile(r'[\s　。、，,．.･・「」『』（）()：；？！—…/［］\[\]〔〕《》〈〉]')
+
+
+def _yomi_plain(y):
+    return re.sub(r'《[^》]*》|｜', '', y or '')
+
+
+def render_cmp(root, r, h):
+    """一つの引文の比較を HTML にする。r は表の行、h は比較のデータ（parts）"""
+    e = html.escape
+    n = lambda t: len(_PUN.sub('', t))
+    sei, gen, notes, ryaku, yomi_ids = [], [], [], 0, []
+    for p in h['parts']:
+        if 'only' in p:
+            sei.append(e(p['only'])); continue
+        s_row, g_row = '', ''
+        for t, s, g in p['ops']:
+            if t == '=':
+                s_row += e(s); g_row += e(g)
+            elif t == '+':
+                if n(g) > 40:
+                    ryaku += 1
+                    g_row += '<details class="hr"><summary>聖人の引かれない所 ' + str(n(g)) + '字</summary>' + e(g) + '</details>'
+                elif n(g):
+                    g_row += '<span class="hg">' + e(g) + '</span>'; notes.append('原典にだけある：「' + e(_PUN.sub('', g)) + '」')
+                else:
+                    g_row += e(g)
+            elif t == '-':
+                s_row += ('<span class="hs">' + e(s) + '</span>') if n(s) else e(s)
+                if n(s): notes.append('聖人の引文にだけある：「' + e(_PUN.sub('', s)) + '」')
+            else:
+                a, b = _PUN.sub('', s), _PUN.sub('', g)
+                if a == b:
+                    s_row += e(s); g_row += e(g)
+                elif n(g) > 40:
+                    ryaku += 1
+                    s_row += '<span class="hs">' + e(s) + '</span>'; notes.append('聖人の引文にだけある：「' + e(a) + '」')
+                    g_row += '<details class="hr"><summary>聖人の引かれない所 ' + str(n(g)) + '字</summary>' + e(g) + '</details>'
+                else:
+                    s_row += '<span class="hd">' + e(s) + '</span>'; g_row += '<span class="hd">' + e(g) + '</span>'
+                    notes.append('聖人「' + e(a) + '」／原典「' + e(b) + '」')
+        sei.append(s_row)
+        if h['site']:
+            lab, url = _site_dan(root, p['from'])[1:3]
+            where = '<a href="' + e(url) + '">' + e(lab) + '</a>'
+            for i in (p['from'], p['to']):
+                if i not in yomi_ids: yomi_ids.append(i)
+        else:
+            src = json.load(open(os.path.join(root, 'data', 'kyogyo', 'inmon_src.json'), encoding='utf-8'))
+            lab, url = _ext(src, h['work'], p['from'] + ('–' + p['to'] if p['to'] != p['from'] else ''))
+            where = '<a href="' + e(url) + '" target="_blank" rel="noopener">' + e(lab) + '</a>'
+        gen.append('<p class="hgen"><span class="hw">' + where + '</span>' + ('<span class="hc">' + e(p['pre']) + '</span>' if p['pre'] else '')
+                   + g_row + ('<span class="hc">' + e(p['post']) + '</span>' if p['post'] else '') + '</p>')
+    out = ('<div class="hik1"><div class="hh">聖人の引文<span class="hq">「' + e(r['聖人の書名']) + '」</span></div><p class="hsei">' + '<span class="hn">〔乃至〕</span>'.join(sei) + '</p>'
+           '<div class="hh">原典<span class="hq">' + e(r['wname']) + ('（' + e(r['wsub']) + '・CBETA 版の本文）' if r['ext'] else '（このノートの本文）') + '</span></div>' + ''.join(gen))
+    if notes:
+        out += '<div class="hh">字の違い<span class="hq">' + str(len(notes)) + 'か所（字体だけの違いは除く）</span></div><ul class="hl">' + ''.join('<li>' + x + '</li>' for x in notes) + '</ul>'
+    else:
+        out += '<p class="hok">引かれている範囲では、字の違いは見つかっていません（字体だけの違いは除く）。</p>'
+    if h['site'] and yomi_ids:
+        ys = ''
+        for i in yomi_ids[:4]:
+            name, lab, url, _ = _site_dan(root, i)
+            x = json.load(open(os.path.join(root, 'data', h['work'], i[len(h['work']) + 1:] + '.json'), encoding='utf-8'))
+            if x.get('yomi'):
+                ys += '<p class="hy"><a href="' + e(url) + '">' + e(lab) + '</a>　' + e(_yomi_plain(x['yomi'])).replace('\n', '<br>') + '</p>'
+        if ys:
+            out += '<details class="hyd"><summary>原典の書き下し（このノートの読み。校閲中）</summary>' + ys + '</details>'
+    return out + '</div>'
+
+
+def cmp_of(root, rows):
+    """段ID → 比較の HTML（その段の引文ぶんをつないだもの）"""
+    f = os.path.join(root, 'data', 'kyogyo', 'inmon_hikaku.json')
+    if not os.path.exists(f):
+        return {}
+    H = json.load(open(f, encoding='utf-8')); by = {}
+    for r in rows:
+        h = H.get(r['段ID'] + '#' + r['番'])
+        if h: by[r['段ID']] = by.get(r['段ID'], '') + render_cmp(root, r, h)
+    return by
+
+
 def build(b, gl, upd, check, results):
     root = b.ROOT
     if not os.path.exists(os.path.join(root, 'data', 'kyogyo', 'kans.json')):
@@ -234,7 +318,7 @@ def build(b, gl, upd, check, results):
     tpl = open(os.path.join(root, 'tools', 'templates', 'kyogyo.tpl'), encoding='utf-8').read()
     foot = lambda dt: b.footer_html(dt).replace('本文は CBETA 版『大正新脩大藏經』によります。', FOOT_SRC)
     recs_of = {}
-    ib_rows = load_inmon(root); ib_by = inmon_of(ib_rows)
+    ib_rows = load_inmon(root); ib_by = inmon_of(ib_rows); cm_by = cmp_of(root, ib_rows)
     for k in kans:
         D, R = [], []
         for did in k['dan_ids']:
@@ -243,6 +327,7 @@ def build(b, gl, upd, check, results):
             d['lab'] = r['lab']; d['kn'] = r['kunten']
             place_notes(b, d, r)
             if r['id'] in ib_by: d['ib'] = ib_by[r['id']]
+            if r['id'] in cm_by: d['cm'] = cm_by[r['id']]
             D.append(d)
         recs_of[k['id']] = R
         bun = {}
