@@ -382,11 +382,9 @@ mode(st.m==='all'?'all':'dan');
 .totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{.totop{display:none}}
 </style>
-<script>/* ctl-autohide */(()=>{const c=document.querySelector(".controls");if(!c)return;let last=scrollY,acc=0;const f=()=>{const y=scrollY,d=y-last;last=y;const top=c.parentElement.offsetTop;const start=document.querySelector("header.sutra");const lim=start?start.offsetTop+start.offsetHeight+c.offsetHeight:300;if(y<lim||c.contains(document.activeElement)){c.classList.remove("ctl-hide");c.classList.toggle("ctl-float",y>=lim);acc=0;return}c.classList.add("ctl-float");acc=(Math.sign(d)===Math.sign(acc))?acc+d:d;if(acc>24)c.classList.add("ctl-hide");else if(acc<-24)c.classList.remove("ctl-hide");};addEventListener("scroll",f,{passive:true});})();</script>
 <a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>
 <script>
-(()=>{const t=document.getElementById('totop');const f=()=>t.classList.toggle('on',scrollY>600);addEventListener('scroll',f,{passive:true});f();
-t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});})();
+(()=>{const t=document.getElementById('totop');t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});})();
 </script>
 <script>
 (()=>{const j=document.getElementById('jump');j.addEventListener('change',()=>{const t=document.getElementById(j.value);if(t){t.scrollIntoView();history.replaceState(null,'','#'+j.value)}j.value='';});
