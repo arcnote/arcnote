@@ -70,7 +70,7 @@ def _first(r):
     return (y[:28] + '…') if len(y) > 28 else y
 
 
-def index_page(b, kans, recs_of, has_inbun=False):
+def index_page(b, kans, recs_of, has_inmon=False):
     e = html.escape
     secs, total = '', 0
     for k in kans:
@@ -95,14 +95,14 @@ def index_page(b, kans, recs_of, has_inbun=False):
             '<div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n'
             '<h1>顕浄土真実教行証文類' + badge + '</h1><p class="by">' + e('親鸞聖人　／　総序・教・行・信・証・真仏土・化身土') + '</p>\n'
             '<p class="lead">' + e(lead) + '</p>\n'
-            + ('<p class="vgo"><a href="kyogyo-inbun.html">引文の一覧（聖人が引かれている書と、その所在）›</a></p>\n' if has_inbun else '')
+            + ('<p class="vgo"><a href="kyogyo-inmon.html">引文の一覧（聖人が引かれている書と、その所在）›</a></p>\n' if has_inmon else '')
             + b.VOL_TOOLS + secs + '\n'
             '<footer>' + e('底本：『教行信証』（高田山専修寺、明治45年刊。4冊）') + '</footer>\n'
             '<!--SITEFOOT--><!--/SITEFOOT--></div>\n' + b.VOL_JS + '</body></html>\n')
 
 
-# ---- 引文の一覧と出典のリンク（2026-12-09 試作。表は data/kyogyo/inbun.tsv、外の書の名は data/kyogyo/inbun_src.json） ----
-INBUN_PAGE = 'kyogyo-inbun.html'
+# ---- 引文の一覧と出典のリンク（2026-12-09 試作。表は data/kyogyo/inmon.tsv、外の書の名は data/kyogyo/inmon_src.json） ----
+INMON_PAGE = 'kyogyo-inmon.html'
 _SUT = {}
 
 
@@ -133,12 +133,12 @@ def _ext(src, work, loc):
     return show, 'https://cbetaonline.dila.edu.tw/zh/' + work + '_p' + a
 
 
-def load_inbun(root):
+def load_inmon(root):
     """表を読み、行ごとに出典の名とリンクを作る。表がなければ空"""
-    f = os.path.join(root, 'data', 'kyogyo', 'inbun.tsv')
+    f = os.path.join(root, 'data', 'kyogyo', 'inmon.tsv')
     if not os.path.exists(f):
         return []
-    src = json.load(open(os.path.join(root, 'data', 'kyogyo', 'inbun_src.json'), encoding='utf-8'))
+    src = json.load(open(os.path.join(root, 'data', 'kyogyo', 'inmon_src.json'), encoding='utf-8'))
     L = open(f, encoding='utf-8').read().split('\n'); cols = L[0].split('\t'); out = []
     for ln in L[1:]:
         if not ln: continue
@@ -158,7 +158,7 @@ def load_inbun(root):
     return out
 
 
-def inbun_of(rows):
+def inmon_of(rows):
     """段ID → ページに渡す出典の並び（nm 書名、x 外の書か、h [文字, 住所] の並び、s 確かさ、k 備考、q 聖人の書名）"""
     by = {}
     for r in rows:
@@ -167,14 +167,14 @@ def inbun_of(rows):
     return by
 
 
-INBUN_STYLE = ('.ib-sec h2{font-family:var(--f-ui);font-size:15px;margin:34px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}'
+INMON_STYLE = ('.ib-sec h2{font-family:var(--f-ui);font-size:15px;margin:34px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}'
                '.ib-w{margin:18px 0 0}.ib-w h3{font-size:17px;margin:0 0 4px}.ib-w h3 a{color:inherit}.ib-w h3 small{font-family:var(--f-ui);font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}'
                '.ib-w ul{list-style:none;margin:0;padding:0}.ib-w li{padding:7px 0;border-bottom:1px solid var(--rule);font-family:var(--f-ui);font-size:14px;line-height:1.7}'
                '.ib-w li a{display:inline;padding:0;border:0}.ib-w li .to{color:var(--muted);font-size:13px}.ib-w li .to a{color:var(--accent)}.ib-w li .sure{font-size:12px;color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}'
                '.ib-w li .k{display:block;color:var(--muted);font-size:12.5px}\n')
 
 
-def inbun_page(b, kans, recs_of, rows):
+def inmon_page(b, kans, recs_of, rows):
     e = html.escape
     pg = {}; rec = {}
     for k in kans:
@@ -217,7 +217,7 @@ def inbun_page(b, kans, recs_of, rows):
             '<title>顕浄土真実教行証文類　引文の一覧</title>\n'
             '<meta name="description" content="' + e('親鸞聖人が顕浄土真実教行証文類（教行信証）に引かれている経・論・釈の一覧。もとの書ごとに、引かれている段と、もとの書の該当箇所へのリンクを示す（校閲中）。') + '">\n'
             '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">\n'
-            '<style>\n' + b.SERIES_STYLE + INBUN_STYLE + '</style>\n</head><body><div class="wrap">\n'
+            '<style>\n' + b.SERIES_STYLE + INMON_STYLE + '</style>\n</head><body><div class="wrap">\n'
             '<div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n'
             '<h1>引文の一覧' + badge + '</h1><p class="by">' + e('顕浄土真実教行証文類　／　教巻・行巻') + '</p>\n'
             '<p class="lead">' + e(lead) + '</p>\n' + body + '\n'
@@ -234,7 +234,7 @@ def build(b, gl, upd, check, results):
     tpl = open(os.path.join(root, 'tools', 'templates', 'kyogyo.tpl'), encoding='utf-8').read()
     foot = lambda dt: b.footer_html(dt).replace('本文は CBETA 版『大正新脩大藏經』によります。', FOOT_SRC)
     recs_of = {}
-    ib_rows = load_inbun(root); ib_by = inbun_of(ib_rows)
+    ib_rows = load_inmon(root); ib_by = inmon_of(ib_rows)
     for k in kans:
         D, R = [], []
         for did in k['dan_ids']:
@@ -263,8 +263,8 @@ def build(b, gl, upd, check, results):
     page = index_page(b, kans, recs_of, bool(ib_rows))
     b.write('kyogyo.html', b.apply_footer('kyogyo.html', page, upd, foot), check, results)
     if ib_rows:
-        page = inbun_page(b, kans, recs_of, ib_rows)
-        b.write(INBUN_PAGE, b.apply_footer(INBUN_PAGE, page, upd, foot), check, results)
+        page = inmon_page(b, kans, recs_of, ib_rows)
+        b.write(INMON_PAGE, b.apply_footer(INMON_PAGE, page, upd, foot), check, results)
 
 
 def search_recs(root, wi, load, clean):

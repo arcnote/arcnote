@@ -675,6 +675,10 @@
     "sha256": "0521d7f0e3874dbf70d44671579b9f2915d3dcfa8f4525e621965b11b0d532f1",
     "date": "2026-12-09"
   },
+  "kyogyo-inmon.html": {
+    "sha256": "d2dd20b2a1e79a6d7153edc3631bb6d4a11cb253668051ee81694feebd52021d",
+    "date": "2026-12-09"
+  },
   "kyogyo-kesin1.html": {
     "sha256": "b0ec99d42dfa4bc27e001dca72af4294e71f2d66c19671db3b94ee827443a0b2",
     "date": "2026-12-09"
@@ -700,7 +704,7 @@
     "date": "2026-12-09"
   },
   "kyogyo.html": {
-    "sha256": "5d45475e1665b5e335562edc027abecfbc4bbe98e9308047daeaac8ed9152719",
+    "sha256": "a34635b2d2cb51396e3e622520aa240a48b9a0c3233620944b31933c8487247f",
     "date": "2026-12-09"
   },
   "kyogyoshinshotaii.html": {

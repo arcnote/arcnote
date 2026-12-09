@@ -736,7 +736,7 @@ def crumb_items(path):
         return base + [('/gobunsho/', '帖内御文章'), (None, '第' + _kan(int(jo)) + '帖　第' + _kan(int(tsu)) + '通')]
     if sid == 'kyogyo':  # 2026-12-05 教行信証の書全体の一覧
         return [('/#h-shuso', '宗祖 親鸞聖人'), (None, '顕浄土真実教行証文類')]
-    if sid == 'kyogyo-inbun':  # 2026-12-09 引文の一覧
+    if sid == 'kyogyo-inmon':  # 2026-12-09 引文の一覧
         return [('/#h-shuso', '宗祖 親鸞聖人'), ('/kyogyo', '顕浄土真実教行証文類'), (None, '引文の一覧')]
     if sid.startswith('kyogyo-'):  # 2026-12-05 教行信証の巻のページ
         try:
@@ -884,7 +884,7 @@ SUG_JS = ('<script>(function(){var q=document.getElementById("tocq"),ul=document
 def inject_reader(page, path=''):
     """読み物ページ（表示の切り替え欄 .controls のあるページ）をそろえる（2026-11-01）：
     共通の reader.css・reader.js を差し込み、パンくずを TOC から作り直し、状態（校閲中）をヘッダーの右から書名の横の札へ移す（編者が読んで確かめたものは札なし）"""
-    if 'class="controls"' not in page and path not in ('gobunsho/index.html', 'kyogyo.html', 'kyogyo-inbun.html') and path.split('.html')[0] not in [x[0] for x in series_list()]:
+    if 'class="controls"' not in page and path not in ('gobunsho/index.html', 'kyogyo.html', 'kyogyo-inmon.html') and path.split('.html')[0] not in [x[0] for x in series_list()]:
         return page
     # 2026-11-01 夕：ブラウザが古い reader.* を4時間覚えるので（Cloudflare の設定）、中身の md5 を ?v= に付けて、直したらすぐ届くようにする
     page = re.sub(r'<link rel="stylesheet" href="/reader\.css[^"]*">\n?', '', page)
