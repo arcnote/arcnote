@@ -184,6 +184,8 @@ def inmon_page(b, kans, recs_of, rows):
     for r in rows:
         g = 'no' if not r['所在の書'] else ('ex' if r['ext'] else 'in')
         key = r['wname'] if g != 'no' else re.sub(r'〔[^〕]*〕', '', r['聖人の書名'])
+        if g == 'no' and re.search('光明|善導|宗師', key): key = '善導大師'   # 「光明寺和尚」「光明師」「光明」は善導大師
+        elif g == 'no': key = re.sub(r'^又（(.*)）$', r'\1', key)
         groups[g].setdefault(key, []).append(r)
 
     def item(r):
