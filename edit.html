@@ -47,7 +47,13 @@ small{color:var(--muted)}
 #marks .c-y{background:#fde68a}#marks .c-g{background:#bbf7d0}#marks .c-b{background:#bfdbfe}#marks .c-p{background:#fbcfe8}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #marks .c-y{background:rgba(250,204,21,.38)}:root:not([data-theme="light"]) #marks .c-g{background:rgba(74,222,128,.32)}:root:not([data-theme="light"]) #marks .c-b{background:rgba(96,165,250,.36)}:root:not([data-theme="light"]) #marks .c-p{background:rgba(244,114,182,.34)}}
 #marks .d{display:block;font-size:12px;color:var(--muted)}
-#marks .flt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 4px}
+#marks .flt .row{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+#marks h2 small{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+#marks li a.mm{display:block;margin-top:3px;padding:4px 0 2px 10px;border-left:3px solid var(--ok);font-size:14px;color:var(--ink)}
+#marks li a.mm:hover{text-decoration:underline}
+#marks .k{font-size:11px;border:1px solid var(--ok);color:var(--ok);border-radius:4px;padding:0 5px;margin-right:6px}
+#marks .dr,#marks .pb{font-size:11px;margin-left:8px;color:var(--muted)}
+#marks .dr{color:var(--ng)}
 #marks .flt button{font:inherit;font-size:13px;padding:2px 12px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
 #marks .flt button.now{border-color:var(--accent);color:var(--accent)}
 </style>
@@ -59,7 +65,7 @@ small{color:var(--muted)}
 <div class="btns" id="btns"></div>
 <p style="margin-top:28px"><small>ここは編者だけの入口です。編者モードでは、語句を選んで「置き換え指示」を送ったり、段のメモを書いて公開したり、マーカーを引いたり、しおりを挟んだりできます。</small></p>
 <div id="shiori"><h2>しおり</h2><div id="slist"><small>読み込んでいます…</small></div></div>
-<div id="marks"><h2>マーカーの一覧</h2><div class="flt" id="flt"></div><div id="mlist"><small>読み込んでいます…</small></div></div>
+<div id="marks"><h2>マークとメモ <small id="msum"></small></h2><div class="flt" id="flt"></div><div id="mlist"><small>読み込んでいます…</small></div></div>
 </div>
 <script>
 (function(){
@@ -96,39 +102,82 @@ small{color:var(--muted)}
     })
     .catch(function(){ show('ng', 'つながりませんでした', '少しして、開き直してください。', '<a class="main" href="">開き直す</a>'); });
 
-  /* マーカーの一覧（2026-12-10）。書ごとに、新しく引いたものから。押すとそのページのその印の所へ */
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function day(iso){ try { return new Date(iso).toLocaleDateString('sv-SE', {timeZone: 'Asia/Tokyo'}); } catch (e) { return String(iso).slice(0, 10); } }
-  var NAMES = {y: '黄', g: '緑', b: '青', p: '桃'}, all = null, only = '';
-  function draw(){
-    var box = document.getElementById('mlist'), ids = Object.keys(all), h = '', n = 0;
-    ids.sort(function(a, b){
-      var la = all[a].marks.reduce(function(m, x){ return x.created > m ? x.created : m; }, '');
-      var lb = all[b].marks.reduce(function(m, x){ return x.created > m ? x.created : m; }, '');
-      return lb < la ? -1 : lb > la ? 1 : 0;
+  /* マークとメモの一覧（2026-12-10）。書ごとに、新しいものから。
+     線にメモが結びついていれば、線の下にそのメモを出す。線のないメモはメモだけで出す。
+     押すと、そのページの線（?hl=）・メモ（?memo=）の所へ移る。 */
+  var NAMES = {y: '黄', g: '緑', b: '青', p: '桃'}, ML = null, KIND = '', COLOR = '';
+  function guessPath(id){ var m = /^gobunsho-(\d)$/.exec(id); return m ? '/gobunsho/' + m[1] : '/' + id; }
+  function short(t, n){ t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n) + '…' : t; }
+  function build(markPages, memoPages){
+    var pages = {};
+    function pg(id, src){
+      var p = pages[id] || (pages[id] = {id: id, title: '', path: '', items: []});
+      if (src) { p.title = p.title || src.title || ''; p.path = p.path || src.path || ''; }
+      return p;
+    }
+    Object.keys(memoPages).forEach(function(id){ pg(id, memoPages[id]); });
+    Object.keys(markPages).forEach(function(id){
+      var p = pg(id, markPages[id]), ms = (memoPages[id] || {}).memos || [];
+      markPages[id].marks.forEach(function(mk){
+        var memo = ms.filter(function(x){ return x.mark === mk.id; })[0] || null;
+        p.items.push({mark: mk, memo: memo, dan: mk.dan, at: memo && memo.updated > mk.created ? memo.updated : mk.created});
+      });
     });
-    ids.forEach(function(id){
-      var pg = all[id], ms = pg.marks.filter(function(m){ return !only || m.color === only; });
-      if (!ms.length) return;
-      ms.sort(function(a, b){ return a.created < b.created ? 1 : -1; });
-      var path = pg.path || '/' + id;
-      h += '<h3>' + esc(pg.title || id) + '<small>' + ms.length + '本</small></h3><ul>';
-      ms.forEach(function(m){
-        var t = m.text.replace(/\s+/g, ' ').trim();
-        if (t.length > 90) t = t.slice(0, 90) + '…';
-        h += '<li><a href="' + esc(path) + '?hl=' + encodeURIComponent(m.id) + '#' + encodeURIComponent(m.dan) + '"><span class="t c-' + esc(m.color) + '">' + esc(t) + '</span>' +
-             '<span class="d">' + esc(m.dan) + '　' + day(m.created) + '</span></a></li>';
-        n++;
+    Object.keys(memoPages).forEach(function(id){
+      var p = pg(id), have = {};
+      p.items.forEach(function(it){ if (it.memo) have[it.memo.id] = 1; });
+      memoPages[id].memos.forEach(function(m){ if (!have[m.id]) p.items.push({mark: null, memo: m, dan: m.dan, at: m.updated || m.created}); });
+    });
+    return Object.keys(pages).map(function(id){
+      var p = pages[id];
+      p.path = p.path || guessPath(id); p.title = p.title || id;
+      p.items.sort(function(a, b){ return a.at < b.at ? 1 : -1; });
+      p.latest = p.items.length ? p.items[0].at : '';
+      return p;
+    }).filter(function(p){ return p.items.length; }).sort(function(a, b){ return a.latest < b.latest ? 1 : -1; });
+  }
+  function keep(it){
+    if (KIND === 'mark' && !it.mark) return false;
+    if (KIND === 'memo' && !it.memo) return false;
+    if (KIND === 'draft' && !(it.memo && it.memo.pub === false)) return false;
+    if (COLOR && !(it.mark && it.mark.color === COLOR)) return false;
+    return true;
+  }
+  function draw(){
+    var box = document.getElementById('mlist'), h = '', nMark = 0, nMemo = 0;
+    ML.forEach(function(p){
+      var its = p.items.filter(keep);
+      if (!its.length) return;
+      h += '<h3>' + esc(p.title) + '<small>' + its.length + '</small></h3><ul>';
+      its.forEach(function(it){
+        var path = esc(p.path), dan = encodeURIComponent(it.dan);
+        h += '<li>';
+        if (it.mark) {
+          nMark++;
+          h += '<a href="' + path + '?hl=' + encodeURIComponent(it.mark.id) + '#' + dan + '"><span class="t c-' + esc(it.mark.color) + '">' + esc(short(it.mark.text, 90)) + '</span></a>';
+        }
+        if (it.memo) {
+          nMemo++;
+          var txt = it.memo.text;
+          if (it.mark) txt = txt.replace(/^「[^」\n]*」\n?/, '');      /* 線の字を頭に入れたメモは、その「」を省いて出す */
+          h += '<a class="mm" href="' + path + '?memo=' + encodeURIComponent(it.memo.id) + '#' + dan + '">' +
+               (it.mark ? '' : '<span class="k">メモ</span>') + esc(short(txt, 160) || '（文なし）') +
+               (it.memo.pub === false ? '<span class="dr">下書き</span>' : '<span class="pb">公開</span>') + '</a>';
+        }
+        h += '<span class="d">' + esc(it.dan) + '　' + day(it.at) + '</span></li>';
       });
       h += '</ul>';
     });
-    box.innerHTML = h || '<small>' + (only ? 'この色の印はありません。' : 'まだありません。読み物のページで語句を選んで「🖍 引く」を押すと、ここに並びます。') + '</small>';
+    document.getElementById('msum').textContent = (KIND || COLOR) ? '絞り込み：マーク ' + nMark + '・メモ ' + nMemo : 'マーク ' + nMark + '・メモ ' + nMemo;
+    box.innerHTML = h || '<small>' + (KIND || COLOR ? '当てはまるものはありません。' : 'まだありません。読み物のページで語句を選んで「🖍 引く」「＋ メモ」を押すと、ここに並びます。') + '</small>';
   }
   /* しおりの一覧（2026-12-10）。新しく挟んだものから。押すとその段へ。「外す」は二度押し */
   var items = [];
   function sdraw(){
     var box = document.getElementById('slist');
-    if (!items.length) { box.innerHTML = '<small>まだありません。読み物のページで、段の見出しの右の「🔖」を押すと挟めます。</small>'; return; }
+    if (!items.length) { box.innerHTML = '<small>まだありません。読み物のページで、段の番号の右の「🔖」を押すと挟めます。</small>'; return; }
     box.innerHTML = '<ul>' + items.map(function(x){
       return '<li><a href="' + esc(x.path || '/' + x.page) + '#' + encodeURIComponent(x.dan) + '"><b>' + esc(x.title || x.page) + '</b>　' + esc(x.label || x.dan) +
              '<span class="d">' + day(x.created) + '</span></a><button type="button" class="del" data-id="' + esc(x.id) + '">外す</button></li>';
@@ -154,23 +203,23 @@ small{color:var(--muted)}
   }
   function marksList(){
     var sec = document.getElementById('marks'); sec.classList.add('on');
-    fetch('/api/edit/mark?all=1', {credentials: 'same-origin', redirect: 'manual', cache: 'no-store'})
-      .then(function(r){ return r.type === 'opaqueredirect' ? {ok: false} : r.json(); })
-      .then(function(j){
-        if (!j || !j.ok) { document.getElementById('mlist').innerHTML = '<small>読み込めませんでした。</small>'; return; }
-        all = j.pages || {};
-        var f = document.getElementById('flt');
-        f.innerHTML = '<button type="button" class="now" data-c="">すべて</button>' + Object.keys(NAMES).map(function(c){ return '<button type="button" data-c="' + c + '"><span class="t c-' + c + '">&#12288;</span> ' + NAMES[c] + '</button>'; }).join('');
-        f.addEventListener('click', function(e){
-          var b = e.target.closest('button'); if (!b) return;
-          only = b.getAttribute('data-c');
-          f.querySelectorAll('button').forEach(function(x){ x.classList.toggle('now', x === b); });
-          draw();
-        });
+    var get = function(u){ return fetch(u, {credentials: 'same-origin', redirect: 'manual', cache: 'no-store'}).then(function(r){ return r.type === 'opaqueredirect' ? {ok: false} : r.json(); }); };
+    Promise.all([get('/api/edit/mark?all=1'), get('/api/edit/memo?all=1')]).then(function(js){
+      if (!js[0] || !js[0].ok || !js[1] || !js[1].ok) { document.getElementById('mlist').innerHTML = '<small>読み込めませんでした。</small>'; return; }
+      ML = build(js[0].pages || {}, js[1].pages || {});
+      var f = document.getElementById('flt');
+      f.innerHTML = '<div class="row" data-k="kind"><button type="button" class="now" data-v="">すべて</button><button type="button" data-v="mark">マーク</button><button type="button" data-v="memo">メモ</button><button type="button" data-v="draft">下書きのメモ</button></div>' +
+        '<div class="row" data-k="color"><button type="button" class="now" data-v="">どの色も</button>' + Object.keys(NAMES).map(function(c){ return '<button type="button" data-v="' + c + '"><span class="t c-' + c + '">&#12288;</span> ' + NAMES[c] + '</button>'; }).join('') + '</div>';
+      f.addEventListener('click', function(e){
+        var b = e.target.closest('button'); if (!b) return;
+        var row = b.parentNode, v = b.getAttribute('data-v');
+        if (row.getAttribute('data-k') === 'kind') KIND = v; else COLOR = v;
+        row.querySelectorAll('button').forEach(function(x){ x.classList.toggle('now', x === b); });
         draw();
-        if (location.hash === '#marks' && !items.length) sec.scrollIntoView();
-      })
-      .catch(function(){ document.getElementById('mlist').innerHTML = '<small>つながりませんでした。</small>'; });
+      });
+      draw();
+      if (location.hash === '#marks') sec.scrollIntoView();
+    }).catch(function(){ document.getElementById('mlist').innerHTML = '<small>つながりませんでした。</small>'; });
   }
 })();
 </script>

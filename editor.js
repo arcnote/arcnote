@@ -14,6 +14,9 @@
      印は受け口（/api/edit/mark）に置くので、同じログインの PC でもスマホでも見える。読む人には出ない。
      印は段・層・引いた文字・前後の文字で持ち、本文が直っても引いた文字を探し直して付け直す。見つからない印は左下の札に出す。
      一覧は /edit（左下の札を押す）。一覧から開くと、その印の所へ移る（?hl=<印の id>）。
+   - マーカーとメモ（2026-12-10）：語句を選んで「＋ メモ」で書くと、その所に線も引かれ、メモと結びつく。
+     線を押すと「メモを書く」（結びついたメモがあれば「メモを見る」）。メモの側には「本文の所へ」。
+     結びつきはメモの mark 欄にだけ持つ。読む人に出す公開のメモには出ない（線も読む人には出ない）。
    - しおり（2026-12-10）：段の見出しの右の「🔖」で挟む・外す。/api/edit/shiori に置く。一覧は /edit。
 
    reader.js の教訓どおり、スクロール・リサイズの見張りは置かない（selectionchange だけ。配置は読まない）。 */
@@ -77,7 +80,10 @@
     'mark.arc-hl{color:inherit;padding:0;border-radius:2px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}' +
     'mark.arc-hl.c-y{background:#fde68a}mark.arc-hl.c-g{background:#bbf7d0}mark.arc-hl.c-b{background:#bfdbfe}mark.arc-hl.c-p{background:#fbcfe8}' +
     'mark.arc-hl.flash{outline:2px solid #b45309;outline-offset:2px}' +
-    '.rv-hlbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9998;display:none;align-items:center;gap:10px;background:#fffdf7;border:1px solid #c9bfa8;border-radius:999px;padding:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.2)}' +
+    'mark.arc-hl.has-memo{box-shadow:inset 0 -2px 0 #2f5d50}' +
+    '.memo.flash{outline:2px solid #2f5d50;outline-offset:4px;border-radius:4px}' +
+    '.rv-hlbar .tx.m{border-color:#2f5d50;color:#2f5d50}' +
+    '.rv-hlbar{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:94vw;box-sizing:border-box;bottom:16px;z-index:9998;display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;background:#fffdf7;border:1px solid #c9bfa8;border-radius:18px;padding:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.2)}' +
     '.rv-hlbar.on{display:flex}' +
     '@media (max-width:600px){.rv-hlbar{bottom:120px}}' +
     '.rv-hlbar .dot{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}' +
@@ -86,7 +92,7 @@
     '.rv-hlbar .tx{font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid #9f1239;background:transparent;color:#9f1239;cursor:pointer;white-space:nowrap}' +
     '.rv-hlbar .tx.armed{background:#9f1239;color:#fff}' +
     '.rv-hlbar .tx.x{border-color:#888;color:#555}' +
-    '@media (prefers-color-scheme:dark){mark.arc-hl.c-y{background:rgba(250,204,21,.38)}mark.arc-hl.c-g{background:rgba(74,222,128,.32)}mark.arc-hl.c-b{background:rgba(96,165,250,.36)}mark.arc-hl.c-p{background:rgba(244,114,182,.34)}.rv-hlbar{background:#1f1d1a;border-color:#555}.rv-hlbar .tx{color:#fda4af;border-color:#fda4af}.rv-hlbar .tx.x{color:#ccc;border-color:#777}.rv-hlbar .dot.now{border-color:#fff}}' +
+    '@media (prefers-color-scheme:dark){mark.arc-hl.c-y{background:rgba(250,204,21,.38)}mark.arc-hl.c-g{background:rgba(74,222,128,.32)}mark.arc-hl.c-b{background:rgba(96,165,250,.36)}mark.arc-hl.c-p{background:rgba(244,114,182,.34)}.rv-hlbar{background:#1f1d1a;border-color:#555}.rv-hlbar .tx{color:#fda4af;border-color:#fda4af}.rv-hlbar .tx.x{color:#ccc;border-color:#777}.rv-hlbar .tx.m{color:#8fc7b4;border-color:#8fc7b4}mark.arc-hl.has-memo{box-shadow:inset 0 -2px 0 #8fc7b4}.rv-hlbar .dot.now{border-color:#fff}}' +
     '@media (prefers-color-scheme:dark){.rv-sheet{background:#1f1d1a;color:#eee}.rv-sheet .ctx{background:#2d2a24}.rv-sheet .meta,.rv-sheet label{color:#aaa}.rv-sheet input[type=text],.rv-sheet textarea{background:#111;color:#eee;border-color:#555}.rv-sheet .btns button{background:#1f1d1a}.rv-sheet .q{color:#ccc}.mz-tools button{color:#8fc7b4;border-color:#8fc7b4}.mz-tools button.warn{color:#fda4af;border-color:#fda4af}}';
   document.head.appendChild(css);
 
@@ -147,17 +153,19 @@
   var memos = [];
   function refresh(){
     return api('/api/edit/memo?page=' + encodeURIComponent(PAGE)).then(function(j){
-      if (j.ok) { memos = j.memos || []; M.render(memos, true); }
+      if (j.ok) { memos = j.memos || []; drawMemos(); }
       else if (j.err === 'login') { M.loadPublic(); }      /* 入れないあいだは読む人と同じ見え方 */
       return j;
     }).catch(function(){ M.loadPublic(); });
   }
   function apply(j, okMsg){
-    if (j && j.ok) { memos = j.memos || []; M.render(memos, true); if (okMsg) say(okMsg); return true; }
+    if (j && j.ok) { memos = j.memos || []; drawMemos(); if (okMsg) say(okMsg); return true; }
     say(errMsg(j), 6000); return false;
   }
   function memoOp(body, okMsg){
     body.page = PAGE;
+    body.title = document.title.replace(/｜.*$/, '');
+    body.path = location.pathname;
     return api('/api/edit/memo', body).then(function(j){ return apply(j, okMsg); }, function(){ say('つながりません。少しして、もう一度', 6000); return false; });
   }
 
@@ -167,6 +175,7 @@
     if (!b) return;
     var op = b.getAttribute('data-mz'), id = b.getAttribute('data-id'), sec = b.closest('section[id]');
     var m = memos.filter(function(x){ return x.id === id; })[0];
+    if (op === 'jump' && m) { hlGo(m.mark); return; }
     if (op === 'add') openMemo({dan: sec && sec.id, text: ''});
     else if (op === 'edit' && m) openMemo({dan: m.dan, id: m.id, text: m.text, pub: m.pub});
     else if (op === 'pub' && m) { b.disabled = true; memoOp({op: 'pub', id: id, pub: true}, '公開しました'); }
@@ -255,7 +264,7 @@
   });
   [bK, bM, bH].forEach(function(b){ b.addEventListener('pointerdown', function(e){ e.preventDefault(); }); });   /* 押したときに選択を消さない */
   bK.addEventListener('click', function(){ if (cur) openFix(cur); });
-  bM.addEventListener('click', function(){ if (cur) openMemo({dan: cur.dan, text: '「' + cur.orig + '」\n'}); });
+  bM.addEventListener('click', function(){ if (cur) openMemo({dan: cur.dan, text: '「' + cur.orig + '」\n', sel: curH}); });
   bH.addEventListener('click', function(){ if (curH) { hlAdd(curH); gos.classList.remove('on'); } });
 
   var editing = null;
@@ -310,7 +319,17 @@
       if (state === 'login') { location.href = loginUrl; return; }
       bSend.disabled = true;
       var body = m.id ? {op: 'edit', id: m.id, text: text} : {op: 'add', dan: m.dan, text: text, pub: fPub.checked};
-      memoOp(body, m.id ? '保存しました' : (fPub.checked ? '公開しました' : '下書きに保存しました（自分にだけ見えます）')).then(function(ok){
+      var okMsg = m.id ? '保存しました' : (fPub.checked ? '公開しました' : '下書きに保存しました（自分にだけ見えます）');
+      /* 選んで書いたメモは、先にその所に線を引き、その線とメモを結ぶ（線を引けなくてもメモは保存する） */
+      var pre = !m.id && !m.mark && m.sel ? hlAdd(m.sel, true) : Promise.resolve(m.mark || null);
+      pre.then(function(markId){
+        if (!m.id && markId) body.mark = markId;
+        if (body.mark) okMsg = (fPub.checked ? '公開しました' : '下書きに保存しました') + '。本文にも線を引きました（線は自分にだけ見えます）';
+        return memoOp(body, okMsg).then(function(ok){
+          if (!ok && markId && !m.mark) hlDel(markId);    /* メモが保存できなかったら、いま引いた線は戻す */
+          return ok;
+        });
+      }).then(function(ok){
         bSend.disabled = false;
         if (ok) { close(); try { getSelection().removeAllRanges(); } catch (e) {} }   /* 失敗したら書いた文は窓に残す */
       });
@@ -467,7 +486,7 @@
       if (!hit) { lost++; return; }
       hlWrap(layer, hit.s, hit.e, mk);
     });
-    hlLost = lost; setBadge();
+    hlLost = lost; setBadge(); hlMemoFlags();
   }
 
   function hlApi(body){
@@ -488,21 +507,57 @@
     hlLoad(true);
     say((j && j.err) === 'login' ? 'ログインが切れています。左下の札から入り直してください' : '印を保存できませんでした：' + errMsg(j), 6000);
   }
-  function hlAdd(c){
-    if (state === 'login') { say('ログインが切れています。左下の札から入り直してください', 6000); return; }
+  function hlAdd(c, quiet){
+    if (state === 'login') { if (!quiet) say('ログインが切れています。左下の札から入り直してください', 6000); return Promise.resolve(null); }
     var color = 'y';
     try { color = localStorage.getItem(HK) || 'y'; } catch (e) {}
     if (!HL_COLORS[color]) color = 'y';
     var tmp = {id: 'tmp-' + Date.now().toString(36), dan: c.dan, layer: c.layer, text: c.text, pre: c.pre, post: c.post, start: c.start, color: color};
     marks.push(tmp); hlRender();                         /* 先に引いて見せ、保存の返事で正にする */
     try { getSelection().removeAllRanges(); } catch (e) {}
-    hlApi({op: 'add', mark: tmp}).then(function(){ hlRender(); }, hlFail);
+    return hlApi({op: 'add', mark: tmp}).then(function(j){
+      hlRender();
+      var ms = j.marks || [];
+      return ms.length ? ms[ms.length - 1].id : null;    /* 受け口は足した印を最後に置く（送るのは一つずつ） */
+    }, function(j){ if (quiet) { marks = marks.filter(function(x){ return x !== tmp; }); hlRender(); } else hlFail(j); return null; });
+  }
+  function hlDel(id){
+    marks = marks.filter(function(x){ return x.id !== id; }); hlRender();
+    return hlApi({op: 'del', id: id}).then(function(){ hlRender(); }, function(){ hlLoad(true); });
+  }
+  /* 線とメモの結びつき */
+  function memoFor(markId){ return memos.filter(function(x){ return x.mark && x.mark === markId; })[0] || null; }
+  function hlMemoFlags(){
+    document.querySelectorAll('mark.arc-hl').forEach(function(w){ w.classList.toggle('has-memo', !!memoFor(w.getAttribute('data-hl'))); });
+  }
+  function drawMemos(){
+    M.render(memos, true);
+    memos.forEach(function(m){
+      if (!m.mark) return;
+      var box = document.querySelector('.memo[data-id="' + m.id + '"] .mz-tools');
+      if (box && !box.querySelector('[data-mz="jump"]')) box.insertAdjacentHTML('afterbegin', '<button type="button" data-mz="jump" data-id="' + esc(m.id) + '">↑ 本文の所へ</button>');
+    });
+    hlMemoFlags();
+  }
+  function flashEls(els){
+    els.forEach(function(x){ x.classList.add('flash'); });
+    setTimeout(function(){ els.forEach(function(x){ x.classList.remove('flash'); }); }, 3000);
+  }
+  function hlGo(markId){
+    var ws = document.querySelectorAll('mark.arc-hl[data-hl="' + String(markId).replace(/[^A-Za-z0-9-]/g, '') + '"]');
+    if (!ws.length) { say('本文の所が見つかりません（線が消されたか、本文が直った所かもしれません）', 5000); return; }
+    ws[0].scrollIntoView({block: 'center'}); flashEls(Array.prototype.slice.call(ws));
+  }
+  function memoGo(memoId){
+    var d = document.querySelector('.memo[data-id="' + memoId + '"]');
+    if (!d) return;
+    d.scrollIntoView({block: 'center'}); flashEls([d]);
   }
 
   /* 引いた所を押すと、色を変える・消す */
   var hlBar = el('div', 'rv-hlbar',
     Object.keys(HL_COLORS).map(function(c){ return '<button type="button" class="dot c-' + c + '" data-c="' + c + '" aria-label="' + HL_COLORS[c] + '"></button>'; }).join('') +
-    '<button type="button" class="tx del">消す</button><button type="button" class="tx x">閉じる</button>');
+    '<button type="button" class="tx m">メモを書く</button><button type="button" class="tx del">消す</button><button type="button" class="tx x">閉じる</button>');
   document.body.appendChild(hlBar);
   var hlCur = null;
   function hlBarOff(){ hlBar.classList.remove('on'); hlCur = null; }
@@ -512,6 +567,7 @@
     hlCur = mk;
     hlBar.querySelectorAll('.dot').forEach(function(d){ d.classList.toggle('now', d.getAttribute('data-c') === mk.color); });
     var del = hlBar.querySelector('.del'); del.classList.remove('armed'); del.textContent = '消す';
+    hlBar.querySelector('.m').textContent = memoFor(mk.id) ? 'メモを見る' : 'メモを書く';
     gos.classList.remove('on'); hlBar.classList.add('on');
   }
   hlBar.addEventListener('pointerdown', function(e){ e.preventDefault(); });
@@ -520,6 +576,13 @@
     if (!b || !hlCur) return;
     var mk = hlCur;
     if (b.classList.contains('x')) { hlBarOff(); return; }
+    if (b.classList.contains('m')) {
+      var mm = memoFor(mk.id);
+      hlBarOff();
+      if (mm) memoGo(mm.id);
+      else openMemo({dan: mk.dan, text: '「' + clean(mk.text).trim() + '」\n', mark: mk.id});
+      return;
+    }
     if (b.classList.contains('dot')) {
       var c = b.getAttribute('data-c');
       try { localStorage.setItem(HK, c); } catch (e2) {}
@@ -531,7 +594,8 @@
     if (b.classList.contains('del')) {
       if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'もう一度押すと消す'; return; }
       marks = marks.filter(function(x){ return x !== mk; }); hlRender(); hlBarOff();
-      hlApi({op: 'del', id: mk.id}).then(function(){ hlRender(); say('印を消しました'); }, hlFail);
+      var had = memoFor(mk.id);
+      hlApi({op: 'del', id: mk.id}).then(function(){ hlRender(); say(had ? '印を消しました（メモは残っています）' : '印を消しました'); }, hlFail);
     }
   });
   document.addEventListener('click', function(e){
@@ -625,5 +689,13 @@
 
   setBadge();
   bmDraw();
-  refresh().then(function(){ flush(false); bmLoad(); return hlLoad(false); });
+  var goMemo = new URLSearchParams(location.search).get('memo');
+  refresh().then(function(){ flush(false); bmLoad(); return hlLoad(false); }).then(function(){
+    /* 入口の一覧からメモを押して来たとき（?memo=<メモの id>）は、そのメモの所へ */
+    var go = goMemo;
+    if (!go) return;
+    if (document.querySelector('.memo[data-id="' + go.replace(/[^A-Za-z0-9-]/g, '') + '"]')) memoGo(go.replace(/[^A-Za-z0-9-]/g, ''));
+    else say('そのメモはこのページで見つかりませんでした', 5000);
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  });
 })();
