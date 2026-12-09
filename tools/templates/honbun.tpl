@@ -33,6 +33,8 @@ h1{font-family:var(--f-text);font-size:clamp(28px,6vw,38px);font-weight:700;marg
 .only b{font-weight:500;color:var(--accent)}
 .only p{margin:0}.only ul{margin:0;padding-left:1.2em}
 details.about{margin-top:10px;font-size:14px}details.about summary{cursor:pointer;color:var(--accent);font-size:13px}details.about .lead{font-family:var(--f-text);line-height:2;margin:10px 0 6px}details.about .lead-note{font-size:12px;color:var(--muted);margin:0}
+.dnote a{color:var(--accent)}
+mark.hl{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--accent);text-underline-offset:6px}
 .dnote{margin:0;font-size:12.5px;color:var(--muted);border-left:2px solid var(--rule);padding-left:10px}
 .kan.empty{font-family:var(--f-ui);font-size:13px;color:var(--muted);letter-spacing:0}
 .colo{margin-top:28px;font-size:13px;color:var(--muted)}.colo h3{font-size:12px;color:var(--ink);letter-spacing:.1em;margin:0 0 6px}.colo p{margin:0 0 6px}.colo .kan{font-size:15px;line-height:1.9;color:var(--muted)}
@@ -105,15 +107,18 @@ footer.src p{margin:0}
 const S = __META__;
 const D = __DATA__;
 const REPORT='https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform?usp=pp_url&entry.798515969=';
-const TNO=S.taisho.no, TVOL=S.taisho.vol;
+const TNO=S.taisho.no, TVOL=S.taisho.vol, CAN=S.taisho.canon||'T';
 const tl=r=>{const m=r.match(/^(\d+)([abc]\d\d)/);return m[1].padStart(4,'0')+m[2]};
 const sat=r=>'https://21dzk.l.u-tokyo.ac.jp/SAT2018/T'+TNO+'_.'+TVOL+'.'+tl(r)+'.html';
-const cb=r=>'https://cbetaonline.dila.edu.tw/zh/T'+TVOL+'n'+TNO+'_p'+tl(r);
+const cb=r=>'https://cbetaonline.dila.edu.tw/zh/'+CAN+TVOL+'n'+TNO+'_p'+tl(r);
+const CANON=CAN==='X'?'卍新纂續藏經':'大正新脩大藏經', CSH=CAN==='X'?'続蔵':'大正蔵';
+const mk=(t,hl)=>{if(!hl||!hl.length)return esc(t);let o='',p=0;for(const [a,b] of hl){o+=esc(t.slice(p,a))+'<mark class="hl">'+esc(t.slice(a,b))+'</mark>';p=b}return o+esc(t.slice(p))};
+const ibh=d=>d.ib&&d.ib.length?'<p class="dnote">顕浄土真実教行証文類の '+d.ib.map(x=>'<a href="'+x[1]+'">'+esc(x[0])+'</a>').join('、')+' に引かれる（印の所）。</p>':(d.dn?'<p class="dnote">'+esc(d.dn)+'</p>':'');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const J=Object.keys(S.juans).length>1;
 document.getElementById('full').textContent=S.full_title;
 document.getElementById('by').textContent=S.translator;
-document.getElementById('srcline').textContent='本文：『大正新脩大藏經』第'+(+TVOL)+'巻 No.'+(+TNO)+' '+S.full_title+(S.juans_label||'')+'（CBETA 版、CC BY-NC-SA 4.0）。句読点は CBETA 版により、新式の記号（？！：；——《》など）は除いて句点・読点に改めた。';
+document.getElementById('srcline').textContent='本文：『'+CANON+'』第'+(+TVOL)+'巻 No.'+(+TNO)+' '+S.full_title+(S.juans_label||'')+'（CBETA 版、CC BY-NC-SA 4.0）。句読点は CBETA 版により、新式の記号（？！：；——《》など）は除いて句点・読点に改めた。';
 if(S.about){document.getElementById('lead').textContent=S.about;document.getElementById('about').hidden=false}
 document.getElementById('notes').innerHTML=(S.notices||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
 if(S.colophon&&S.colophon.length){document.getElementById('colo-b').innerHTML=S.colophon.map(c=>'<p>'+esc(c.note)+'（大正蔵 '+esc(c.ref)+'）</p><p class="kan verse">'+esc(c.text)+'</p>').join('');document.getElementById('colo').hidden=false}
@@ -126,11 +131,11 @@ for(const d of D){
   th+='<li><a href="#'+id+'"><span>'+d.no+'</span>'+esc(d.title)+'</a></li>';
   jh+='<option value="'+id+'">'+d.no+'　'+esc(d.title)+'</option>';
   dh+='<section class="dan" id="'+id+'"><div class="dh"><span class="no">段'+d.no+'</span><h2'+(d.heading?'':' class="auto"')+'>'+esc(d.title)+'</h2>'
-    +'<span class="ref">'+(d.taisho.ref?'大正蔵 第'+(+TVOL)+'巻 '+esc(d.taisho.ref)+'　<a href="'+sat(d.taisho.ref)+'" target="_blank" rel="noopener">SAT</a>　<a href="'+cb(d.taisho.ref)+'" target="_blank" rel="noopener">CBETA</a>':'')+(d.hp?'　／　註釈版七祖篇 '+esc(d.hp)+'頁':'')+'</span></div>'
-    +(d.dn?'<p class="dnote">'+esc(d.dn)+'</p>':'')
-    +(d.text?'<p class="kan'+(d.verse?' verse':'')+'">'+esc(d.text)+'</p>':'<p class="kan empty">（大正蔵の本文にこの段に当たる文はありません）</p>')
+    +'<span class="ref">'+(d.taisho.ref?CSH+' 第'+(+TVOL)+'巻 '+esc(d.taisho.ref)+(CAN==='T'?'　<a href="'+sat(d.taisho.ref)+'" target="_blank" rel="noopener">SAT</a>':'')+'　<a href="'+cb(d.taisho.ref)+'" target="_blank" rel="noopener">CBETA</a>':'')+(d.hp?'　／　註釈版七祖篇 '+esc(d.hp)+'頁':'')+'</span></div>'
+    +ibh(d)
+    +(d.text?'<p class="kan'+(d.verse?' verse':'')+'">'+mk(d.text,d.hl)+'</p>':'<p class="kan empty">（大正蔵の本文にこの段に当たる文はありません）</p>')
     +'<div class="foot"><span class="st">本文のみ　検証段階0（校閲中）</span><a class="report" href="'+REPORT+encodeURIComponent(id)+'" target="_blank" rel="noopener">この段の誤りを報告</a></div></section>';
-  if(d.text)ah+='<p style="white-space:pre-line"><sup>'+d.no+'</sup>'+esc(d.text)+'</p>';
+  if(d.text)ah+='<p style="white-space:pre-line"><sup>'+d.no+'</sup>'+mk(d.text,d.hl)+'</p>';
 }
 toc.innerHTML=th;dans.innerHTML=dh;allk.innerHTML=ah;jump.insertAdjacentHTML('beforeend',jh);
 jump.addEventListener('change',()=>{if(jump.value){location.hash=jump.value;jump.value=''}});

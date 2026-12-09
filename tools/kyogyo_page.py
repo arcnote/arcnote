@@ -125,9 +125,12 @@ def _site_dan(root, did):
 
 
 def _ext(src, work, loc):
-    """外の書の番地 → (文字, 住所)。大正蔵は SAT、続蔵は CBETA Online"""
+    """外の書の番地 → (文字, 住所)。このノートの史料に抜き出しがあればその段へ（2026-12-10）、なければ大正蔵は SAT、続蔵は CBETA Online"""
     m = src[work]; a = loc.split('–')[0]
     show = '–'.join(re.sub(r'^0+', '', x) for x in loc.split('–'))
+    for f, t, did in m.get('segs', []):
+        if f <= a <= t:
+            return show, '/' + m['page'] + '#' + did
     if m['canon'] == 'T':
         return show, 'https://21dzk.l.u-tokyo.ac.jp/SAT2018/T' + m['no'] + '_.' + m['vol'] + '.' + a + '.html'
     return show, 'https://cbetaonline.dila.edu.tw/zh/' + work + '_p' + a
@@ -162,7 +165,7 @@ def inmon_of(rows):
     """段ID → ページに渡す出典の並び（nm 書名、x 外の書か、h [文字, 住所] の並び、s 確かさ、k 備考、q 聖人の書名）"""
     by = {}
     for r in rows:
-        by.setdefault(r['段ID'], []).append({'nm': r['wname'] + ('（' + r['wsub'] + '）' if r['ext'] else ''), 'x': 1 if r['ext'] else 0,
+        by.setdefault(r['段ID'], []).append({'nm': r['wname'] + ('（' + r['wsub'] + '）' if r['ext'] else ''), 'x': 1 if any(u.startswith('http') for _, u in r['links']) else 0,
                                              'h': [list(x) for x in r['links']], 's': r['確かさ'], 'k': r['備考'], 'q': r['聖人の書名']})
     return by
 
@@ -190,7 +193,7 @@ def inmon_page(b, kans, recs_of, rows):
 
     def item(r):
         d = rec[r['段ID']]
-        to = '、'.join('<a href="' + e(u) + '"' + (' target="_blank" rel="noopener"' if r['ext'] else '') + '>' + e(t) + '</a>' for t, u in r['links'])
+        to = '、'.join('<a href="' + e(u) + '"' + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + '>' + e(t) + '</a>' for t, u in r['links'])
         return ('<li><a href="' + pg[r['段ID']] + '">' + e(d['lab']) + '　' + e(d['title']) + '</a>'
                 + ('<span class="sure">確かさ：' + e(r['確かさ']) + '</span>' if r['確かさ'] != '高' else '')
                 + '<br><span class="to">聖人の挙げられる名「' + e(r['聖人の書名']) + '」' + ('　→　' + to if to else '') + '</span>'
@@ -210,9 +213,9 @@ def inmon_page(b, kans, recs_of, rows):
     lead = ('顕浄土真実教行証文類の中で親鸞聖人が引かれている文を、もとの書ごとに並べた一覧です。段の頭に書の名を挙げて引かれている文を拾っています（' + str(n_all) + '文）。御自釈の途中に引かれている文は、まだ拾えていません。「又（…）」は、「又言」「又云」と続けて引かれている文で、かっこの中は前の引文に挙げられた名です。'
             'この一覧は、聖人の引文ともとの書の本文とを AI（Claude）が字で突き合わせて作った下書きで、編者の確認前です。'
             '聖人は文を略し、意を取り、字を改めて引かれることがあるので、もとの書と字が合わない所があります。合い方は「確かさ」（高・中・低）で示し、高（' + str(n_hi) + '文）は印を省いています。'
-            'このノートに無い書は、大正蔵は SAT大蔵経テキストデータベース、続蔵は CBETA Online の該当の行へつなぎます。')
-    body = (sec('このノートにある書', 'in', '書の名を押すとその書へ、段を押すと引かれている所へ移ります。')
-            + sec('このノートに無い書', 'ex', '番地は巻の中の頁・段・行です（例 25c03 は 25頁下段3行）。リンクは外のサイトが開きます。')
+            '三部経・七祖のほかの書は、史料の「顕浄土真実教行証文類に引かれる書」に、引かれている所と前後を CBETA 版から抜き出して載せており、そこへつなぎます。')
+    body = (sec('三部経・七祖の書', 'in', '書の名を押すとその書へ、段を押すと引かれている所へ移ります。')
+            + sec('三部経・七祖のほかの書', 'ex', '番地は大正蔵・続蔵の巻の中の頁・段・行です（例 25c03 は 25頁下段3行）。リンクは史料の抜き出しへ移ります（抜き出しの各段から SAT・CBETA Online へも行けます）。')
             + sec('所在のわからないもの', 'no', 'もとの書が伝わらないか、手元の本文では当たらなかったものです。'))
     badge = '<span class="badge b-shisaku">校閲中</span>'
     return ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">\n'
@@ -278,7 +281,7 @@ def render_cmp(root, r, h):
         else:
             src = json.load(open(os.path.join(root, 'data', 'kyogyo', 'inmon_src.json'), encoding='utf-8'))
             lab, url = _ext(src, h['work'], p['from'] + ('–' + p['to'] if p['to'] != p['from'] else ''))
-            where = '<a href="' + e(url) + '" target="_blank" rel="noopener">' + e(lab) + '</a>'
+            where = '<a href="' + e(url) + '"' + (' target="_blank" rel="noopener"' if url.startswith('http') else '') + '>' + e(lab) + '</a>'
         gen.append('<p class="hgen"><span class="hw">' + where + '</span>' + ('<span class="hc">' + e(p['pre']) + '</span>' if p['pre'] else '')
                    + g_row + ('<span class="hc">' + e(p['post']) + '</span>' if p['post'] else '') + '</p>')
     out = ('<div class="hik1"><div class="hh">聖人の引文<span class="hq">「' + e(r['聖人の書名']) + '」</span></div><p class="hsei">' + '<span class="hn">〔乃至〕</span>'.join(sei) + '</p>'

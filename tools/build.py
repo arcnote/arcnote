@@ -147,8 +147,9 @@ TOC = [
          {'id': 'h-rennyo-kikigaki', 'title': '聞書・言行録', 'kinds': [(None, [('series', '蓮如上人御一代記聞書', '本・末', ['rennyogoichidaikikigaki-hon', 'rennyogoichidaikikigaki-matsu'], 'rennyogoichidaikikigaki'), ('series', '空善聞書', '本体・附', ['kuzenkikigaki-hon', 'kuzenkikigaki-fu'], 'kuzenkikigaki'), 'renjunki', 'jitsugokyuki', 'jitsugoki', 'honganjisahonoshidai', 'mukashimonogatariki', 'eigenkikigaki'])]},  # 2026-11-14 蓮如上人行実
          {'id': 'h-rennyo-eyo', 'title': '蓮如上人が依用された書', 'kinds': [(None, [('series', '安心決定鈔', '本・末', ['anjinketsujosho-hon', 'anjinketsujosho-matsu'], 'anjinketsujosho')])]},
      ]},
-    {'id': 'h-shiryo', 'title': '史料', 'note': '臨終の作法（臨終行儀）の関係資料を載せています。国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。法然聖人の伝記と念仏の停止、大谷廟堂と門侶、本福寺の記録、葬送の記録、系図・目録なども載せる予定です。',
+    {'id': 'h-shiryo', 'title': '史料', 'note': '顕浄土真実教行証文類に引かれている書の該当の箇所（CBETA 版の本文から、引かれている所と前後だけを抜き出したもの）と、臨終の作法（臨終行儀）の関係資料を載せています。臨終行儀の関係資料は、国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。法然聖人の伝記と念仏の停止、大谷廟堂と門侶、本福寺の記録、葬送の記録、系図・目録なども載せる予定です。',
      'groups': [
+         {'id': 'h-inmon-genten', 'title': '顕浄土真実教行証文類に引かれる書', 'sub': '引かれている所と前後だけ', 'kinds': [('経', ['higekyo', 'nehangyo', 'kegongyo-rokujukan', 'kegongyo-hachijukan', 'fukukenjakukyo', 'hanjuzanmaikyo', 'daijikkyo', 'shuryogongyo', 'kanjokyo', 'jirinkyo', 'shuissaifukutokuzanmaikyo', 'yakushikyo', 'bonmokyo', 'butsuhongyojikkyo']), ('論', ['jujubibasharon', 'daichidoron', 'kishinron']), ('釈', ['jutsumonsan', 'goehojisan', 'rakuhomonrui', 'kangyogisho-ganjo', 'amidakyogisho-ganjo', 'shokanki', 'kangyogisho-kajo', 'nenbutsuzanmaihooron', 'shushokyoraisangi', 'monjiki', 'makashikan', 'ryujojodobun', 'amidakyosho-kozan', 'benshoron', 'hokkaishidaishomon', 'tendaishikyogi', 'shikyogishuge'])]},  # 2026-12-10 CBETA 版から抜き出し
          {'id': 'h-rinju', 'title': '臨終行儀の関係資料', 'sub': '真宗の聖教ではない書も含む', 'kinds': [(None, ['nijugozanmaikisho', 'rinjugyogi', 'ichigotaiyohimitsushu'])]},  # 2026-12-07
      ]},
 ]
@@ -225,6 +226,8 @@ def _item_html(sid, aka):
         jn = len(sut['juans'])
         by = re.sub(r'\s+', ' ', sut.get('translator', '')).strip()
         cnt = (f'{jn}巻　' if jn > 1 else '') + f'{sut["dan_count"]}段'
+        if sut.get('cat'):  # 2026-12-10 引文の原典（抄）は全文でないので巻数を出さない
+            cnt = f'抜き出し {sut["dan_count"]}段'
         name = e(sut['title']) + '<small>' + e(sut['full_title']) + '</small>'
     return ('      <li><a href="' + sut['page'] + '"><span class="name">' + name + '</span>'
             + (('<span class="by">' + e(by) + '</span>') if by else '') + '<span class="count">' + cnt + '</span></a></li>\n')
@@ -1120,6 +1123,9 @@ def main():
                 x['hp'] = r['pages']['chushakuban_shichiso']
             if r.get('dn'):
                 x['dn'] = r['dn']
+            for k in ('hl', 'ib'):  # 2026-12-10 引文の原典（抄）：引かれた所の印と、教行信証の段へのリンク
+                if r.get(k):
+                    x[k] = r[k]
             D.append(x)
         meta = {k: sut[k] for k in ('id', 'title', 'full_title', 'translator', 'taisho', 'juans')}
         for k in ('juans_label', 'about', 'notices', 'colophon'):

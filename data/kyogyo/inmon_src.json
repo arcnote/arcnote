@@ -3,19 +3,193 @@
     "title": "悲華経",
     "canon": "T",
     "vol": "03",
-    "no": "0157"
+    "no": "0157",
+    "page": "higekyo",
+    "segs": [
+      [
+        "0183b02",
+        "0183c08",
+        "higekyo-01"
+      ],
+      [
+        "0184a16",
+        "0185a02",
+        "higekyo-02"
+      ]
+    ]
   },
   "T09n0278": {
     "title": "大方広仏華厳経（六十巻）",
     "canon": "T",
     "vol": "09",
-    "no": "0278"
+    "no": "0278",
+    "page": "kegongyo-rokujukan",
+    "segs": [
+      [
+        "0429b17",
+        "0429c15",
+        "kegongyo-rokujukan-01"
+      ],
+      [
+        "0548c06",
+        "0549b01",
+        "kegongyo-rokujukan-02"
+      ],
+      [
+        "0787c28",
+        "0788b09",
+        "kegongyo-rokujukan-03"
+      ]
+    ]
   },
   "T12n0374": {
     "title": "大般涅槃経（北本）",
     "canon": "T",
     "vol": "12",
-    "no": "0374"
+    "no": "0374",
+    "page": "nehangyo",
+    "segs": [
+      [
+        "0392a12",
+        "0392b20",
+        "nehangyo-01"
+      ],
+      [
+        "0393b11",
+        "0393c26",
+        "nehangyo-02"
+      ],
+      [
+        "0395b25",
+        "0396a08",
+        "nehangyo-03"
+      ],
+      [
+        "0402a25",
+        "0402b18",
+        "nehangyo-04"
+      ],
+      [
+        "0409b18",
+        "0410a01",
+        "nehangyo-05"
+      ],
+      [
+        "0426b29",
+        "0426c16",
+        "nehangyo-06"
+      ],
+      [
+        "0431b17",
+        "0431c18",
+        "nehangyo-07"
+      ],
+      [
+        "0443b18",
+        "0443c01",
+        "nehangyo-08"
+      ],
+      [
+        "0445b18",
+        "0446a01",
+        "nehangyo-09"
+      ],
+      [
+        "0448c24",
+        "0449a19",
+        "nehangyo-10"
+      ],
+      [
+        "0465b03",
+        "0466a05",
+        "nehangyo-11"
+      ],
+      [
+        "0474a16",
+        "0485b19",
+        "nehangyo-12"
+      ],
+      [
+        "0503a23",
+        "0504a12",
+        "nehangyo-13"
+      ],
+      [
+        "0511b08",
+        "0511c22",
+        "nehangyo-14"
+      ],
+      [
+        "0514c08",
+        "0515a07",
+        "nehangyo-15"
+      ],
+      [
+        "0515a29",
+        "0515b15",
+        "nehangyo-16"
+      ],
+      [
+        "0524c09",
+        "0525a01",
+        "nehangyo-17"
+      ],
+      [
+        "0525c22",
+        "0526b02",
+        "nehangyo-18"
+      ],
+      [
+        "0527a04",
+        "0527a25",
+        "nehangyo-19"
+      ],
+      [
+        "0527c18",
+        "0528b14",
+        "nehangyo-20"
+      ],
+      [
+        "0556b22",
+        "0557a05",
+        "nehangyo-21"
+      ],
+      [
+        "0562b20",
+        "0563a18",
+        "nehangyo-22"
+      ],
+      [
+        "0563a26",
+        "0564b03",
+        "nehangyo-23"
+      ],
+      [
+        "0565a19",
+        "0566a20",
+        "nehangyo-24"
+      ],
+      [
+        "0566c24",
+        "0567a17",
+        "nehangyo-25"
+      ],
+      [
+        "0573a24",
+        "0573b16",
+        "nehangyo-26"
+      ],
+      [
+        "0573c07",
+        "0574a05",
+        "nehangyo-27"
+      ],
+      [
+        "0575a28",
+        "0576a12",
+        "nehangyo-28"
+      ]
+    ]
   },
   "T12n0375": {
     "title": "大般涅槃経（南本）",
@@ -27,37 +201,175 @@
     "title": "十住毘婆沙論",
     "canon": "T",
     "vol": "26",
-    "no": "1521"
+    "no": "1521",
+    "page": "jujubibasharon",
+    "segs": [
+      [
+        "0025c01",
+        "0027a06",
+        "jujubibasharon-01"
+      ],
+      [
+        "0028c24",
+        "0029a19",
+        "jujubibasharon-02"
+      ]
+    ]
   },
   "T37n1748": {
     "title": "無量寿経連義述文賛",
     "canon": "T",
     "vol": "37",
-    "no": "1748"
+    "no": "1748",
+    "page": "jutsumonsan",
+    "segs": [
+      [
+        "0146b05",
+        "0147b15",
+        "jutsumonsan-01"
+      ],
+      [
+        "0147c10",
+        "0147c26",
+        "jutsumonsan-02"
+      ],
+      [
+        "0154b09",
+        "0154b22",
+        "jutsumonsan-03"
+      ],
+      [
+        "0155b17",
+        "0155c20",
+        "jutsumonsan-04"
+      ],
+      [
+        "0156c12",
+        "0156c20",
+        "jutsumonsan-05"
+      ],
+      [
+        "0159c14",
+        "0159c21",
+        "jutsumonsan-06"
+      ],
+      [
+        "0161a02",
+        "0161a09",
+        "jutsumonsan-07"
+      ],
+      [
+        "0163b13",
+        "0163c27",
+        "jutsumonsan-08"
+      ],
+      [
+        "0165c18",
+        "0165c24",
+        "jutsumonsan-09"
+      ],
+      [
+        "0169c02",
+        "0169c26",
+        "jutsumonsan-10"
+      ],
+      [
+        "0170c23",
+        "0171a02",
+        "jutsumonsan-11"
+      ]
+    ]
   },
   "T37n1752": {
     "title": "観無量寿経義疏（嘉祥大師）",
     "canon": "T",
     "vol": "37",
-    "no": "1752"
+    "no": "1752",
+    "page": "kangyogisho-kajo",
+    "segs": [
+      [
+        "0242b28",
+        "0243a14",
+        "kangyogisho-kajo-01"
+      ]
+    ]
   },
   "T37n1754": {
     "title": "観無量寿仏経義疏（元照律師）",
     "canon": "T",
     "vol": "37",
-    "no": "1754"
+    "no": "1754",
+    "page": "kangyogisho-ganjo",
+    "segs": [
+      [
+        "0279a27",
+        "0279c05",
+        "kangyogisho-ganjo-01"
+      ],
+      [
+        "0280a03",
+        "0280b12",
+        "kangyogisho-ganjo-02"
+      ],
+      [
+        "0283b28",
+        "0284b04",
+        "kangyogisho-ganjo-03"
+      ],
+      [
+        "0285a20",
+        "0285c12",
+        "kangyogisho-ganjo-04"
+      ]
+    ]
   },
   "T37n1761": {
     "title": "阿弥陀経義疏（元照律師）",
     "canon": "T",
     "vol": "37",
-    "no": "1761"
+    "no": "1761",
+    "page": "amidakyogisho-ganjo",
+    "segs": [
+      [
+        "0356b07",
+        "0356b28",
+        "amidakyogisho-ganjo-01"
+      ],
+      [
+        "0361b10",
+        "0362a01",
+        "amidakyogisho-ganjo-02"
+      ],
+      [
+        "0362a19",
+        "0362b19",
+        "amidakyogisho-ganjo-03"
+      ],
+      [
+        "0363a23",
+        "0363c13",
+        "amidakyogisho-ganjo-04"
+      ]
+    ]
   },
   "T47n1967": {
     "title": "念仏三昧宝王論",
     "canon": "T",
     "vol": "47",
-    "no": "1967"
+    "no": "1967",
+    "page": "nenbutsuzanmaihooron",
+    "segs": [
+      [
+        "0136c09",
+        "0136c27",
+        "nenbutsuzanmaihooron-01"
+      ],
+      [
+        "0142a24",
+        "0142b27",
+        "nenbutsuzanmaihooron-02"
+      ]
+    ]
   },
   "T47n1968": {
     "title": "往生浄土決疑行願二門",
@@ -69,43 +381,204 @@
     "title": "楽邦文類",
     "canon": "T",
     "vol": "47",
-    "no": "1969A"
+    "no": "1969A",
+    "page": "rakuhomonrui",
+    "segs": [
+      [
+        "0167c19",
+        "0168b05",
+        "rakuhomonrui-01"
+      ],
+      [
+        "0178c29",
+        "0179a26",
+        "rakuhomonrui-02"
+      ],
+      [
+        "0187a12",
+        "0187b23",
+        "rakuhomonrui-03"
+      ],
+      [
+        "0213b24",
+        "0213c16",
+        "rakuhomonrui-04"
+      ],
+      [
+        "0214c23",
+        "0215a23",
+        "rakuhomonrui-05"
+      ],
+      [
+        "0228b26",
+        "0229a03",
+        "rakuhomonrui-06"
+      ]
+    ]
   },
   "T47n1982": {
     "title": "集諸経礼懺儀",
     "canon": "T",
     "vol": "47",
-    "no": "1982"
+    "no": "1982",
+    "page": "shushokyoraisangi",
+    "segs": [
+      [
+        "0465c12",
+        "0466b11",
+        "shushokyoraisangi-01"
+      ],
+      [
+        "0469b10",
+        "0469b16",
+        "shushokyoraisangi-02"
+      ]
+    ]
   },
   "T47n1983": {
     "title": "浄土五会念仏略法事儀讃",
     "canon": "T",
     "vol": "47",
-    "no": "1983"
+    "no": "1983",
+    "page": "goehojisan",
+    "segs": [
+      [
+        "0474c16",
+        "0475a20",
+        "goehojisan-01"
+      ],
+      [
+        "0475c10",
+        "0476a08",
+        "goehojisan-02"
+      ],
+      [
+        "0476a27",
+        "0476b26",
+        "goehojisan-03"
+      ],
+      [
+        "0479b22",
+        "0482a20",
+        "goehojisan-04"
+      ],
+      [
+        "0487a13",
+        "0487c03",
+        "goehojisan-05"
+      ]
+    ]
   },
   "X22n0411": {
     "title": "観無量寿経義疏正観記",
     "canon": "X",
     "vol": "22",
-    "no": "0411"
+    "no": "0411",
+    "page": "shokanki",
+    "segs": [
+      [
+        "0416a21",
+        "0416c03",
+        "shokanki-01"
+      ]
+    ]
   },
   "X22n0420": {
     "title": "阿弥陀経義疏聞持記",
     "canon": "X",
     "vol": "22",
-    "no": "0420"
+    "no": "0420",
+    "page": "monjiki",
+    "segs": [
+      [
+        "0537b06",
+        "0537b16",
+        "monjiki-01"
+      ]
+    ]
   },
   "T52n2110": {
     "title": "弁正論",
     "canon": "T",
     "vol": "52",
-    "no": "2110"
+    "no": "2110",
+    "page": "benshoron",
+    "segs": [
+      [
+        "0525a01",
+        "0525a27",
+        "benshoron-01"
+      ],
+      [
+        "0525b21",
+        "0525b26",
+        "benshoron-02"
+      ],
+      [
+        "0525c26",
+        "0526a19",
+        "benshoron-03"
+      ],
+      [
+        "0526c06",
+        "0527a25",
+        "benshoron-04"
+      ],
+      [
+        "0527b15",
+        "0527c20",
+        "benshoron-05"
+      ],
+      [
+        "0529b09",
+        "0529c11",
+        "benshoron-06"
+      ],
+      [
+        "0529c21",
+        "0531a19",
+        "benshoron-07"
+      ],
+      [
+        "0532b09",
+        "0532c21",
+        "benshoron-08"
+      ],
+      [
+        "0536a18",
+        "0536c05",
+        "benshoron-09"
+      ],
+      [
+        "0546c12",
+        "0547a23",
+        "benshoron-10"
+      ],
+      [
+        "0549b28",
+        "0549c13",
+        "benshoron-11"
+      ],
+      [
+        "0549c24",
+        "0550a20",
+        "benshoron-12"
+      ]
+    ]
   },
   "T32n1666": {
     "title": "大乗起信論（真諦訳）",
     "canon": "T",
     "vol": "32",
-    "no": "1666"
+    "no": "1666",
+    "page": "kishinron",
+    "segs": [
+      [
+        "0582a27",
+        "0582c04",
+        "kishinron-01"
+      ]
+    ]
   },
   "T32n1667": {
     "title": "大乗起信論（実叉難陀訳）",
@@ -117,7 +590,80 @@
     "title": "大方等大集経",
     "canon": "T",
     "vol": "13",
-    "no": "0397"
+    "no": "0397",
+    "page": "daijikkyo",
+    "segs": [
+      [
+        "0282a09",
+        "0282c12",
+        "daijikkyo-01"
+      ],
+      [
+        "0284b28",
+        "0285b14",
+        "daijikkyo-02"
+      ],
+      [
+        "0285c09",
+        "0286a02",
+        "daijikkyo-03"
+      ],
+      [
+        "0295c17",
+        "0296a20",
+        "daijikkyo-04"
+      ],
+      [
+        "0334b19",
+        "0334c21",
+        "daijikkyo-05"
+      ],
+      [
+        "0340b05",
+        "0340c22",
+        "daijikkyo-06"
+      ],
+      [
+        "0341a23",
+        "0341b09",
+        "daijikkyo-07"
+      ],
+      [
+        "0341c03",
+        "0344b07",
+        "daijikkyo-08"
+      ],
+      [
+        "0345a13",
+        "0345b16",
+        "daijikkyo-09"
+      ],
+      [
+        "0345c15",
+        "0346b08",
+        "daijikkyo-10"
+      ],
+      [
+        "0346b20",
+        "0346c21",
+        "daijikkyo-11"
+      ],
+      [
+        "0350c23",
+        "0351a14",
+        "daijikkyo-12"
+      ],
+      [
+        "0354a03",
+        "0354b22",
+        "daijikkyo-13"
+      ],
+      [
+        "0355b12",
+        "0355c26",
+        "daijikkyo-14"
+      ]
+    ]
   },
   "T55n2157": {
     "title": "貞元新定釈教目録",
@@ -129,13 +675,34 @@
     "title": "摩訶止観",
     "canon": "T",
     "vol": "46",
-    "no": "1911"
+    "no": "1911",
+    "page": "makashikan",
+    "segs": [
+      [
+        "0004a16",
+        "0004a25",
+        "makashikan-01"
+      ],
+      [
+        "0115a04",
+        "0115b02",
+        "makashikan-02"
+      ]
+    ]
   },
   "T47n1970": {
     "title": "龍舒増広浄土文",
     "canon": "T",
     "vol": "47",
-    "no": "1970"
+    "no": "1970",
+    "page": "ryujojodobun",
+    "segs": [
+      [
+        "0283a09",
+        "0283a26",
+        "ryujojodobun-01"
+      ]
+    ]
   },
   "T13n0418": {
     "title": "般舟三昧経（三巻本）",
@@ -147,37 +714,100 @@
     "title": "般舟三昧経（一巻本）",
     "canon": "T",
     "vol": "13",
-    "no": "0417"
+    "no": "0417",
+    "page": "hanjuzanmaikyo",
+    "segs": [
+      [
+        "0900c24",
+        "0901a08",
+        "hanjuzanmaikyo-01"
+      ],
+      [
+        "0901b12",
+        "0901c05",
+        "hanjuzanmaikyo-02"
+      ]
+    ]
   },
   "T19n0945": {
     "title": "首楞厳経",
     "canon": "T",
     "vol": "19",
-    "no": "0945"
+    "no": "0945",
+    "page": "shuryogongyo",
+    "segs": [
+      [
+        "0131c15",
+        "0133a06",
+        "shuryogongyo-01"
+      ]
+    ]
   },
   "T21n1331": {
     "title": "灌頂経",
     "canon": "T",
     "vol": "21",
-    "no": "1331"
+    "no": "1331",
+    "page": "kanjokyo",
+    "segs": [
+      [
+        "0502b11",
+        "0502b16",
+        "kanjokyo-01"
+      ]
+    ]
   },
   "T13n0411": {
     "title": "大乗大集地蔵十輪経",
     "canon": "T",
     "vol": "13",
-    "no": "0411"
+    "no": "0411",
+    "page": "jirinkyo",
+    "segs": [
+      [
+        "0737b04",
+        "0737c20",
+        "jirinkyo-01"
+      ],
+      [
+        "0753b20",
+        "0753c22",
+        "jirinkyo-02"
+      ]
+    ]
   },
   "T12n0382": {
     "title": "集一切福徳三昧経",
     "canon": "T",
     "vol": "12",
-    "no": "0382"
+    "no": "0382",
+    "page": "shuissaifukutokuzanmaikyo",
+    "segs": [
+      [
+        "0994a03",
+        "0994b10",
+        "shuissaifukutokuzanmaikyo-01"
+      ]
+    ]
   },
   "T14n0450": {
     "title": "薬師琉璃光如来本願功徳経",
     "canon": "T",
     "vol": "14",
-    "no": "0450"
+    "no": "0450",
+    "page": "yakushikyo",
+    "segs": [
+      [
+        "0407a05",
+        "0407a23",
+        "yakushikyo-01"
+      ],
+      [
+        "0407c23",
+        "0408a23",
+        "yakushikyo-02"
+      ]
+    ]
   },
   "T14n0449": {
     "title": "薬師如来本願経",
@@ -195,31 +825,71 @@
     "title": "梵網経",
     "canon": "T",
     "vol": "24",
-    "no": "1484"
+    "no": "1484",
+    "page": "bonmokyo",
+    "segs": [
+      [
+        "1008b20",
+        "1008c13",
+        "bonmokyo-01"
+      ]
+    ]
   },
   "T03n0190": {
     "title": "仏本行集経",
     "canon": "T",
     "vol": "03",
-    "no": "0190"
+    "no": "0190",
+    "page": "butsuhongyojikkyo",
+    "segs": [
+      [
+        "0851a11",
+        "0851b09",
+        "butsuhongyojikkyo-01"
+      ]
+    ]
   },
   "T46n1925": {
     "title": "法界次第初門",
     "canon": "T",
     "vol": "46",
-    "no": "1925"
+    "no": "1925",
+    "page": "hokkaishidaishomon",
+    "segs": [
+      [
+        "0670b16",
+        "0670c07",
+        "hokkaishidaishomon-01"
+      ]
+    ]
   },
   "T37n1760": {
     "title": "阿弥陀経疏（孤山智円）",
     "canon": "T",
     "vol": "37",
-    "no": "1760"
+    "no": "1760",
+    "page": "amidakyosho-kozan",
+    "segs": [
+      [
+        "0355b26",
+        "0355c07",
+        "amidakyosho-kozan-01"
+      ]
+    ]
   },
   "T25n1509": {
     "title": "大智度論",
     "canon": "T",
     "vol": "25",
-    "no": "1509"
+    "no": "1509",
+    "page": "daichidoron",
+    "segs": [
+      [
+        "0125a22",
+        "0125c11",
+        "daichidoron-01"
+      ]
+    ]
   },
   "T47n1960": {
     "title": "釈浄土群疑論",
@@ -231,19 +901,58 @@
     "title": "天台四教儀",
     "canon": "T",
     "vol": "46",
-    "no": "1931"
+    "no": "1931",
+    "page": "tendaishikyogi",
+    "segs": [
+      [
+        "0776a05",
+        "0776b17",
+        "tendaishikyogi-01"
+      ]
+    ]
   },
   "X57n0976": {
     "title": "四教儀集解",
     "canon": "X",
     "vol": "57",
-    "no": "0976"
+    "no": "0976",
+    "page": "shikyogishuge",
+    "segs": [
+      [
+        "0561a16",
+        "0561b05",
+        "shikyogishuge-01"
+      ]
+    ]
   },
   "T10n0279": {
     "title": "大方広仏華厳経（八十巻）",
     "canon": "T",
     "vol": "10",
-    "no": "0279"
+    "no": "0279",
+    "page": "kegongyo-hachijukan",
+    "segs": [
+      [
+        "0072a28",
+        "0073b06",
+        "kegongyo-hachijukan-01"
+      ],
+      [
+        "0326b20",
+        "0327a16",
+        "kegongyo-hachijukan-02"
+      ],
+      [
+        "0412c23",
+        "0413a27",
+        "kegongyo-hachijukan-03"
+      ],
+      [
+        "0425b18",
+        "0426a24",
+        "kegongyo-hachijukan-04"
+      ]
+    ]
   },
   "T85n2827": {
     "title": "浄土五会念仏誦経観行儀",
@@ -261,6 +970,14 @@
     "title": "不空羂索神変真言経",
     "canon": "T",
     "vol": "20",
-    "no": "1092"
+    "no": "1092",
+    "page": "fukukenjakukyo",
+    "segs": [
+      [
+        "0343b19",
+        "0344a13",
+        "fukukenjakukyo-01"
+      ]
+    ]
   }
 }
