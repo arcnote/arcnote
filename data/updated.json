@@ -664,23 +664,23 @@
     "date": "2026-12-07"
   },
   "kyogyo-butsu.html": {
-    "sha256": "0d2f5893df025f7804d478f3a64e1cc16f8d9d557d564e42a031cc97cf2af50d",
+    "sha256": "1580cd158b1a77ffd9d3b35172b729ba432fa00059ea4cb81cfb212207abc0dd",
     "date": "2026-12-09"
   },
   "kyogyo-gyo.html": {
-    "sha256": "dd08ef5b63c262d83d378bca1f99bc9615e36538add0bd880eb112ffb220e670",
+    "sha256": "e3d585ac595e65e397a2242e483174bdd5741b0f7dc4a393f5332fd345ea04f2",
     "date": "2026-12-09"
   },
   "kyogyo-inmon.html": {
-    "sha256": "d2dd20b2a1e79a6d7153edc3631bb6d4a11cb253668051ee81694feebd52021d",
+    "sha256": "0032c092e03fb73ad2b3461d2000d75f0d99126b4a0ecfb99ed72fcb553be4cc",
     "date": "2026-12-09"
   },
   "kyogyo-kesin1.html": {
-    "sha256": "e949eef4c0c9f4f4c779c72a2efb75f291225733cc0ab91819bc8cdbdccc8954",
+    "sha256": "d15a9df69727ddf5bc9f28118009b84afb45f45bb7b888a6762c172efa25487d",
     "date": "2026-12-09"
   },
   "kyogyo-kesin2.html": {
-    "sha256": "49797923b920718f012f91e41772a6d2718e5cc47a63de3e1e15d0076039218b",
+    "sha256": "e8240dd99141c1a2025aca44130045340310ed63cd54d06bc9f9daffdf9716da",
     "date": "2026-12-09"
   },
   "kyogyo-kyo.html": {
@@ -688,15 +688,15 @@
     "date": "2026-12-09"
   },
   "kyogyo-shin1.html": {
-    "sha256": "ced83df6a5e1b000f170dc4d3c00f22785a8e09a7e3b9aacf6c17d078e32b661",
+    "sha256": "0fad00fd128d0601450acb5117166044384bf79bdf5307ff3b954a84b93d227c",
     "date": "2026-12-09"
   },
   "kyogyo-shin2.html": {
-    "sha256": "35a6b9e8a2cb3fbfe33006baa6c946932c2a51ce3f09ce70d55f2329373372f0",
+    "sha256": "6cf7ebaf102f2274c44ca6c803a71e6860c9cffbd2340c6d7c92fea90410253d",
     "date": "2026-12-09"
   },
   "kyogyo-sho.html": {
-    "sha256": "7d5723e110fd326dd77ae1f2770b26bb794867381350d0943c85fd127e4ae33f",
+    "sha256": "c47f4b1d08074b943a448986e49485ad7601b7a120846d326c8f77e9dab5c976",
     "date": "2026-12-09"
   },
   "kyogyo.html": {

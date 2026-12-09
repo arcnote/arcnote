@@ -4,87 +4,334 @@ kyogyo-kyo-04	1	阿難白佛言。世尊	能問如來如是之義	無量壽如�
 kyogyo-kyo-05	1	佛告阿難。如世間	今所問。善聽諦聽	平等覺經	byodogakukyo	byodogakukyo-1-13	0.97	高	〔已上〕	
 kyogyo-kyo-06	1	今日世尊住奇特法	遏絕〔即如來之〕	憬興師	T37n1748	0146b20–0147b11	0.91	高	〔已上〕	経文の句を挙げて釈を割注にした形。原典と並びが違う
 kyogyo-gyo-02	1	設我得佛。十方世	我名者。不取正覺	大經	daikyo	daikyo-jo-07	1.00	高	〔已上〕	
-kyogyo-gyo-03	1	我至成佛道。名聲	大衆中說法師子吼	大經	daikyo	daikyo-jo-08	0.97	高	〔抄要〕	
+kyogyo-gyo-03	1	我至成佛道。名聲	大衆中說法師子吼	又（大經）	daikyo	daikyo-jo-08	0.97	高	〔抄要〕	
 kyogyo-gyo-04	1	十方恒沙諸佛如來	威神功德不可思議	願成就文經	daikyo	daikyo-ge-22	1.00	高	〔已上〕	
-kyogyo-gyo-05	1	無量壽佛威神無極	如來莫不稱嘆於彼	願成就文經	daikyo	daikyo-ge-26	1.00	高	〔已上〕	
-kyogyo-gyo-06	1	其佛本願力。聞名	彼國。自致不退轉	願成就文經	daikyo	daikyo-ge-27	1.00	高	〔已上〕	
+kyogyo-gyo-05	1	無量壽佛威神無極	如來莫不稱嘆於彼	又（願成就文經）	daikyo	daikyo-ge-26	1.00	高	〔已上〕	
+kyogyo-gyo-06	1	其佛本願力。聞名	彼國。自致不退轉	又（願成就文經）	daikyo	daikyo-ge-27	1.00	高	〔已上〕	
 kyogyo-gyo-07	1	今對如來發弘誓。	。於大衆中師子吼	無量壽如來會	nyoraie	nyoraie-jo-66	0.99	高	〔已上抄出〕	略あり
-kyogyo-gyo-08	1	阿難。以此義利故	無量壽佛所有功德	無量壽如來會	nyoraie	nyoraie-ge-20	1.00	高	〔已上〕	
+kyogyo-gyo-08	1	阿難。以此義利故	無量壽佛所有功德	又（無量壽如來會）	nyoraie	nyoraie-ge-20	1.00	高	〔已上〕	
 kyogyo-gyo-09	1	第四願。使某作佛	不得是願終不作佛	佛說諸佛阿彌陀三耶三佛薩樓佛檀過度人道經	daiamidakyo	daiamidakyo-jo-017	0.99	高	〔已上〕	
 kyogyo-gyo-10	1	我作佛時。令我名	將　度一切生老死	無量清淨平等覺經卷上	byodogakukyo	byodogakukyo-1-43–byodogakukyo-1-64、byodogakukyo-2-54	0.98	高	〔已上〕	略あり
-kyogyo-gyo-11	1	〔曇無讖三藏譯〕	誹謗聖人廢壞正法	悲華經大施品之二卷	T03n0157	0184b10–0184b13	0.90	高		
+kyogyo-gyo-11	1	願我成阿耨多羅三	誹謗聖人廢壞正法	悲華經大施品之二卷	T03n0157	0184b10–0184b13	0.98	高		
 kyogyo-gyo-13	1	有人言。般舟三昧	深入佛法心不可動	十住毘婆沙論	T26n1521	0025c03–0026a02、0026a04–0026c04、0026c04–0026c07、0026c08–0027a02	0.99	高		略あり
-kyogyo-gyo-14	1	信力增上者。信名	穩衆生。慈有三種	十住毘婆沙論	T26n1521	0029a09–0029a17	0.99	高	〔乃至〕	
-kyogyo-gyo-15	1	佛法有無量門。如	因緣　願佛常念我	十住毘婆沙論	igyobon	igyobon-03、igyobon-04–igyobon-05、igyobon-06、igyobon-07–igyobon-11、igyobon-11	0.98	高	〔抄出〕	略あり
+kyogyo-gyo-14	1	信力增上者。信名	穩衆生。慈有三種	又（十住毘婆沙論）	T26n1521	0029a09–0029a17	0.99	高	〔乃至〕	
+kyogyo-gyo-15	1	佛法有無量門。如	因緣　願佛常念我	又（十住毘婆沙論）	igyobon	igyobon-03、igyobon-04–igyobon-05、igyobon-06、igyobon-07–igyobon-11、igyobon-11	0.98	高	〔抄出〕	略あり
 kyogyo-gyo-16	1	我依修多羅眞實功	速滿足功德大寶海	淨土論	joron	joron-02–joron-04	1.00	高		
-kyogyo-gyo-17	1	菩薩入四種門自利	多羅三藐三菩提故	淨土論	joron	joron-23–joron-24	0.96	高	〔抄出〕	
+kyogyo-gyo-17	1	菩薩入四種門自利	多羅三藐三菩提故	又（淨土論）	joron	joron-23–joron-24	0.96	高	〔抄出〕	
 kyogyo-gyo-18	1	謹案龍樹菩薩十住	教。傍經作願生偈	論註	ronchu	ronchu-jo-001–ronchu-jo-002	0.99	高	〔已上〕	
-kyogyo-gyo-19	1	又所願不輕。若如	彌陀如來安樂淨土	論註	ronchu	ronchu-jo-006、ronchu-jo-007、ronchu-ge-056	1.00	高	〔已上抄出〕	略あり
+kyogyo-gyo-19	1	又所願不輕。若如	彌陀如來安樂淨土	又（論註）	ronchu	ronchu-jo-006、ronchu-jo-007、ronchu-ge-056	1.00	高	〔已上抄出〕	略あり
 kyogyo-gyo-20	1	觀佛三昧經云。令	一切三昧中王故也	安樂集	anrakushu	anrakushu-jo-06	0.99	高		
-kyogyo-gyo-21	1	如摩訶衍中說云。	來一切諸障皆除也	安樂集	anrakushu	anrakushu-ge-31	1.00	高		
-kyogyo-gyo-22	1	大經讚云。若聞阿	。是故至心稽首禮	安樂集	anrakushu	anrakushu-ge-33	1.00	高		
-kyogyo-gyo-23	1	又如目連所問經。	不捨難依易行道矣	安樂集	anrakushu	anrakushu-jo-27	1.00	高	〔已上〕	
+kyogyo-gyo-21	1	如摩訶衍中說云。	來一切諸障皆除也	又（安樂集）	anrakushu	anrakushu-ge-31	1.00	高		
+kyogyo-gyo-22	1	大經讚云。若聞阿	。是故至心稽首禮	又（安樂集）	anrakushu	anrakushu-ge-33	1.00	高		
+kyogyo-gyo-23	1	又如目連所問經。	不捨難依易行道矣	又（安樂集）	anrakushu	anrakushu-jo-27	1.00	高	〔已上〕	
 kyogyo-gyo-24	1	又如文殊般若云。	教故。隨順佛語故	光明寺和尚	ojoraisan	ojoraisan-05–ojoraisan-06	0.99	高	〔已上〕	
-kyogyo-gyo-25	1	唯觀念佛衆生攝取	取不捨故名阿彌陀	光明寺和尚	ojoraisan	ojoraisan-09	1.00	高	〔已上〕	
-kyogyo-gyo-26	1	彌陀智願海。深廣	一念。皆當得生彼	光明寺和尚	ojoraisan	ojoraisan-23–ojoraisan-24	1.00	高	〔要抄〕	
-kyogyo-gyo-27	1	現是生死凡夫罪障	弘誓願。攝受弟子	光明寺和尚	ojoraisan	ojoraisan-48	0.92	高	〔已上〕	
-kyogyo-gyo-28	1	問曰。稱念禮觀阿	尚禮懺也。依之〕	光明寺和尚	ojoraisan	ojoraisan-49	0.95	高		
-kyogyo-gyo-29	1	言弘願者。如大經	願業力為增上緣也	光明寺和尚	kangyosho	kangyosho-gengi-05	1.00	高		
-kyogyo-gyo-30	1	言南無者。即是歸	以斯義故必得往生	光明寺和尚	kangyosho	kangyosho-gengi-22	1.00	高		
-kyogyo-gyo-31	1	言攝生增上緣者。	。故名攝生增上緣	光明寺和尚	kannenbomon	kannenbomon-34	1.00	高		
-kyogyo-gyo-32	1	欲使善惡凡夫回心	此亦是證生增上緣	光明寺和尚	kannenbomon	kannenbomon-40	1.00	高	〔已上〕	
-kyogyo-gyo-33	1	門門不同八萬四。	。選得彌陀弘誓門	光明寺和尚	hanjusan	hanjusan-05–hanjusan-10	0.73	中	〔已上抄要〕	抄要。離れた三か所の句をつないで引かれている
+kyogyo-gyo-25	1	唯觀念佛衆生攝取	取不捨故名阿彌陀	又（光明寺和尚）	ojoraisan	ojoraisan-09	1.00	高	〔已上〕	
+kyogyo-gyo-26	1	彌陀智願海。深廣	一念。皆當得生彼	又（光明寺和尚）	ojoraisan	ojoraisan-23–ojoraisan-24	1.00	高	〔要抄〕	
+kyogyo-gyo-27	1	現是生死凡夫罪障	弘誓願。攝受弟子	又（光明寺和尚）	ojoraisan	ojoraisan-48	0.92	高	〔已上〕	
+kyogyo-gyo-28	1	問曰。稱念禮觀阿	尚禮懺也。依之〕	又（光明寺和尚）	ojoraisan	ojoraisan-49	0.95	高		
+kyogyo-gyo-29	1	言弘願者。如大經	願業力為增上緣也	又（光明寺和尚）	kangyosho	kangyosho-gengi-05	1.00	高		
+kyogyo-gyo-30	1	言南無者。即是歸	以斯義故必得往生	又（光明寺和尚）	kangyosho	kangyosho-gengi-22	1.00	高		
+kyogyo-gyo-31	1	言攝生增上緣者。	。故名攝生增上緣	又（光明寺和尚）	kannenbomon	kannenbomon-34	1.00	高		
+kyogyo-gyo-32	1	欲使善惡凡夫回心	此亦是證生增上緣	又（光明寺和尚）	kannenbomon	kannenbomon-40	1.00	高	〔已上〕	
+kyogyo-gyo-33	1	門門不同八萬四。	。選得彌陀弘誓門	又（光明寺和尚）	hanjusan	hanjusan-05–hanjusan-10	0.73	中	〔已上抄要〕	抄要。離れた三か所の句をつないで引かれている
 kyogyo-gyo-35	1	夫如來設敎。廣略	　至彼還同法性身	淨土五會念佛略法事儀讚	T47n1983	0474c24–0474c27、0476b14–0476b17、0475c12–0475c16、0479c14–0479c21、0480a06–0480c08、0481b13–0482a05、0487b11–0487b12	0.82	高	〔已上〕	略あり
 kyogyo-gyo-36	1	如來廣說有二。初	因果卽所攝所益也	憬興師	T37n1748	0147c12–0147c14	1.00	高		
-kyogyo-gyo-37	1	悲華經諸菩薩本授	威德廣大清淨佛土	憬興師	T03n0157	0183b19、0184c19–0184c21、0184c22–0184c23、0184c24–0184c26	0.67	低	〔已上〕	述文賛の中の所在は機械で当たらない。所在は、中に引かれている悲華経の番地（孫引き）
-kyogyo-gyo-38	1	福智二嚴成就故。	衆生故。令功德成	憬興師	T37n1748	0154b18–0154b19	0.92	高		
-kyogyo-gyo-39	1	籍久遠因値佛。聞	佛。聞法可慶喜故	憬興師	T37n1748	0165c21	1.00	高		
-kyogyo-gyo-40	1	人聖國妙。誰不盡	生。故云著無上下	憬興師	T37n1748	0163b17–0163b21	0.97	高		
-kyogyo-gyo-41	1	易往而無人。其國	不違逆。卽易往也	憬興師	T37n1748	0163c05–0163c08	0.43	中		経文の句を挙げて釈を添えた形。原典と並び・字が違う（AI が原典の字で確かめた）
-kyogyo-gyo-42	1	本願力故〔卽徃誓	願故〔必果遂故〕	憬興師	T37n1748	0156c15–0156c17	0.57	中		経文の句を挙げて釈を割注にした形。原典と並びが違う
-kyogyo-gyo-43	1	總而言之。欲令凡	意故。須顯彼土勝	憬興師	T37n1748	0159c18–0159c19	0.85	高		
-kyogyo-gyo-44	1	既言於此土修菩薩	於此方。寶海亦然	憬興師	T37n1748	0161a06–0161a07	1.00	高		
-kyogyo-gyo-45	1	聞佛威德廣大故。	大故。得不退轉也	憬興師	T37n1748	0170c28	0.67	中	〔已上〕	原典と字が違う
+kyogyo-gyo-37	1	悲華經諸菩薩本授	威德廣大清淨佛土	又（憬興師）	T03n0157	0183b19、0184c19–0184c21、0184c22–0184c23、0184c24–0184c26	0.67	低	〔已上〕	述文賛の中の所在は機械で当たらない。所在は、中に引かれている悲華経の番地（孫引き）
+kyogyo-gyo-38	1	福智二嚴成就故。	衆生故。令功德成	又（憬興師）	T37n1748	0154b18–0154b19	0.92	高		
+kyogyo-gyo-39	1	籍久遠因値佛。聞	佛。聞法可慶喜故	又（憬興師）	T37n1748	0165c21	1.00	高		
+kyogyo-gyo-40	1	人聖國妙。誰不盡	生。故云著無上下	又（憬興師）	T37n1748	0163b17–0163b21	0.97	高		
+kyogyo-gyo-41	1	易往而無人。其國	不違逆。卽易往也	又（憬興師）	T37n1748	0163c05–0163c08	0.43	中		経文の句を挙げて釈を添えた形。原典と並び・字が違う（AI が原典の字で確かめた）
+kyogyo-gyo-42	1	本願力故〔卽徃誓	願故〔必果遂故〕	又（憬興師）	T37n1748	0156c15–0156c17	0.57	中		経文の句を挙げて釈を割注にした形。原典と並びが違う
+kyogyo-gyo-43	1	總而言之。欲令凡	意故。須顯彼土勝	又（憬興師）	T37n1748	0159c18–0159c19	0.85	高		
+kyogyo-gyo-44	1	既言於此土修菩薩	於此方。寶海亦然	又（憬興師）	T37n1748	0161a06–0161a07	1.00	高		
+kyogyo-gyo-45	1	聞佛威德廣大故。	大故。得不退轉也	又（憬興師）	T37n1748	0170c28	0.67	中	〔已上〕	原典と字が違う
 kyogyo-gyo-46	1	總官張掄云。佛號	淨樂居士張掄勸緣	樂邦文類	T47n1969A	0179a13–0179a20	0.96	高	〔已上〕	
 kyogyo-gyo-47	1	良由佛名從眞應身	淨土。何必生疑乎	台教祖師山陰〔慶文法師〕			0.00	低	〔已上〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
 kyogyo-gyo-48	1	況我佛大慈開示淨	信心卽是往生因種	律宗祖師元照	T37n1754	0285b11–0285b16	0.94	高	〔已上〕	
-kyogyo-gyo-49	1	今淨土諸經竝不言	破邪疑。當生正信	律宗祖師元照	T37n1754	0283c18–0284a13	0.96	高	〔已上彼文〕	
-kyogyo-gyo-50	1	一乘極唱終歸。咸	。萬德總彰於四字	律宗祖師元照	T37n1761	0356b13–0356b18	1.00	高	〔已上〕	
-kyogyo-gyo-51	1	況我彌陀以名攝物	善根。是多功德也	律宗祖師元照	T37n1761	0362a22–0362a24	0.98	高	〔已上〕	
-kyogyo-gyo-52	1	正念中。凡人臨終	文勸生。其利在此	律宗祖師元照	T37n1761	0362b13–0362b17	0.97	高	〔已上〕	
+kyogyo-gyo-49	1	今淨土諸經竝不言	破邪疑。當生正信	又（律宗祖師元照）	T37n1754	0283c18–0284a13	0.96	高	〔已上彼文〕	
+kyogyo-gyo-50	1	一乘極唱終歸。咸	。萬德總彰於四字	又（律宗祖師元照）	T37n1761	0356b13–0356b18	1.00	高	〔已上〕	
+kyogyo-gyo-51	1	況我彌陀以名攝物	善根。是多功德也	又（律宗祖師元照）	T37n1761	0362a22–0362a24	0.98	高	〔已上〕	
+kyogyo-gyo-52	1	正念中。凡人臨終	文勸生。其利在此	又（律宗祖師元照）	T37n1761	0362b13–0362b17	0.97	高	〔已上〕	
 kyogyo-gyo-53	1	唯安養淨業捷直可	。達于京邑。文帝	慈雲法師	T37n1754	0285b16–0285b27	0.97	高		
 kyogyo-gyo-54	1	了義中了義。圓頓	了義。圓頓中圓頓	慈雲讃	T37n1754	0280a23–0280a24	0.50	中	〔已上〕	前半の句だけ合う。同じ句は『往生浄土決疑行願二門』（大正蔵47巻 145b・c）と楽邦文類にもある
-kyogyo-gyo-55	1	圓頓一乘純一無雜	圓頓一乘純一無雜	大智唱			0.00	低	〔已上〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-gyo-55	1	圓頓一乘純一無雜	圓頓一乘純一無雜	大智唱			0.62	低	〔已上〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
 kyogyo-gyo-56	1	佛名乃是積劫薰修	是故稱之獲益非淺	律宗戒度	X22n0411	0093a16–0093a17	0.96	高	〔已上〕	
-kyogyo-gyo-57	1	今若以我心口稱念	無量功德無不具足	律宗用欽			0.20	低	〔已上〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
-kyogyo-gyo-58	1	一切諸佛歷微塵劫	中亦須收於彌陀也	律宗用欽			0.00	低	〔已上〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-gyo-57	1	今若以我心口稱念	無量功德無不具足	律宗用欽			0.28	低	〔已上〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-gyo-58	1	一切諸佛歷微塵劫	中亦須收於彌陀也	又（律宗用欽）			0.00	低	〔已上〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
 kyogyo-gyo-59	1	問。念佛三昧何因	功德故得滅無量罪	三論祖師嘉祥	T37n1752	0242c19–0242c21	0.97	高	〔已上〕	
 kyogyo-gyo-60	1	諸佛皆德施名。稱	稱名往生此有何惑	法相祖師法位			0.00	低	〔已上〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
 kyogyo-gyo-61	1	念佛三昧善之最上	首。故曰三昧王焉	禪宗飛錫	T47n1967	0136c23–0136c24	1.00	高	〔已上〕	
 kyogyo-gyo-62	1	雙卷經三輩之業雖	唯稱彌陀得生極樂	往生要集	ojoyoshu-ge-hon	ojoyoshu-ge-hon-32	0.97	高	〔已上〕	
-kyogyo-gyo-63	1	應依心地觀經六種	常能利益一切衆生	往生要集	ojoyoshu-jo-matsu	ojoyoshu-jo-matsu-12	1.00	高	〔已上〕	
+kyogyo-gyo-63	1	應依心地觀經六種	常能利益一切衆生	又（往生要集）	ojoyoshu-jo-matsu	ojoyoshu-jo-matsu-12	1.00	高	〔已上〕	
 kyogyo-gyo-64	1	一應念一稱南無佛	歸命禮圓融萬德尊	信和尚	ojoyoshu-jo-matsu	ojoyoshu-jo-matsu-12	0.99	高	〔已上〕	
-kyogyo-gyo-65	1	波利質多樹華一日	雖千歲薰所不能及	信和尚	ojoyoshu-jo-matsu	ojoyoshu-jo-matsu-32	0.88	高	〔已上〕	
-kyogyo-gyo-66	1	如一斤石汁能變千	沙見昴星則出菓實	信和尚	ojoyoshu-ge-matsu	ojoyoshu-ge-matsu-32	0.97	高	〔已上〕	
+kyogyo-gyo-65	1	波利質多樹華一日	雖千歲薰所不能及	又（信和尚）	ojoyoshu-jo-matsu	ojoyoshu-jo-matsu-32	0.88	高	〔已上〕	
+kyogyo-gyo-66	1	如一斤石汁能變千	沙見昴星則出菓實	又（信和尚）	ojoyoshu-ge-matsu	ojoyoshu-ge-matsu-32	0.97	高	〔已上〕	
 kyogyo-gyo-67	1	南無阿彌陀佛〔往	生之業念佛爲本〕	選擇本願念佛集〔源空集〕	senchakushu	senchakushu-01	0.93	高		
-kyogyo-gyo-68	1	夫速欲離生死。二	得生。依佛本願故	選擇本願念佛集〔源空集〕	senchakushu	senchakushu-65	0.95	高	〔已上〕	
+kyogyo-gyo-68	1	夫速欲離生死。二	得生。依佛本願故	又（選擇本願念佛集〔源空集〕）	senchakushu	senchakushu-65	0.95	高	〔已上〕	
 kyogyo-gyo-70	1	彼安樂國土。莫非	同一念佛無別道故	論註	ronchu	ronchu-ge-075	1.00	高	〔已上〕	
 kyogyo-gyo-74	1	佛語彌勒。其有得	則是具足無上功德	大本	daikyo	daikyo-ge-47	1.00	高	〔已上〕	
 kyogyo-gyo-75	1	下至一念。	下至一念。	光明寺和尙			0.00	低		短い句。機械では当てていない
-kyogyo-gyo-75	2	一聲一念。	一聲一念。	光明寺和尙			0.00	低		短い句。機械では当てていない
-kyogyo-gyo-75	3	專心專念	專心專念	光明寺和尙			0.00	低	〔已上〕	短い句。機械では当てていない
+kyogyo-gyo-75	2	一聲一念。	一聲一念。	又（光明寺和尙）			0.00	低		短い句。機械では当てていない
+kyogyo-gyo-75	3	專心專念	專心專念	又（光明寺和尙）			0.00	低	〔已上〕	短い句。機械では当てていない
 kyogyo-gyo-76	1	深心卽是眞實信心	有疑心。故名深心	智昇師集諸經禮懺儀下卷	T47n1982	0466a28–0466b03	0.97	高	〔已上〕	往生礼讃の文。arcnote では往生礼讃 段2
-kyogyo-gyo-79	1	十念相續者。是聖	亦好。此亦依聖教	安樂集	anrakushu	anrakushu-jo-22	0.94	高	〔已上〕	
+kyogyo-gyo-79	1	十念相續者。是聖	亦依聖教〔已上〕	安樂集	anrakushu	anrakushu-jo-22	0.91	高	〔已上〕	
 kyogyo-gyo-82	1	言本願力者。示大	信心。勿自局分也	論	ronchu	ronchu-ge-122、ronchu-ge-123–ronchu-ge-126	0.99	高	〔已上〕	略あり
 kyogyo-gyo-83	1	或於此方破惑證眞	非方便。令悟自心	元照律師	T37n1754	0279b21–0279b24	0.98	高	〔已上〕	
 kyogyo-gyo-85	1	善男子。實諦者名	一道淸淨無有二也	涅槃經	T12n0374	0443b23–0443b26	1.00	高		
-kyogyo-gyo-86	1	云何菩薩信順一實	是故菩薩信順不逆	涅槃經	T12n0374	0515b10–0515b13	1.00	高	〔已上〕	
-kyogyo-gyo-87	1	善男子。畢竟有二	無明覆故不能得見	涅槃經	T12n0374	0524c11–0524c16	1.00	高	〔已上〕	
-kyogyo-gyo-88	1	云何爲一。一切衆	非非一。無數法故	涅槃經	T12n0374	0526a11–0526a13	1.00	高	〔已上〕	
+kyogyo-gyo-86	1	云何菩薩信順一實	是故菩薩信順不逆	又（涅槃經）	T12n0374	0515b10–0515b13	1.00	高	〔已上〕	
+kyogyo-gyo-87	1	善男子。畢竟有二	無明覆故不能得見	又（涅槃經）	T12n0374	0524c11–0524c16	1.00	高	〔已上〕	
+kyogyo-gyo-88	1	云何爲一。一切衆	非非一。無數法故	又（涅槃經）	T12n0374	0526a11–0526a13	1.00	高	〔已上〕	
 kyogyo-gyo-89	1	文殊法常爾。法王	智慧。力無畏亦然	華嚴經	T09n0278	0429b18–0429b21	1.00	高	〔已上〕	
 kyogyo-gyo-92	1	聲聞或菩薩。莫能	所測。唯佛獨明了	大本	daikyo	daikyo-ge-27	1.00	高	〔已上〕	
 kyogyo-gyo-93	1	何者莊嚴不虛作住	竟不差。故曰成就	淨土論	ronchu	ronchu-ge-089	1.00	高		略あり
-kyogyo-gyo-94	1	海者。言佛一切種	大乘根不可傾動也	淨土論	ronchu	ronchu-jo-033	0.95	高	〔已上〕	
+kyogyo-gyo-94	1	海者。言佛一切種	大乘根不可傾動也	又（淨土論）	ronchu	ronchu-jo-033	0.95	高	〔已上〕	
 kyogyo-gyo-95	1	我依菩薩藏頓教一	菩薩藏頓教一乘海	光明師	kangyosho	kangyosho-gengi-01	1.00	高		
-kyogyo-gyo-96	1	瓔珞經中說漸教。	說卽是頓教菩提藏	光明師	hanjusan	hanjusan-03	0.93	高	〔已上〕	
+kyogyo-gyo-96	1	瓔珞經中說漸教。	說卽是頓教菩提藏	又（光明師）	hanjusan	hanjusan-03	0.93	高	〔已上〕	
 kyogyo-gyo-97	1	宗曉禪師云。睘丹	一言轉惡業成善業	樂邦文類	T47n1969A	0213b26	0.48	中	〔已上〕	原典と字が違う（原典は「點鐵成金」「革凡成聖」）
+kyogyo-shin-02	1	設我得佛。十方衆	唯除五逆誹謗正法	大經	daikyo	daikyo-jo-07	1.00	高	〔已上〕	
+kyogyo-shin-03	1	若我證得無上覺時	誹謗正法及諸聖人	無量壽如來會	nyoraie	nyoraie-jo-34	1.00	高	〔已上〕	
+kyogyo-shin-04	1	諸有衆生聞其名號	唯除五逆誹謗正法	經	daikyo	daikyo-ge-22	1.00	高	〔已上〕	
+kyogyo-shin-05	1	他方佛國所有有情	誹謗正法及謗聖者	無量壽如來會	nyoraie	nyoraie-ge-19	0.96	高	〔已上〕	
+kyogyo-shin-06	1	聞法能不忘。見敬	親友。是故當發意	又（無量壽如來會）	daikyo	daikyo-ge-27	1.00	高	〔已上〕	「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-shin-07	1	如是等類。大威德	能生廣大佛法異門	又（無量壽如來會）	nyoraie	nyoraie-ge-53	1.00	高	〔已上〕	
+kyogyo-shin-08	1	如來功德。佛自知	。常令諸佛而生喜	又（無量壽如來會）	nyoraie	nyoraie-ge-56	0.98	高	〔抄出〕	
+kyogyo-shin-09	1	稱彼如來名。如彼	故論主建言我一心	論註	ronchu	ronchu-ge-052	0.99	高	〔已上〕	
+kyogyo-shin-10	1	〔曇鸞和尚造也〕	。故我頂禮願往生	讃阿彌陀佛偈	sanamidabutsuge	sanamidabutsuge-24	0.82	高	〔已上〕	
+kyogyo-shin-11	1	言如意者有二種。	開悟。各益不同也	光明寺觀經義	kangyosho	kangyosho-jozen-17	1.00	高	〔已上〕	
+kyogyo-shin-12	1	此五濁五苦等。通	者。即非凡數攝也	又（光明寺觀經義）	kangyosho	kangyosho-jobun-11	1.00	高	〔抄出〕	
+kyogyo-shin-13	1	從何等爲三下至必	義。應知〔已上〕	又（光明寺觀經義）	kangyosho	kangyosho-sanzen-03–kangyosho-sanzen-04、kangyosho-sanzen-04–kangyosho-sanzen-06、kangyosho-sanzen-07、kangyosho-sanzen-08、kangyosho-sanzen-08–kangyosho-sanzen-09、kangyosho-sanzen-09–kangyosho-sanzen-13	0.98	高	〔已上〕	略あり
+kyogyo-shin-14	1	敬白一切往生知識	發起我等無上信心	又（光明寺觀經義）	hanjusan	hanjusan-01	1.00	高	〔已上〕	
+kyogyo-shin-15	1	集諸經禮懺儀〔上	一心。皆當得生彼	貞元新定釋教目錄卷第十一	T47n1982	0466a02–0466b03、0469b13–0469b14	0.67	中	〔抄出〕	貞元録の文に続けて、集諸経礼懺儀の要文を引かれる。所在は礼懺儀（貞元録の文の所在は当てていない）
+kyogyo-shin-16	1	入法界品言。譬如	不能斷滅亦無損減	往生要集	ojoyoshu-jo-matsu	ojoyoshu-jo-matsu-31	0.96	高	〔已上〕	
+kyogyo-shin-17	1	我亦在彼攝取之中	大悲無倦常照我身	又（往生要集）	ojoyoshu-jo-matsu	ojoyoshu-jo-matsu-62	1.00	高	〔已上〕	
+kyogyo-shin-22	1	不生欲覺瞋覺害覺	令諸衆生功德成就	大經	daikyo	daikyo-jo-09	0.99	高	〔已上〕	
+kyogyo-shin-23	1	佛告阿難。彼法處	利益世間大願圓滿	無量壽如來會	nyoraie	nyoraie-jo-67	1.00	高	〔略出〕	略あり
+kyogyo-shin-24	1	欲回此雜毒之行求	眞實故。名至誠心	光明寺和尚	kangyosho	kangyosho-sanzen-04	1.00	高	〔抄要〕	略あり
+kyogyo-shin-29	1	諸有衆生聞其名號	信心歡喜乃至一念	經	daikyo	daikyo-ge-22	1.00	高	〔已上〕	
+kyogyo-shin-30	1	他方佛國所有有情	能發一念淨信歡喜	又（經）	nyoraie	nyoraie-ge-19	0.92	高	〔已上〕	「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-shin-31	1	善男子。大慈大悲	。佛性者卽是如來	涅槃經	T12n0374	0556c14–0557a01	0.98	高	〔已上〕	
+kyogyo-shin-32	1	或說阿耨多羅三藐	若說信心則已攝盡	又（涅槃經）	T12n0374	0573c28–0573c29	1.00	高	〔已上〕	
+kyogyo-shin-33	1	信復有二種。一從	。是名爲信不具足	又（涅槃經）	T12n0374	0575b29–0575c08	0.99	高	〔已上抄出〕	
+kyogyo-shin-34	1	聞此法歡喜信心無	上道。與諸如來等	華嚴經	T09n0278	0788a29–0788b01	1.00	高		
+kyogyo-shin-35	1	如來能永斷一切衆	心所樂普皆令滿足	又（華嚴經）	T10n0279	0326c13–0326c14	1.00	高		
+kyogyo-shin-36	1	信爲道元功德母。	。則處生死無疲厭	又（華嚴經）	T10n0279	0072b18–0072c01、0072c07–0073a12	0.99	高	〔略抄〕	略あり
+kyogyo-shin-37	1	名如實修行相應。	故論主建言我一心	論註	ronchu	ronchu-ge-052	1.00	高	〔已上〕	
+kyogyo-shin-38	1	經始稱如是。彰信	如是。彰信爲能入	又（論註）	ronchu	ronchu-ge-127	1.00	高	〔已上〕	
+kyogyo-shin-40	1	至心廻向。願生彼	唯除五逆誹謗正法	經	daikyo	daikyo-ge-22	1.00	高	〔已上〕	
+kyogyo-shin-41	1	愛樂所有善根廻向	誹謗正法及謗聖者	又（經）	nyoraie	nyoraie-ge-19	0.98	高	〔已上〕	「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-shin-42	1	云何廻向。不捨一	首得成就大悲心故	淨土論	ronchu	ronchu-ge-056	1.00	高	〔已上〕	
+kyogyo-shin-43	1	淨入願心者。論曰	。非無因他因有也	又（淨土論）	ronchu	ronchu-ge-097	0.98	高	〔已上〕	
+kyogyo-shin-44	1	出第五門者。以大	故。是名出第五門	又論	joron	joron-23	0.96	高	〔已上〕	
+kyogyo-shin-45	1	又廻向發願生者。	卽失往生之大益也	光明寺和尙	kangyosho	kangyosho-sanzen-09	0.99	高	〔已上〕	
+kyogyo-shin-47	1	道俗時衆等。各發	念後。果得涅槃者	觀經義	kangyosho	kangyosho-gengi-01	0.96	高	〔抄要〕	
+kyogyo-shin-48	1	眞心徹到厭苦娑婆	尊。何能免斯長歎	又（觀經義）	kangyosho	kangyosho-jobun-09	0.95	高		
+kyogyo-shin-49	1	言金剛者卽是無漏	者卽是無漏之體也	又（觀經義）	kangyosho	kangyosho-jozen-06	1.00	高	〔已上〕	
+kyogyo-shin-53	1	按王舍城所說無量	切衆生。共向佛道	論註	ronchu	ronchu-ge-105	0.98	高	〔抄出〕	
+kyogyo-shin-54	1	他不能爲故甚難。	。擧世未見故希有	元照律師	T37n1761	0363b17–0363b18	1.00	高		
+kyogyo-shin-55	1	念佛法門不簡愚智	可謂世間甚難信也	又（元照律師）	T37n1761	0363c01–0363c04	1.00	高		
+kyogyo-shin-56	1	於此惡世修行成佛	。使衆生聞而信受	又（元照律師）	T37n1761	0363b18–0363c06	0.95	高	〔已上〕	
+kyogyo-shin-57	1	說法難中。良以此	無人。故知難信矣	律宗用欽			0.00	低		手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-shin-58	1	不簡愚智〔性有利	等等･不可思議光	聞持記	X22n0420	0283b15–0284a03	0.53	中	〔已上〕	句を挙げて釈を割注にした形。原典と並びが違う
+kyogyo-shin-59	1	修淨土者常多。得	攝持。必然之理也	樂邦文類後序	T47n1969A	0228c06–0228c11	1.00	高	〔已上〕	
+kyogyo-shin-61	1	諸有衆生。聞其名	得往生。住不退轉	大經	daikyo	daikyo-ge-22	1.00	高		
+kyogyo-shin-62	1	他方佛國所有衆生	能發一念淨信歡喜	又（大經）	nyoraie	nyoraie-ge-19	1.00	高		「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-shin-62	2	其佛本願力。聞名	願力。聞名欲往生	又（大經）	daikyo	daikyo-ge-27	1.00	高		
+kyogyo-shin-62	3	聞佛聖德名	聞佛聖德名	又（大經）	nyoraie	nyoraie-ge-23	1.00	高	〔已上〕	「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-shin-63	1	云何名爲聞不具足	是故名爲聞不具足	涅槃經	T12n0374	0575c24–0576a01	0.99	高	〔已上〕	
+kyogyo-shin-64	1	一心專念。	一心專念。	光明寺和尙			0.00	低		手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-shin-64	2	專心專念	專心專念	又（光明寺和尙）			0.00	低	〔已上〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-shin-67	1	願生彼安樂淨土者	要發無上菩提心也	論註	ronchu	ronchu-ge-105	1.00	高		
+kyogyo-shin-68	1	是心作佛者。言心	火燒。木卽爲火也	又（論註）	ronchu	ronchu-jo-030	1.00	高		
+kyogyo-shin-69	1	是心作佛。是心是	佛。是心外無異佛	光明			0.57	低	〔已上〕	機械では当たらない（確かめていない）。当たったのは観経の経文の句だけ
+kyogyo-shin-72	1	菩提者天竺語。此	心。心者卽慮知也	止觀一	T46n1911	0004a19–0004a20	0.72	中	〔已上〕	
+kyogyo-shin-74	1	超發無上殊勝之願	超發無上殊勝之願	大本	daikyo	daikyo-jo-06	1.00	高		
+kyogyo-shin-75	1	我建超世願。必至	所聞。誓不成正覺	又（大本）	daikyo	daikyo-jo-08	1.00	高		
+kyogyo-shin-76	1	必得超絕去。往生	逆違。自然之所牽	又（大本）	daikyo	daikyo-ge-31	1.00	高	〔已上〕	
+kyogyo-shin-77	1	可得超絕去。往生	逆違。自然之隨牽	大阿彌陀經	daiamidakyo	daiamidakyo-ge-012	1.00	高	〔已上〕	
+kyogyo-shin-79	1	會當成佛道廣度生	成佛道廣度生死流	大本	daikyo	daikyo-ge-27	1.00	高		
+kyogyo-shin-80	1	會當作世尊將度一	尊將度一切生老死	又（大本）	byodogakukyo	byodogakukyo-2-54	1.00	高	〔已上〕	「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-shin-81	1	又涅槃者。名爲洲	是故涅槃名爲洲渚	涅槃經	T12n0374	0527a17–0527a19	1.00	高	〔已上〕	
+kyogyo-shin-82	1	白諸行者。凡夫生	亡。則形名頓絕也	光明師	hanjusan	hanjusan-37	1.00	高		
+kyogyo-shin-83	1	仰願一切往生人等	。豈非快哉。應知	又（光明師）	ojoraisan	ojoraisan-06	0.99	高	〔已上〕	
+kyogyo-shin-85	1	設我得佛。十方無	深摠持者不取正覺	大本	daikyo	daikyo-jo-07	0.98	高		
+kyogyo-shin-86	1	若我成佛。周徧十	若不爾者不取菩提	無量壽如來會	nyoraie	nyoraie-jo-49	0.91	高	〔已上〕	
+kyogyo-shin-87	1	聞法能不忘。見敬	大慶。則我善親友	又（無量壽如來會）	daikyo	daikyo-ge-27	1.00	高		「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-shin-88	1	其有至心願生安樂	智慧明達功德殊勝	又（無量壽如來會）	daikyo	daikyo-ge-32	1.00	高		「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-shin-89	1	廣大勝解者	廣大勝解者	又（無量壽如來會）			0.00	低		手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-shin-90	1	如是等類大威德者	者。能生廣大異門	又（無量壽如來會）	nyoraie	nyoraie-ge-53	1.00	高		
+kyogyo-shin-91	1	若念佛者。當知。	人是人中分陀利華	又（無量壽如來會）	kangyo	kangyo-32	1.00	高	〔已上〕	「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-shin-92	1	據諸部大乘明說聽	行大悲人〔已上〕	安樂集	anrakushu	anrakushu-jo-04、anrakushu-ge-30、anrakushu-jo-11、anrakushu-ge-33	0.98	高	〔抄出〕	略あり
+kyogyo-shin-93	1	唯恨衆生疑不疑。	。彌陀淨土云何入	光明師	hanjusan	hanjusan-09、hanjusan-13	0.98	高		略あり
+kyogyo-shin-94	1	佛世甚難値。人有	普化。眞成報佛恩	又（光明師）	ojoraisan	ojoraisan-24	0.95	高		
+kyogyo-shin-95	1	彌陀身色如金山。	。十地願行自然彰	又（光明師）	ojoraisan	ojoraisan-41	0.95	高		
+kyogyo-shin-96	1	但有專念阿彌陀佛	是現生護念增上緣	又（光明師）	kannenbomon	kannenbomon-16	1.00	高	〔已上〕	
+kyogyo-shin-97	1	言心歡喜得忍者。	。非解行已上忍也	又（光明師）	kangyosho	kangyosho-jobun-11	0.99	高		
+kyogyo-shin-98	1	從若念佛者下至生	滿。道場之座豈賒	又（光明師）	kangyosho	kangyosho-sanzen-34	0.98	高	〔已上〕	
+kyogyo-shin-99	1	我聞無量壽經。衆	之神方。應皆信受	王日休	T47n1970	0283a20–0283a24	0.85	高	〔已上〕	
+kyogyo-shin-100	1	佛告彌勒。於此世	數諸佛。次如彌勒	大經	daikyo	daikyo-ge-46	1.00	高		
+kyogyo-shin-101	1	佛告彌勒。此佛土	不退轉。當生彼國	又（大經）	nyoraie	nyoraie-ge-50	1.00	高	〔抄出〕	「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-shin-102	1	至如華嚴極唱法華	可思議功德之利也	律宗用欽師			0.44	低	〔已上〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-shin-104	1	奇哉。佛力難思。	力難思。古今未有	禪宗智覺讚念佛行者	T47n1969A	0215a16	1.00	高		
+kyogyo-shin-105	1	嗚呼明教觀孰如智	書誠而願生彼土矣	律宗元照師	T47n1969A	0187a27–0187b03	1.00	高	〔已上〕	
+kyogyo-shin-107	1	佛教多門八萬四。	。正爲衆生機不同	光明師	hanjusan	hanjusan-07	1.00	高		
+kyogyo-shin-108	1	方便假門等無殊	方便假門等無殊	又（光明師）			0.00	低		手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-shin-109	1	門門不同名漸教。	。萬劫苦行證無生	又（光明師）	hanjusan	hanjusan-07	1.00	高	〔已上〕	
+kyogyo-shin-111	1	世尊常說。一切外	九十五種皆趣惡道	涅槃經	T12n0374	0426c03–0426c04	1.00	高	〔已上〕	
+kyogyo-shin-112	1	九十五種皆汙世。	。唯佛一道獨清閑	光明師	hojisan	hojisan-ge-088	1.00	高	〔已上〕	
+kyogyo-shin-114	1	迦葉世有三人。其	多羅三藐三菩提心	涅槃經	T12n0374	0431b24–0431c02	0.85	高	〔已上〕	
+kyogyo-shin-115	1	爾時王舍大城阿闍	）名尼乾陀若提子	又（涅槃經）	T12n0374	0474a27–0474a28、0474a29–0474b02、0474b03–0474b28、0474b29–0474c14、0474c18–0474c20、0475a01–0475a07、0475a10–0475a17、0474c14–0474c17、0475b27、0474b10、0475c04–0475c18、0475c21、0476a05、0476a23–0476b18、0476c04、0476c24–0476c25、0477a07–0477a08、0477b15–0477b18、0477b20–0477c01、0478a04–0478a06、0478a12–0478a14、0479b24–0479b27、0480b11–0480b21	0.91	高		略あり
+kyogyo-shin-116	1	善男子。如我所言	佛三帀。辭退還宮	又（涅槃經）	T12n0374	0480c06–0480c15、0480c17–0481a01、0481a12–0481b03、0481b13–0481b14、0482c04–0482c15、0483c02–0484b03、0484b09–0484b19、0484c08–0484c26、0484c27、0484c28–0485b11	0.98	高	〔已上〕	略あり
+kyogyo-shin-117	1	善男子。羅閱祇王	終不畢竟入於涅槃	又（涅槃經）	T12n0374	0565b03–0566a17	0.99	高	〔已上抄出〕	
+kyogyo-shin-120	1	問曰。無量壽經言	授。不得題之筆點	論註	ronchu	ronchu-jo-043	0.99	高	〔已上〕	
+kyogyo-shin-121	1	問曰。如四十八願	此義就抑止門解竟	光明寺和尙	kangyosho	kangyosho-sanzen-29	0.99	高	〔已上〕	
+kyogyo-shin-122	1	永絕譏嫌等無憂惱	謗法闡提廻心皆往	又（光明寺和尙）	hojisan	hojisan-jo-011	1.00	高	〔抄出〕	
+kyogyo-sho-02	1	設我得佛。國中人	滅度者。不取正覺	大經	daikyo	daikyo-jo-07	1.00	高	〔已上〕	
+kyogyo-sho-03	1	若我成佛。國中有	涅槃者。不取菩提	無量壽如來會	nyoraie	nyoraie-jo-27	1.00	高	〔已上〕	
+kyogyo-sho-04	1	其有衆生生彼國者	無諸邪聚及不定聚	經	daikyo	daikyo-ge-22	1.00	高		
+kyogyo-sho-05	1	彼佛國土清淨安穩	虚無之身無極之體	又（經）	daikyo	daikyo-jo-17	0.98	高		
+kyogyo-sho-06	1	彼國衆生若當生者	能了知建立彼因故	又（經）	nyoraie	nyoraie-ge-18	1.00	高	〔已上抄要〕	「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-sho-07	1	莊嚴妙聲功德成就	屬無量。焉可思議	淨土論	ronchu	ronchu-ge-073–ronchu-ge-075	0.99	高		
+kyogyo-sho-08	1	願往生者。本則三	〕一味。焉可思議	又（淨土論）	ronchu	ronchu-ge-078	1.00	高		
+kyogyo-sho-09	1	莊嚴清淨功德成就	涅槃分。焉可思議	又論	ronchu	ronchu-ge-060	1.00	高	〔已上抄要〕	
+kyogyo-sho-10	1	然二佛神力應亦齊	。是故頂禮平等力	安樂集	anrakushu	anrakushu-ge-46	0.99	高	〔已上〕	
+kyogyo-sho-11	1	言弘願者。如大經	卽證彼法性之常樂	光明寺疏	kangyosho	kangyosho-gengi-05	0.99	高		
+kyogyo-sho-12	1	西方寂靜無爲樂。	生平後入彼涅槃城	又（光明寺疏）	kangyosho	kangyosho-jozen-03	0.97	高	〔已上〕	
+kyogyo-sho-15	1	出第五門者。以大	故。是名出第五門	淨土論	joron	joron-23	0.96	高	〔已上〕	
+kyogyo-sho-16	1	還相者。生彼土已	首得成就大悲心故	論註	ronchu	ronchu-ge-056	1.00	高		
+kyogyo-sho-17	1	卽見彼佛。未證淨	教化地第五功德相	又（論註）	ronchu	ronchu-ge-090–ronchu-ge-122	0.99	高	〔已上抄出〕	
+kyogyo-butsu-02	1	設我得佛。光明有	佛國者。不取正覺	大經	daikyo	daikyo-jo-07	1.00	高		
+kyogyo-butsu-03	1	設我得佛。壽命有	他劫者。不取正覺	又願	daikyo	daikyo-jo-07	1.00	高		
+kyogyo-butsu-04	1	佛告阿難。無量壽	不能窮盡知其限極	願成就文	daikyo	daikyo-jo-11、daikyo-jo-11–daikyo-jo-12	0.99	高	〔抄出〕	略あり
+kyogyo-butsu-05	1	阿難以是義故。無	修羅等。皆得歡悅	無量壽如來會	nyoraie	nyoraie-jo-70	1.00	高	〔已上〕	
+kyogyo-butsu-06	1	速疾超便可到安樂	明土供養於無數佛	無量清淨平等覺經	byodogakukyo	byodogakukyo-2-54	1.00	高	〔已上〕	
+kyogyo-butsu-07	1	佛言。阿彌陀佛光	願往生阿彌陀佛國	佛說諸佛阿彌陀三耶三佛薩樓佛檀過度人道經〔支謙譯〕	daiamidakyo	daiamidakyo-jo-039、daiamidakyo-jo-039–daiamidakyo-jo-043	0.99	高	〔已上〕	略あり
+kyogyo-butsu-08	1	汝當生處。是阿彌	復退轉。我常祐護	不空羂索神變眞言經	T20n1092	0343c10–0343c13	1.00	高	〔已上〕	
+kyogyo-butsu-09	1	又解脱者名曰虚無	三歸依者亦復如是	涅槃經	T12n0374	0392a22–0392a24、0392a26–0392a29、0393c04、0393c03–0393c04、0395c04–0395c06、0395c15–0395c26	0.98	高	〔抄出〕	略あり
+kyogyo-butsu-10	1	光明者名不羸劣。	又光明者名爲智慧	又（涅槃經）	T12n0374	0402a28–0402a29	1.00	高	〔已上〕	
+kyogyo-butsu-11	1	善男子。一切有爲	無量無邊不可稱計	又（涅槃經）	T12n0374	0445c12–0445c16、0449a05–0449a14	0.98	高	〔抄出〕	略あり
+kyogyo-butsu-12	1	善男子。道有二種	是見。法而亦是有	又（涅槃經）	T12n0374	0465c11–0465c21、0465c22–0465c23、0465c23–0465c24	0.99	高	〔抄出〕	略あり
+kyogyo-butsu-13	1	善男子。有大樂故	以大樂故名大涅槃	又（涅槃經）	T12n0374	0503a27–0503b17	1.00	高	〔已上〕	
+kyogyo-butsu-14	1	不可稱量不可思議	是名善男子善女人	又（涅槃經）	T12n0374	0503c08–0503c22	1.00	高	〔抄出〕	
+kyogyo-butsu-15	1	善男子。諸佛如來	竟涅槃。是名菩薩	又（涅槃經）	T12n0374	0514c25–0515a01	0.99	高	〔已上〕	
+kyogyo-butsu-16	1	迦葉菩薩言。世尊	一闡提業亦復如是	又（涅槃經）	T12n0374	0562b26–0562c20	0.99	高	〔已上〕	
+kyogyo-butsu-17	1	善男子。如來具足	世諦法爲第一義諦	又（涅槃經）	T12n0374	0562c21–0563a13、0563b09–0564a28、0563c03–0563c04、0563c13–0563c24、0563c28–0564a19	0.99	高	〔抄出〕	略あり
+kyogyo-butsu-18	1	迦葉復言。世尊第	名菩提。亦名涅槃	又（涅槃經）	T12n0374	0465c02–0465c03	1.00	高	〔乃至〕	
+kyogyo-butsu-19	1	善男子。我於經中	定說佛身是無爲法	又（涅槃經）	T12n0374	0567a02–0567a11	1.00	高		
+kyogyo-butsu-20	1	如我所說十二部經	爲一法故說無量法	又（涅槃經）	T12n0374	0573a26–0573a27、0573c13–0573c24	1.00	高	〔抄出〕	略あり
+kyogyo-butsu-21	1	一切覺者名爲佛性	是名聞見〔畧出〕	又（涅槃經）	T12n0374	0527c27–0528a08、0528a10–0528a22	0.98	高		略あり
+kyogyo-butsu-22	1	世尊我一心。歸命	虚空。廣大無邊際	淨土論	joron	joron-01–joron-03	1.00	高	〔已上〕	
+kyogyo-butsu-23	1	莊嚴清淨功德成就	涅槃分。焉可思議	註論	ronchu	ronchu-ge-060	1.00	高		
+kyogyo-butsu-24	1	正道大慈悲。出世	中說因故名爲性。	又（註論）	ronchu	ronchu-jo-010	1.00	高		略あり
+kyogyo-butsu-24	2	性者是必然義･不	。故曰出世善根生	又（註論）	ronchu	ronchu-jo-010	0.99	高		
+kyogyo-butsu-25	1	問曰。尋法藏菩薩	眞不可思議之至也	又（註論）	ronchu	ronchu-jo-025	0.99	高		
+kyogyo-butsu-26	1	不可思議力者。總	法王善住持力所攝	又（註論）	ronchu	ronchu-ge-058	0.98	高		
+kyogyo-butsu-27	1	示現自利利他者。	乎。能神者神之耳	又（註論）	ronchu	ronchu-ge-080	0.99	高		
+kyogyo-butsu-28	1	何者莊嚴不虛作住	竟不差。故曰成就	又（註論）	ronchu	ronchu-ge-089	1.00	高	〔抄出〕	略あり
+kyogyo-butsu-29	1	〔曇鸞和尚造〕南	。咸各至心頭面禮	讃阿彌陀佛偈	sanamidabutsuge	sanamidabutsuge-01–sanamidabutsuge-14、sanamidabutsuge-47–sanamidabutsuge-50	0.98	高	〔已上抄出〕	略あり
+kyogyo-butsu-30	1	問曰。彌陀淨國爲	緣。致使五乘齊入	光明寺和尚	kangyosho	kangyosho-gengi-24–kangyosho-gengi-25	1.00	高		
+kyogyo-butsu-31	1	從我今樂生彌陀已	來密遣夫人別選也	又（光明寺和尚）	kangyosho	kangyosho-jobun-09	1.00	高		
+kyogyo-butsu-32	1	西方寂靜無爲樂。	生平後入彼涅槃城	又（光明寺和尚）	kangyosho	kangyosho-jozen-03	0.98	高		
+kyogyo-butsu-33	1	極樂無爲涅槃界。	。教念彌陀專復專	又（光明寺和尚）	hojisan	hojisan-ge-071	1.00	高		
+kyogyo-butsu-34	1	從佛逍遙歸自然。	。證得無爲法性身	又（光明寺和尚）	hojisan	hojisan-ge-059	0.97	高		
+kyogyo-butsu-35	1	彌陀妙果號曰無上	妙果號曰無上涅槃	又（光明寺和尚）	hojisan	hojisan-ge-106	1.00	高	〔已上抄出〕	
+kyogyo-butsu-36	1	無量光佛〔非算數	心柔輭願之所致也	憬興師	T37n1748	0155c03–0155c18	0.65	中	〔已上抄出〕	
+kyogyo-butsu-38	1	若知雖說無有能說	說。從念入於無念	起信論	T47n1967	0142b02–0142b08	0.41	中	〔略抄〕	念仏三昧宝王論の文と合う（起信論の文を引いて釈した所）。起信論そのものとは一部しか合わない
+kyogyo-kesin-03	1	設我得佛。十方衆	人前者。不取正覺	大經願	daikyo	daikyo-jo-07	1.00	高		
+kyogyo-kesin-04	1	願我成阿耨多羅三	卽便捨身來生我界	悲華經大施品	T03n0157	0184b13–0184b19	0.96	高	〔已上〕	
+kyogyo-kesin-06	1	又無量壽佛。其道	清淨香潔味如甘露	又大經	daikyo	daikyo-jo-15、daikyo-jo-16	1.00	高		略あり
+kyogyo-kesin-07	1	其胎生者所處宮殿	疑惑者。爲失大利	又（又大經）	daikyo	daikyo-ge-42–daikyo-ge-43、daikyo-ge-44、daikyo-ge-45	0.98	高	〔已上抄出〕	略あり
+kyogyo-kesin-08	1	佛告彌勒。若有衆	猶如園苑宮殿之想	如來會	nyoraie	nyoraie-ge-45、nyoraie-ge-48	0.98	高	〔抄要〕	略あり
+kyogyo-kesin-09	1	諸小行菩薩。及修	可稱計。皆當往生	大經	daikyo	daikyo-ge-46	1.00	高		
+kyogyo-kesin-10	1	况餘菩薩由少善根	彼國者。不可稱計	又（大經）	nyoraie	nyoraie-ge-50	1.00	高	〔已上〕	「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-kesin-11	1	含華未出。或生邊	生邊界。或墮宮胎	光明寺釋	kangyosho	kangyosho-jozen-04	1.00	高	〔已上〕	
+kyogyo-kesin-12	1	由疑佛智。雖生彼	。若胎生宜之重捨	憬興師	T37n1748	0169c23–0169c24	0.88	高	〔已上〕	
+kyogyo-kesin-13	1	問。菩薩處胎經第	經別説實不相違也	首楞嚴院要集引感禪師釋	ojoyoshu-ge-matsu	ojoyoshu-ge-matsu-16	0.99	高	〔已上畧抄〕	略あり
+kyogyo-kesin-16	1	然娑婆化主因其請	弘願者。如大經說	光明寺和尚	kangyosho	kangyosho-gengi-05	0.99	高		
+kyogyo-kesin-17	1	今此觀經即以觀佛	菩薩藏收。頓教攝	又（光明寺和尚）	kangyosho	kangyosho-gengi-10–kangyosho-gengi-11	1.00	高		
+kyogyo-kesin-18	1	又言如是者。即此	稱爲是。故言如是	又（光明寺和尚）	kangyosho	kangyosho-jobun-03	0.99	高		
+kyogyo-kesin-19	1	從欲生彼國者下至	三福以應散動根機	又（光明寺和尚）	kangyosho	kangyosho-jobun-10	1.00	高		
+kyogyo-kesin-20	1	又眞實有二種。一	故名廻向發願心也	又（光明寺和尚）	kangyosho	kangyosho-sanzen-04、kangyosho-sanzen-06、kangyosho-sanzen-07、kangyosho-sanzen-08–kangyosho-sanzen-09	0.99	高		略あり
+kyogyo-kesin-21	1	定善示觀緣	定善示觀緣	又（光明寺和尚）	kangyosho	kangyosho-jobun-04	1.00	高		
+kyogyo-kesin-22	1	散善顯行緣	散善顯行緣	又（光明寺和尚）	kangyosho	kangyosho-jobun-04	1.00	高		
+kyogyo-kesin-23	1	淨土之要難逢文	淨土之要難逢文	又（光明寺和尚）	kangyosho	kangyosho-sanzen-37	0.86	高	〔抄出〕	
+kyogyo-kesin-24	1	如觀經說。先具三	他無不具足。應知	又（光明寺和尚）	ojoraisan	ojoraisan-02、ojoraisan-04	1.00	高		略あり
+kyogyo-kesin-25	1	若欲捨專修雜業者	徹到者。卽與上同	又（光明寺和尚）	ojoraisan	ojoraisan-06、ojoraisan-46	0.97	高	〔已上〕	略あり
+kyogyo-kesin-26	1	總不論照攝餘雜業	論照攝餘雜業行者	又（光明寺和尚）	kannenbomon	kannenbomon-16	1.00	高		
+kyogyo-kesin-27	1	如來出現於五濁。	。種種法門皆解脫	又（光明寺和尚）	hojisan	hojisan-ge-089	0.98	高		
+kyogyo-kesin-28	1	萬劫修功實難續。	。三惡四趣內安身	又（光明寺和尚）	hanjusan	hanjusan-03–hanjusan-07	1.00	高	〔抄要〕	
+kyogyo-kesin-29	1	定散俱廻入寶國。	。貪瞋具足凡夫位	又（光明寺和尚）	hanjusan	hanjusan-34–hanjusan-35	1.00	高	〔已上〕	
+kyogyo-kesin-30	1	有二種功德相。一	僞。故名不實功德	論註	ronchu	ronchu-jo-007	0.96	高	〔已上〕	
+kyogyo-kesin-31	1	引大集經月藏分言	淨土一門可通入路	安樂集	anrakushu	anrakushu-jo-26	0.91	高		
+kyogyo-kesin-32	1	未滿一萬劫已來。	功至重。獲報偽也	又（安樂集）	anrakushu	anrakushu-ge-43	0.96	高	〔已上〕	
+kyogyo-kesin-39	1	設我得佛。十方衆	不果遂者不取正覺	大經願	daikyo	daikyo-jo-07	1.00	高		
+kyogyo-kesin-40	1	於此諸智疑惑不信	此諸衆生生彼宮殿	又（大經願）	daikyo	daikyo-ge-43	1.00	高		
+kyogyo-kesin-41	1	若人無善本。不得	戒者。乃獲聞正法	又（大經願）	daikyo	daikyo-ge-27	1.00	高	〔已上〕	
+kyogyo-kesin-42	1	若我成佛。無量國	若不生者不取菩提	無量壽如來會	nyoraie	nyoraie-jo-36	1.00	高	〔已上〕	
+kyogyo-kesin-43	1	非有是功德人。不	致。若聞見精進求	平等覺經	byodogakukyo	byodogakukyo-2-54	0.93	高	〔已上〕	
+kyogyo-kesin-44	1	佛告阿難。汝好持	卽是持無量壽佛名	觀經	kangyo	kangyo-32	1.00	高	〔已上〕	
+kyogyo-kesin-45	1	不可以少善根福德	阿彌陀佛執持名號	阿彌陀經	amida	amida-05	1.00	高	〔已上〕	
+kyogyo-kesin-46	1	自餘衆行雖名是善	。廣顯念佛三昧竟	光明寺和尚	kangyosho	kangyosho-jozen-12	1.00	高		
+kyogyo-kesin-47	1	卽決定深信彌陀經	。此名就人立信也	又（光明寺和尚）	kangyosho	kangyosho-sanzen-06、kangyosho-sanzen-07	0.98	高	〔抄要〕	略あり
+kyogyo-kesin-48	1	然望佛願意者。唯	將爲要益也。應知	又（光明寺和尚）	kangyosho	kangyosho-sanzen-26	1.00	高		
+kyogyo-kesin-49	1	從佛告阿難汝好持	一向專稱彌陀佛名	又（光明寺和尚）	kangyosho	kangyosho-sanzen-34	0.96	高		
+kyogyo-kesin-50	1	極樂無爲涅槃界。	法教念彌陀專復專	又（光明寺和尚）	hojisan	hojisan-ge-071	1.00	高		
+kyogyo-kesin-51	1	劫欲盡時五濁盛。	。致使輪廻難得度	又（光明寺和尚）	hojisan	hojisan-ge-100	1.00	高		
+kyogyo-kesin-52	1	種種法門皆解脫。	。致使凡夫念卽生	又（光明寺和尚）	hojisan	hojisan-ge-089	1.00	高		
+kyogyo-kesin-53	1	一切如來設方便。	。先求要行入眞門	又（光明寺和尚）	hanjusan	hanjusan-05、hanjusan-07	0.98	高		略あり
+kyogyo-kesin-54	1	爾比日自見聞諸方	至心者。千中無一	又（光明寺和尚）	ojoraisan	ojoraisan-06	0.97	高		
+kyogyo-kesin-55	1	如來欲明持名功勝	善根･多福德因緣	元照律師彌陀經義疏	T37n1761	0361c01–0361c10	0.99	高	〔已上〕	
+kyogyo-kesin-56	1	執持名號者。執謂	。念力故住持不忘	孤山疏	T37n1760	0355c02–0355c03	0.93	高	〔已上〕	
+kyogyo-kesin-57	1	如來興世難値難見	應當信順如法修行	大本	daikyo	daikyo-ge-47	0.99	高	〔已上〕	
+kyogyo-kesin-58	1	如經中說。一切梵	若說信心則已攝盡	涅槃經	T12n0374	0573c24–0573c29	1.00	高		
+kyogyo-kesin-59	1	善男子。信有二種	聞不具足〔抄略〕	又（涅槃經）	T12n0374	0575b26–0575c08、0575b04–0576a01	0.99	高		略あり
+kyogyo-kesin-60	1	善男子。第一眞實	以是義故名善知識	又（涅槃經）	T12n0374	0511b11–0511c15	0.95	高	〔抄出〕	
+kyogyo-kesin-61	1	汝念善知識。生我	正道。如月轉淨輪	華嚴經	T10n0279	0425c20–0425c23	0.97	高		
+kyogyo-kesin-62	1	如來大慈悲。出現	世間。能報大師恩	又（華嚴經）	T10n0279	0326b24–0326b27	0.97	高	〔已上〕	
+kyogyo-kesin-63	1	唯恨衆生疑不疑。	。得生淨土報慈恩	光明寺和尚	hanjusan	hanjusan-09–hanjusan-13	0.95	高		
+kyogyo-kesin-64	1	佛世甚難値。人有	普化。眞成報佛恩	又（光明寺和尚）	ojoraisan	ojoraisan-24	0.97	高		
+kyogyo-kesin-65	1	歸去來。他郷不可	。荷佛慈恩實難報	又（光明寺和尚）	hojisan	hojisan-ge-100–hojisan-ge-103	0.92	高		
+kyogyo-kesin-66	1	十方六道同此輪迴	。信心難發今已發	又（光明寺和尚）	hojisan	hojisan-ge-107	1.00	高	〔已上〕	
+kyogyo-kesin-71	1	欲入涅槃時。語諸	。不種見佛善根人	大論釋四依	T25n1509	0125a25–0125c03	0.96	高	〔已上〕	
+kyogyo-kesin-74	1	然修道之身相續不	。法爾故名難行道	玄忠寺綽和尙	anrakushu	anrakushu-ge-33	0.99	高		
+kyogyo-kesin-75	1	明教興所由。約時	念卽是恒懺悔人也	又（玄忠寺綽和尙）	anrakushu	anrakushu-jo-03	1.00	高		
+kyogyo-kesin-76	1	辯經住滅者。謂釋	特畱此經止住百年	又（玄忠寺綽和尙）	anrakushu	anrakushu-ge-40	0.94	高		
+kyogyo-kesin-77	1	大集經云。我末法	淨土一門可通入路	又（玄忠寺綽和尙）	anrakushu	anrakushu-jo-26	1.00	高	〔已上〕	
+kyogyo-kesin-82	1	歸依於佛者。終不	餘諸天神〔畧出〕	涅槃經	T12n0374	0409c14–0409c15	0.88	高		
+kyogyo-kesin-83	1	優婆夷聞是三昧欲	神。不得視吉良日	般舟三昧經	T13n0417	0901a01–0901a27、0901b14–0901b16	1.00	高	〔已上〕	略あり
+kyogyo-kesin-84	1	優婆夷欲學三昧〔	天祠祀神〔畧出〕	又（般舟三昧經）	T13n0417	0901b21–0901b22	0.78	中		略あり
+kyogyo-kesin-85	1	爾時佉盧虱吒告天	盡其龍力而供養之	大乘大方等日藏經卷第八魔王波旬星宿品第八之二	T13n0397	0282a13–0282b28	0.98	高	〔已上抄出〕	
+kyogyo-kesin-86	1	爾時波旬說是偈已	無量無邊〔畧抄〕	日藏經卷第九念佛三昧品第十	T13n0397	0284c03–0284c07、0284c12–0284c14、0284c17–0284c22、0285a06–0285a11、0285a20–0285a24、0285c22–0285c28	0.99	高		略あり
+kyogyo-kesin-87	1	時魔波旬與其眷屬	瞻仰世尊心無厭足	日藏經卷第十護塔品第十三	T13n0397	0295c28–0296a01、0296a06–0296a14	0.98	高	〔已上抄出〕	略あり
+kyogyo-kesin-88	1	諸仁者於彼遠離邪	還生善道〔畧抄〕	大方等大集月藏經卷第五諸惡鬼神得敬信品第八上	T13n0397	0334c06–0334c18	0.99	高		
+kyogyo-kesin-89	1	佛出世甚難。法僧	生惡鬼神〔畧出〕	月藏經卷第六諸惡鬼神得敬信品第八下	T13n0397	0340b16–0340b21、0341a26–0341a29	0.97	高		略あり
+kyogyo-kesin-90	1	爾時世尊示世間故	惡朋。護持善朋黨	大方等大集經卷第六月藏分中諸天王護持品第九	T13n0397	0341c14–0344a27	0.99	高	〔已上抄出〕	
+kyogyo-kesin-91	1	爾時復有百億諸魔	饉及鬪諍〔乃至〕	月藏經卷第七諸魔得敬信品第十	T13n0397	0345a19–0345a25、0345c16–0345c27、0346a03–0346a06	0.99	高	〔略抄〕	略あり
+kyogyo-kesin-92	1	佛言。日天子月天	閻浮提北方諸佛法	提頭賴吒天王護持品	T13n0397	0346c05–0346c12、0351a05–0351a06	0.99	高	〔已上畧抄〕	略あり
+kyogyo-kesin-93	1	佛言。如是如是。	爲三惡道增長盈滿	月藏經卷第八忍辱品第十六	T13n0397	0354a24–0354b05	1.00	高	〔已上〕	
+kyogyo-kesin-93	2	爾時復有一切天龍	同處戲笑如是擯罸	又（月藏經卷第八忍辱品第十六）	T13n0397	0355b20–0355c15	0.99	高	〔已上〕	
+kyogyo-kesin-94	1	離於占相修習正見	決定深信罪福因緣	又（月藏經卷第八忍辱品第十六）	T09n0278	0549a08	0.88	高	〔抄出〕	「又」で続けて引かれるが、前の引文とは別の書
+kyogyo-kesin-95	1	彼等諸魔。彼諸鬼	愛見魔。失如來種	首楞嚴經	T19n0945	0131c20–0132c02	0.76	中	〔已上〕	
+kyogyo-kesin-96	1	三十六部神王･萬	相番代護受三歸者	灌頂經	T21n1331	0502b12–0502b13	0.88	高	〔已上〕	
+kyogyo-kesin-97	1	具正歸依遠離一切	終不歸依邪神外道	地藏十輪經	T13n0411	0753c05–0753c07	1.00	高		
+kyogyo-kesin-98	1	或執種種若少若多	或受具戒卽便得罪	又（地藏十輪經）	T13n0411	0737b27–0737b28、0737c03–0737c05	0.84	高	〔已上〕	略あり
+kyogyo-kesin-99	1	不向餘乘。不禮餘	向餘乘。不禮餘天	集一切福德三昧經中	T12n0382	0994a23	1.00	高	〔已上〕	
+kyogyo-kesin-100	1	若有淨信善男子善	乃至盡形不事餘天	本願藥師經	T14n0450	0407a07–0407a08	1.00	高		
+kyogyo-kesin-101	1	又信世間邪魔外道	起屍鬼等之所中害	又（本願藥師經）	T14n0450	0408a06–0408a10、0408a14–0408a15	0.98	高	〔已上抄出〕	略あり
+kyogyo-kesin-102	1	出家人法。不向國	親不敬。鬼神不禮	菩薩戒經	T24n1484	1008c04–1008c06	1.00	高	〔已上〕	
+kyogyo-kesin-103	1	爾時彼三迦葉兄弟	。實如蛇脫於故皮	佛本行集經第四十二卷優婆斯那品	T03n0190	0851a15–0851a16、0851a17–0851b02	0.97	高	〔抄出〕	略あり
+kyogyo-kesin-104	1	或有衆生無善根力	著世間名利恭敬故	起信論	T32n1666	0582b04–0582b25	0.98	高	〔已上〕	
+kyogyo-kesin-105	1	十喩九箴篇　答李	中之僞矣〔乃至〕	辯正論〔法琳撰〕	T52n2110	0525a07–0525a26、0525b22–0525b25、0525c27–0526a04、0526a07–0526a18、0526c22–0527a12、0527c06–0527c08、0529b11–0529c03、0530a09–0530c22、0532b21–0532b27、0536b01–0536b12、0547a01–0547a09、0547a14–0547a16	0.94	高	〔乃至〕	略あり
+kyogyo-kesin-106	1	大經中說。道有九	風。入法流之眞教	又（辯正論〔法琳撰〕）	T52n2110	0549c01–0549c12、0550a17	0.97	高	〔已上抄出〕	略あり
+kyogyo-kesin-107	1	上方諸佛如恒沙。	。如何不捨念彌陀	光明寺和尚	hojisan	hojisan-ge-084	0.94	高	〔已上〕	
+kyogyo-kesin-108	1	一歸依佛。經云。	依其餘諸外天神也	天台法界次第	T46n1925	0670b21–0670b22	0.83	高		
+kyogyo-kesin-108	2	謂歸依佛者。終不	更歸依其餘諸外道	又（天台法界次第）	T46n1925	0670b23–0670c04	0.66	中	〔已上〕	
+kyogyo-kesin-109	1	然祭祀之法。天竺	。論眞誘俗之權方	慈雲大師	T47n1969A	0168a12–0168a13	1.00	高	〔已上〕	
+kyogyo-kesin-110	1	餓鬼道。梵語闍黎	逆十惡。感此道身	高麗觀法師	T46n1931	0776a25–0776a29	0.94	高	〔已上〕	
+kyogyo-kesin-111	1	餓鬼道。常飢曰餓	不正直。名爲諂誑	神智法師釋	X57n0976	0048a10–0048a11、0048a14–0048a15	0.98	高		略あり
+kyogyo-kesin-112	1	神謂鬼神。總收四	･天･修･鬼･獄	大智律師			0.00	低		手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-kesin-113	1	魔卽惡道所收	魔卽惡道所收	度律師			0.00	低		手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-kesin-114	1	二明魔發相者。通	三種發相各各不同	止觀魔事境	T46n1911	0115a19–0115a22	0.91	高		
+kyogyo-kesin-115	1	魔者依煩惱而妨菩	鬼者起病惡奪命根	源信依止觀			0.00	低	〔已上〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-kesin-116	1	季路問事鬼神。子	事人。焉能事鬼神	論語			0.00	低	〔已上抄出〕	手元の大正蔵・続蔵の本文では当たらない（確かめていない）
+kyogyo-kesin-119	1	採集眞言助修往益	爲盡無邊生死海故	安樂集	anrakushu	anrakushu-jo-03	0.92	高	〔已上〕	
+kyogyo-kesin-121	1	若有見菩薩修行種	善心。菩薩皆攝取	如華嚴經偈	T10n0279	0412c25–0412c26	1.00	高	〔已上〕	

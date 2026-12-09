@@ -205,7 +205,7 @@ def inmon_page(b, kans, recs_of, rows):
         return s + '</section>'
 
     n_all = len(rows); n_hi = sum(1 for r in rows if r['確かさ'] == '高')
-    lead = ('顕浄土真実教行証文類の中で親鸞聖人が引かれている文を、もとの書ごとに並べた一覧です。いまは教巻・行巻の分だけを載せています（' + str(n_all) + '文）。'
+    lead = ('顕浄土真実教行証文類の中で親鸞聖人が引かれている文を、もとの書ごとに並べた一覧です。段の頭に書の名を挙げて引かれている文を拾っています（' + str(n_all) + '文）。御自釈の途中に引かれている文は、まだ拾えていません。「又（…）」は、「又言」「又云」と続けて引かれている文で、かっこの中は前の引文に挙げられた名です。'
             'この一覧は、聖人の引文ともとの書の本文とを AI（Claude）が字で突き合わせて作った下書きで、編者の確認前です。'
             '聖人は文を略し、意を取り、字を改めて引かれることがあるので、もとの書と字が合わない所があります。合い方は「確かさ」（高・中・低）で示し、高（' + str(n_hi) + '文）は印を省いています。'
             'このノートに無い書は、大正蔵は SAT大蔵経テキストデータベース、続蔵は CBETA Online の該当の行へつなぎます。')
@@ -219,7 +219,7 @@ def inmon_page(b, kans, recs_of, rows):
             '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">\n'
             '<style>\n' + b.SERIES_STYLE + INMON_STYLE + '</style>\n</head><body><div class="wrap">\n'
             '<div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n'
-            '<h1>引文の一覧' + badge + '</h1><p class="by">' + e('顕浄土真実教行証文類　／　教巻・行巻') + '</p>\n'
+            '<h1>引文の一覧' + badge + '</h1><p class="by">' + e('顕浄土真実教行証文類') + '</p>\n'
             '<p class="lead">' + e(lead) + '</p>\n' + body + '\n'
             '<footer>' + e('もとの書の本文：このノートの公開データと、CBETA 版『大正新脩大藏經』『卍新纂續藏經』（CC BY-NC-SA 4.0）') + '</footer>\n'
             '<!--SITEFOOT--><!--/SITEFOOT--></div>\n</body></html>\n')
