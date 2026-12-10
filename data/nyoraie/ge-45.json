@@ -34,7 +34,21 @@
   121,
   207
  ],
- "readings": [],
+ "readings": [
+  {
+   "phrase": "信已善根",
+   "this": "己が善根を信ぜん",
+   "hongwanji": {
+    "text": "",
+    "page": ""
+   },
+   "otani": {
+    "text": "",
+    "page": ""
+   },
+   "note": "大正蔵は「已」。前の「於自善根不能生信」と対になるので、「己」の意とみて「己が善根を信ぜん」と読んだ。"
+  }
+ ],
  "memo": "",
  "pages": {
   "chushakuban": "",
