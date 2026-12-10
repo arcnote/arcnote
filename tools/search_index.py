@@ -45,7 +45,7 @@ def build():
         if _ps and w in NIHON and w not in _ps.split(','):
             continue
         d = os.path.join(ROOT, 'data', w)
-        if not os.path.isdir(d):
+        if not os.path.isdir(d) or w == 'share':  # share は共有の索引（2026-12-11。作品ではない）
             continue
         if w == 'kyogyo':  # 2026-12-05 教行信証（data/kyogyo は巻の並び kans.json と一段一ファイル）
             import kyogyo_page

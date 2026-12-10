@@ -1272,6 +1272,23 @@ def main():
     write('sitemap.xml', sitemap_xml(upd), check, results)
     import search_index  # 検索用の索引 data/search.json（data/ から作る）
     write('data/search.json', search_index.build(), check, results)
+    import share_index  # 2026-12-11 共有の索引 data/share/<ページID>.json（functions/s・functions/og が読む）
+    sfs = share_index.build_files()
+    os.makedirs(os.path.join(ROOT, 'data', 'share'), exist_ok=True)
+    for p, t in sfs.items():
+        write(p, t, check, results)
+    for fn in sorted(os.listdir(os.path.join(ROOT, 'data', 'share'))):  # 出さなくなったページの索引
+        p = 'data/share/' + fn
+        if p not in sfs:
+            results.append((p, False))
+            if not check:
+                os.remove(os.path.join(ROOT, p))
+    try:  # 共有の画像のフォントに字がそろっているか（fontTools がないときは見ない）
+        import og_font
+        for name, lack in og_font.missing():
+            print('注意　共有の画像のフォントに無い字（tools/og_font.py で絞り直す）', name, lack)
+    except ImportError:
+        pass
     bad = [p for p, same in results if not same]
     for p, same in results:
         print(('同じ　' if same else ('違う　' if check else '更新　')) + p)

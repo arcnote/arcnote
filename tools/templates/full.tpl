@@ -330,7 +330,7 @@ t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:match
 </script>
 <script>
 (()=>{const j=document.getElementById('jump');j.addEventListener('change',()=>{const t=document.getElementById(j.value);if(t){t.scrollIntoView();history.replaceState(null,'','#'+j.value)}j.value='';});
-document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const u=location.href.split('#')[0]+'#'+b.dataset.id;const o=b.textContent;
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const u=location.origin+'/s/'+location.pathname.replace(/^\/|\.html$|\/$/g,'').replace(/\//g,'-')+'/'+b.dataset.id;const o=b.textContent;
 try{await navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(_){history.replaceState(null,'','#'+b.dataset.id);b.textContent='アドレス欄のURLをお使いください'}setTimeout(()=>b.textContent=o,2000);});})();
 </script>
 
