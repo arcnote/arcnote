@@ -22,6 +22,30 @@
     var page = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/\//g, '-') || 'index';
     var SECS = 'section.dan[id],section.tsu[id]';
     var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+    /* メモの本文を HTML にする。http:// か https:// で始まる URL だけを a 要素にし、ほかは esc した文字のまま出す（改行は <br>）。
+       URL は ASCII の字が続くあいだ。空白・和文の字や約物（「」（）、。など）・<>"' の手前で切る。
+       終わりの . , ; : ! ? と、対の開きがない ) ] は URL に入れない。 */
+    var URLRE = /https?:\/\/[A-Za-z0-9\-._~:\/?#\[\]@!$&()*+,;=%]+/gi;
+    var linkify = function(s){
+      s = String(s);
+      var out = '', last = 0, m, u, c;
+      URLRE.lastIndex = 0;
+      while ((m = URLRE.exec(s))) {
+        u = m[0];
+        for (;;) {
+          c = u.charAt(u.length - 1);
+          if ('.,;:!?'.indexOf(c) >= 0 ||
+              (c === ')' && u.split('(').length <= u.split(')').length - 1) ||
+              (c === ']' && u.split('[').length <= u.split(']').length - 1)) u = u.slice(0, -1);
+          else break;
+        }
+        if (!/^https?:\/\/[^\/?#]/i.test(u)) continue;
+        out += esc(s.slice(last, m.index)) + '<a href="' + esc(u) + '" rel="noopener">' + esc(u) + '</a>';
+        last = m.index + u.length;
+        URLRE.lastIndex = last;
+      }
+      return (out + esc(s.slice(last))).replace(/\n/g, '<br>');
+    };
     var day = function(iso){ try { return new Date(iso).toLocaleDateString('sv-SE', {timeZone: 'Asia/Tokyo'}); } catch (e) { return String(iso).slice(0, 10); } };
     function lcOf(sec, make){
       var lc = sec.querySelector('.layer.Lc');
@@ -46,7 +70,7 @@
           var ed = m.updated && day(m.updated) !== day(m.created) ? '（直し ' + day(m.updated) + '）' : '';
           h += '<div class="memo' + (m.pub === false ? ' draft' : '') + '" data-id="' + esc(m.id) + '"><p class="com">' +
                (m.pub === false ? '<span class="mz-draft">下書き・自分にだけ見えます</span>' : '') +
-               esc(m.text).replace(/\n/g, '<br>') + '<br><span class="src">— 編者　' + day(m.created) + ed + '</span></p>';
+               linkify(m.text) + '<br><span class="src">— 編者　' + day(m.created) + ed + '</span></p>';
           if (editable) {
             h += '<div class="mz-tools"><button type="button" data-mz="edit" data-id="' + esc(m.id) + '">直す</button>' +
                  (m.pub === false ? '<button type="button" data-mz="pub" data-id="' + esc(m.id) + '">公開する</button>'
@@ -65,7 +89,7 @@
         if (j && j.ok && j.known) render(j.memos, false);
       }).catch(function(){});
     }
-    return {page: page, render: render, loadPublic: loadPublic};
+    return {page: page, render: render, loadPublic: loadPublic, linkify: linkify};
   })();
   window.arcMemo = memo;
   try {
