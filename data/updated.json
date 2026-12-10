@@ -20,15 +20,15 @@
     "date": "2026-12-10"
   },
   "anjinketsujosho-hon.html": {
-    "sha256": "d629498590221d3a25c09a914359d5670940c6789e241a9d2c8f894592898a06",
+    "sha256": "9f689a4a4c38a1ff3a8fcc17892d13649a68736c434c4b5a1924c3de95e2ca3d",
     "date": "2026-12-10"
   },
   "anjinketsujosho-matsu.html": {
-    "sha256": "94e484499ccb327f3a3369f859683309b025509df501f14c388fdd939232983e",
+    "sha256": "e8b676902125c2183ac3ac1ceeb1d81094887e395200c6885d75bba4470464a9",
     "date": "2026-12-10"
   },
   "anjinketsujosho.html": {
-    "sha256": "8982d06960c0b39b544aa55ede695a472c2b24fc2ebffc0e05e1d7695d23b420",
+    "sha256": "2f2e4117e6d65a050bdc8f992bab3fcab970475d101c235f6c2023388bab7e3f",
     "date": "2026-12-10"
   },
   "anrakushu-ge.html": {
@@ -36,7 +36,7 @@
     "date": "2026-12-10"
   },
   "anrakushu-jo.html": {
-    "sha256": "db257ed7dae910253b89da09b0403f7cc59e6d0d4a9fad607072a1e1904b2ba1",
+    "sha256": "fe8bef986f84e34999d0a9f97c60f0e3f4753ec40c375c138e2d6d1d2e3a7857",
     "date": "2026-12-10"
   },
   "anrakushu.html": {
@@ -60,11 +60,11 @@
     "date": "2026-12-10"
   },
   "byodogakukyo-2.html": {
-    "sha256": "165c950041d096745159601b98c5dd0666e66332d6613a89733967daba20bfba",
+    "sha256": "f16073a15eb13e5bd6a7c63c03ef34f8004562381271a5a1cf496cff13182857",
     "date": "2026-12-10"
   },
   "byodogakukyo-3.html": {
-    "sha256": "5b239b0b92e7525adc9dab3a75326997fb06fbf903859d9539d00e7d1458f15b",
+    "sha256": "1c4345ef21b42dab75749c273e0c67b55f6bde1e5d538327a97ec09151f79a4c",
     "date": "2026-12-10"
   },
   "byodogakukyo-4.html": {
@@ -84,7 +84,7 @@
     "date": "2026-12-10"
   },
   "chogaigobunsho-nenki.html": {
-    "sha256": "6d7909e0554e7931932d8f4513ae079c38d36303e1faf6008ddaddf9e28b2905",
+    "sha256": "91e36bb8fbd51b265d236b562be844b068e131d931fa3c5106c6f1031ffeb686",
     "date": "2026-12-10"
   },
   "chogaigobunsho-shosoku.html": {
@@ -96,7 +96,7 @@
     "date": "2026-12-10"
   },
   "daiamidakyo-ge.html": {
-    "sha256": "f7a52bf3db684eb08d22488161c96d0fa631dae7549312859b29bdf639262ba7",
+    "sha256": "2fd8ccaf3f8e95c5f16b0e05b27276dd2b5c9008fa3dddc7b21ce7250bcbb01c",
     "date": "2026-12-10"
   },
   "daiamidakyo-jo.html": {
@@ -120,7 +120,7 @@
     "date": "2026-12-10"
   },
   "daikyo-jo.html": {
-    "sha256": "788dda816a7da8aaabde2635caed403818844d4cb4d0c61225672f6348053d10",
+    "sha256": "15445687b2d996d479bea4921d56352e370a11fc8928201ecc26d3dc664638c1",
     "date": "2026-12-10"
   },
   "daikyo.html": {
@@ -128,7 +128,7 @@
     "date": "2026-12-10"
   },
   "eigenkikigaki.html": {
-    "sha256": "40f77b72f20b6a921eb5e816c7920108eefc9472d78d946733a12be9a87c0906",
+    "sha256": "ea67cf2e5eb42c92a70b53164b0c0a3f9800e66194fb75a349f2dc213acb512b",
     "date": "2026-12-10"
   },
   "etchukomyobo.html": {
@@ -508,7 +508,7 @@
     "date": "2026-12-10"
   },
   "goshosokushu.html": {
-    "sha256": "100f4477363c5fe606283236fa075d1641ded428d6688f0c4c66d584dd4b5f0f",
+    "sha256": "a5be7851f857d29fc890b9d9162d5c5601a429c4708f79b8d82f839c472d8280",
     "date": "2026-12-10"
   },
   "gyakushuseppo.html": {
@@ -520,7 +520,7 @@
     "date": "2026-12-10"
   },
   "hajakenshosho-ge.html": {
-    "sha256": "4f8d3b1e405a2ab42ec278d725732460e08430e836dbad009bc709e1c7e41388",
+    "sha256": "7494871350a5e768ba80e9853b6595344996eab51757c254f31c3b02f95c344a",
     "date": "2026-12-10"
   },
   "hajakenshosho-jo.html": {
@@ -564,7 +564,7 @@
     "date": "2026-12-10"
   },
   "honganjisahonoshidai.html": {
-    "sha256": "6e1499e2f73d87fc4c90ffab4e995cce5b5426c88a1caf4b8f67b61065e68359",
+    "sha256": "87b8f00e1a26c132c9ac11aab444e44f348e6c45d1b9b83ffbcdb7dce0c7a7b1",
     "date": "2026-12-10"
   },
   "hongansho.html": {
@@ -600,7 +600,7 @@
     "date": "2026-12-10"
   },
   "jimyosho.html": {
-    "sha256": "34b210b2b4cbe8f02eedd67ad865bc488886564d762a6c82fbce171e36bca8fa",
+    "sha256": "30b740b197913d25dfa9f860502a0c11bffecc42cbb282097cc8705b255e1773",
     "date": "2026-12-10"
   },
   "jirikitarikiji.html": {
@@ -612,7 +612,7 @@
     "date": "2026-12-10"
   },
   "jitsugoki.html": {
-    "sha256": "0054c06cfed7032eea1822faaecedb79b0248af29152df9000a3ebac3f65ebdd",
+    "sha256": "23733e0432d09bac95a1116ef47ff61580cd271922e5723ef8c7e31713946412",
     "date": "2026-12-10"
   },
   "jitsugokyuki.html": {
@@ -624,7 +624,7 @@
     "date": "2026-12-10"
   },
   "jodoshinyosho-hon.html": {
-    "sha256": "eaa94fbf66535aaafaabef1d646deec7e4bcd6bea434eba914b71aca42d4d5f9",
+    "sha256": "ca07ab3907c87ac3b2db7faaa6a0b0d82f8fb32375d9f9def8a0e701fc1dba5b",
     "date": "2026-12-10"
   },
   "jodoshinyosho-matsu.html": {
@@ -676,7 +676,7 @@
     "date": "2026-12-10"
   },
   "kangyosho-jobun.html": {
-    "sha256": "5eee01ddfc430e91b1ed45ee75581c98ad62db2febc2d23b08ddaaf4e852b79d",
+    "sha256": "a69ce66c578a6396a4007136a4fead20be1b8bf593115211273f8bd3280b3e79",
     "date": "2026-12-10"
   },
   "kangyosho-jozen.html": {
@@ -720,7 +720,7 @@
     "date": "2026-12-10"
   },
   "kudensho-ge.html": {
-    "sha256": "55cf154e9c771124194865f0b355fd38d3d181dd6e4ddaf68f1ab4b6ccdcd3ed",
+    "sha256": "75fecedf9833c32d5a2694be2b84c7a315e22fd0eb13abd14448a18a745dea19",
     "date": "2026-12-10"
   },
   "kudensho-jo.html": {
@@ -736,15 +736,15 @@
     "date": "2026-12-10"
   },
   "kuzenkikigaki-fu.html": {
-    "sha256": "5733f60d0963571bd46ecb4b95d307a7a9493fe4a73a09010f53156a9b10e9c7",
+    "sha256": "246b323216490de062760e2e031f311590b57f9b88924aa4fa2e78616c72fced",
     "date": "2026-12-10"
   },
   "kuzenkikigaki-hon.html": {
-    "sha256": "a4e14df700528bedd7496c51654a5612355279042709fe85faafa6fadc499771",
+    "sha256": "eb5a508f7dbf1408d9cdb2dcc85ffd9d520c2b9ed557cdad3afdfacc4d1f691e",
     "date": "2026-12-10"
   },
   "kuzenkikigaki.html": {
-    "sha256": "307c38e4054be283f7f75f710c2fcc5434f1ebaf06434f54ebb72341f385f4aa",
+    "sha256": "6574786bc0b9eb0467164188feaff6191163e0b6e2e34ba90dd668fb5f86a8cd",
     "date": "2026-12-10"
   },
   "kyogyo-butsu.html": {
@@ -752,7 +752,7 @@
     "date": "2026-12-10"
   },
   "kyogyo-gyo.html": {
-    "sha256": "6fcf4d1dba0ed2743ddca11d44f7c5f29841321e466e4d3855a64f53a71d2f45",
+    "sha256": "f7868dfec76ac5e0e6c1f1c20bd2df058c20d734f6d0258174401408fa5d77fe",
     "date": "2026-12-10"
   },
   "kyogyo-inmon.html": {
@@ -760,7 +760,7 @@
     "date": "2026-12-10"
   },
   "kyogyo-kesin1.html": {
-    "sha256": "0eabb364eca712d925717b0a3253c20a33c44320fef0d0156a73c4545593dfce",
+    "sha256": "0e98c5f54fa80ecd8b2affb1ced74307d4465810e835b307f75546b105024356",
     "date": "2026-12-10"
   },
   "kyogyo-kesin2.html": {
@@ -800,7 +800,7 @@
     "date": "2026-12-10"
   },
   "mattosho.html": {
-    "sha256": "9d8a27895f999ce0c155b47c23db21ef7a7c0c4f112777adb843cdbb9962bb33",
+    "sha256": "ef2f44437fed49d40cc0bd263e0d098521ff173c8c0de8688a2b7ebb3f811711",
     "date": "2026-12-10"
   },
   "monjiki.html": {
@@ -868,7 +868,7 @@
     "date": "2026-12-10"
   },
   "nyoraie-jo.html": {
-    "sha256": "21d484a5af10d7a784f74665adb13234c6d181bbe423bf027e0178fb12ed537f",
+    "sha256": "91146bd5211eb632560a56ff2a871c73db1d230c11026ea9997ae404b28a1d90",
     "date": "2026-12-10"
   },
   "nyoraie.html": {
@@ -964,7 +964,7 @@
     "date": "2026-12-10"
   },
   "renjunki.html": {
-    "sha256": "2f34f8f4714f116eab4daae5d207411a1192b396137babd2394ffc4c0967a025",
+    "sha256": "205c68a1ab1e4197597bbf8002c96945f080164cf88df44ee519e3098d245216",
     "date": "2026-12-10"
   },
   "rennyogoichidaikikigaki-hon.html": {
@@ -972,15 +972,15 @@
     "date": "2026-12-10"
   },
   "rennyogoichidaikikigaki-matsu.html": {
-    "sha256": "f6d6b0e21bd3e08407f4dfe687c4bf3622a52c3b64b9391f0170d2c34da36178",
+    "sha256": "03665bb735008d94a6dd002db0eb8b489942e5801cfedffdd0fde09e1ad9dacc",
     "date": "2026-12-10"
   },
   "rennyogoichidaikikigaki.html": {
-    "sha256": "424023c3190138c7fe3e2ee960994b1095de9a24485158694d445ddea83f75a2",
+    "sha256": "91e0c20a179ef5e234ef04f67acb3e3c15db0707be25c492ad284cdbc6e73633",
     "date": "2026-12-10"
   },
   "rennyowakashu.html": {
-    "sha256": "53980278caba3283dd3602a8daef72938f8b8b80d0357b217913af311e81adc5",
+    "sha256": "23d06c98d064f95a2d0a9e22cb442ad0b54546340f865b54ae6d83adcc5956b2",
     "date": "2026-12-10"
   },
   "rinjugyogi.html": {
@@ -1008,7 +1008,7 @@
     "date": "2026-12-10"
   },
   "saiyosho.html": {
-    "sha256": "3ce0b6db19056e26c891559a62666c9f83410f168afa0a4ddcd6d3a3aa4326eb",
+    "sha256": "08c33985c51c43519c1868972f41e2abdf2923abac5eeb13d92e0ca9cada857d",
     "date": "2026-12-10"
   },
   "sanamidabutsuge.html": {
@@ -1060,7 +1060,7 @@
     "date": "2026-12-10"
   },
   "shojinhongaishu.html": {
-    "sha256": "ebd80455298000f4c9fefaa052b84a7dccab872a24067db7836fa6b0b3f89147",
+    "sha256": "424882672ee76d2ca8cb7188d21c16bab40d2793c263aa1f199b47941d21afab",
     "date": "2026-12-10"
   },
   "shokanki.html": {
@@ -1068,7 +1068,7 @@
     "date": "2026-12-10"
   },
   "shosankyo.html": {
-    "sha256": "f237e91553ee43b031c32c844042465f435a60199101281f1a0c434ea966353b",
+    "sha256": "9354fec72677ae93ce8fb276a90a9f14f2b2b4707ae7ecc0160838326217be1e",
     "date": "2026-12-10"
   },
   "shoshingetaii.html": {
@@ -1184,11 +1184,11 @@
     "date": "2026-12-10"
   },
   "yuishinsho.html": {
-    "sha256": "0f768f1368427f24faa89f990ed6163d23802505c796a6d3a37d8995f7e66feb",
+    "sha256": "b87623f06e0cc3c83238766d7d7cc1c7371fc7faf736c6c051ae8955c6ca6347",
     "date": "2026-12-10"
   },
   "yuishinshomoni.html": {
-    "sha256": "b01f7855b9dbd3931b3e1a137b9c36bfd9fa0d8e556568bf28b50a22841c3b44",
+    "sha256": "eae24b3b96ddcccf770e98be3beb6fa1139fbaa99ba910e661cdaf21f60c5295",
     "date": "2026-12-10"
   }
 }
