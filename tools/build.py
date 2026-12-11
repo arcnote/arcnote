@@ -148,7 +148,7 @@ TOC = [
          {'id': 'h-rennyo-kikigaki', 'title': '聞書・言行録', 'kinds': [(None, [('series', '蓮如上人御一代記聞書', '本・末', ['rennyogoichidaikikigaki-hon', 'rennyogoichidaikikigaki-matsu'], 'rennyogoichidaikikigaki'), ('series', '空善聞書', '本体・附', ['kuzenkikigaki-hon', 'kuzenkikigaki-fu'], 'kuzenkikigaki'), 'renjunki', 'jitsugokyuki', 'jitsugoki', 'honganjisahonoshidai', 'mukashimonogatariki', 'eigenkikigaki'])]},  # 2026-11-14 蓮如上人行実
          {'id': 'h-rennyo-eyo', 'title': '蓮如上人が依用された書', 'kinds': [(None, [('series', '安心決定鈔', '本・末', ['anjinketsujosho-hon', 'anjinketsujosho-matsu'], 'anjinketsujosho')])]},
      ]},
-    {'id': 'h-kankei', 'title': '関係典籍', 'legacy': ['h-shiryo'], 'note': '聖教と並べて読むための典籍を載せています。顕浄土真実教行証文類に引かれている書の該当の箇所と、改邪鈔・御文章の「牛盗人」と並べて読む経の縁は、CBETA 版の本文から必要な所と前後だけを抜き出したものです（牛盗人の関係資料には AI（Claude）の書き下しの下書きを添えています）。臨終の作法（臨終行儀）の関係資料は、国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。聖典全書の史料（法然聖人の伝記と念仏の停止、大谷廟堂と門侶、本福寺の記録、葬送の記録、系図・目録など）は、別に「史料」の棚を作って載せる予定です。',
+    {'id': 'h-kankei', 'title': '関係典籍', 'legacy': ['h-shiryo'], 'fold': True, 'note': '聖教と並べて読むための典籍を載せています。顕浄土真実教行証文類に引かれている書の該当の箇所と、改邪鈔・御文章の「牛盗人」と並べて読む経の縁は、CBETA 版の本文から必要な所と前後だけを抜き出したものです（牛盗人の関係資料には AI（Claude）の書き下しの下書きを添えています）。臨終の作法（臨終行儀）の関係資料は、国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。聖典全書の史料（法然聖人の伝記と念仏の停止、大谷廟堂と門侶、本福寺の記録、葬送の記録、系図・目録など）は、別に「史料」の棚を作って載せる予定です。',
      'groups': [
          {'id': 'h-inmon-genten', 'title': '顕浄土真実教行証文類に引かれる書', 'sub': '引かれている所と前後だけ', 'kinds': [('経', ['higekyo', 'nehangyo', 'kegongyo-rokujukan', 'kegongyo-hachijukan', 'fukukenjakukyo', 'hanjuzanmaikyo', 'daijikkyo', 'shuryogongyo', 'kanjokyo', 'jirinkyo', 'shuissaifukutokuzanmaikyo', 'yakushikyo', 'bonmokyo', 'butsuhongyojikkyo']), ('論', ['jujubibasharon', 'daichidoron', 'kishinron']), ('釈', ['jutsumonsan', 'goehojisan', 'rakuhomonrui', 'kangyogisho-ganjo', 'amidakyogisho-ganjo', 'shokanki', 'kangyogisho-kajo', 'nenbutsuzanmaihooron', 'shushokyoraisangi', 'monjiki', 'makashikan', 'ryujojodobun', 'amidakyosho-kozan', 'benshoron', 'hokkaishidaishomon', 'tendaishikyogi', 'shikyogishuge'])]},  # 2026-12-10 CBETA 版から抜き出し
          {'id': 'h-rinju', 'title': '臨終行儀の関係資料', 'sub': '真宗の聖教ではない書も含む', 'kinds': [(None, ['nijugozanmaikisho', 'rinjugyogi', 'ichigotaiyohimitsushu'])]},  # 2026-12-07
@@ -257,23 +257,30 @@ def _vols_label(ids):
     return str(n) + '巻' + ('（' + str(len(ids)) + 'ページ）' if n != len(ids) else '')
 
 
+GRP_CSS = ('    <style>details.grp{margin:14px 0 0}details.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:4px 4px 4px 0}'
+           'details.grp>summary::-webkit-details-marker{display:none}details.grp>summary h4.grp{margin:0;flex:1}'
+           'details.grp>summary::after{content:"";flex:none;align-self:center;width:.4em;height:.4em;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s;margin:0 6px 4px 0}'
+           'details.grp[open]>summary::after{transform:rotate(-135deg);margin-bottom:0}details.grp>summary .n{font-size:12.5px;color:var(--muted);white-space:nowrap}'
+           'details.grp>summary:hover h4.grp{color:var(--accent)}details.grp>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}'
+           'details.grp>ol.sutras,details.grp>h5.kind{margin-left:2px}</style>\n')
 TOC_JS = (  # 2026-11-02 目次の折りたたみ：飛び先を開く・書名で絞り込む（スクロールの見張りは置かない）
     '    <script>(function(){var toc=document.querySelector(".toc");if(!toc)return;'
-    'var S=[].slice.call(toc.querySelectorAll("details.shelf"));'
+    'var S=[].slice.call(toc.querySelectorAll("details.shelf")),G=[].slice.call(toc.querySelectorAll("details.grp")),gsaved=null;'
     'function op(id){var el=id&&document.getElementById(id);if(!el)return;var d=el.matches("details.shelf")?el:(el.dataset.shelf?document.getElementById(el.dataset.shelf):el.closest("details.shelf"));'
-    'if(d){d.open=true;(el.matches("span[data-shelf]")?d:el).scrollIntoView();}}'
+    'if(d){d.open=true;if(el.matches("details.grp"))el.open=true;(el.matches("span[data-shelf]")?d:el).scrollIntoView();}}'
     'function fromHash(){op(decodeURIComponent(location.hash.slice(1)))}'
     'addEventListener("hashchange",fromHash);fromHash();'
     '[].forEach.call(document.querySelectorAll(".toc-jump a"),function(a){a.addEventListener("click",function(ev){var id=a.getAttribute("href").slice(1);if(location.hash==="#"+id){ev.preventDefault();op(id)}})});'
     'var q=document.getElementById("tocq"),none=document.getElementById("toc-none"),saved=null;if(!q)return;'
     'q.addEventListener("input",function(){var v=q.value.trim();'
-    'if(v&&!saved)saved=S.map(function(d){return d.open});'
+    'if(v&&!saved){saved=S.map(function(d){return d.open});gsaved=G.map(function(g){return g.open})}'
     'var any=false;S.forEach(function(d,i){var hit=false;'
     '[].forEach.call(d.querySelectorAll("ol.sutras"),function(ol){var k=false;[].forEach.call(ol.children,function(li){var m=!v||li.textContent.indexOf(v)>=0;li.hidden=!m;if(m)k=true});ol.hidden=v&&!k;'
     'var h=ol.previousElementSibling;if(h&&h.matches("h5.kind"))h.hidden=v&&!k;if(k)hit=true});'
-    '[].forEach.call(d.querySelectorAll("h4.grp"),function(h){var n=h.nextElementSibling,k=false;while(n&&!n.matches("h4.grp")){if(n.matches("ol.sutras")&&!n.hidden)k=true;n=n.nextElementSibling}h.hidden=v&&!k});'
+    '[].forEach.call(d.querySelectorAll("details.grp"),function(g){var k=[].some.call(g.querySelectorAll("ol.sutras"),function(ol){return !ol.hidden});g.hidden=v&&!k;if(v)g.open=k});'
+    '[].forEach.call(d.querySelectorAll("h4.grp"),function(h){if(h.parentNode.matches("summary"))return;var n=h.nextElementSibling,k=false;while(n&&!n.matches("h4.grp")){if(n.matches("ol.sutras")&&!n.hidden)k=true;n=n.nextElementSibling}h.hidden=v&&!k});'
     'd.hidden=v&&!hit;if(v){d.open=hit;}if(hit)any=true});'
-    'if(!v&&saved){S.forEach(function(d,i){d.open=saved[i]});saved=null}'
+    'if(!v&&saved){S.forEach(function(d,i){d.open=saved[i]});G.forEach(function(g,i){g.open=gsaved[i]});saved=null}'
     'none.hidden=!v||any})})()</script>\n')
 
 
@@ -300,7 +307,12 @@ def toc_html():
                         n_works += 1
                 if lis:
                     kout += (('    <h5 class="kind">' + e(kind) + '</h5>\n') if kind else '') + '    <ol class="sutras">\n' + lis + '    </ol>\n'
-            if kout:
+            if kout and sh.get('fold'):  # 2026-12-11 関係典籍は組ごとに開け閉めする（はじめは閉じる）
+                gn = kout.count('<li><a ')
+                gout += (''.join('    <span id="' + l + '"></span>\n' for l in g.get('legacy', []))
+                         + '    <details class="grp" id="' + g['id'] + '"><summary><h4 class="grp">' + e(g['title'])
+                         + (('<small>' + e(g['sub']) + '</small>') if g.get('sub') else '') + '</h4><span class="n">' + str(gn) + '本</span></summary>\n' + kout + '    </details>\n')
+            elif kout:
                 gout += (''.join('    <span id="' + l + '"></span>\n' for l in g.get('legacy', []))
                          + '    <h4 class="grp" id="' + g['id'] + '">' + e(g['title'])
                          + (('<small>' + e(g['sub']) + '</small>') if g.get('sub') else '') + '</h4>\n' + kout)
@@ -325,7 +337,7 @@ def toc_html():
             + SUG_CSS + '    <ul class="tocsug" id="tocsug" aria-label="書名・巻の候補" hidden></ul>\n'
             '    <nav class="toc-jump" aria-label="収録の目次">\n' + jump + '    </nav>\n'
             '    <script type="application/json" id="tocdata">' + json.dumps(toc_entries(), ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
-            '    <div class="toc">' + body + '    </div>\n'
+            + GRP_CSS + '    <div class="toc">' + body + '    </div>\n'
             '    <p class="note toc-none" id="toc-none" hidden>当てはまる書はありません。</p>\n' + TOC_JS + SUG_JS + '    ')
 
 
