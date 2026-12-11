@@ -268,13 +268,13 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
 .kun .fr{font-size:.6em;color:var(--muted);vertical-align:.9em}
 .kun .gf{font-size:.7em;color:var(--accent,#284a8a)}
 .kun .sk{font-size:.55em;color:#7a5c2e;vertical-align:-.7em;margin:0 .1em;font-family:"Zen Kaku Gothic New",sans-serif}
-.kun .uq{opacity:.45}
+.kun .uq,.kun .uq *{color:#c8102e!important;font-weight:700}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kun .uq,:root:not([data-theme="light"]) .kun .uq *{color:#ff6b7d!important}}:root[data-theme="dark"] .kun .uq,:root[data-theme="dark"] .kun .uq *{color:#ff6b7d!important}
 .wn{font-size:.82em;color:var(--muted)}
 .kc{font-size:13px;color:#b3261e;margin:8px 0 0;font-weight:500}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kc{color:#ff8a80}}
 :root[data-theme="dark"] .kc{color:#ff8a80}
 </style>
-<link rel="stylesheet" href="/reader.css?v=bc849d8e">
+<link rel="stylesheet" href="/reader.css?v=9136f81d">
 <!--META--><meta property="og:type" content="website">
 <meta property="og:site_name" content="浄土真宗聖教ノート">
 <meta property="og:locale" content="ja_JP">
@@ -299,7 +299,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
       <p class="lead-note">説明：AI（Claude）による生成　／　本文・訓点・書き下しとも AI（Claude）による下書きで、照合前です</p>
     </details>
     <div class="only" role="note"><ul><li>比べた相手：本願寺派（『浄土真宗聖典（註釈版）第二版』）・大谷派（『真宗聖典 第二版』）。</li><li>ここに挙げたのは、音にして読みが変わる所です。送りがな・仮名と漢字の書き分け・句読点など、表記だけの違いは挙げていません。</li></ul></div>
-    <p class="kun-note">本文・訓点は高田山専修寺刊の活字本（明治45年）の版面から起こしたものです。字の下の小さな仮名は左訓、薄い字・仮名は読みの確かでない所です。大正蔵（SAT）との字の違いは本文の異同に記します。くわしくは<a href="hanrei.html#h-kyogyo">凡例</a>へ。</p>
+    <p class="kun-note">本文・訓点は高田山専修寺刊の活字本（明治45年）の版面から起こしたものです。字の下の小さな仮名は左訓、赤い字・仮名は読みの確かでない所です。大正蔵（SAT）との字の違いは本文の異同に記します。くわしくは<a href="hanrei.html#h-kyogyo">凡例</a>へ。</p>
   </header>
   <div class="controls" role="group" aria-label="表示の切り替え">
     <span class="seg"><button type="button" id="b-dan" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" id="b-all" data-mode="all" aria-pressed="false">通して読む</button></span>
@@ -328,7 +328,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
 <footer>
     <h3>出典と状態</h3>
     <p>本文：『教行信証』（高田山専修寺、明治45年刊の活字本。国立国会図書館デジタルコレクション）の版面から AI（Claude）が書き起こしたもの。句点・中点・改行は大正蔵（<a href="https://21dzk.l.u-tokyo.ac.jp/SAT2018/T2646_.83.0589a05.html" target="_blank" rel="noopener">SAT大蔵経テキストデータベース2018</a>）のものを字の合う所に写した。〔 〕は割注など小字の所。大正蔵（SAT）との字の違い（字体だけの違いは除く）と、大正蔵の校異（底本は西本願寺本、甲＝坂東本・乙＝高田本）を本文の異同に記す。</p>
-    <p>訓点：同じ版面の返り点・送り仮名・振り仮名・左訓を AI（Claude）が書き起こしたもの。左訓は字の下に小さく出す。読みの確かでない字・仮名は薄く出し、見えない仮名は「…」とした。</p>
+    <p>訓点：同じ版面の返り点・送り仮名・振り仮名・左訓を AI（Claude）が書き起こしたもの。左訓は字の下に小さく出す。読みの確かでない字・仮名は赤く出し、見えない仮名は「…」とした。</p>
     <p>書き下し：AI（Claude）による下書き。高田本の返り点・送り仮名に従う（送り仮名の読めない所は前の下書きを残した）。漢字は新字体、仮名遣いは歴史的仮名遣い（本文は版面の字体のまま）。編者の確認前。</p>
     <p>書き下しの比較：音にして読みが変わる所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）第二版』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>
     <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>
@@ -346,7 +346,7 @@ const ruby=s=>esc(s).replace(/(?:｜([^《｜]+)|([一-鿿㐀-䶿\u{20000}-\u{2a
 const nr=(s,id)=>{const seen=new Set();return s.replace(/(\d+)(q?)/g,(m,n,q)=>{const f=!seen.has(n);seen.add(n);return '<a class="nref'+(q?' qkn':'')+'"'+(f?' id="'+id+'-r'+n+'"':'')+' href="#'+id+'-n'+n+'" title="本文の異同 '+n+'へ">'+n+'</a>'}).replace(//g,'<span class="qk">').replace(//g,'</span>')};
 const vli=(x,i,id,d)=>{const n=i+1,has=(d.vr||[]).includes(n),kc=d.vk===n;return '<li id="'+id+'-n'+n+'"'+(kc?' class="kcn"':'')+'>'+(has?'<a class="back" href="#'+id+'-r'+n+'" title="本文の該当箇所へ">'+n+'</a>':'<span class="nn">'+n+'</span>')+'<span>'+esc(x)+'</span></li>'};
 const wn=s=>s.replace(/〔([^〔〕\n]*)〕/g,'<span class="wn">〔$1〕</span>');
-const kun=s=>esc(s.replace(/(‹[^›]*›|｛[^｝]*｝|《[^》]*》|〖[^〗]*〗|[^\[\]])\[\?\]/g,'\u0005$1\u0006')).replace(/‹－›/g,'<span class="gf">-</span>').replace(/‹([^›]+)›/g,'<sub class="kt">$1</sub>').replace(/｛([^｝]+)｝/g,'<sup class="ok">$1</sup>').replace(/《([^》]+)》/g,'<sup class="fr">$1</sup>').replace(/〖([^〗]+)〗/g,'<sub class="sk" title="左訓">$1</sub>').replace(/\u0005/g,'<span class="uq" title="読みが確かでない">').replace(/\u0006/g,'</span>').replace(/〔([^〔〕]*)〕/g,'<span class="wn">〔$1〕</span>').replace(/\n/g,'<br>');
+const kun=s=>esc(s.replace(/(‹[^›]*›|｛[^｝]*｝|《[^》]*》|〖[^〗]*〗|[^\[\]])\[\?\]/g,'\u0005$1\u0006')).replace(/‹－›/g,'<span class="gf">-</span>').replace(/‹([^›]+)›/g,'<sub class="kt">$1</sub>').replace(/｛([^｝]+)｝/g,'<sup class="ok">$1</sup>').replace(/《([^》]+)》/g,'<sup class="fr">$1</sup>').replace(/〖([^〗]+)〗/g,'<sub class="sk" title="左訓">$1</sub>').replace(/\u0005/g,'<span class="uq" title="読みが確かでない">').replace(/\u0006/g,'</span>').replace(/〔[？?]〕/g,'<span class="wn q" title="読みが確かでない">〔？〕</span>').replace(/〔([^〔〕]*)〕/g,'<span class="wn">〔$1〕</span>').replace(/\n/g,'<br>');
 const paras=s=>s.split('\n').map(p=>'<p>'+tm(ruby(p))+'</p>').join('');
 const BUN={"h": "標挙", "1": "化身土", "2": "要門（第十九願）", "15": "三経一異問答", "33": "要門・真門", "38": "真門（第二十願）", "68": "三願転入", "69": "聖道と末法", "80": "末法灯明記"};
 const qh=l=>{const m=l.match(/^([「『]+)/);return m?[' hq hq'+m[1].length,'<span class="q">'+m[1]+'</span>'+l.slice(m[1].length)]:['',l]};

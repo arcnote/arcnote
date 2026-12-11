@@ -190,6 +190,8 @@ ruby[style] rt{margin-left:calc(-50% + var(--rs,0) * 2em);margin-right:calc(50% 
 ruby[style]{margin-right:var(--rg,0)}
 [data-ruby="off"] ruby[style]{margin-right:0}
 
+/* 2026-12-12 〔？〕（読みの確かでない所）は赤字（wabun_page・kyogyo.tpl が wn q を付ける） */
+.wn.q{font-size:1em;color:var(--doubt,#c8102e);font-weight:700}
 /* 2026-12-12 校閲と✓：編者がすべての確認を済ませた段（reader.js が描く。押すと凡例「校閲と✓」） */
 .kscheck{display:inline-block;margin-left:.4em;font-family:var(--f-ui,system-ui,sans-serif);font-size:.85em;font-weight:700;line-height:1;color:#1f6fd1;text-decoration:none;vertical-align:.12em}
 .kscheck.big{font-size:.6em}

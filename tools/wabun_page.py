@@ -55,7 +55,8 @@ WN = re.compile(r'〔([^〔〕\n]*)〕')
 
 def wn(s):
     """〔 〕（割注・小字の注・唱和の句）を少し小さく薄く見せる囲みにする（2026-11-28）"""
-    return WN.sub(lambda m: '<span class="wn">〔' + m.group(1) + '〕</span>', s)
+    # 2026-12-12 編者：〔？〕（読みの確かでない所）は赤字で出す（確かめ待ち。校閲の赤に数える）
+    return WN.sub(lambda m: '<span class="wn q" title="読みが確かでない">〔？〕</span>' if m.group(1) in ('？', '?') else '<span class="wn">〔' + m.group(1) + '〕</span>', s)
 
 
 def paras(s):
