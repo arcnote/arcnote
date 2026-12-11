@@ -4,8 +4,8 @@
     "date": "2026-12-10"
   },
   "about.html": {
-    "sha256": "cd01080e66e5fc53a3957a7ec442e73a7fd430b20f1f15b436da61b928b0625a",
-    "date": "2026-12-10"
+    "sha256": "0da9eedb97225fec46ac7319fdcd981acce19fb71104a1b23fb3aaebfdecdf0b",
+    "date": "2026-12-11"
   },
   "amida.html": {
     "sha256": "cc726607ad453a86275a42f65832a396d394cb4a51ae45d9562647e66d949499",
@@ -540,8 +540,8 @@
     "date": "2026-12-11"
   },
   "hanrei.html": {
-    "sha256": "8deecaf729e37e4a55cb75999379594501698fd874cd9942ef5ffb71ce38bfd4",
-    "date": "2026-12-10"
+    "sha256": "6251df3fc1edf3f3653d9330c939565cb8838ee82b26f6c3428a0932bc46d41f",
+    "date": "2026-12-11"
   },
   "higekyo.html": {
     "sha256": "9937b65ba2e1dcadc09d3ab5ff8c37ac047dfaa4e1cfb166eb364359875899b8",
@@ -711,6 +711,10 @@
     "sha256": "827d9bf78306dc0d9b05221669be233f5bd7c37eccd32d262a9afa09b9d2476f",
     "date": "2026-12-11"
   },
+  "kenri.html": {
+    "sha256": "f37cf667e4a08bc1f21e67f27df2840fb3dc3091c1fdf1e1ee92816036ae9a9b",
+    "date": "2026-12-11"
+  },
   "kishinron.html": {
     "sha256": "0f4d4c6859702fbf9747a22c6cda806a0ad64b55dcf813ae78a81355950a68e3",
     "date": "2026-12-11"
@@ -796,7 +800,7 @@
     "date": "2026-12-11"
   },
   "log.html": {
-    "sha256": "7524095e7002407fb375be9fad6002f246b857811737ca7e85212d1669360287",
+    "sha256": "e71b07f247c9882a99076bc252e995ca99d1c27fd7f83b4776c6af21a4423379",
     "date": "2026-12-11"
   },
   "makashikan.html": {

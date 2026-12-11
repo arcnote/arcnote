@@ -670,7 +670,7 @@ def card_data(gl):
 # ---------------- 共通のフッター ----------------
 # どのページにも <!--SITEFOOT--><!--/SITEFOOT--> の差し込み口を置き、ここで同じフッターを入れる。
 # 最終更新日は、フッターを除いた中身が前回と変わったページだけ、その日の日付にする（data/updated.json に記録）。
-STATIC_PAGES = ['index.html', 'search.html', 'hanrei.html', 'log.html', 'about.html', '404.html', 'notes/index.html', 'notes/rinjugyogi.html', 'notes/gojunogi.html', 'notes/seikakuhoin.html', 'notes/nenbutsu-shinjin-hoon-1.html']  # 学習ノート notes/negai.html は 2026-10-22 取り下げ（見直し中）。notes/index.html は 2026-11-02 学習ノートの入口（トップから分けた）
+STATIC_PAGES = ['index.html', 'search.html', 'hanrei.html', 'log.html', 'about.html', 'kenri.html', '404.html', 'notes/index.html', 'notes/rinjugyogi.html', 'notes/gojunogi.html', 'notes/seikakuhoin.html', 'notes/nenbutsu-shinjin-hoon-1.html']  # 学習ノート notes/negai.html は 2026-10-22 取り下げ（見直し中）。notes/index.html は 2026-11-02 学習ノートの入口（トップから分けた）
 # 御文章のページ（gobunsho/、books/rennyo/gobunsho/tools/teihon_page.py --site で作る）は、フッターの本文の出典だけ替える
 STATIC_SRC = '本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。'  # 2026-11-02 トップ・凡例など
 GOBUNSHO_SRC = '本文は稲葉昌丸編『諸版対校 五帖御文定本』（国立国会図書館デジタルコレクション）によります。'

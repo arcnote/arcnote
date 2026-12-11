@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://arcnote.org/kenri">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>権利について｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+.body li[id]{scroll-margin-top:12px}
+.body li:target{background:var(--soft)}
+/* 権利について（2026-12-11）：資料の権利をどう扱っているか。体裁は「このノートについて」と同じ */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px;gap:12px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.top{padding-block:44px 28px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--f-text);font-size:clamp(26px,5.6vw,36px);font-weight:700;margin:0;letter-spacing:.1em;line-height:1.35}
+.lead{font-size:14px;margin:0;max-width:40em}
+section{padding-block:28px 24px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+h2{font-family:var(--f-text);font-size:18px;font-weight:700;letter-spacing:.06em;margin:0}
+.body{font-size:14px;display:grid;gap:8px;max-width:40em}
+p.body{display:block}/* 2026-10-22 段落の中のリンクで行が割れないように */
+.body p,.body ul{margin:0}
+.body ul{padding-left:1.2em;display:grid;gap:4px}
+code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:3px}
+footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+footer p{margin:0}
+/* 体裁の調整（2026-10-18）：説明・注記も本文と同じ幅に。文字を少し大きく、注の行間は詰める */
+body{font-size:16px}
+.lead,.body,.phase,.entry .body,.lead p{max-width:none}
+.body{font-size:15px;line-height:1.8}
+.note{font-size:13.5px;line-height:1.7}
+.ai-note{max-width:none;font-size:13.5px;line-height:1.75}
+dl.layers dd{font-size:14.5px;line-height:1.75}
+.meta,.count,.go{font-size:13px}
+.entry .meta{font-size:13px;line-height:1.65}
+.refs{font-size:13.5px;line-height:1.7}
+ol.log p{font-size:14.5px;line-height:1.75}
+.body li{line-height:1.75}
+footer{font-size:13px;line-height:1.7}
+.body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
+.voice{font-family:var(--f-text);font-size:16px;line-height:2;display:grid;gap:10px;padding:16px 18px;background:var(--soft);border-radius:6px}
+.voice p{margin:0}
+.who{font-family:var(--f-text);font-size:17px;letter-spacing:.06em}
+.who small{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin-left:.8em;letter-spacing:.02em}
+table.src{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+table.src th,table.src td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+table.src th{font-weight:500;color:var(--muted);font-size:13px}
+table.src td:first-child{white-space:nowrap}
+@media (max-width:520px){table.src td:first-child{white-space:normal}}
+</style>
+<meta name="description" content="浄土真宗聖教ノートが、本文をどこから持ってきているか、何を使わないと決めているか、ノートの側の権利と指摘への対応。">
+<!--META--><meta property="og:type" content="website">
+<meta property="og:site_name" content="浄土真宗聖教ノート">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="権利について">
+<meta property="og:description" content="浄土真宗聖教ノートが、本文をどこから持ってきているか、何を使わないと決めているか、ノートの側の権利と指摘への対応。">
+<meta property="og:url" content="https://arcnote.org/kenri">
+<meta property="og:image" content="https://arcnote.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/META-->
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+
+  <header class="top">
+    <h1>権利について</h1>
+    <p class="lead">このノートで使っている資料の権利を、どう扱っているかを書いておきます。本文の作り方の細かいところは「<a href="hanrei.html">凡例</a>」に、誰がなぜ作っているかは「<a href="about.html">このノートについて</a>」にあります。</p>
+  </header>
+
+  <section aria-labelledby="h-rule">
+    <h2 id="h-rule">決めていること</h2>
+    <div class="body">
+      <p>聖教そのものには、もう著作権はありません。親鸞聖人がお書きになってから七百年以上、蓮如上人からでも五百年以上が経っています。</p>
+      <p>でも、いま私たちが読んでいる聖教は、だれかが写本を読み、字を確かめ、活字に組み、データにしてくださったものです。その仕事には、その方たちの権利があります。</p>
+      <p>このノートは、そこを無視しないで作っています。けれど、権利を突き詰めて作業を止めることもしていません。その間のどこに線を引いているかを、ここに書いておきます。</p>
+      <p>他人のデータを、許しなく写さない。使った資料は出典を書く。権利のある方から言われたら、すぐに直すか、取り下げる。</p>
+      <p>決めているのは、この三つです。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-source">
+    <h2 id="h-source">本文をどこから持ってきているか</h2>
+    <div class="body">
+      <p>本文のもとは二つです。</p>
+      <p>一つは、CBETA 版の『大正新脩大藏經』です。三部経、七高僧の書、お経の異訳は、これによっています。出典を示し、各段から元のページへ戻れるようにしています。CBETA は大正蔵のデータを CC BY-NC-SA 4.0 で公開しています。このノートも同じ条件で公開しています。</p>
+      <p>もう一つは、国立国会図書館デジタルコレクションで「インターネット公開（保護期間満了）」になっている、明治から昭和のはじめの刊本です。日本の祖師方の書は、この版面を見て一字ずつ起こしています。国会図書館は、この公開範囲の資料は申請なしで自由に使ってよいとしています。元へ戻れるように、どの本の何コマ目によったかを段ごとに書いています。</p>
+      <table class="src">
+        <thead><tr><th scope="col">聖教</th><th scope="col">底本</th></tr></thead>
+        <tbody>
+          <tr><td>顕浄土真実教行証文類</td><td>『教行信証』高田山専修寺、明治45年</td></tr>
+          <tr><td>御文章（帖内）</td><td>稲葉昌丸編『諸版対校 五帖御文定本』昭和8年</td></tr>
+          <tr><td>御文章（帖外）</td><td>稲葉昌丸編『蓮如上人遺文』昭和12年</td></tr>
+          <tr><td>三帖和讃</td><td>『三帖和讃』哲学書院、明治26年</td></tr>
+          <tr><td>法然聖人の書</td><td>黒田真洞・望月信亨編『法然上人全集』明治39年、『黒谷上人語燈録』明治14年</td></tr>
+          <tr><td>往生要集</td><td>『恵心僧都全集 第1巻』昭和2年</td></tr>
+          <tr><td>宗祖の和文、覚如上人からあとの書</td><td>文如編『真宗法要』明治23年</td></tr>
+        </tbody>
+      </table>
+      <p>顕浄土真実教行証文類の句点と中点と改行は、高田本の版面のものではなく、『大正新脩大藏經』第83巻（SAT 大蔵経テキストデータベース）によっています。本文の異同の欄に載せている校異も、大正蔵の脚注によるものです。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-notuse">
+    <h2 id="h-notuse">使わないと決めているもの</h2>
+    <div class="body">
+      <p>各派が出している聖典のデータのうち、利用の決まりで複製や解析を禁じているものは使っていません。読みを確かめる助けにも、機械にはかけていません。同じ聖教は、保護期間の切れた本から起こしています。手間はかかります。でも、ここは遠回りをすることにしました。</p>
+      <p>現代の刊本は、該当の頁を開いて、目で見て確かめるだけにしています。</p>
+      <p>国会図書館にあっても、公開の範囲が「裁定」のものや、図書館・個人への送信に限られているものは、本文のもとにしていません。</p>
+      <p>刊本の版面の画像は載せていません。権利の書かれていない写真も使っていません。</p>
+      <p>底本に本文が見つからない聖教は、番号と所在だけを載せて「本文未収録」と書いています。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-compare">
+    <h2 id="h-compare">各派の聖典との比べ方</h2>
+    <div class="body">
+      <p>書き下しは、『浄土真宗聖典（註釈版）第二版』と『真宗聖典 第二版』の読みと比べています。</p>
+      <p>載せているのは、音にして読んだときに読みが分かれる所だけです。そこを短く引いて、刊本の頁を付けています。送りがなや、仮名と漢字の書き分けのような、表記だけの違いは挙げていません。一覧にもしていません。一覧にすると、刊本の表記をなぞった記録になってしまうからです。</p>
+      <p>並べるだけで、どちらが正しいかは定めていません。</p>
+      <p>学習ノートで先達の書を参考にするときは、聖教の文とは分けて、私の言葉で書き、頁を付けています。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-ours">
+    <h2 id="h-ours">このノートの側の権利と、指摘への対応</h2>
+    <div class="body">
+      <p>書き下し、書き下しの比較、注、用語の説明、メモ、学習ノートは、このノートで作ったものです。書き下しと用語の説明は AI（Claude）が作り、編者が確かめています。そのことは各ページに書いています。</p>
+      <p>このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。出どころを示し、営利でなく、同じ条件で分けてくださるなら、自由に使っていただけます。本文の<a href="hanrei.html#h-data">データ（JSON）</a>も、作った経過の<a href="https://github.com/arcnote/arcnote">記録</a>も、公開しています。</p>
+      <p>典籍とその研究はパブリックドメインであるべきだと、私は思っています。</p>
+      <p>でも、ここに書いた線の引き方は、法律の専門家の見立てではありません。筋を通したうえで、指摘には応じる。そういう編者の判断です。</p>
+      <p>資料の権利をお持ちの方から使い方についてご指摘があれば、速やかに直すか、その部分を取り下げます。各段の「この段の誤りを報告」ボタンか、「<a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a>」フォームで受けています。</p>
+    </div>
+  </section>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。題の横に「校閲中」の札があるページは、編者の確認が済んでいません。札のないページも、原典との一字ずつの照合はこれからです。</p><p>本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-11</span></p></footer><style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+</body>
+</html>
