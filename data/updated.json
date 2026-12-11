@@ -600,7 +600,7 @@
     "date": "2026-12-12"
   },
   "index.html": {
-    "sha256": "aeb3fdfb5831ec9fe4bb9aa91cd71e358447cd07a1a304a64426ee786fbc384f",
+    "sha256": "23beb0907a8b215158469efc477f4c8c8cdc3e85ca06eb18cd26b81d230c09ba",
     "date": "2026-12-12"
   },
   "jimyosho.html": {
@@ -800,7 +800,7 @@
     "date": "2026-12-12"
   },
   "log.html": {
-    "sha256": "bc9ac1bee99bdcff70577aa53976ccd2709261783a8df83ab70247e41883221a",
+    "sha256": "497e3646734ec7e831d6faeda2d253d72053eeb979a0bfb7391c41013a6a9fb0",
     "date": "2026-12-12"
   },
   "makashikan.html": {
@@ -856,12 +856,16 @@
     "date": "2026-12-12"
   },
   "notes/index.html": {
-    "sha256": "3ca8aeda78bbcce318e2f6bbe6423f83a8c94b4785644a395a1b467c42706478",
-    "date": "2026-12-11"
+    "sha256": "c46380dd7e243ba33c3795c9f7743a013444bcb35d5bbd95028098f6b1208f48",
+    "date": "2026-12-12"
   },
   "notes/nenbutsu-shinjin-hoon-1.html": {
     "sha256": "d7342b21fe6e5d114827c20f5d8d91f2f580df989a758d0d8f33b14a04e774df",
     "date": "2026-12-11"
+  },
+  "notes/nenbutsu-shinjin-hoon-2.html": {
+    "sha256": "4f622d7385bbc1cc5ca1a8d2afbb08419e344d9fe243d0f6afa62d3f9ea31ce5",
+    "date": "2026-12-12"
   },
   "notes/rinjugyogi.html": {
     "sha256": "aef3b8fdbfb145df6315293df66242d5385bbc9548e1cb16d4b52bcf772b8a84",

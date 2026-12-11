@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://arcnote.org/notes/nenbutsu-shinjin-hoon-2">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>念仏は信心か報恩か　第二部｜学習ノート｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+.body li[id]{scroll-margin-top:12px}
+.body li:target{background:var(--soft)}
+/* このノートについて：誰が・なぜ作っているか。作り方は凡例へ。入口ページと同じ白地のノート。実際にやっていることだけを、仕組みが整った分から書き足す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px;gap:12px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.top{padding-block:44px 28px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--f-text);font-size:clamp(26px,5.6vw,36px);font-weight:700;margin:0;letter-spacing:.1em;line-height:1.35}
+.lead{font-size:14px;margin:0;max-width:40em}
+section{padding-block:28px 24px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+h2{font-family:var(--f-text);font-size:18px;font-weight:700;letter-spacing:.06em;margin:0}
+.body{font-size:14px;display:grid;gap:8px;max-width:40em}
+p.body{display:block}/* 2026-10-22 段落の中のリンクで行が割れないように */
+.body p,.body ul{margin:0}
+.body ul{padding-left:1.2em;display:grid;gap:4px}
+code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:3px}
+footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+footer p{margin:0}
+/* 体裁の調整（2026-10-18）：説明・注記も本文と同じ幅に。文字を少し大きく、注の行間は詰める */
+body{font-size:16px}
+.lead,.body,.phase,.entry .body,.lead p{max-width:none}
+.body{font-size:15px;line-height:1.8}
+.note{font-size:13.5px;line-height:1.7}
+.ai-note{max-width:none;font-size:13.5px;line-height:1.75}
+dl.layers dd{font-size:14.5px;line-height:1.75}
+.meta,.count,.go{font-size:13px}
+.entry .meta{font-size:13px;line-height:1.65}
+.refs{font-size:13.5px;line-height:1.7}
+ol.log p{font-size:14.5px;line-height:1.75}
+.body li{line-height:1.75}
+footer{font-size:13px;line-height:1.7}
+.body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
+.voice{font-family:var(--f-text);font-size:16px;line-height:2;display:grid;gap:10px;padding:16px 18px;background:var(--soft);border-radius:6px}
+.voice p{margin:0}
+.who{font-family:var(--f-text);font-size:17px;letter-spacing:.06em}
+.who small{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin-left:.8em;letter-spacing:.02em}
+</style>
+<meta name="description" content="『御文章』の「御恩報尽の念仏」から出る問い「念仏は信心か報恩か」を、三部に分けて読む学習ノートの第二部。正信偈と和讃の報恩、化身土巻の「深く仏恩を知れり」、性信房宛の御消息、覚如上人の『口伝鈔』『本願鈔』、一帖目第四通の問答、『御一代記聞書』の「念仏をつかう」を、聖教ノートの本文から抜き出して並べた。">
+<style>
+/* 学習ノートの記事（2026-12-07） */
+.crumb{font-size:14px;color:var(--muted);margin:18px 0 0}.crumb a{color:inherit;text-underline-offset:3px}
+header.top .sub{font-family:var(--f-text);font-size:17px;margin:6px 0 0;color:var(--muted)}
+header.top .meta{font-size:13px;color:var(--muted);margin:8px 0 0}
+.notice{border:1px solid var(--rule);border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.8;margin:20px 0;background:var(--soft)}
+.notice p{margin:0 0 4px}
+nav.ntoc{margin:24px 0}nav.ntoc h2{font-size:15px;margin:0 0 6px;font-family:var(--f-ui)}nav.ntoc ol{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9}
+article.note section{margin:36px 0}
+article.note h2{font-family:var(--f-text);font-size:21px;line-height:1.5;margin:0 0 14px;padding-top:6px;border-top:1px solid var(--rule)}
+article.note h3{font-family:var(--f-text);font-size:17px;margin:26px 0 8px}
+article.note p,article.note li{font-family:var(--f-text);font-size:16px;line-height:1.95}
+article.note blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--rule);background:var(--soft)}
+article.note blockquote p{margin:0 0 6px}
+article.note table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+article.note th,article.note td{border:1px solid var(--rule);padding:4px 8px;text-align:left;vertical-align:top}
+article.note a{color:var(--accent);text-underline-offset:3px}
+.ai-made{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+</style>
+<!--META--><meta property="og:type" content="website">
+<meta property="og:site_name" content="浄土真宗聖教ノート">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="念仏は信心か報恩か　第二部｜学習ノート">
+<meta property="og:description" content="『御文章』の「御恩報尽の念仏」から出る問い「念仏は信心か報恩か」を、三部に分けて読む学習ノートの第二部。正信偈と和讃の報恩、化身土巻の「深く仏恩を知れり」、性信房宛の御消息、覚如上人の『口伝鈔』『本願鈔』、一帖目第四通の問答、『御一代記聞書』の「念仏をつかう」を、聖教ノートの本文から抜き出して並べた。">
+<meta property="og:url" content="https://arcnote.org/notes/nenbutsu-shinjin-hoon-2">
+<meta property="og:image" content="https://arcnote.org/og/notes/nenbutsu-shinjin-hoon-2.png?v=fe25af18bd">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/META-->
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+  <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> › <a href="/notes/">学習ノート</a> › 念仏は信心か報恩か　第二部</nav>
+  <header class="top">
+    <h1>念仏は信心か報恩か</h1>
+    <p class="sub">第二部　そのうえの称名　御恩報尽の念仏</p>
+    <p class="meta">2026年12月12日</p>
+  </header>
+<!--NOTENAV--><style>.rbar{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--rule);margin:10px -16px 0;padding:0 16px}.rbar .in{padding:7px 0;display:flex;align-items:center;gap:6px 14px}.rbar .t{flex:1 1 auto;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);font-family:var(--f-text);font-size:14px;font-weight:700;letter-spacing:.06em;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rbar .t:hover{color:var(--accent)}.rbar select{flex:0 1 auto;min-width:0;width:13em;max-width:32%;font:inherit;font-family:var(--f-ui);font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line-ui,#767676);border-radius:4px;padding:6px 8px}@media (max-width:600px){.rbar .in{flex-wrap:wrap;padding:6px 0 8px}.rbar .t{flex:1 0 100%}.rbar select{flex:1 1 0;width:auto;max-width:none}}article.note h2[id]{scroll-margin-top:var(--nbar,64px)}.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--muted);display:grid;place-items:center;text-decoration:none;font-size:18px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:5;transform:translateY(calc(100% + 40px));will-change:transform}.totop.on{transform:translateY(0)}.totop:hover{color:var(--accent);border-color:var(--accent)}.totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}nav.volnext{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:8px 0 40px}nav.volnext a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid var(--line-ui,#767676);border-radius:8px;font-family:var(--f-text);font-size:17px;color:var(--ink);text-decoration:none}nav.volnext a.nx{margin-left:auto;font-weight:700}nav.volnext a small{font-family:var(--f-ui);font-size:13px;font-weight:400;color:var(--muted);margin-right:.7em}nav.volnext a:hover,nav.volnext a:focus-visible{color:var(--accent);border-color:var(--accent)}@media print{.rbar,.totop,nav.volnext{display:none}}</style>
+<div class="rsent" aria-hidden="true"></div><div class="rbar" role="navigation" aria-label="学習ノートの中の移動"><div class="in"><button type="button" class="t" aria-label="ページの頭へ（念仏は信心か報恩か　第二部）">念仏は信心か報恩か　第二部</button><select class="nsel" aria-label="学習ノートを選ぶ"><option value="" selected>学習ノート…</option><option value="/notes/">学習ノートの一覧</option><option value="/notes/nenbutsu-shinjin-hoon-1">念仏は信心か報恩か　第一部</option><option value="/notes/nenbutsu-shinjin-hoon-2" disabled>念仏は信心か報恩か　第二部（このノート）</option><option value="/notes/seikakuhoin">聖覚法印の言葉</option><option value="/notes/gojunogi">五重の義</option><option value="/notes/rinjugyogi">臨終行儀</option></select><select class="njump" aria-label="目次"><option value="">目次…</option><option value="s2">一　御文章の結び</option><option value="s3">二　恩を知る</option><option value="s4">三　往生不定の人、一定の人</option><option value="s5">四　覚如上人のところで</option><option value="s6">五　蓮如上人が立てられた問い</option><option value="s7">六　念仏をつかう</option><option value="s8">七　いのちのあらんかぎり</option><option value="s9">八　わが往生</option><option value="s10">凡例</option><option value="s11">引いた文</option></select></div></div><!--/NOTENAV-->
+  <nav class="ntoc" aria-label="目次"><h2>目次</h2>
+    <ol>
+      <li><a href="#s2">一　御文章の結び</a></li>
+      <li><a href="#s3">二　恩を知る</a></li>
+      <li><a href="#s4">三　往生不定の人、一定の人</a></li>
+      <li><a href="#s5">四　覚如上人のところで</a></li>
+      <li><a href="#s6">五　蓮如上人が立てられた問い</a></li>
+      <li><a href="#s7">六　念仏をつかう</a></li>
+      <li><a href="#s8">七　いのちのあらんかぎり</a></li>
+      <li><a href="#s9">八　わが往生</a></li>
+      <li><a href="#s10">凡例</a></li>
+      <li><a href="#s11">引いた文</a></li>
+    </ol>
+  </nav>
+  <article class="note">
+  <section>
+<p>第一部の終わりに、「念仏は信心か報恩か」という問いは、お念仏を私のする行為として見たまま、その行為に名をつけようとしているのかもしれない、と書いた。第二部では、その報恩という言葉を読む。</p>
+  </section>
+  <section>
+<h2 id="s2">一　御文章の結び</h2>
+<p>『御文章』を続けて読むと、結びが似ている。まず信心のことが説かれて、そのうえの念仏は御恩を報ずる念仏だ、で閉じられる。</p>
+<blockquote>
+<p>かように信をとるうえには、ねてもおきてもつねにもうす念仏は、かの弥陀のわれらをたすけたまう御恩を報じたてまつる念仏なりとこころうべし。
+（『御文章』二帖目第二通　<a href="/gobunsho/2#gobunsho-2-02">出立の章</a>）</p>
+</blockquote>
+<p>帖内八十通のうち、報謝・仏恩報尽など、念仏を御恩を報ずるものとおっしゃる通は四十二ある（現代仮名の欄を機械で数えた）。半分をこえる。蓮如上人がどれほど繰り返されたかがわかる。</p>
+<p>この言い方は、蓮如上人がはじめではない。親鸞聖人にあり、覚如上人にある。順に読む。</p>
+  </section>
+  <section>
+<h2 id="s3">二　恩を知る</h2>
+<p>親鸞聖人が称名を報恩とおっしゃる文は、正信偈の龍樹菩薩のところにある。</p>
+<blockquote>
+<p>弥陀仏の本願を憶念すれば、自然に即の時必定に入る。
+ただよくつねに如来の号を称して、大悲弘誓の恩を報ずべしといへり。
+（行巻　正信念仏偈　<a href="/kyogyo-gyo#dan102">正信念仏偈</a>）</p>
+</blockquote>
+<p>本願を憶念すれば「即の時必定に入る」。そのあとに、つねに如来の号を称して恩を報ずべし、と続く。定まるのが先で、称えて報ずるのが後に置かれている。聖人一流章の「そのうえの称名念仏は」と同じ順である。</p>
+<p>和讃にもある。</p>
+<blockquote>
+<p>弥陀の尊号となえつつ　信楽まことにうるひとは　憶念の心つねにして　仏恩報ずるおもいあり
+（<a href="/shozomatsuwasan#shozomatsuwasan-030">『正像末和讃』第30首</a>）</p>
+</blockquote>
+<p>「信楽まことにうるひと」に、仏恩報ずるおもいがある。逆の側をうたった和讃もある。</p>
+<blockquote>
+<p>仏智の不思議をうたがいて　自力の称念このむゆえ　辺地懈慢にとどまりて　仏恩報ずるこころなし
+（<a href="/shozomatsuwasan#shozomatsuwasan-061">『正像末和讃』第61首</a>）</p>
+</blockquote>
+<p>「自力の称念」を好む人には、仏恩報ずるこころがない。同じように口に称えていても、報恩になる念仏と、ならない念仏がある。分かれ目は称え方ではなく、仏智を疑っているかどうかに置かれている。第一部で読んだ、信と疑で分ける文と同じところである。</p>
+<p>親鸞聖人がご自身のこととして書かれた文もある。化身土巻、三願転入の結びである。</p>
+<blockquote>
+<p>ここに久しく願海に入りて、深く仏恩を知れり。徳を報謝せんがために、真宗の簡要を摭うて、恒常に不可思議の徳海を称念す。いよいよこれを喜愛し、ことにこれを頂戴するなり。
+（化身土巻　<a href="/kyogyo-kesin1#dan68">三願転入</a>）</p>
+</blockquote>
+<p>「深く仏恩を知れり」。報謝の前に、知る、がある。</p>
+<p>信巻には、信心を獲た者が現生に獲る十の益が挙げてある。その八つめである。</p>
+<blockquote>
+<p>金剛の真心を獲得するものは、横に五趣八難の道を超え、かならず現生に十種の益を獲。なにものか十とする。一つには冥衆護持の益、二つには至徳具足の益、三つには転悪成善の益、四つには諸仏護念の益、五つには諸仏称讃の益、六つには心光常護の益、七つには心多歓喜の益、八つには知恩報徳の益、九つには常行大悲の益、十には正定聚に入る益なり。
+（信巻　<a href="/kyogyo-shin2#dan65">現生十種の益</a>）</p>
+</blockquote>
+<p>「知恩報徳の益」。恩を知り徳を報ずることが、益に数えられている。信心を獲た者の務め、とは書かれていない。獲るもののうちに入っている。</p>
+<p>報恩というと、お礼のことだと聞こえる。人どうしのお礼は、してもらったと分かっていることに対してする。返せば済む。けれどここで言われている恩は、まず「知る」ものとして出てくる。それも「久しく願海に入りて」知った、とある。知らないあいだも、恩はあったことになる。</p>
+<p>報恩は、称名とはこういうものだという決めごととして出てくるのではない。恩を知った人の口から出ている。</p>
+  </section>
+  <section>
+<h2 id="s4">三　往生不定の人、一定の人</h2>
+<p>性信房に宛てた御消息がある。念仏が訴えられた件のお返事である。</p>
+<blockquote>
+<p>往生を不定におぼしめさんひとは、まずわが身の往生をおぼしめして、御念仏そうろうべし。わが身の往生一定とおぼしめさんひとは、仏の御恩をおぼしめさんに、御報恩のために御念仏こころにいれてもうして、世のなか安穏なれ、仏法ひろまれとおぼしめすべしとぞおぼえそうろう。
+（『御消息集』　<a href="/goshosokushu#goshosokushu-03">性信房へ</a>）</p>
+</blockquote>
+<p>往生一定とおもう人は、御報恩のために念仏を、とおっしゃる。報恩の念仏はここにもある。</p>
+<p>その前の一文を読み落としたくない。往生を不定におもう人に、称えるな、とはおっしゃらない。まず信心を得てからにせよ、ともおっしゃらない。「まずわが身の往生をおぼしめして、御念仏そうろうべし」である。</p>
+<p>親鸞聖人は、お念仏を二つの種類に分けて説明しておられるのではないと思う。尋ねておられるのは「わが身の往生」が不定か、一定か、である。報恩かどうかは、お念仏のほうにではなく、称えている私の往生が定まっているかどうかにかかっている。</p>
+<p>和讃では、自力の称念には仏恩報ずるこころがない、とうたわれた。御消息では、往生不定の人にも御念仏そうろうべし、とおっしゃる。どちらも親鸞聖人の言葉である。片方だけを取ると、もう片方が落ちる。</p>
+  </section>
+  <section>
+<h2 id="s5">四　覚如上人のところで</h2>
+<p>称名を報恩と言い切る形は、覚如上人の『口伝鈔』に出ている。</p>
+<blockquote>
+<p>平生に善知識のおしえをうけて信心開発するきざみ、正定聚のくらいに住すとたのみなん機は、ふたたび臨終の時分に往益をまつべきにあらず。そののちの称名は、仏恩報謝の他力催促の大行たるべき条、文にありて顕然なり。
+（『口伝鈔』　<a href="/kudensho-ge#kudensho-ge-02">平生に往生定まり、そののちの称名は報謝</a>）</p>
+</blockquote>
+<p>この前に覚如上人は、正信偈の「ただよくつねに如来の号を称して、大悲弘誓の恩を報ずべし」を引いておられる。親鸞聖人の文をもとにして、「そののちの称名は、仏恩報謝」と受けられた。</p>
+<p>覚如上人が何を相手にされていたかは、同じ『口伝鈔』に見える。</p>
+<blockquote>
+<p>しかれども下至一念は、本願をたもつ往生決定の時剋なり。上尽一形は、往生即得のうえの仏恩報謝のつとめなり。そのこころ経釈顕然なるを、一念も多念もともに往生のための正因たるようにこころえみだす条、すこぶる経釈に違せるものか。
+（『口伝鈔』　<a href="/kudensho-ge#kudensho-ge-08">一念にてたりぬと知りて多念をはげむべし</a>）</p>
+</blockquote>
+<p>往生が定まるのは一念、そのあと命のあるかぎりの念仏は仏恩報謝、と分けられる。退けておられるのは、「一念も多念もともに往生のための正因たるように」心得ることである。称えた数が往生の足しになる、という考えがここで切られている。第一部で読んだ「一念往生・多念往生ともうすことなし」を、覚如上人はこの形で受けておられる。</p>
+<p>報恩と聞くと、気になることがある。如来が、助けた礼を求めておられるように聞こえる。助けていただいたのだから、今度は私が返す番だ、と。</p>
+<p>覚如上人の言葉は、そうなっていない。さきの文には「仏恩報謝の他力催促の大行」とあった。報謝の称名を催促するのも他力で、その称名は行巻の言葉のまま大行と呼ばれている。『本願鈔』では、第一部で読んだ信巻の文をこう釈しておられる。</p>
+<blockquote>
+<p>わたくしにいわく、この文のこころは、真実の信心にはかならず名号を具すというは、本願のおこりを善知識のくちよりききうるとき、弥陀の心光に摂取せられたてまつりぬれば、摂取のちからにて名号おのずからとなえらるるなり。これすなわち仏恩報謝のつとめなり。「名号必不具願力信心也」というは、名号をとなえて、この名号の功力をもて浄土に往生せんとおもうは、名号をもてわが善根とおもい、名号をもてわがつくる功徳とたのむゆえに、如来の他力をあおがざるとがによりて、まことの報土にうまれざれば、名号はかならずしも願力の信心を具せざるなりと釈したまえり。
+（『本願鈔』　<a href="/hongansho#hongansho-04">真実信心必具名号</a>）</p>
+</blockquote>
+<p>「摂取のちからにて名号おのずからとなえらるるなり。これすなわち仏恩報謝のつとめなり」。称えさせているのは摂取のちからで、その称名が報謝のつとめだ、と。報いる称名まで、いただいたものとして書かれている。私の側から返すものが、別に用意されているのではない。</p>
+<p>後半は、第一部の五で引っかかったところへの、覚如上人の読みである。信心を具せざる名号とは、称えた名号を「わが善根」「わがつくる功徳」とたのむことだ、と。</p>
+<p>報恩という言葉の向きが見えてくる。念仏を称えるな、という話ではない。称えた念仏を私の手柄に数えるな、という話である。</p>
+  </section>
+  <section>
+<h2 id="s6">五　蓮如上人が立てられた問い</h2>
+<p>「念仏は信心か報恩か」に近い問いは、『御文章』の中にそのまま出てくる。一帖目第四通は問答の形で書かれていて、その終わりの問いがこれである。</p>
+<blockquote>
+<p>問ていわく、信心決定するすがた、すなわち平生業成と不来迎と正定聚との道理にて候よし、分明に聴聞つかまつり候いおわりぬ。しかりといえども、信心治定してののちには、自身の往生極楽のためとこころえて念仏もうしそうろうべきか、また仏恩報謝のためとこころうべきか、いまだそのこころをえずそうろう。
+答ていわく、この不審また肝要とこそおぼえそうらえ。そのゆえは、一念の信心発得已後の念仏をば、自身往生の業とはおもうべからず。ただひとえに仏恩報謝のためとこころえらるべきものなり。されば善導和尚の「上尽一形下至一念」と釈せり。「下至一念」というは信心決定のすがたなり。「上尽一形」は仏恩報尽の念仏なりときこえたり。これをもってよくよくこころえらるべきものなり。
+（『御文章』一帖目第四通　<a href="/gobunsho/1#gobunsho-1-04">自問自答章</a>）</p>
+</blockquote>
+<p>念仏は「自身の往生極楽のため」か、「仏恩報謝のため」か。答えは仏恩報謝のため、である。</p>
+<p>読み落としたくないことが二つある。</p>
+<p>一つは、問いに「信心治定してののちには」と付いていること。信心が定まったあとの念仏をどう心得るか、という問いで、念仏とは何かを一般に定めた問いではない。</p>
+<p>もう一つは、答えの言い方である。「自身往生の業とはおもうべからず」。念仏は業ではない、とは書かれていない。私がそう思ってはならない、と書かれている。『改邪鈔』の「正因とはからいつのる」、『本願鈔』の「わが善根とおもい」と同じ向きである。止められているのは、どれも称える私の思いのほうだ。</p>
+  </section>
+  <section>
+<h2 id="s7">六　念仏をつかう</h2>
+<p>蓮如上人が相手にされたものは、御文章に書いてある。</p>
+<blockquote>
+<p>されば世間に沙汰するところの念仏というは、ただくちにだにも南無阿弥陀仏ととなうればたすかるように、みなひとのおもえり。それはおぼつかなきことなり。
+（『御文章』三帖目第二通　<a href="/gobunsho/3#gobunsho-3-02">如説修行章</a>）</p>
+</blockquote>
+<p>口に称えさえすれば助かる、と皆が思っている。それはおぼつかない。上人はこの通で、信心とは南無阿弥陀仏の六字のこころを知ることだと説かれたうえで、称名は「仏恩報尽のため」と結ばれる。</p>
+<p>『御一代記聞書』には、もっと短い言葉がある。</p>
+<blockquote>
+<p>一、蓮如上人仰せられ候う。信のうえは、とうとく思いて申す念仏も、また、ふと申す念仏も、仏恩にそなわるなり。他宗には、親のため、またなにのためなんどとて念仏をつかうなり。聖人の御一流には、弥陀をたのむが念仏なり。そのうえの称名は、なにともあれ仏恩になるものなりと仰せられ候うと云々。
+（『蓮如上人御一代記聞書』　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-054">他宗の念仏と当流の念仏</a>）</p>
+</blockquote>
+<p>「念仏をつかう」とおっしゃる。親のため、何かのために念仏を使う。報恩の念仏は、その反対に置かれている。何かを得るために使わないお念仏、と読めると思う。</p>
+<p>「聖人の御一流には、弥陀をたのむが念仏なり」ともある。たのむことが念仏だ、と。第一部で、親鸞聖人は法然聖人の念仏をそのまま信心と見ておられる、と読んだ。蓮如上人もここで、念仏と信心を二つに分けずに言っておられる。</p>
+<p>もう一つ。「とうとく思いて申す念仏も、また、ふと申す念仏も」仏恩にそなわる、とある。報恩といっても、ありがたいという気持ちをこめた念仏だけのことではない。ふと出た念仏も入っている。「なにともあれ仏恩になるものなり」。私の気持ちが、念仏を報恩にするのではない。</p>
+  </section>
+  <section>
+<h2 id="s8">七　いのちのあらんかぎり</h2>
+<p>一帖目第四通の答えは、善導大師の「上尽一形下至一念」で結ばれていた。下至一念は信心決定のすがた、上尽一形は仏恩報尽の念仏。</p>
+<p>往生が定まるのは、臨終ではない。同じ通の前半にこうある。</p>
+<blockquote>
+<p>されば平生業成というは、いまのことわりをききひらきて、往生治定とおもいさだむるくらいを、一念発起住正定聚とも、平生業成とも、即得往生住不退転ともいうなり。
+（『御文章』一帖目第四通　<a href="/gobunsho/1#gobunsho-1-04">自問自答章</a>）</p>
+</blockquote>
+<p>もとは親鸞聖人の言葉である。</p>
+<blockquote>
+<p>真実信心の行人は、摂取不捨のゆえに正定聚のくらいに住す。このゆえに臨終まつことなし、来迎たのむことなし。信心のさだまるとき往生またさだまるなり。
+（『末灯鈔』　<a href="/mattosho#mattosho-01">有念無念の事</a>）</p>
+</blockquote>
+<p>「信心のさだまるとき往生またさだまるなり」。</p>
+<p>では、いまここで仏になる話なのかというと、それも違う。同じ一帖目第四通に問答がある。</p>
+<blockquote>
+<p>問ていわく、正定と滅度とは、一益とこころうべきか、また二益とこころうべきや。
+答ていわく、一念発起のかたは正定聚なり。これは穢土の益なり。つぎに滅度は浄土にてうべき益にてあるなりとこころうべきなり。されば二益なりとおもうべきものなり。
+（『御文章』一帖目第四通　<a href="/gobunsho/1#gobunsho-1-04">自問自答章</a>）</p>
+</blockquote>
+<p>定まるのはいま。仏になるのは浄土。そのあいだに、命のあるかぎりの時間がある。「上尽一形」の念仏は、その時間のことを言っている。</p>
+<blockquote>
+<p>これすなわち第十八の念仏往生の誓願のこころなり。かくのごとく決定してのうえには、ねてもさめても、いのちのあらんかぎりは、称名念仏すべきものなり。
+（『御文章』五帖目第一通　<a href="/gobunsho/5#gobunsho-5-01">末代無智章</a>）</p>
+</blockquote>
+<p>蓮如上人も、願の名は「念仏往生の誓願」と呼んでおられる。そして「いのちのあらんかぎりは、称名念仏すべきものなり」。</p>
+<p>御恩報尽の念仏は、死んだ後の話ではない。定まってから死ぬまでの、いま生きている時間の話である。報謝なのだから称えなくてもよい、とは、どの文にも書かれていない。</p>
+  </section>
+  <section>
+<h2 id="s9">八　わが往生</h2>
+<p>第一部の終わりに、お念仏という行為に信心という名をつけるのか、報恩という名をつけるのか、と聞いているのかもしれない、と書いた。</p>
+<p>報恩は、お念仏という行為につける名ではなかった、と思う。恩を知った人の口から出ている。称えさせているのも摂取のちからだと書いてあった。信心という名でも、報恩という名でも、私のする行為として持ったところで、止められている。</p>
+<p>けれど、「報恩のお念仏です」と言えば、正しいほうに立てた気がする。往生の足しにしているのではありません、お礼です、と。そう言って落ち着きたい私がいる。それは、称えたお念仏を私の正しさに数えているのと、どう違うのだろう。</p>
+<p>御消息の親鸞聖人は、「わが身の往生」が不定か、一定か、と尋ねておられた。聖人一流章も、読み直すと「如来わが往生をさだめたまいし御恩」と書いてある。われらが、ではなく、わが、である。</p>
+<p>わが身の往生は一定か、と聞かれて、私は何と答えるのだろう。</p>
+<p>御文章には、「往生せず」「地獄におちん」という強い言葉がある。次は、その言葉が誰に向いているのかを読みたい。</p>
+  </section>
+  <!--NOTENAV--><nav class="volnext" aria-label="前の部・次の部"><a href="/notes/nenbutsu-shinjin-hoon-1"><small>前</small>‹ 第一部</a></nav><!--/NOTENAV-->
+<section>
+<h2 id="s10">凡例</h2>
+<ul>
+<li>聖教の文は、浄土真宗聖教ノート（arcnote.org）の本文から引いた。『教行信証』は書き下し、和文の書は現代仮名の欄による。どれも校閲中の下書きである。</li>
+<li>引用の字句は、聖教ノートのデータから抜き出した。振り仮名は外した。長い段は、要る所だけを引いた。</li>
+<li>和讃の番号は聖教ノートの番号による。</li>
+<li>引いた文のあとの地の文は編者の読みで、聖教の文そのものではない。八は編者の考えである。</li>
+</ul>
+  </section>
+  <section>
+<h2 id="s11">引いた文</h2>
+<ul>
+<li><a href="/gobunsho/2#gobunsho-2-02">『御文章』二帖目第二通　出立の章</a></li>
+<li><a href="/kyogyo-gyo#dan102">行巻　正信念仏偈</a></li>
+<li><a href="/shozomatsuwasan#shozomatsuwasan-030">『正像末和讃』第30首</a></li>
+<li><a href="/shozomatsuwasan#shozomatsuwasan-061">『正像末和讃』第61首</a></li>
+<li><a href="/kyogyo-kesin1#dan68">化身土巻　三願転入</a></li>
+<li><a href="/kyogyo-shin2#dan65">信巻　現生十種の益</a></li>
+<li><a href="/goshosokushu#goshosokushu-03">『御消息集』　性信房へ</a></li>
+<li><a href="/kudensho-ge#kudensho-ge-02">『口伝鈔』　平生に往生定まり、そののちの称名は報謝</a></li>
+<li><a href="/kudensho-ge#kudensho-ge-08">『口伝鈔』　一念にてたりぬと知りて多念をはげむべし</a></li>
+<li><a href="/hongansho#hongansho-04">『本願鈔』　真実信心必具名号</a></li>
+<li><a href="/gobunsho/1#gobunsho-1-04">『御文章』一帖目第四通　自問自答章</a></li>
+<li><a href="/gobunsho/3#gobunsho-3-02">『御文章』三帖目第二通　如説修行章</a></li>
+<li><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-054">『蓮如上人御一代記聞書』　他宗の念仏と当流の念仏</a></li>
+<li><a href="/mattosho#mattosho-01">『末灯鈔』　有念無念の事</a></li>
+<li><a href="/gobunsho/5#gobunsho-5-01">『御文章』五帖目第一通　末代無智章</a></li>
+</ul>
+  </section>
+  </article>
+  <p class="ai-made">このノートは AI（Claude）を使用してまとめました。</p>
+
+<!--NOTENAV--><a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>
+<script>(function(){var b=document.querySelector(".rbar");if(!b)return;var red=function(){return matchMedia("(prefers-reduced-motion: reduce)").matches};var top=function(e){if(e)e.preventDefault();scrollTo({top:0,behavior:red()?"auto":"smooth"})};b.querySelector(".t").addEventListener("click",function(){top()});var s=b.querySelector(".nsel");s.addEventListener("change",function(){if(s.value)location.href=s.value});var j=b.querySelector(".njump");j.addEventListener("change",function(){var v=j.value;j.value="";if(!v)return;var h=document.getElementById(v);if(h){h.scrollIntoView({behavior:red()?"auto":"smooth"});history.replaceState(null,"","#"+v)}});var t=document.getElementById("totop");t.addEventListener("click",top);var m=document.querySelector(".rsent");if(m&&"IntersectionObserver" in window){new IntersectionObserver(function(es){t.classList.toggle("on",!es[es.length-1].isIntersecting)}).observe(m)}else t.classList.add("on");var fit=function(){document.documentElement.style.setProperty("--nbar",Math.round(b.offsetHeight+12)+"px")};fit();if("ResizeObserver" in window)new ResizeObserver(fit).observe(b)})()</script>
+<!--/NOTENAV-->
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。このノートの文はすべて校閲を続けています。✓は編者が確かめ終えた段です（条件は凡例「<a href="/hanrei#h-kousetsu">校閲と✓</a>」）。</p><p>本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-12</span></p></footer><style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+</body>
+</html>
