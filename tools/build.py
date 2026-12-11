@@ -1071,11 +1071,108 @@ def sitemap_xml(upd):
             + '\n'.join(rows) + '\n</urlset>\n')
 
 
+# 2026-12-11 編者：学習ノートにも聖教のページと同じ帯（題・学習ノートの選択・目次）と、右下の「ページの先頭へ」を付ける。
+# ノートの並びは notes/index.html の一覧（ol.nlist）から取る（一覧に足せば、全ノートの帯に行き渡る）。
+# 「〜　第一部」「〜　第二部」のように部が続くノートには、本文の終わり（凡例の前）に前の部・次の部へのリンクを置く。
+# 差し込んだ所は <!--NOTENAV-->〜<!--/NOTENAV--> で囲み、build のたびに作り直す。最終更新の日付の判断からは外す（apply_footer）。
+NOTENAV_RE = re.compile(r'<!--NOTENAV-->.*?<!--/NOTENAV-->\n?', re.S)
+NOTE_KAN = '一二三四五六七八九十'  # 部の番号（build.py の KANSUJI とは別）
+NOTENAV_CSS = ('<style>'
+    '.rbar{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--rule);margin:10px -16px 0;padding:0 16px}'
+    '.rbar .in{padding:7px 0;display:flex;align-items:center;gap:6px 14px}'
+    '.rbar .t{flex:1 1 auto;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);font-family:var(--f-text);font-size:14px;font-weight:700;letter-spacing:.06em;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    '.rbar .t:hover{color:var(--accent)}'
+    '.rbar select{flex:0 1 auto;min-width:0;width:13em;max-width:32%;font:inherit;font-family:var(--f-ui);font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line-ui,#767676);border-radius:4px;padding:6px 8px}'
+    '@media (max-width:600px){.rbar .in{flex-wrap:wrap;padding:6px 0 8px}.rbar .t{flex:1 0 100%}.rbar select{flex:1 1 0;width:auto;max-width:none}}'
+    'article.note h2[id]{scroll-margin-top:var(--nbar,64px)}'
+    '.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--muted);display:grid;place-items:center;text-decoration:none;font-size:18px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:5;transform:translateY(calc(100% + 40px));will-change:transform}'
+    '.totop.on{transform:translateY(0)}.totop:hover{color:var(--accent);border-color:var(--accent)}.totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}'
+    'nav.volnext{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:8px 0 40px}'
+    'nav.volnext a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid var(--line-ui,#767676);border-radius:8px;font-family:var(--f-text);font-size:17px;color:var(--ink);text-decoration:none}'
+    'nav.volnext a.nx{margin-left:auto;font-weight:700}nav.volnext a small{font-family:var(--f-ui);font-size:13px;font-weight:400;color:var(--muted);margin-right:.7em}'
+    'nav.volnext a:hover,nav.volnext a:focus-visible{color:var(--accent);border-color:var(--accent)}'
+    '@media print{.rbar,.totop,nav.volnext{display:none}}</style>\n')
+# 選ぶとそのページ・その節へ。題を押すとページの頭へ。先頭へボタンは題の下の帯が上端に貼り付いたら出す（scroll の見張りは置かない。reader.js と同じ考え）
+NOTENAV_JS = ('<script>(function(){var b=document.querySelector(".rbar");if(!b)return;'
+    'var red=function(){return matchMedia("(prefers-reduced-motion: reduce)").matches};var top=function(e){if(e)e.preventDefault();scrollTo({top:0,behavior:red()?"auto":"smooth"})};'
+    'b.querySelector(".t").addEventListener("click",function(){top()});'
+    'var s=b.querySelector(".nsel");s.addEventListener("change",function(){if(s.value)location.href=s.value});'
+    'var j=b.querySelector(".njump");j.addEventListener("change",function(){var v=j.value;j.value="";if(!v)return;var h=document.getElementById(v);if(h){h.scrollIntoView({behavior:red()?"auto":"smooth"});history.replaceState(null,"","#"+v)}});'
+    'var t=document.getElementById("totop");t.addEventListener("click",top);'
+    'var m=document.querySelector(".rsent");if(m&&"IntersectionObserver" in window){new IntersectionObserver(function(es){t.classList.toggle("on",!es[es.length-1].isIntersecting)}).observe(m)}else t.classList.add("on");'
+    'var fit=function(){document.documentElement.style.setProperty("--nbar",Math.round(b.offsetHeight+12)+"px")};fit();if("ResizeObserver" in window)new ResizeObserver(fit).observe(b)'
+    '})()</script>\n')
+
+
+def note_list():
+    """notes/index.html の一覧から [(住所, 名前)]。名前は副題（small）を除いたもの"""
+    s = open(os.path.join(ROOT, 'notes', 'index.html'), encoding='utf-8').read()
+    m = re.search(r'<ol class="nlist">(.*?)</ol>', s, re.S)
+    out = []
+    for h, n in re.findall(r'<a href="([^"]+)"><span class="name">(.*?)</span>', m.group(1) if m else '', re.S):
+        out.append((h, html.unescape(re.sub(r'<small>.*?</small>|<[^>]+>', '', n)).strip()))
+    return out
+
+
+def note_nav(page, path):
+    """学習ノートの記事に帯・先頭へボタン・部の前後を差し込む（2026-12-11）"""
+    page = NOTENAV_RE.sub('', page)
+    if not path.startswith('notes/') or path == 'notes/index.html':
+        return page
+    e = html.escape
+    me = '/' + path[:-len('.html')]
+    L = note_list()
+    name = dict(L).get(me)
+    if not name:
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S)
+        name = html.unescape(re.sub(r'<[^>]+>', '', h1.group(1))).strip() if h1 else ''
+    # 題は帯の左にあるので、選択のほうは「学習ノート…」と出す（長い題が切れて見えないように）。いま読んでいるノートは選べない形で印を付ける
+    opts = '<option value="" selected>学習ノート…</option><option value="/notes/">学習ノートの一覧</option>' + ''.join(
+        '<option value="' + e(h) + '"' + (' disabled' if h == me else '') + '>' + e(n) + ('（このノート）' if h == me else '') + '</option>' for h, n in L)
+    toc = re.search(r'<nav class="ntoc".*?</nav>', page, re.S)
+    secs = re.findall(r'<a href="#([\w-]+)">(.*?)</a>', toc.group(0)) if toc else []
+    jump = '<option value="">目次…</option>' + ''.join('<option value="' + e(i) + '">' + t + '</option>' for i, t in secs)
+    bar = ('<!--NOTENAV-->' + NOTENAV_CSS + '<div class="rsent" aria-hidden="true"></div>'
+           '<div class="rbar" role="navigation" aria-label="学習ノートの中の移動"><div class="in">'
+           '<button type="button" class="t" aria-label="ページの頭へ（' + e(name) + '）">' + e(name) + '</button>'
+           '<select class="nsel" aria-label="学習ノートを選ぶ">' + opts + '</select>'
+           '<select class="njump" aria-label="目次">' + jump + '</select>'
+           '</div></div><!--/NOTENAV-->\n')
+    i = page.find('</header>', page.find('<header class="top">'))
+    assert i > 0, path + ' に header.top がない'
+    i += len('</header>\n')
+    page = page[:i] + bar + page[i:]
+    # 部の前後
+    m = re.match('^(.*)　第([' + NOTE_KAN + '])部$', name)
+    if m:
+        parts = {}
+        for h, n in L:
+            k = re.match('^(.*)　第([' + NOTE_KAN + '])部$', n)
+            if k and k.group(1) == m.group(1):
+                parts[NOTE_KAN.index(k.group(2))] = (h, k.group(2))
+        me_i = NOTE_KAN.index(m.group(2))
+        pv, nx = parts.get(me_i - 1), parts.get(me_i + 1)
+        if pv or nx:
+            nav = ('<!--NOTENAV--><nav class="volnext" aria-label="前の部・次の部">'
+                   + ('<a href="' + e(pv[0]) + '"><small>前</small>‹ 第' + pv[1] + '部</a>' if pv else '')
+                   + ('<a class="nx" href="' + e(nx[0]) + '"><small>次</small>第' + nx[1] + '部 ›</a>' if nx else '')
+                   + '</nav><!--/NOTENAV-->\n')
+            k = re.search(r'<h2 id="[\w-]+">凡例</h2>', page)
+            at = page.rfind('<section', 0, k.start()) if k else -1
+            if at < 0:
+                at = page.find('</article>')
+            page = page[:at] + nav + page[at:]
+    tt = ('<!--NOTENAV--><a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>\n'
+          + NOTENAV_JS + '<!--/NOTENAV-->\n')
+    i = page.find('<!--SITEFOOT-->')
+    return page[:i] + tt + page[i:]
+
+
 def apply_footer(path, page, upd, foot=None):
     import hashlib
     page = set_meta(set_canonical(note_title(fix_title(inject_reader(page, path)), path), path), path)
     assert FOOT_RE.search(page), path + ' にフッターの差し込み口がない'
-    bare = FOOT_RE.sub('<!--SITEFOOT--><!--/SITEFOOT-->', page)
+    bare = NOTENAV_RE.sub('', FOOT_RE.sub('<!--SITEFOOT--><!--/SITEFOOT-->', page))  # 2026-12-11 学習ノートの帯は日付の判断から外す
     h = hashlib.sha256(bare.encode('utf-8')).hexdigest()
     rec = upd.get(path)
     if not rec or rec['sha256'] != h:
@@ -1259,6 +1356,7 @@ def main():
             if '<!--RECENT-->' not in page:  # 2026-12-07 続きから読む（トップの一番上）
                 page = page.replace('  <header class="top">', '<!--RECENT--><!--/RECENT-->\n  <header class="top">', 1)
             page = re.sub(r'<!--RECENT-->.*?<!--/RECENT-->', lambda m: '<!--RECENT-->' + RECENT_HTML + '<!--/RECENT-->', page, flags=re.S)
+        page = note_nav(page, p)  # 2026-12-11 学習ノートの帯
         write(p, apply_footer(p, page, upd, lambda d: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', STATIC_SRC)), check, results)
     import glob
     gfoot = lambda d: footer_html(d).replace('本文は CBETA 版『大正新脩大藏經』によります。', GOBUNSHO_SRC)
