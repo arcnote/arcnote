@@ -14,6 +14,7 @@
   共通のフッターは、どのページにも <!--SITEFOOT--><!--/SITEFOOT--> を置いておけば、ここで入れる
 """
 import json, os, sys, re, html
+import hashlib
 import vols  # 2026-11-02 巻ごとのページ
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -1045,12 +1046,29 @@ def set_meta(page, path):
         t = re.search(r'<title>(.*?)</title>', page, re.S).group(1)
         name = t.replace('｜' + SITE_NAME, '').strip() or SITE_NAME
         og = [('og:type', 'website'), ('og:site_name', SITE_NAME), ('og:locale', 'ja_JP'), ('og:title', name), ('og:description', desc),
-              ('og:url', canon_url(path)), ('og:image', OG_IMAGE)]
+              ('og:url', canon_url(path)), ('og:image', note_og_image(page, path) or OG_IMAGE)]
         tags += ['<meta property="' + k + '" content="' + html.escape(v, quote=True) + '">' for k, v in og if v]
         tags.append('<meta name="twitter:card" content="summary_large_image">')
     tags.append(ICON_TAGS)
     i = page.find('</head>')
     return page[:i] + '<!--META-->' + '\n'.join(tags) + '<!--/META-->\n' + page[i:]
+
+
+NOTE_H1_RE = re.compile(r'<h1>(.*?)</h1>', re.S)
+NOTE_SUB_RE = re.compile(r'<p class="sub">(.*?)</p>', re.S)
+
+
+def note_og_image(page, path):
+    """学習ノートの記事の共有の画像（functions/og が題と副題から描く。2026-12-11）。v は題・副題が変わると変わる"""
+    m = re.match(r'notes/([a-z0-9-]+)\.html$', path)
+    if not m or m.group(1) == 'index':
+        return ''
+    h = NOTE_H1_RE.search(page)
+    if not h:
+        return ''
+    sub = NOTE_SUB_RE.search(page)
+    key = re.sub(r'<[^>]+>', '', h.group(1)) + '\n' + (re.sub(r'<[^>]+>', '', sub.group(1)) if sub else '')
+    return SITE_URL + 'og/notes/' + m.group(1) + '.png?v=' + hashlib.sha1(key.encode('utf-8')).hexdigest()[:10]
 
 
 def note_title(page, path):

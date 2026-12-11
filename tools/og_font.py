@@ -2,9 +2,9 @@
 """共有の画像（functions/og）に使うフォントを、使う字だけに絞って lib/og/ に置く（2026-12-11）。
   python3 tools/og_font.py            … 絞り直す（Noto Serif CJK JP の Regular・Bold が要る）
   python3 tools/og_font.py --check    … data/share の字がフォントにそろっているかだけ見る（build.py からも呼ぶ）
-字は data/share/*.json（段の名・書き下し・ページの題）と、画像の決まった文字。Bold は題の字だけ。
+字は data/share/*.json（段の名・書き下し・ページの題）、学習ノートの題と副題（notes/*.html）、画像の決まった文字。Bold は題の字だけ。
 フォントは Noto Serif CJK JP（SIL Open Font License 1.1）。"""
-import glob, json, os, subprocess, sys
+import glob, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_R = os.path.join(ROOT, 'lib', 'og', 'serif-r.otf')
@@ -22,6 +22,16 @@ def chars():
         for l, y in d['d'].values():
             body |= set(l) | set(y)
         body |= set(d['t'])
+    for f in glob.glob(os.path.join(ROOT, 'notes', '*.html')):  # 学習ノートの題（太字）と副題
+        t = open(f, encoding='utf-8').read()
+        for rx, bold in ((r'<h1>(.*?)</h1>', True), (r'<p class="sub">(.*?)</p>', False)):
+            m = re.search(rx, t, re.S)
+            if m:
+                cs = set(re.sub(r'<[^>]+>', '', m.group(1)))
+                body |= cs
+                if bold:
+                    title |= cs
+    body |= set('学習ノート'); title |= set('学習ノート')
     body.discard('\n'); title.discard('\n')
     return body, title
 
