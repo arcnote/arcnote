@@ -1297,10 +1297,45 @@ def related(page, path):
     return page
 
 
+# 2026-12-12 校閲と✓（claude/検証段階.md）：data/kensho.json の校閲済みのうち、指紋がいまの段と合い、赤が0の段に✓。
+# ページの頭に <meta name="arc-ks"> を置き、reader.js が段の見出しの横に✓を描く。✓の段がなければ何も足さない。
+KS_RE = re.compile(r'<!--KS-->.*?<!--/KS-->\n?', re.S)
+_KS = {}
+
+
+def kensho_data():
+    if not _KS:
+        import kensho_index
+        _KS['idx'] = kensho_index.build()
+        p = os.path.join(ROOT, 'data', 'kensho.json')
+        _KS['rec'] = (json.load(open(p, encoding='utf-8')).get('p') or {}) if os.path.exists(p) else {}
+    return _KS['idx'], _KS['rec']
+
+
+def kensho_meta(page, path):
+    page = KS_RE.sub('', page)
+    pid = re.sub(r'(/index)?\.html$', '', path).replace('/', '-')
+    idx, rec = kensho_data()
+    if pid not in idx or pid not in rec:
+        return page
+    ok = {}
+    for a, fp, red, _ in idx[pid]['d']:
+        r = rec[pid].get(a) or {}
+        if r.get('k') and r.get('kh') == fp and not red:
+            ok[a] = r['k']
+    if not ok:
+        return page
+    tag = ('<!--KS--><meta name="arc-ks" content="' + html.escape(json.dumps(ok, ensure_ascii=False, separators=(',', ':')))
+           + '" data-all="' + ('1' if len(ok) == len(idx[pid]['d']) else '0') + '"><!--/KS-->\n')
+    i = page.rfind('</head>')
+    return page[:i] + tag + page[i:]
+
+
 def apply_footer(path, page, upd, foot=None):
     import hashlib
     page = related(page, path)
     page = set_meta(set_canonical(note_title(fix_title(inject_reader(page, path)), path), path), path)
+    page = kensho_meta(page, path)
     assert FOOT_RE.search(page), path + ' にフッターの差し込み口がない'
     bare = NOTENAV_RE.sub('', FOOT_RE.sub('<!--SITEFOOT--><!--/SITEFOOT-->', page))  # 2026-12-11 学習ノートの帯は日付の判断から外す
     h = hashlib.sha256(bare.encode('utf-8')).hexdigest()
@@ -1500,6 +1535,9 @@ def main():
     write('sitemap.xml', sitemap_xml(upd), check, results)
     import search_index  # 検索用の索引 data/search.json（data/ から作る）
     write('data/search.json', search_index.build(), check, results)
+    kensho_data()  # 2026-12-12 校閲の索引 data/kensho_index.json（編者モードの色と /edit の進み具合）
+    import kensho_index
+    write('data/kensho_index.json', json.dumps({'p': _KS['idx']}, ensure_ascii=False, separators=(',', ':')) + '\n', check, results)
     import share_index  # 2026-12-11 共有の索引 data/share/<ページID>.json（functions/s・functions/og が読む）
     sfs = share_index.build_files()
     os.makedirs(os.path.join(ROOT, 'data', 'share'), exist_ok=True)

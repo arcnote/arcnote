@@ -189,3 +189,10 @@ nav.volnext a:hover,nav.volnext a:focus-visible{color:var(--accent);border-color
 ruby[style] rt{margin-left:calc(-50% + var(--rs,0) * 2em);margin-right:calc(50% - var(--rs,0) * 2em)}
 ruby[style]{margin-right:var(--rg,0)}
 [data-ruby="off"] ruby[style]{margin-right:0}
+
+/* 2026-12-12 校閲と✓：編者がすべての確認を済ませた段（reader.js が描く。押すと凡例「校閲と✓」） */
+.kscheck{display:inline-block;margin-left:.4em;font-family:var(--f-ui,system-ui,sans-serif);font-size:.85em;font-weight:700;line-height:1;color:#1f6fd1;text-decoration:none;vertical-align:.12em}
+.kscheck.big{font-size:.6em}
+.kscheck:hover,.kscheck:focus-visible{text-decoration:underline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kscheck{color:#7fb2ff}}
+:root[data-theme="dark"] .kscheck{color:#7fb2ff}

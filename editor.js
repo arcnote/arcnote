@@ -18,6 +18,8 @@
      線を押すと「メモを書く」（結びついたメモがあれば「メモを見る」）。メモの側には「本文の所へ」。
      結びつきはメモの mark 欄にだけ持つ。読む人に出す公開のメモには出ない（線も読む人には出ない）。
    - しおり（2026-12-10）：段の見出しの右の「🔖」で挟む・外す。/api/edit/shiori に置く。一覧は /edit。
+   - 校閲の色（2026-12-12）：段の見出しの ●（赤・黄・緑・青✓）を押して「通読した」「校閲済みにする」。題の下に「校閲の進み」の表。
+     記録は /api/edit/kensho（KV の v:<ページID>）。指紋が変わった段は最初から。決まりは claude/検証段階.md。
 
    reader.js の教訓どおり、スクロール・リサイズの見張りは置かない（selectionchange だけ。配置は読まない）。 */
 (function(){
@@ -687,8 +689,140 @@
     }
   });
 
+  /* ---------- 校閲の色（2026-12-12。決まりは claude/検証段階.md） ---------- */
+  /* 段の見出しに ●（赤：確かめ待ちあり／黄：未通読／緑：通読済み・照合前／青✓：校閲済み）。押すと「通読した」「校閲済みにする」。
+     材料は build が作る /data/kensho_index.json（指紋・赤の数・照合）と、受け口 /api/edit/kensho の記録。
+     直した段は指紋が変わるので、記録があっても効かない（最初から）。上げるのは編者のボタンだけ。 */
+  var KS = {idx: null, rec: {}}, ksOpen = null;
+  var KSC = {r: ['#c8102e', '赤'], y: ['#c99700', '黄'], g: ['#2e8b57', '緑'], b: ['#1f6fd1', '青']};
+  var ksCss = document.createElement('style');
+  ksCss.textContent =
+    '.rv-ks{font-size:13px;line-height:1.4;padding:1px 8px;border-radius:999px;border:1px solid currentColor;background:transparent;cursor:pointer;white-space:nowrap;margin-left:4px}' +
+    '.rv-ks i{font-style:normal;margin-right:3px}' +
+    '.rv-kspan{margin:6px 0 10px;padding:10px 12px;border:1px solid #c9bfa8;border-radius:8px;background:#fffdf7;font-size:14px}' +
+    '.rv-kspan p{margin:0 0 6px}.rv-kspan .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}' +
+    '.rv-kspan button{font-size:14px;padding:5px 14px;border-radius:999px;border:1px solid #555;background:#fff;color:#333;cursor:pointer}' +
+    '.rv-kspan button.up{border-color:#1f6fd1;background:#1f6fd1;color:#fff}.rv-kspan button:disabled{opacity:.4;cursor:default}' +
+    '.rv-kspan .why{font-size:12px;color:#777}' +
+    '.rv-kstab{margin:10px 0 0;font-size:14px}.rv-kstab summary{cursor:pointer;color:#555}' +
+    '.rv-kstab .sum span{margin-right:12px;white-space:nowrap}.rv-kstab ol{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px}' +
+    '.rv-kstab ol a{display:inline-block;min-width:2.6em;text-align:center;padding:2px 6px;border-radius:6px;border:1px solid currentColor;text-decoration:none;font-size:12px}' +
+    '@media (prefers-color-scheme:dark){.rv-kspan{background:#1f1d1a;border-color:#555;color:#eee}.rv-kspan button{background:#1f1d1a;color:#eee;border-color:#888}.rv-kstab summary{color:#bbb}}';
+  document.head.appendChild(ksCss);
+  function ksEntry(id){
+    var p = KS.idx && KS.idx[PAGE];
+    if (!p) return null;
+    for (var i = 0; i < p.d.length; i++) if (p.d[i][0] === id) return p.d[i];
+    return null;
+  }
+  function ksState(id){
+    var d = ksEntry(id);
+    if (!d) return null;
+    var r = KS.rec[id] || {}, fp = d[1];
+    var t = r.t && r.t.h === fp ? r.t : null, k = t && r.k && r.k.h === fp ? r.k : null;
+    var c = d[2] ? 'r' : !t ? 'y' : !k ? 'g' : 'b';
+    return {c: c, red: d[2], fp: fp, shogo: !!d[3], t: t, k: k, stale: !!(r.t && !t)};
+  }
+  function ksLabel(st){
+    if (st.c === 'r') return '確かめ待ち ' + st.red;
+    if (st.c === 'y') return '未通読';
+    if (st.c === 'g') return '通読済み ' + st.t.at.slice(5);
+    return '校閲済み ' + st.k.at.slice(5);
+  }
+  function ksDraw(){
+    if (!KS.idx) return;
+    document.querySelectorAll('section.dan[id], section.tsu[id]').forEach(function(sec){
+      var st = ksState(sec.id), dh = sec.querySelector(':scope > .dh');
+      if (!st || !dh) return;
+      var b = dh.querySelector(':scope > .rv-ks');
+      if (!b) {
+        b = document.createElement('button'); b.type = 'button'; b.className = 'rv-ui rv-ks';
+        var bm = dh.querySelector(':scope > .rv-bm'), no = dh.querySelector(':scope > .no'), at = bm || no;
+        if (at) dh.insertBefore(b, at.nextSibling); else dh.insertBefore(b, dh.firstChild);
+      }
+      b.style.color = KSC[st.c][0];
+      b.innerHTML = '<i>' + (st.c === 'b' ? '✓' : '●') + '</i>' + esc(ksLabel(st));
+      b.title = KSC[st.c][1] + '：' + ksLabel(st) + (st.stale ? '（直したので最初からになりました）' : '');
+      b.setAttribute('aria-label', b.title);
+    });
+    ksTable();
+    if (ksOpen) ksPanel(ksOpen);
+  }
+  function ksTable(){
+    var p = KS.idx && KS.idx[PAGE], h1 = document.querySelector('h1');
+    if (!p || !h1) return;
+    var box = document.querySelector('.rv-kstab');
+    var open = box ? box.open : false;
+    if (!box) {
+      box = document.createElement('details'); box.className = 'rv-ui rv-kstab';
+      var hd = h1.closest('header') || h1.parentNode;
+      hd.appendChild(box);
+    }
+    var n = {r: 0, y: 0, g: 0, b: 0}, items = '';
+    p.d.forEach(function(d){
+      var st = ksState(d[0]); n[st.c]++;
+      var sec = document.getElementById(d[0]), no = sec && sec.querySelector('.dh .no');
+      var lab = no ? no.textContent.replace(/\s+/g, '').replace(/^段/, '') : d[0].replace(/^.*-/, '');
+      items += '<li><a href="#' + esc(d[0]) + '" style="color:' + KSC[st.c][0] + '" title="' + esc(ksLabel(st)) + '">' + (st.c === 'b' ? '✓' : '') + esc(lab) + '</a></li>';
+    });
+    box.innerHTML = '<summary>校閲の進み（編者だけ）　<span class="sum">' +
+      ['r', 'y', 'g', 'b'].map(function(c){ return '<span style="color:' + KSC[c][0] + '">' + (c === 'b' ? '✓' : '●') + KSC[c][1] + ' ' + n[c] + '</span>'; }).join('') +
+      '</span></summary><ol>' + items + '</ol>';
+    box.open = open;
+  }
+  function ksPanel(id){
+    var sec = document.getElementById(id), st = ksState(id);
+    document.querySelectorAll('.rv-kspan').forEach(function(x){ if (x.dataset.id !== id) x.remove(); });
+    if (!sec || !st) return;
+    var pn = sec.querySelector(':scope > .rv-kspan');
+    if (!pn) { pn = document.createElement('div'); pn.className = 'rv-ui rv-kspan'; pn.dataset.id = id; var dh = sec.querySelector(':scope > .dh'); sec.insertBefore(pn, dh ? dh.nextSibling : sec.firstChild); }
+    var why = '';
+    if (st.c === 'r') why = '確かめ待ち（赤字・[?]）が ' + st.red + ' か所あります。0 になると黄になります。';
+    else if (st.c === 'y') why = 'まだ通読していません。' + (st.stale ? '直したので、前の通読の記録は効かなくなりました。' : '');
+    else if (st.c === 'g') why = '通読済み（' + st.t.at + '）。' + (st.shogo ? '照合の記録はそろっています。' : '照合の記録（本文の照合・書き下しの比較の判定）がまだなので、校閲済みにはできません。');
+    else why = '校閲済み（' + st.k.at + '）。次の公開で、読む人のページにも✓が出ます。';
+    pn.innerHTML = '<p><b style="color:' + KSC[st.c][0] + '">' + (st.c === 'b' ? '✓' : '●') + ' ' + KSC[st.c][1] + '</b>　' + esc(why) + '</p>' +
+      '<div class="row">' +
+      (st.c === 'y' ? '<button type="button" class="up" data-ks="tsudoku">通読した</button>' : '') +
+      (st.c === 'g' ? '<button type="button" class="up" data-ks="kousetsu"' + (st.shogo ? '' : ' disabled') + '>校閲済みにする</button>' : '') +
+      (st.k ? '<button type="button" data-ks="undo" data-w="k">校閲済みを外す</button>' : '') +
+      (st.t ? '<button type="button" data-ks="undo" data-w="t">通読を外す</button>' : '') +
+      '<button type="button" data-ks="close">閉じる</button></div>' +
+      '<p class="why">上げるのは編者のボタンだけ。直すと自動で最初からになります（条件は凡例「校閲と✓」）。</p>';
+  }
+  function ksLoad(){
+    var idx = fetch('/data/kensho_index.json?t=' + Math.floor(Date.now() / 6e5), {cache: 'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+    var rec = api('/api/edit/kensho?page=' + encodeURIComponent(PAGE)).catch(function(){ return {}; });
+    return Promise.all([idx, rec]).then(function(a){
+      if (a[0]) KS.idx = a[0].p || {};
+      if (a[1] && a[1].ok) KS.rec = a[1].dans || {};
+      ksDraw();
+    });
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.rv-ks');
+    if (b) { e.preventDefault(); var id = b.closest('section[id]').id; ksOpen = ksOpen === id ? null : id; if (ksOpen) ksPanel(id); else document.querySelectorAll('.rv-kspan').forEach(function(x){ x.remove(); }); return; }
+    var k = e.target.closest && e.target.closest('[data-ks]');
+    if (!k) return;
+    e.preventDefault();
+    var id = k.closest('.rv-kspan').dataset.id, op = k.dataset.ks;
+    if (op === 'close') { ksOpen = null; k.closest('.rv-kspan').remove(); return; }
+    if (state === 'login') { say('ログインが切れています。左下の札から入り直してください', 6000); return; }
+    var st = ksState(id);
+    k.disabled = true;
+    api('/api/edit/kensho', {op: op, what: k.dataset.w, page: PAGE, dan: id, h: st && st.fp, path: location.pathname, title: document.title.replace(/｜.*$/, '')}).then(function(j){
+      if (j && j.ok) {
+        KS.rec = j.dans || {}; ksDraw();
+        say(op === 'tsudoku' ? '通読済みにしました（緑）' : op === 'kousetsu' ? '校閲済みにしました（青✓）' : '外しました');
+      } else { k.disabled = false; say('できませんでした：' + errMsg(j), 6000); }
+    });
+  });
+  var ksBox = document.getElementById('dans');
+  if (ksBox && 'MutationObserver' in window) new MutationObserver(function(){ bmDraw(); ksDraw(); }).observe(ksBox, {childList: true});
+
   setBadge();
   bmDraw();
+  ksLoad();
   var goMemo = new URLSearchParams(location.search).get('memo');
   refresh().then(function(){ flush(false); bmLoad(); return hlLoad(false); }).then(function(){
     /* 入口の一覧からメモを押して来たとき（?memo=<メモの id>）は、そのメモの所へ */

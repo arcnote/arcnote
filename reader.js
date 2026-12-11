@@ -96,6 +96,36 @@
     if (/(?:^#|&)arcreview=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     localStorage.removeItem('arcReview');
   } catch (e) {}
+  /* 2026-12-12 校閲と✓：編者がすべての確認を済ませた段にだけ、見出しの横に小さな✓（claude/検証段階.md）。
+     build.py が <meta name="arc-ks" content='{"段の目印":"日付"}'> を置いたページだけ。全段✓なら題の横にも。 */
+  (function(){
+    var m = document.querySelector('meta[name="arc-ks"]');
+    if (!m) return;
+    var ks = {};
+    try { ks = JSON.parse(m.getAttribute('content')); } catch (e) { return; }
+    var mk = function(d, big){
+      var a = document.createElement('a');
+      a.className = 'kscheck' + (big ? ' big' : ''); a.href = '/hanrei#h-kousetsu'; a.textContent = '✓';
+      var t = '編者校閲済み' + (d ? '（' + d + '）' : '');
+      a.title = t; a.setAttribute('aria-label', t);
+      return a;
+    };
+    var put = function(){
+      Object.keys(ks).forEach(function(id){
+        var sec = document.getElementById(id);
+        var h = sec && sec.querySelector('.dh h2');
+        if (h && !h.querySelector('.kscheck')) h.appendChild(mk(ks[id]));
+      });
+    };
+    put();
+    if (m.getAttribute('data-all') === '1') {
+      var h1 = document.querySelector('h1');
+      if (h1 && !h1.querySelector('.kscheck')) { var sub = h1.querySelector('.sub'); h1.insertBefore(mk('', true), sub); }
+    }
+    var box = document.getElementById('dans');
+    if (box && 'MutationObserver' in window) new MutationObserver(put).observe(box, {childList: true});
+  })();
+
   var isEditor = false;
   try { isEditor = !!localStorage.getItem('arcEditor'); } catch (e) {}
   if (isEditor && document.querySelector('section.dan[id],section.tsu[id]')) {

@@ -56,6 +56,13 @@ small{color:var(--muted)}
 #marks .dr{color:var(--ng)}
 #marks .flt button{font:inherit;font-size:13px;padding:2px 12px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
 #marks .flt button.now{border-color:var(--accent);color:var(--accent)}
+.kc{display:inline-block;min-width:2.2em;text-align:right;margin-left:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.kc.r{color:#c8102e}.kc.y{color:#c99700}.kc.g{color:#2e8b57}.kc.b{color:#1f6fd1}
+#kensho ul{list-style:none;margin:0;padding:0}#kensho li{border-top:1px solid var(--rule);padding:6px 0;display:flex;flex-wrap:wrap;align-items:baseline}
+#kensho li a{color:var(--ink);text-decoration:none;flex:1 1 12em}#kensho li a:hover{text-decoration:underline}
+#kensho .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;flex:1 0 100%;margin-top:4px;background:var(--rule)}
+#kensho .bar i{display:block}#kensho details summary{cursor:pointer;margin:8px 0}
+#ksum span{margin-right:10px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -63,7 +70,8 @@ small{color:var(--muted)}
 <h1>編者の入口</h1>
 <div class="st" id="st"><b>確かめています…</b></div>
 <div class="btns" id="btns"></div>
-<p style="margin-top:28px"><small>ここは編者だけの入口です。編者モードでは、語句を選んで「置き換え指示」を送ったり、段のメモを書いて公開したり、マーカーを引いたり、しおりを挟んだりできます。</small></p>
+<p style="margin-top:28px"><small>ここは編者だけの入口です。編者モードでは、語句を選んで「置き換え指示」を送ったり、段のメモを書いて公開したり、マーカーを引いたり、しおりを挟んだり、段の校閲の色（●）を上げたりできます。</small></p>
+<div id="kensho"><h2>校閲の進み <small id="ksum"></small></h2><div id="klist"><small>読み込んでいます…</small></div></div>
 <div id="shiori"><h2>しおり</h2><div id="slist"><small>読み込んでいます…</small></div></div>
 <div id="marks"><h2>マークとメモ <small id="msum"></small></h2><div class="flt" id="flt"></div><div id="mlist"><small>読み込んでいます…</small></div></div>
 </div>
@@ -93,7 +101,7 @@ small{color:var(--muted)}
           '<button type="button" id="off">このブラウザで止める</button>');
         document.getElementById('off').addEventListener('click', off);
         if (back) setTimeout(function(){ location.replace(back); }, 1200);
-        else { shioriList(); marksList(); }
+        else { ksList(); shioriList(); marksList(); }
       } else {
         show('ng', 'ログインできていません', 'このページを開き直すと、Google でのログインに進みます。',
           '<a class="main" href="' + location.pathname + location.search + '">開き直す</a><button type="button" id="off">このブラウザで止める</button>');
@@ -201,6 +209,36 @@ small{color:var(--muted)}
         .catch(function(){ b.disabled = false; b.textContent = '外せませんでした'; });
     });
   }
+  /* 2026-12-12 校閲の進み：ページごとの赤・黄・緑・青の段の数（材料は /data/kensho_index.json と /api/edit/kensho?all=1） */
+  function ksList(){
+    var get = function(u, o){ return fetch(u, o || {credentials: 'same-origin', redirect: 'manual', cache: 'no-store'}).then(function(r){ return r.type === 'opaqueredirect' || !r.ok ? null : r.json(); }); };
+    Promise.all([get('/data/kensho_index.json?t=' + Math.floor(Date.now() / 6e5), {cache: 'no-cache'}), get('/api/edit/kensho?all=1')]).then(function(js){
+      if (!js[0] || !js[1] || !js[1].ok) { document.getElementById('klist').innerHTML = '<small>読み込めませんでした。</small>'; return; }
+      var P = js[0].p || {}, R = js[1].pages || {}, tot = {r: 0, y: 0, g: 0, b: 0}, rows = [], C = {r: '#c8102e', y: '#c99700', g: '#2e8b57', b: '#1f6fd1'};
+      Object.keys(P).forEach(function(pid){
+        var p = P[pid], rec = (R[pid] || {}).dans || {}, n = {r: 0, y: 0, g: 0, b: 0}, back = 0;
+        p.d.forEach(function(d){
+          var r = rec[d[0]] || {}, t = r.t && r.t.h === d[1], k = t && r.k && r.k.h === d[1];
+          if (r.t && !t) back++;
+          n[d[2] ? 'r' : !t ? 'y' : !k ? 'g' : 'b']++;
+        });
+        Object.keys(n).forEach(function(c){ tot[c] += n[c]; });
+        rows.push({pid: pid, t: p.t, u: p.u, n: n, all: p.d.length, back: back});
+      });
+      var li = function(x){
+        return '<li><a href="' + esc(x.u) + '">' + esc(x.t) + (x.back ? ' <small style="color:#c8102e">直して戻った段 ' + x.back + '</small>' : '') + '</a>' +
+          ['r', 'y', 'g', 'b'].map(function(c){ return '<span class="kc ' + c + '">' + (c === 'b' ? '✓' : '●') + x.n[c] + '</span>'; }).join('') +
+          '<span class="bar">' + ['r', 'y', 'g', 'b'].map(function(c){ return x.n[c] ? '<i style="width:' + (100 * x.n[c] / x.all) + '%;background:' + C[c] + '"></i>' : ''; }).join('') + '</span></li>';
+      };
+      var going = rows.filter(function(x){ return x.n.g || x.n.b || x.back; }), rest = rows.filter(function(x){ return !(x.n.g || x.n.b || x.back); });
+      document.getElementById('ksum').innerHTML = [['r', '赤'], ['y', '黄'], ['g', '緑'], ['b', '青']].map(function(c){ return '<span style="color:' + C[c[0]] + '">' + (c[0] === 'b' ? '✓' : '●') + c[1] + ' ' + tot[c[0]] + '</span>'; }).join('');
+      document.getElementById('klist').innerHTML =
+        '<p><small>赤＝確かめ待ちあり、黄＝未通読、緑＝通読済み・照合前、青✓＝校閲済み（段の数）。読み物のページの段の見出しの ● から上げます。直した段は自動で最初からになります。</small></p>' +
+        (going.length ? '<ul>' + going.map(li).join('') + '</ul>' : '<p><small>通読済み・校閲済みの段はまだありません。</small></p>') +
+        '<details><summary>すべてのページ（' + rows.length + '）</summary><ul>' + rest.map(li).join('') + '</ul></details>';
+    }).catch(function(){ document.getElementById('klist').innerHTML = '<small>つながりませんでした。</small>'; });
+  }
+
   function marksList(){
     var sec = document.getElementById('marks'); sec.classList.add('on');
     var get = function(u){ return fetch(u, {credentials: 'same-origin', redirect: 'manual', cache: 'no-store'}).then(function(r){ return r.type === 'opaqueredirect' ? {ok: false} : r.json(); }); };
