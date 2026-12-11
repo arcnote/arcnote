@@ -721,7 +721,7 @@
     var r = KS.rec[id] || {}, fp = d[1];
     var t = r.t && r.t.h === fp ? r.t : null, k = t && r.k && r.k.h === fp ? r.k : null;
     var c = d[2] ? 'r' : !t ? 'y' : !k ? 'g' : 'b';
-    return {c: c, red: d[2], q: d[4] || 0, fp: fp, shogo: !!d[3], t: t, k: k, stale: !!(r.t && !t)};
+    return {c: c, red: d[2], q: d[4] || 0, rp: d[5] || 0, fp: fp, shogo: !!d[3], t: t, k: k, stale: !!(r.t && !t)};
   }
   function ksLabel(st){
     if (st.c === 'r') return ksWhy(st, true);
@@ -731,7 +731,8 @@
   }
   /* 赤のわけ：赤字（要確認の注）と、[?]（教行信証の訓点）・〔？〕（読みの不確か）を分けて出す。どれもページでは赤字 */
   function ksWhy(st, short){
-    var dq = st.red - st.q, a = [];
+    var dq = st.red - st.q - st.rp, a = [];
+    if (st.rp) a.push((short ? '報告 ' : 'ご報告の確認中 ') + st.rp);
     if (dq) a.push('赤字 ' + dq);
     if (st.q) a.push((short ? '' : '読みの不確か') + (PAGE.indexOf('kyogyo') === 0 ? '[?]' : '〔？〕') + ' ' + st.q);
     return a.join('・');

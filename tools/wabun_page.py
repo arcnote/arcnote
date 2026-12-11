@@ -326,7 +326,7 @@ def render(sut, recs):
                 lis.append('<li id="n-' + did + '-' + str(k) + '"' + cls + '><a class="back" href="#r-' + did + '-' + str(k) + '">' + str(k) + '</a><span>' + e(nt['t']) + '</span></li>')
             o.append('    <div class="layer Ln"><div class="lab">注</div><ol class="notes">' + ''.join(lis) + '</ol></div>\n')
         if r.get('sakun'):
-            o.append('    <div class="layer Ls"><div class="lab">左訓（語の左の小さな仮名）</div><ul class="sakun">' + ''.join('<li><span class="sw">' + e(x['w']) + '</span>' + e(x['t']) + '</li>' for x in r['sakun']) + '</ul></div>\n')
+            o.append('    <div class="layer Ls"><div class="lab">左訓（語の左の小さな仮名）</div><ul class="sakun">' + ''.join('<li><span class="sw">' + e(x['w']) + '</span>' + wn(e(x['t'])) + '</li>' for x in r['sakun']) + '</ul></div>\n')
         if r.get('yomi'):
             o.append('    <div class="layer Ly"><div class="lab">' + e(yomi_lab(sut)) + '</div><div class="yomi">' + (ku_lines(ruby(e(r['yomi']))) if is_ku(r) else paras(wn(ruby(e(r['yomi']))))) + '</div></div>\n')
         memo = r.get('memo') or ''

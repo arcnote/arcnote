@@ -126,6 +126,27 @@
     if (box && 'MutationObserver' in window) new MutationObserver(put).observe(box, {childList: true});
   })();
 
+  /* 2026-12-12 ご報告をいただき確認中の段：見出しの下に赤字の一行（build.py が <meta name="arc-rp"> を置く。data の段の kakunin） */
+  (function(){
+    var m = document.querySelector('meta[name="arc-rp"]');
+    if (!m) return;
+    var rp = {};
+    try { rp = JSON.parse(m.getAttribute('content')); } catch (e) { return; }
+    var put = function(){
+      Object.keys(rp).forEach(function(id){
+        var sec = document.getElementById(id), dh = sec && sec.querySelector('.dh');
+        if (!dh || sec.querySelector('.rpnote')) return;
+        var p = document.createElement('p');
+        p.className = 'rpnote';
+        p.innerHTML = 'この段はご報告をいただき、確認しています。<a href="/hanrei#h-aka">赤字について</a>';
+        dh.parentNode.insertBefore(p, dh.nextSibling);
+      });
+    };
+    put();
+    var box = document.getElementById('dans');
+    if (box && 'MutationObserver' in window) new MutationObserver(put).observe(box, {childList: true});
+  })();
+
   var isEditor = false;
   try { isEditor = !!localStorage.getItem('arcEditor'); } catch (e) {}
   if (isEditor && document.querySelector('section.dan[id],section.tsu[id]')) {

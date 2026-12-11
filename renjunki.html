@@ -102,7 +102,7 @@ nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.
 #root[data-mode="all"] .dans,#root[data-mode="all"] details.tocd,#root[data-mode="all"] .only-dan{display:none}
 @media (max-width:520px){nav.toc ol{columns:1}.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
 </style>
-<link rel="stylesheet" href="/reader.css?v=9136f81d">
+<link rel="stylesheet" href="/reader.css?v=fc0574f5">
 <!--META--><meta name="description" content="蓮淳記（蓮如上人の言行）の本文・現代仮名・注。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="浄土真宗聖教ノート">
@@ -124,7 +124,7 @@ nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.
     <p class="by">蓮如上人の言行</p>
     <div class="about"><p class="lead">蓮如上人の御若年のころのことを記した十三条の聞書です。末尾に実悟の識語と天正三年（1575）の識語があります。</p><p class="lead-note">説明：AI（Claude）による生成</p></div>
     <ul class="notices"><li>本文は、稲葉昌丸『蓮如上人行実』（大谷大学出版部、昭和3年）「二 蓮淳記」p.61〜68（コマ43〜）によります。底本は、編者が諸本を校合して組んだ活字本です。中扉と、書の初めの編者の解題は載せていません。</li><li>底本の上欄には書全体を通した条番号が、各条の頭には小字でその書の中の条番号があります。ここではその書の中の条ごとに一段とし、段の番号もその書の中の番号にしました（上欄の通し番号は各段のデータに残しています）。段の題は AI（Claude）が内容から付けました。</li><li>本文は底本の本文（大きい字）を写しました（漢字の字体、踊り字、句読点もそのまま）。編者の小字の注、本文の脇の傍記（異本の字）、御一代記聞書などとの対照の注は本文から外し、段の注に「底本の編者の注」「底本の傍記」「底本の対照の注」として写しました。本文の中の括弧書きの字は底本のままです。</li><li>現代仮名の欄は、読みやすくするために AI（Claude）が下書きしたものです（2026-11-13〜14）。現代仮名遣いのひらがなに改め、濁点・句読点・かぎ括弧を付け、踊り字は開き、漢字は新字にしました。</li><li>本文は照合前です。要確認の字や読みは注に赤字で示しました。対照の注の小さな数字は、とくに読み誤りがありえます。</li></ul>
-    <p class="legend"><span class="dq">赤字</span>は要確認（版面の読みに自信がない所など）。このページでは 13 か所。小さな数字は注。</p>
+    <p class="legend"><span class="dq">赤字</span>は、まだ確かめが済んでいない所です（読み取りや読みに自信がない字・語と、ご報告をいただいて確認中の段）。このページでは 13 か所。<a href="/hanrei#h-aka">赤字について</a>　小さな数字は注。</p>
   </header>
   <div class="controls" role="group" aria-label="表示の切り替え"><span class="seg"><button type="button" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" data-mode="all" aria-pressed="false">通して読む</button></span><label class="chk"><input type="checkbox" data-k="ruby" checked>ルビ</label><label class="chk"><input type="checkbox" data-k="k" checked>本文</label><label class="chk only-dan opt"><input type="checkbox" data-k="n" checked>注</label><label class="chk"><input type="checkbox" data-k="y" checked>現代仮名</label><label class="chk only-dan opt"><input type="checkbox" data-k="c" checked>メモ</label><select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option><option value="renjunki-01">段1　蓮淳記　第1条（御若年の御迷惑と竹若）</option><option value="renjunki-02">段2　蓮淳記　第2条（御召し物の質素）</option><option value="renjunki-03">段3　蓮淳記　第3条（御汁を水でのべて）</option><option value="renjunki-04">段4　蓮淳記　第4条（御子達の里養い）</option><option value="renjunki-05">段5　蓮淳記　第5条（金森の道西と慶聞坊龍玄）</option><option value="renjunki-06">段6　蓮淳記　第6条（龍玄の物語　貧窮の中の聖教拝読）</option><option value="renjunki-07">段7　蓮淳記　第7条（聖教の御覧と御相承）</option><option value="renjunki-08">段8　蓮淳記　第8条（吉崎での御文の御制作）</option><option value="renjunki-09">段9　蓮淳記　第9条（大谷破却と山科への御移り）</option><option value="renjunki-10">段10　蓮淳記　第10条（この法師がわざよ）</option><option value="renjunki-11">段11　蓮淳記　第11条（御隠居の時の御内の仁五人）</option><option value="renjunki-12">段12　蓮淳記　第12条（関東御修行の御足の跡）</option><option value="renjunki-13">段13　蓮淳記　第13条（身をきりさくように悲しき　奥書）</option></select><button type="button" class="more" aria-expanded="false">その他</button></div>
   <details class="tocd" id="tocd"><summary>段の目次</summary><nav class="toc" aria-label="段の目次"><ol><li><a href="#renjunki-01"><span>段1</span>蓮淳記　第1条（御若年の御迷惑と竹若）</a></li><li><a href="#renjunki-02"><span>段2</span>蓮淳記　第2条（御召し物の質素）</a></li><li><a href="#renjunki-03"><span>段3</span>蓮淳記　第3条（御汁を水でのべて）</a></li><li><a href="#renjunki-04"><span>段4</span>蓮淳記　第4条（御子達の里養い）</a></li><li><a href="#renjunki-05"><span>段5</span>蓮淳記　第5条（金森の道西と慶聞坊龍玄）</a></li><li><a href="#renjunki-06"><span>段6</span>蓮淳記　第6条（龍玄の物語　貧窮の中の聖教拝読）</a></li><li><a href="#renjunki-07"><span>段7</span>蓮淳記　第7条（聖教の御覧と御相承）</a></li><li><a href="#renjunki-08"><span>段8</span>蓮淳記　第8条（吉崎での御文の御制作）</a></li><li><a href="#renjunki-09"><span>段9</span>蓮淳記　第9条（大谷破却と山科への御移り）</a></li><li><a href="#renjunki-10"><span>段10</span>蓮淳記　第10条（この法師がわざよ）</a></li><li><a href="#renjunki-11"><span>段11</span>蓮淳記　第11条（御隠居の時の御内の仁五人）</a></li><li><a href="#renjunki-12"><span>段12</span>蓮淳記　第12条（関東御修行の御足の跡）</a></li><li><a href="#renjunki-13"><span>段13</span>蓮淳記　第13条（身をきりさくように悲しき　奥書）</a></li></ol></nav></details>
@@ -269,6 +269,6 @@ nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.
   });
 })();
 </script>
-<script src="/reader.js?v=90940c87"></script>
+<script src="/reader.js?v=f3dc1800"></script>
 </body>
 </html>

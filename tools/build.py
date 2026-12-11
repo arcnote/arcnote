@@ -1312,10 +1312,43 @@ def kensho_data():
     return _KS['idx'], _KS['rec']
 
 
+AKA_LEGEND_RE = re.compile(r'<p class="legend"><span class="dq">赤字</span>は要確認[^<]*?。このページでは \d+ か所。(小さな数字は注。)?</p>\n?')
+
+
+def aka_legend(page, pid, idx):
+    """2026-12-12 編者「赤字の説明が読む人にもわかるように」：題の下の赤字の一行を、校閲の索引の数でそろえる
+    （注の赤字・[?]・〔？〕・報告確認中）。赤字のないページは一行を出さない（「小さな数字は注」は残す）"""
+    n = sum(d[2] for d in idx[pid]['d']) if pid in idx else 0
+    m = AKA_LEGEND_RE.search(page)
+    note = bool(m and m.group(1))
+    if m:
+        page = page[:m.start()] + page[m.end():]
+    line = ''
+    if n:
+        line = ('<span class="dq">赤字</span>は、まだ確かめが済んでいない所です（読み取りや読みに自信がない字・語と、ご報告をいただいて確認中の段）。'
+                'このページでは ' + str(n) + ' か所。<a href="/hanrei#h-aka">赤字について</a>')
+    if note:
+        line += ('　' if line else '') + '小さな数字は注。'
+    if not line:
+        return page
+    tag = '<p class="legend">' + line + '</p>\n'
+    if m:
+        return page[:m.start()] + tag + page[m.start():]
+    i = page.find('<header class="sutra"')
+    j = page.find('</header>', i) if i >= 0 else -1
+    return page[:j] + '    ' + tag + '  ' + page[j:] if j >= 0 else page
+
+
 def kensho_meta(page, path):
     page = KS_RE.sub('', page)
     pid = re.sub(r'(/index)?\.html$', '', path).replace('/', '-')
     idx, rec = kensho_data()
+    if 'class="controls"' in page or path.startswith('gobunsho/'):
+        page = aka_legend(page, pid, idx)
+    rp = {d[0]: d[5] for d in idx.get(pid, {'d': []})['d'] if len(d) > 5 and d[5]}
+    if rp:  # 報告をいただき確認中の段（data の段の kakunin）。reader.js が段の見出しの下に一行出す
+        i = page.rfind('</head>')
+        page = page[:i] + '<!--KS--><meta name="arc-rp" content="' + html.escape(json.dumps(rp, separators=(',', ':'))) + '"><!--/KS-->\n' + page[i:]
     if pid not in idx or pid not in rec:
         return page
     ok = {}

@@ -274,7 +274,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kc{color:#ff8a80}}
 :root[data-theme="dark"] .kc{color:#ff8a80}
 </style>
-<link rel="stylesheet" href="/reader.css?v=9136f81d">
+<link rel="stylesheet" href="/reader.css?v=fc0574f5">
 <!--META--><meta property="og:type" content="website">
 <meta property="og:site_name" content="浄土真宗聖教ノート">
 <meta property="og:locale" content="ja_JP">
@@ -300,6 +300,7 @@ a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline
     </details>
     <div class="only" role="note"><ul><li>比べた相手：本願寺派（『浄土真宗聖典（註釈版）第二版』）・大谷派（『真宗聖典 第二版』）。</li><li>ここに挙げたのは、音にして読みが変わる所です。送りがな・仮名と漢字の書き分け・句読点など、表記だけの違いは挙げていません。</li></ul></div>
     <p class="kun-note">本文・訓点は高田山専修寺刊の活字本（明治45年）の版面から起こしたものです。字の下の小さな仮名は左訓、赤い字・仮名は読みの確かでない所です。大正蔵（SAT）との字の違いは本文の異同に記します。くわしくは<a href="hanrei.html#h-kyogyo">凡例</a>へ。</p>
+      <p class="legend"><span class="dq">赤字</span>は、まだ確かめが済んでいない所です（読み取りや読みに自信がない字・語と、ご報告をいただいて確認中の段）。このページでは 172 か所。<a href="/hanrei#h-aka">赤字について</a></p>
   </header>
   <div class="controls" role="group" aria-label="表示の切り替え">
     <span class="seg"><button type="button" id="b-dan" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" id="b-all" data-mode="all" aria-pressed="false">通して読む</button></span>
@@ -436,6 +437,6 @@ document.addEventListener('click',e=>{hc();const a=e.target.closest('a.nref,a.ba
 const m=document.querySelector('.controls .more');if(m)m.addEventListener('click',()=>{const c=m.closest('.controls');const o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他'});})();</script>
 <script>document.addEventListener('click',e=>{const a=e.target.closest('a.back');if(!a)return;const h=a.getAttribute('href').slice(1).replace(/-rk(\d+)$/,'-r$1');const t=document.getElementById(h),k=document.getElementById(h.replace(/-r(\d+)$/,'-rk$1'));a.setAttribute('href','#'+((t&&t.offsetParent)||!k?h:k.id))},true)</script>
 <select class="volsel" aria-label="巻を選ぶ" hidden><option value="/kyogyo-kyo.html">総序・教巻</option><option value="/kyogyo-gyo.html">行巻</option><option value="/kyogyo-shin1.html">信巻 本</option><option value="/kyogyo-shin2.html">信巻 末</option><option value="/kyogyo-sho.html">証巻</option><option value="/kyogyo-butsu.html" selected>真仏土巻</option><option value="/kyogyo-kesin1.html">化身土巻 本</option><option value="/kyogyo-kesin2.html">化身土巻 末</option><option value="/kyogyo.html">書全体の一覧</option></select>
-<script src="/reader.js?v=90940c87"></script>
+<script src="/reader.js?v=f3dc1800"></script>
 </body>
 </html>
