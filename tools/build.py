@@ -894,11 +894,83 @@ SUG_JS = ('<script>(function(){var q=document.getElementById("tocq"),ul=document
           'q.addEventListener("input",show);q.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ul.hidden){var a=ul.querySelector("a");if(a){ev.preventDefault();location.href=a.href}}});show()})()</script>\n')
 
 
+
+# 2026-12-11 ルビのぶつかり：reader.css はルビの箱の幅を0にして親字の上にはみ出させる（親字の間を空けない）。
+# 親字より長いルビが続くと、隣のルビと重なる（御文章「当流親鸞聖人」など）。重なる所だけ直す：
+# まずルビを前後のあいている側へずらし（--rs。ルビの端が親字の端をこえない範囲で）、それでも足りない分だけ
+# 前のルビの後ろにすき間を空ける（--rg）。単位は親字の em。ルビの字は親字の半分（rt font-size:.5em）として数える。
+# 欄番号（a.ban）と注の番号（sup）の字は、はじめ隠れているか小さいので数えない。何度かけても同じ結果。
+_RG_TOK = re.compile(r'<ruby(?: style="[^"]*--r[gs]:[^"]*")?>(.*?)<rt>(.*?)</rt></ruby>|<(/?)(\w+)[^>]*>|([^<]+|<)', re.S)
+_RG_BLOCK = {'p', 'div', 'li', 'br', 'td', 'th', 'h1', 'h2', 'h3', 'h4', 'section', 'blockquote', 'dd', 'dt', 'summary'}
+def _rg_w(s):
+    s = re.sub(r'<[^>]+>', '', s); s = re.sub(r'&[a-z#0-9]+;', 'x', s)
+    return sum(0.5 if (ord(c) < 0x2000 or 0xff61 <= ord(c) <= 0xff9f) else 1.0 for c in s if c != '\n')
+def _rg_fix(rs):
+    """rs：一つの段落のルビ [親字, ルビ, 前のすき間の幅, ov, s, m]。ov は片側のはみ出し、s はずらし（右が正）、m は後ろのすき間"""
+    for k, r in enumerate(rs):
+        if k == 0:
+            continue
+        a = rs[k - 1]
+        c = (a[3] + a[4]) + (r[3] - r[4]) - r[2] - a[5]
+        if c <= 0.01:
+            continue
+        # 前のルビを左へ（前のルビとのあいだのあき、はみ出しの幅まで）
+        before = a[2] - ((rs[k - 2][3] + rs[k - 2][4] + rs[k - 2][5]) if k >= 2 else 0)
+        room = min(before - (a[3] - a[4]), abs(a[3]) - max(0.0, -a[4]))
+        d = min(c, max(0.0, room)); a[4] -= d; c -= d
+        # このルビを右へ（次のルビとのあいだのあき、はみ出しの幅まで）
+        after = (rs[k + 1][2] - rs[k + 1][3]) if k + 1 < len(rs) else r[6]
+        room = min(after - (r[3] + r[4]), abs(r[3]) - max(0.0, r[4]))
+        d = min(c, max(0.0, room)); r[4] += d; c -= d
+        if c > 0.01:
+            a[5] = round(c + 0.05, 2)
+def ruby_gap(page):
+    if '<ruby' not in page:
+        return page
+    out = []; para = []; gap = 0.0; hide = 0
+    def close():
+        if para:
+            para[-1][6] = gap
+            _rg_fix(para)
+        para.clear()
+    for m in _RG_TOK.finditer(page):
+        if m.group(1) is not None:
+            ov = (_rg_w(m.group(2)) * 0.5 - _rg_w(m.group(1))) / 2
+            r = [m.group(1), m.group(2), gap, ov, 0.0, 0.0, 0.0]
+            para.append(r); out.append(r); gap = 0.0
+        elif m.group(4) is not None:
+            out.append(m.group(0)); t = m.group(4).lower()
+            if t in _RG_BLOCK:
+                close(); gap = 0.0
+            elif t in ('a', 'sup'):
+                if m.group(3):
+                    hide = max(0, hide - 1)
+                elif t == 'sup' or 'class="ban"' in m.group(0):
+                    hide += 1
+        else:
+            out.append(m.group(0))
+            if not hide:
+                gap += _rg_w(m.group(0))
+    close()
+    res = []
+    for x in out:
+        if isinstance(x, list):
+            st = []
+            if abs(x[4]) > 0.005:
+                st.append('--rs:%g' % round(x[4], 2))
+            if x[5]:
+                st.append('--rg:%gem' % x[5])
+            res.append('<ruby%s>%s<rt>%s</rt></ruby>' % ((' style="%s"' % ';'.join(st)) if st else '', x[0], x[1]))
+        else:
+            res.append(x)
+    return ''.join(res)
+
 def inject_reader(page, path=''):
     """読み物ページ（表示の切り替え欄 .controls のあるページ）をそろえる（2026-11-01）：
     共通の reader.css・reader.js を差し込み、パンくずを TOC から作り直し、状態（校閲中）をヘッダーの右から書名の横の札へ移す（編者が読んで確かめたものは札なし）"""
     if 'class="controls"' not in page and path not in ('gobunsho/index.html', 'kyogyo.html', 'kyogyo-inmon.html') and path.split('.html')[0] not in [x[0] for x in series_list()]:
         return page
+    page = ruby_gap(page)
     # 2026-11-01 夕：ブラウザが古い reader.* を4時間覚えるので（Cloudflare の設定）、中身の md5 を ?v= に付けて、直したらすぐ届くようにする
     page = re.sub(r'<link rel="stylesheet" href="/reader\.css[^"]*">\n?', '', page)
     page = re.sub(r'<script src="/reader\.js[^"]*"></script>\n?', '', page)

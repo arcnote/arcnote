@@ -185,3 +185,7 @@ nav.volnext a:hover,nav.volnext a:focus-visible{color:var(--accent);border-color
 @media print{nav.volnext{display:none}}
 /* 異同・注の層を隠しているあいだは、本文の中の注番号も隠す（押しても行き先が見えないので） */
 [data-hide-v] a.nref,[data-hide-n] a.nref{display:none}
+/* 2026-12-11 ルビが隣のルビと重なる所だけ（build.py の ruby_gap が付ける）：--rs はルビを左右へずらす量（親字の em。rt の字は半分の大きさなので2倍する）、--rg は後ろに空けるすき間。ルビを隠したときは空けない */
+ruby[style] rt{margin-left:calc(-50% + var(--rs,0) * 2em);margin-right:calc(50% - var(--rs,0) * 2em)}
+ruby[style]{margin-right:var(--rg,0)}
+[data-ruby="off"] ruby[style]{margin-right:0}
