@@ -77,7 +77,7 @@ def publish_set():
 
 
 # ---------------- トップの目次（2026-11-01 編者：聖典全書の流れで並べる） ----------------
-# 大項目（経典／七高僧／宗祖 親鸞聖人／本願寺の相承／蓮如上人／史料）→ 人・まとまり → 分類 → 書。
+# 大項目（経典／七高僧／宗祖 親鸞聖人／本願寺の相承／蓮如上人／関係典籍。2026-12-11 史料から改めた）→ 人・まとまり → 分類 → 書。
 # 表示は 大項目 h3.shelf ＞ 人・まとまり h4.grp ＞ 分類 h5.kind ＞ 書名（スタイルは index.html の「目次の階層」）。
 # 書は作品ID、または ('series', 書名, 添え書き, [作品ID…]) で巻ものを一行にまとめる。
 # 三部経・御文章は data/ からページを作らないので、一覧の行を STATIC_ITEMS に持つ。
@@ -148,7 +148,7 @@ TOC = [
          {'id': 'h-rennyo-kikigaki', 'title': '聞書・言行録', 'kinds': [(None, [('series', '蓮如上人御一代記聞書', '本・末', ['rennyogoichidaikikigaki-hon', 'rennyogoichidaikikigaki-matsu'], 'rennyogoichidaikikigaki'), ('series', '空善聞書', '本体・附', ['kuzenkikigaki-hon', 'kuzenkikigaki-fu'], 'kuzenkikigaki'), 'renjunki', 'jitsugokyuki', 'jitsugoki', 'honganjisahonoshidai', 'mukashimonogatariki', 'eigenkikigaki'])]},  # 2026-11-14 蓮如上人行実
          {'id': 'h-rennyo-eyo', 'title': '蓮如上人が依用された書', 'kinds': [(None, [('series', '安心決定鈔', '本・末', ['anjinketsujosho-hon', 'anjinketsujosho-matsu'], 'anjinketsujosho')])]},
      ]},
-    {'id': 'h-shiryo', 'title': '史料', 'note': '顕浄土真実教行証文類に引かれている書の該当の箇所（CBETA 版の本文から、引かれている所と前後だけを抜き出したもの）と、臨終の作法（臨終行儀）の関係資料を載せています。臨終行儀の関係資料は、国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。法然聖人の伝記と念仏の停止、大谷廟堂と門侶、本福寺の記録、葬送の記録、系図・目録なども載せる予定です。',
+    {'id': 'h-kankei', 'title': '関係典籍', 'legacy': ['h-shiryo'], 'note': '聖教と並べて読むための典籍を載せています。顕浄土真実教行証文類に引かれている書の該当の箇所と、改邪鈔・御文章の「牛盗人」と並べて読む経の縁は、CBETA 版の本文から必要な所と前後だけを抜き出したものです（牛盗人の関係資料には AI（Claude）の書き下しの下書きを添えています）。臨終の作法（臨終行儀）の関係資料は、国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。聖典全書の史料（法然聖人の伝記と念仏の停止、大谷廟堂と門侶、本福寺の記録、葬送の記録、系図・目録など）は、別に「史料」の棚を作って載せる予定です。',
      'groups': [
          {'id': 'h-inmon-genten', 'title': '顕浄土真実教行証文類に引かれる書', 'sub': '引かれている所と前後だけ', 'kinds': [('経', ['higekyo', 'nehangyo', 'kegongyo-rokujukan', 'kegongyo-hachijukan', 'fukukenjakukyo', 'hanjuzanmaikyo', 'daijikkyo', 'shuryogongyo', 'kanjokyo', 'jirinkyo', 'shuissaifukutokuzanmaikyo', 'yakushikyo', 'bonmokyo', 'butsuhongyojikkyo']), ('論', ['jujubibasharon', 'daichidoron', 'kishinron']), ('釈', ['jutsumonsan', 'goehojisan', 'rakuhomonrui', 'kangyogisho-ganjo', 'amidakyogisho-ganjo', 'shokanki', 'kangyogisho-kajo', 'nenbutsuzanmaihooron', 'shushokyoraisangi', 'monjiki', 'makashikan', 'ryujojodobun', 'amidakyosho-kozan', 'benshoron', 'hokkaishidaishomon', 'tendaishikyogi', 'shikyogishuge'])]},  # 2026-12-10 CBETA 版から抜き出し
          {'id': 'h-rinju', 'title': '臨終行儀の関係資料', 'sub': '真宗の聖教ではない書も含む', 'kinds': [(None, ['nijugozanmaikisho', 'rinjugyogi', 'ichigotaiyohimitsushu'])]},  # 2026-12-07
@@ -1279,7 +1279,7 @@ def related(page, path):
         m = re.search(r'<section class="[^"]+" id="' + re.escape(sid) + r'">\s*(?:<span id="[^"]*"></span>\s*)?<div class="dh">.*?</div>', page, re.S)
         assert m, (path, sid)
         rel = ('<!--DANREL--><p class="relnote" style="margin:2px 0 10px;font-size:13px;color:var(--muted)">「牛盗人」と並べて読む資料：'
-               + '・'.join('<a href="' + u + '">' + html.escape(t) + '</a>' for t, u in links) + '（史料「牛盗人の関係資料」）</p><!--/DANREL-->')
+               + '・'.join('<a href="' + u + '">' + html.escape(t) + '</a>' for t, u in links) + '（関係典籍「牛盗人の関係資料」）</p><!--/DANREL-->')
         page = page[:m.end()] + rel + page[m.end():]
     return page
 

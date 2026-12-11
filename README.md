@@ -12,13 +12,13 @@
 ## ページ
 ページの名前は作品IDと同じです（`https://arcnote.org/<作品ID>`）。何ページかに分かれる書は、巻ごとのページ（`<作品ID>-<巻>.html`）と、書全体の一覧のページ（`<作品ID>.html`）があります。すべてのページの一覧は `sitemap.xml` にあります。
 
-- 入口：`index.html`（トップの目次。経典／七高僧／宗祖 親鸞聖人／本願寺の相承／蓮如上人／史料）
+- 入口：`index.html`（トップの目次。経典／七高僧／宗祖 親鸞聖人／本願寺の相承／蓮如上人／関係典籍）
 - 経典：浄土三部経 `daikyo.html`（巻上 `daikyo-jo.html`・巻下 `daikyo-ge.html`）・`kangyo.html`・`amida.html`、お経の異訳 `daiamidakyo.html`・`byodogakukyo.html`・`nyoraie.html`・`shogongyo.html`・`shosankyo.html`
 - 七高僧：`igyobon.html`・`joron.html`・`ronchu.html`・`sanamidabutsuge.html`・`ryakuron.html`・`anrakushu.html`・`kangyosho.html`・`hojisan.html`・`kannenbomon.html`・`ojoraisan.html`・`hanjusan.html`、源信和尚の往生要集 `ojoyoshu.html`（巻の本・末ごとに `ojoyoshu-jo-hon.html` など6ページ）、源空聖人（法然聖人）の選択集 `senchakushu.html`、起請文・法語・問答・御消息、和語灯録 `wagotoroku.html`（`wagotoroku-1.html`〜）・拾遺和語灯録 `shuiwagotoroku.html`
 - 宗祖 親鸞聖人：顕浄土真実教行証文類 `kyogyo.html`（各巻 `kyogyo-kyo.html`・`kyogyo-gyo.html`・`kyogyo-shin1.html`・`kyogyo-shin2.html`・`kyogyo-sho.html`・`kyogyo-butsu.html`・`kyogyo-kesin1.html`・`kyogyo-kesin2.html`）と引文の一覧 `kyogyo-inmon.html`、三帖和讃 `jodowasan.html`・`kosowasan.html`・`shozomatsuwasan.html`、和文の聖教・御消息、宗祖が書写・依用された書、宗祖の周辺（`tannisho.html` など）
 - 本願寺の相承：覚如上人・存覚上人の書
 - 蓮如上人：帖内御文章 `gobunsho/`（八十通の一覧 `gobunsho/index.html`、一帖一ページ `gobunsho/1.html`〜`gobunsho/5.html`）、帖外御文章 `chogaigobunsho.html`、著述、聞書・言行録、蓮如上人が依用された書
-- 史料：臨終行儀の関係資料、顕浄土真実教行証文類に引かれる書（引かれている所とその前後の抜き出し）
+- 関係典籍（2026-12-11 に「史料」から改めた）：臨終行儀の関係資料、顕浄土真実教行証文類に引かれる書（引かれている所とその前後の抜き出し）、牛盗人の関係資料
 - 学習ノート：`notes/`（編者個人の理解を書いた文章）
 - 検索 `search.html`（索引は `data/search.json`）、用語集 `glossary.html`、凡例 `hanrei.html`、開発ログ `log.html`、このノートについて `about.html`、見つからないページ `404.html`
 
@@ -40,4 +40,4 @@
 
 ## ライセンス
 CC BY-NC-SA 4.0（<https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja>）
-三部経・お経の異訳・七高僧（インド・中国）の本文と、史料の抜き出しは『大正新脩大藏經』（CBETA版、CC BY-NC-SA 4.0）によります。刊本の版面から起こした書の本文は、国立国会図書館デジタルコレクションで公開されている保護期間満了の刊本によります（どの刊本かは各ページに記しています）。書き下しの比較は、読みが分かれる箇所だけを短く引用しています。
+三部経・お経の異訳・七高僧（インド・中国）の本文と、関係典籍の抜き出しは『大正新脩大藏經』（CBETA版、CC BY-NC-SA 4.0）によります。刊本の版面から起こした書の本文は、国立国会図書館デジタルコレクションで公開されている保護期間満了の刊本によります（どの刊本かは各ページに記しています）。書き下しの比較は、読みが分かれる箇所だけを短く引用しています。
