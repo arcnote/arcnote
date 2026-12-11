@@ -1139,7 +1139,7 @@ def note_og_image(page, path):
     if not h:
         return ''
     sub = NOTE_SUB_RE.search(page)
-    key = re.sub(r'<[^>]+>', '', h.group(1)) + '\n' + (re.sub(r'<[^>]+>', '', sub.group(1)) if sub else '')
+    key = 'r3\n' + re.sub(r'<[^>]+>', '', h.group(1)) + '\n' + (re.sub(r'<[^>]+>', '', sub.group(1)) if sub else '')
     return SITE_URL + 'og/notes/' + m.group(1) + '.png?v=' + hashlib.sha1(key.encode('utf-8')).hexdigest()[:10]
 
 
