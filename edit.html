@@ -233,7 +233,7 @@ small{color:var(--muted)}
       var going = rows.filter(function(x){ return x.n.g || x.n.b || x.back; }), rest = rows.filter(function(x){ return !(x.n.g || x.n.b || x.back); });
       document.getElementById('ksum').innerHTML = [['r', '赤'], ['y', '黄'], ['g', '緑'], ['b', '青']].map(function(c){ return '<span style="color:' + C[c[0]] + '">' + (c[0] === 'b' ? '✓' : '●') + c[1] + ' ' + tot[c[0]] + '</span>'; }).join('');
       document.getElementById('klist').innerHTML =
-        '<p><small>赤＝確かめ待ちあり、黄＝未通読、緑＝通読済み・照合前、青✓＝校閲済み（段の数）。読み物のページの段の見出しの ● から上げます。直した段は自動で最初からになります。</small></p>' +
+        '<p><small>赤＝確かめ待ちあり（赤字・教行信証の [?]・読みの〔？〕）、黄＝未通読、緑＝通読済み・照合前、青✓＝校閲済み（段の数）。読み物のページの段の見出しの ● から上げます。直した段は自動で最初からになります。</small></p>' +
         (going.length ? '<ul>' + going.map(li).join('') + '</ul>' : '<p><small>通読済み・校閲済みの段はまだありません。</small></p>') +
         '<details><summary>すべてのページ（' + rows.length + '）</summary><ul>' + rest.map(li).join('') + '</ul></details>';
     }).catch(function(){ document.getElementById('klist').innerHTML = '<small>つながりませんでした。</small>'; });

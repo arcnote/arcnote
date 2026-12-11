@@ -721,13 +721,20 @@
     var r = KS.rec[id] || {}, fp = d[1];
     var t = r.t && r.t.h === fp ? r.t : null, k = t && r.k && r.k.h === fp ? r.k : null;
     var c = d[2] ? 'r' : !t ? 'y' : !k ? 'g' : 'b';
-    return {c: c, red: d[2], fp: fp, shogo: !!d[3], t: t, k: k, stale: !!(r.t && !t)};
+    return {c: c, red: d[2], q: d[4] || 0, fp: fp, shogo: !!d[3], t: t, k: k, stale: !!(r.t && !t)};
   }
   function ksLabel(st){
-    if (st.c === 'r') return '確かめ待ち ' + st.red;
+    if (st.c === 'r') return ksWhy(st, true);
     if (st.c === 'y') return '未通読';
     if (st.c === 'g') return '通読済み ' + st.t.at.slice(5);
     return '校閲済み ' + st.k.at.slice(5);
+  }
+  /* 赤のわけ：赤字（要確認の注）と、[?]（教行信証の訓点の薄い字）・〔？〕（読みの不確か）を分けて出す */
+  function ksWhy(st, short){
+    var dq = st.red - st.q, a = [];
+    if (dq) a.push('赤字 ' + dq);
+    if (st.q) a.push((short ? '' : '読みの不確か') + (PAGE.indexOf('kyogyo') === 0 ? '[?]' : '〔？〕') + ' ' + st.q);
+    return a.join('・');
   }
   function ksDraw(){
     if (!KS.idx) return;
@@ -777,7 +784,7 @@
     var pn = sec.querySelector(':scope > .rv-kspan');
     if (!pn) { pn = document.createElement('div'); pn.className = 'rv-ui rv-kspan'; pn.dataset.id = id; var dh = sec.querySelector(':scope > .dh'); sec.insertBefore(pn, dh ? dh.nextSibling : sec.firstChild); }
     var why = '';
-    if (st.c === 'r') why = '確かめ待ち（赤字・[?]）が ' + st.red + ' か所あります。0 になると黄になります。';
+    if (st.c === 'r') why = '確かめ待ちがあります（' + ksWhy(st, false) + '）。' + (st.q ? (PAGE.indexOf('kyogyo') === 0 ? '[?] はページでは薄い字で出ています。' : '〔？〕は現代仮名（書き下し）の中にあります。') : '') + 'すべて片づくと黄になります。';
     else if (st.c === 'y') why = 'まだ通読していません。' + (st.stale ? '直したので、前の通読の記録は効かなくなりました。' : '');
     else if (st.c === 'g') why = '通読済み（' + st.t.at + '）。' + (st.shogo ? '照合の記録はそろっています。' : '照合の記録（本文の照合・書き下しの比較の判定）がまだなので、校閲済みにはできません。');
     else why = '校閲済み（' + st.k.at + '）。次の公開で、読む人のページにも✓が出ます。';

@@ -3,9 +3,9 @@
 編者モードの色（赤・黄・緑・青）と、読む人のページの✓のための材料。決まりは claude/検証段階.md。
 材料は検索の索引（search_index.build）と同じ道で data/ を読む（段階公開で出していない作品は入らない）。
 
-形：{"p": {ページID: {"t": 題, "u": 道, "d": [[段の目印, 指紋, 赤の数, 照合], …]}}}
+形：{"p": {ページID: {"t": 題, "u": 道, "d": [[段の目印, 指紋, 赤の数, 照合, 赤のうち[?]・〔？〕の数], …]}}}
   指紋：段の本文・書き下し（現代仮名）・訓点の sha256 の頭12字。直すと変わり、通読・校閲済みの記録が効かなくなる。
-  赤の数：要確認の注（dq）・[?]・〔？〕の数。報告の「確認中」はまだ数えていない。
+  赤の数：要確認の注（dq。ページでは赤字）と、[?]（教行信証の訓点。ページでは薄い字）・〔？〕（現代仮名・書き下しの読みの不確か）の数。報告の「確認中」はまだ数えていない。
   照合：青✓の条件1・2（本文の照合と書き下しの比較の判定）の記録が data の verification.shogo にそろっていれば 1。
 
 通読・校閲済みの記録は、編者モードの KV（v:<ページID>）にあり、公開のときに林が data/kensho.json へ写す
@@ -49,10 +49,11 @@ def build():
         ok = 1 if '' in h else 0
         red = h.count(RED_MARK)
         h = h.replace(RED_MARK, '').replace('', '')
-        red += sum(s.count('[?]') + s.count('〔？〕') + s.count('〔?〕') for s in (h, y))
+        q = sum(s.count('[?]') + s.count('〔？〕') + s.count('〔?〕') for s in (h, y))
+        red += q
         fp = hashlib.sha256((h + '\x1f' + y).encode('utf-8')).hexdigest()[:12]
         p = pages.setdefault(pid, {'t': share_index.page_title(u) or data['works'][r['w']], 'u': u, 'd': []})
-        p['d'].append([a, fp, red, ok])
+        p['d'].append([a, fp, red, ok, q])
     return pages
 
 
