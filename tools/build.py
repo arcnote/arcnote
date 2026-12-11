@@ -152,6 +152,7 @@ TOC = [
      'groups': [
          {'id': 'h-inmon-genten', 'title': '顕浄土真実教行証文類に引かれる書', 'sub': '引かれている所と前後だけ', 'kinds': [('経', ['higekyo', 'nehangyo', 'kegongyo-rokujukan', 'kegongyo-hachijukan', 'fukukenjakukyo', 'hanjuzanmaikyo', 'daijikkyo', 'shuryogongyo', 'kanjokyo', 'jirinkyo', 'shuissaifukutokuzanmaikyo', 'yakushikyo', 'bonmokyo', 'butsuhongyojikkyo']), ('論', ['jujubibasharon', 'daichidoron', 'kishinron']), ('釈', ['jutsumonsan', 'goehojisan', 'rakuhomonrui', 'kangyogisho-ganjo', 'amidakyogisho-ganjo', 'shokanki', 'kangyogisho-kajo', 'nenbutsuzanmaihooron', 'shushokyoraisangi', 'monjiki', 'makashikan', 'ryujojodobun', 'amidakyosho-kozan', 'benshoron', 'hokkaishidaishomon', 'tendaishikyogi', 'shikyogishuge'])]},  # 2026-12-10 CBETA 版から抜き出し
          {'id': 'h-rinju', 'title': '臨終行儀の関係資料', 'sub': '真宗の聖教ではない書も含む', 'kinds': [(None, ['nijugozanmaikisho', 'rinjugyogi', 'ichigotaiyohimitsushu'])]},  # 2026-12-07
+         {'id': 'h-ushinusubito', 'title': '牛盗人の関係資料', 'sub': '改邪鈔・御文章の「牛盗人」と並べて読む', 'kinds': [(None, ['zohozokyo', 'hoonjurin'])]},  # 2026-12-11 CBETA 版から抜き出し、書き下しを添えた
      ]},
 ]
 
@@ -358,7 +359,13 @@ def full_page(sid, gl, tpl):
     colo = ''.join('<p>' + e(c['note']) + '（大正蔵 ' + e(c['ref']) + '）</p><p>' + e(c['text']).replace('\n', '<br>') + '</p>' for c in sut.get('colophon', []))
     if colo:
         colo = '<section class="colo"><h3>底本の奥書・刊記など（本文には入れていないもの）</h3>' + colo + '</section>'
-    src = ('<p>本文：『大正新脩大藏經』第' + str(int(sut['taisho']['vol'])) + '巻 No.' + str(int(sut['taisho']['no'])) + ' ' + e(sut['full_title']) + '（CBETA 版、CC BY-NC-SA 4.0）。句読点は CBETA 版により、新式の記号（？！：；——《》など）は除いて句点・読点に改めた。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にした。</p>\n'
+    if sut.get('src'):  # 2026-12-11 抜き出しの書（雑宝蔵経・法苑珠林）は出典の文を作品ごとに
+        src = ('<p>' + e(sut['src']) + '</p>\n'
+               '    <p>書き下し：AI（Claude）による下書き。他の書き下しとの突き合わせはしていない。</p>\n'
+               '    <p>本文の異同：大正蔵の校勘記（宋・元・明本など。CBETA 版）による違い。</p>\n'
+               '    <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>')
+    else:
+      src = ('<p>本文：『大正新脩大藏經』第' + str(int(sut['taisho']['vol'])) + '巻 No.' + str(int(sut['taisho']['no'])) + ' ' + e(sut['full_title']) + '（CBETA 版、CC BY-NC-SA 4.0）。句読点は CBETA 版により、新式の記号（？！：；——《》など）は除いて句点・読点に改めた。段は『浄土真宗聖典（註釈版）七祖篇』の段を参考にした。</p>\n'
            '    <p>書き下し：AI（Claude）による下書き。各派の書き下しを見る前に起こし、比較のあとで直した所は原稿に記録した。</p>\n'
            '    <p>本文の異同：大正蔵の校勘記（宋・元・明本など）による違いと、『浄土真宗聖典全書』（本願寺出版社）の本文との違い（巻-頁を付けて短く示す）。</p>\n'
            '    <p>書き下しの比較：音にして読みが変わる所だけを短く引用。本願寺派『浄土真宗聖典（註釈版）七祖篇』（本願寺出版社）、大谷派『真宗聖典 第二版』（東本願寺出版）。頁は刊本による。</p>\n'
@@ -1258,8 +1265,28 @@ def note_nav(page, path):
     return page[:i] + tt + page[i:]
 
 
+# 2026-12-11 段の関連資料へのリンク（ページの作り方にかかわらず、段の見出しのすぐ後ろに差し込む。毎回外してから置き直す）
+RELATED = {
+    'gaijasho.html': {'gaijasho-05': [('『雑宝蔵経』離越被謗縁', '/zohozokyo#zohozokyo-04'), ('『法苑珠林』の引用', '/hoonjurin#hoonjurin-02')]},
+    'gobunsho/3.html': {'gobunsho-3-11': [('『雑宝蔵経』離越被謗縁', '/zohozokyo#zohozokyo-04'), ('『法苑珠林』の引用', '/hoonjurin#hoonjurin-02')]},
+}
+REL_RE = re.compile(r'<!--DANREL-->.*?<!--/DANREL-->', re.S)
+
+
+def related(page, path):
+    page = REL_RE.sub('', page)
+    for sid, links in RELATED.get(path, {}).items():
+        m = re.search(r'<section class="[^"]+" id="' + re.escape(sid) + r'">\s*(?:<span id="[^"]*"></span>\s*)?<div class="dh">.*?</div>', page, re.S)
+        assert m, (path, sid)
+        rel = ('<!--DANREL--><p class="relnote" style="margin:2px 0 10px;font-size:13px;color:var(--muted)">「牛盗人」と並べて読む資料：'
+               + '・'.join('<a href="' + u + '">' + html.escape(t) + '</a>' for t, u in links) + '（史料「牛盗人の関係資料」）</p><!--/DANREL-->')
+        page = page[:m.end()] + rel + page[m.end():]
+    return page
+
+
 def apply_footer(path, page, upd, foot=None):
     import hashlib
+    page = related(page, path)
     page = set_meta(set_canonical(note_title(fix_title(inject_reader(page, path)), path), path), path)
     assert FOOT_RE.search(page), path + ' にフッターの差し込み口がない'
     bare = NOTENAV_RE.sub('', FOOT_RE.sub('<!--SITEFOOT--><!--/SITEFOOT-->', page))  # 2026-12-11 学習ノートの帯は日付の判断から外す

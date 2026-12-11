@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://arcnote.org/hoonjurin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>法苑珠林｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+/* Layout: 白地のノート。一段組・本文幅およそ40字。段は細い罫で区切り、層は小さな見出しで示す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.sutra{padding-block:36px 20px;display:grid;gap:6px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline}.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--accent);text-decoration:underline}.crumb .sep{opacity:.6}
+h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);font-weight:700;margin:0;letter-spacing:.08em}
+.by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
+.lead{font-size:13.5px;color:var(--muted);margin:10px 0 0;max-width:40em}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-block:1px solid var(--rule);margin-top:18px;font-size:13px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);z-index:2}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;border:0;background:transparent;color:var(--muted);padding:4px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,.chk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chk{display:inline-flex;gap:5px;align-items:center;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--accent);margin:0}
+nav.toc{font-size:13px;padding-block:18px;border-bottom:1px solid var(--rule)}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+nav.toc li{break-inside:avoid}
+nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
+nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2em}
+nav.toc .bun{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;margin-top:6px}
+section.dan{padding-block:30px 26px;border-bottom:1px solid var(--rule);scroll-margin-top:140px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.dh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dh .no{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.dh h2{font-family:var(--f-text);font-size:19px;margin:0;font-weight:700}
+.dh .kamon{width:100%;font-size:12px;color:var(--muted)}.dh .kamon a{color:inherit;text-underline-offset:2px}.dh .kamon a:hover{color:var(--accent)}
+.layer{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.lab{font-size:11.5px;color:var(--muted);letter-spacing:.08em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:10.5px;border:1px solid var(--rule);border-radius:3px;padding:0 6px;letter-spacing:0}
+.kan{font-family:var(--f-text);font-size:18px;line-height:2.1;letter-spacing:.08em;margin:0;overflow-wrap:anywhere}
+.kan mark{background:none;color:var(--mark);border-bottom:1px solid var(--mark)}
+.yomi{font-family:var(--f-text);font-size:17px;line-height:2.4;margin:0}
+.yomi p{margin:0 0 .6em}
+rt{font-family:var(--f-ui);font-size:.5em;color:var(--muted);letter-spacing:0}
+[data-ruby="off"] rt{display:none}
+ul.list{margin:0;padding-left:1.1em;font-size:14px;display:grid;gap:6px}
+ul.list .note{display:block;color:var(--muted);font-size:13px}
+.w{font-size:14px;display:grid;gap:12px}
+.w .item{display:grid;gap:2px}
+.w .h{font-family:var(--f-text)}
+.w dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;margin:0;font-family:var(--f-text)}
+.w dt{font-family:var(--f-ui);font-size:11.5px;color:var(--muted);padding-top:2px;white-space:nowrap}
+.w dd{margin:0}
+.w .src{font-family:var(--f-ui);color:var(--muted);font-size:12px}
+.w .note{color:var(--muted);font-size:13px}
+.com{font-family:var(--f-text);font-size:15px;margin:0;padding:10px 14px;background:var(--soft);border-radius:4px}
+.com.empty{background:none;padding:0;color:var(--muted);font-family:var(--f-ui);font-size:13px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;font-size:12.5px}.pnw{display:flex;gap:16px}.pn{text-decoration:none}.foot .r{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.cp{font:inherit;font-size:12px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.cp:focus-visible,#jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#jump{font:inherit;font-size:13px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:3px 6px;max-width:12em}.rel{padding-top:28px;display:grid;gap:8px}.rel h3{font-size:12px;letter-spacing:.1em;margin:0;color:var(--muted);font-weight:500}.rel ul{margin:0;padding-left:1.1em;font-size:14px;display:grid;gap:4px}.rel .k{color:var(--muted);font-size:12px;margin-left:.6em}
+.report{font-size:12px;color:var(--muted)}a.report{text-decoration:underline;text-underline-offset:3px}
+[data-hide-k] .Lk,[data-hide-y] .Ly,[data-hide-v] .Lv,[data-hide-w] .Lw,[data-hide-c] .Lc{display:none}
+.all{display:none;padding-block:28px;gap:28px}
+[data-mode="all"] .all{display:grid}
+[data-mode="all"] .dans,[data-mode="all"] nav.toc,[data-mode="all"] .only-dan{display:none}
+.all .kan p,.all .yomi p{margin:0 0 1em}
+.all sup{font-family:var(--f-ui);font-size:10px;color:var(--accent);margin-right:4px;vertical-align:.6em}
+.all h3{font-size:12px;color:var(--muted);letter-spacing:.1em;font-weight:500;margin:0 0 8px}
+footer{padding-top:32px;font-size:12.5px;color:var(--muted);display:grid;gap:8px}
+footer h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
+footer p{margin:0}
+@media (max-width:520px){nav.toc ol{columns:1}.kan{font-size:17px}.yomi{font-size:16px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* 用語：本文・書き下しの中の語。タップで語意カード */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;border-bottom:1px dotted var(--accent);line-height:inherit;letter-spacing:inherit}
+.term:hover{color:var(--accent)}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#root[data-terms="off"] .term{border-bottom:0;cursor:text;pointer-events:none}
+.tcard{position:absolute;z-index:20;width:min(22rem,calc(100vw - 32px));background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:14px 16px 12px;display:grid;gap:6px;font-family:var(--f-ui);font-size:14px;line-height:1.75}
+.tcard[hidden]{display:none}
+.tcard .tw{font-family:var(--f-text);font-size:18px;font-weight:700;letter-spacing:.06em;padding-right:28px}
+.tcard .tw small{font-family:var(--f-ui);font-size:12.5px;font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:0}
+.tcard .tb{margin:0}
+.tcard .ts{margin:0;font-size:12px;color:var(--muted)}
+.tcard .tl{font-size:13px}
+.tcard .x{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.tcard .x:hover{color:var(--ink)}
+.lead-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+/* 体裁の調整（2026-10-18）：注も本文と同じ幅に。文字を少し大きく、注の行間は詰める。装飾は細い罫だけ */
+body{font-size:16px}
+.lead{max-width:none}
+section.dan{padding-block:36px 30px;gap:20px}
+.dh .no{font-size:12.5px}
+.dh h2{font-size:20px}
+.dh .kamon{font-size:12.5px;line-height:1.7}
+.layer{gap:8px}
+.lab{font-size:12px;border-left:3px solid var(--rule);padding-left:8px;line-height:1.4}
+ul.list{font-size:14.5px;line-height:1.7;gap:4px}
+ul.list .note{font-size:13.5px}
+.w{font-size:14.5px;line-height:1.7;gap:14px}
+.w .item{padding-left:12px;border-left:1px solid var(--rule);gap:3px}
+.w .h{font-weight:700;letter-spacing:.04em}
+.w dl{gap:2px 12px}
+.w dt{font-size:12px}
+.w .note{font-size:13.5px;line-height:1.65;margin-top:2px}
+.com{font-size:15.5px;line-height:1.85}
+.com.empty{font-size:13.5px}
+footer{font-size:13px;line-height:1.7}
+.lab,.w dt,.w .note,ul.list,.dh .kamon,.controls,.foot,footer,details.about,.crumb{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.w,ul.list{font-size:14px}.w .note,ul.list .note{font-size:13px}}
+/* 提案の反映（2026-10-18）：目次をたためる・段番号を札に・「この書き下し」の行に薄い下地・印刷用 */
+details.tocd{border-bottom:1px solid var(--rule)}
+details.tocd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding-block:12px;font-size:13px;color:var(--muted);letter-spacing:.06em;user-select:none}
+details.tocd summary::-webkit-details-marker{display:none}
+details.tocd summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
+details.tocd[open] summary::before{transform:rotate(90deg)}
+details.tocd summary:hover{color:var(--accent)}
+details.tocd summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.tocd nav.toc{border-bottom:0;padding-top:0}
+[data-mode="all"] details.tocd{display:none}
+.dh .no{display:inline-block;font-size:12px;line-height:1.6;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 7px;letter-spacing:.04em;transform:translateY(-2px)}
+.w dl dt:first-of-type,.w dl dd:first-of-type{background:var(--soft);padding-block:2px}
+.w dl dt:first-of-type{padding-left:6px;border-radius:3px 0 0 3px}
+.w dl dd:first-of-type{padding-right:6px;border-radius:0 3px 3px 0}
+@media print{
+  body{font-size:11pt;padding:0;background:#fff;color:#000}
+  .site,.crumb,.controls,details.tocd,nav.toc,.foot,.rel,.totop,.tcard,details.about,.lab .tag{display:none!important}
+  .wrap{max-width:none}
+  header.sutra{padding-block:0 8pt}
+  section.dan{padding-block:12pt;border-bottom:.5pt solid #999}
+  .dh{break-after:avoid}
+  .layer{break-inside:avoid-page}
+  .term{border-bottom:0}
+  a{color:inherit;text-decoration:none}
+  .kan{font-size:12.5pt;line-height:1.9}
+  .yomi{font-size:12pt;line-height:2.2}
+  .w,ul.list{font-size:9.5pt}
+  footer{font-size:9pt}
+}
+/* 層の下地（2026-10-18）：本文・書き下し・異同・書き下しの比較・メモを、それぞれごく薄い色の上に載せて区切りを見やすく */
+:root{--l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-w:#f3f6f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}}
+:root[data-theme="dark"]{--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}
+section.dan .layer{padding:14px 16px 16px;border-radius:6px;border:1px solid var(--l-line)}
+section.dan .Lk{background:var(--l-k)}
+section.dan .Ly{background:var(--l-y)}
+section.dan .Lv{background:var(--l-v)}
+section.dan .Lw{background:var(--l-w)}
+section.dan .Lc{background:var(--l-c)}
+section.dan{gap:14px}
+.lab{border-left-color:rgba(0,0,0,.12);margin-bottom:2px}
+.com{background:none;padding:0;border-radius:0}
+.w dl dt:first-of-type,.w dl dd:first-of-type{background:var(--paper)}
+.w .item{border-left-color:rgba(0,0,0,.1)}
+.all .Lk,.all .Ly{padding:16px 18px;border-radius:6px;border:1px solid var(--l-line)}
+.all .Lk{background:var(--l-k)}
+.all .Ly{background:var(--l-y)}
+@media (max-width:520px){section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
+@media print{section.dan .layer,.all .Lk,.all .Ly{background:none!important;border:0;padding:0}}
+/* 層の下地の調整（2026-10-18）：本文は枠だけ（段の区別をつけやすく）、メモは生成り（ノートらしく） */
+:root{--l-c:#f9f7f1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--l-c:#1e1d1a}}
+:root[data-theme="dark"]{--l-c:#1e1d1a}
+section.dan .Lk,.all .Lk{background:none;border-color:var(--rule)}
+/* 本文の段落頭の括弧（2026-10-18 試し）：段落の頭で繰り返す開き括弧を薄くし、左の余白にぶら下げて字の頭をそろえる */
+.kan .kl{display:block}
+section.dan .Lk .kan{padding-left:2.3em}
+.kan .q{color:var(--muted);opacity:.55}
+.kan .hq1{text-indent:-1.08em}
+.kan .hq2{text-indent:-2.16em}
+.kan .hq3{text-indent:-3.24em}
+.all .kan p{padding-left:2.3em}
+.all .kan p.hq1{text-indent:-1.08em}.all .kan p.hq2{text-indent:-2.16em}
+@media (max-width:520px){section.dan .Lk .kan,.all .kan p{padding-left:1.7em}}
+/* コピーのボタン（2026-10-18）：本文は「そのまま」「白文」、書き下しはルビなし */
+.lab .cpy,.all h3 .cpy{margin-left:auto;display:inline-flex;gap:12px;letter-spacing:0}
+.cb{font:inherit;font-size:11.5px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cb:hover{color:var(--accent)}
+.cb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.all h3{display:flex;align-items:baseline;gap:8px}
+@media print{.cpy{display:none!important}}
+/* コピーのボタンをアイコンに（2026-10-18） */
+.cb{display:inline-flex;align-items:center;gap:3px;text-decoration:none;padding:2px 4px;margin:-2px -4px;border-radius:4px;line-height:1}
+.cb:hover{background:var(--soft)}
+.cb svg{display:block}
+.cb span{font-size:11px}
+.cb.ok{color:var(--accent)}
+.lab .cpy,.all h3 .cpy{gap:14px}
+/* 大正蔵の脚注の梵語・明本の註（2026-10-18）：異同とは分けて小さく */
+.fnl{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px;line-height:1.7;display:grid;gap:2px;color:var(--muted);font-feature-settings:"palt"}
+.fnl b{font-weight:500;margin-right:.5em}
+.fnl i{font-style:normal;font-family:"Times New Roman",serif;font-size:1.05em;color:var(--ink);letter-spacing:.01em}
+.tcard .tw .sk{font-family:"Times New Roman",serif;font-size:13px;font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:.01em}
+.only{margin:14px 0 0;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:4px;font-size:13.5px;display:grid;gap:4px}.only b{font-weight:500;color:var(--accent)}.only p{margin:0}.only ul{margin:0;padding-left:1.2em}
+.dnote{margin:0;font-size:12.5px;color:var(--muted);border-left:2px solid var(--rule);padding-left:10px}
+.jh{font-family:var(--f-text);font-size:15px;color:var(--muted);letter-spacing:.1em;margin:28px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.colo{margin-top:28px;font-size:13px;color:var(--muted)}.colo h3{font-size:12px;color:var(--ink);letter-spacing:.1em;margin:0 0 6px}.colo p{margin:0 0 6px;font-family:var(--f-text);overflow-wrap:anywhere}
+.full{font-family:var(--f-text);margin:0;letter-spacing:.04em}
+</style>
+<meta name="description" content="法苑珠林の本文・書き下し・本文の異同・書き下しの比較。">
+<style>/* 2026-10-22 */
+ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
+rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px}
+a.nref{font-family:var(--f-ui);font-size:10px;color:var(--accent);text-decoration:none;vertical-align:.9em;margin:0 1px;line-height:1;padding:0 1px;letter-spacing:0}
+ul.list.vn{list-style:none;padding-left:0}
+ul.list.vn li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:2px}
+ul.list.vn .back,ul.list.vn .nn{font-family:var(--f-ui);font-size:12px;color:var(--muted);text-decoration:none;font-variant-numeric:tabular-nums;text-align:right;padding-right:8px;line-height:inherit}
+ul.list.vn a.back{color:var(--accent)}
+ul.list.vn li.kcn{color:#b3261e}
+ul.list.vn li.kcn .back{color:#b3261e;font-weight:700}
+.qk{color:#b3261e;background:rgba(179,38,30,.07);border-radius:2px}
+a.nref.qkn{color:#b3261e;font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) ul.list.vn li.kcn,:root:not([data-theme="light"]) ul.list.vn li.kcn .back,:root:not([data-theme="light"]) .qk,:root:not([data-theme="light"]) a.nref.qkn{color:#ff8a80}}
+:root[data-theme="dark"] ul.list.vn li.kcn,:root[data-theme="dark"] ul.list.vn li.kcn .back,:root[data-theme="dark"] .qk,:root[data-theme="dark"] a.nref.qkn{color:#ff8a80}
+ul.list.vn li,a.nref{scroll-margin-top:35vh}
+ul.list.vn li.hit{background:var(--paper);outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;animation:hl 2.4s ease-out}
+a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline:3px solid var(--accent);animation:hl 2.4s ease-out}
+@keyframes hl{0%,30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){ul.list.vn li.hit,a.nref.hit{animation:none}}
+.controls .more{display:none;font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:2px 10px;cursor:pointer}
+@media (max-width:520px){.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
+</style>
+<link rel="stylesheet" href="/reader.css?v=5b381336">
+<!--META--><meta property="og:type" content="website">
+<meta property="og:site_name" content="浄土真宗聖教ノート">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="法苑珠林">
+<meta property="og:description" content="法苑珠林の本文・書き下し・本文の異同・書き下しの比較。">
+<meta property="og:url" content="https://arcnote.org/hoonjurin">
+<meta property="og:image" content="https://arcnote.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/META-->
+</head>
+<body>
+<a class="skip" href="#root">本文へ移動</a>
+<div class="wrap" id="root" data-mode="dan">
+  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+  <header class="sutra">
+    <nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span class="sep">›</span><a href="/#h-shiryo">史料</a><span class="sep">›</span><a href="/#h-ushinusubito">牛盗人の関係資料</a><span class="sep">›</span><span aria-current="page">法苑珠林</span></nav>
+    <h1>法苑珠林<span class="badge b-shisaku">校閲中</span></h1>
+    <p class="full">法苑珠林</p>
+    <p class="by">唐 道世 撰</p>
+    <div class="about">
+      <p class="lead">唐の道世が経論の文を主題ごとに集めた類書です。ここには巻第五十七 債負篇の引證部から、『雑宝蔵経』の離越の話を引く所と、その前後の二つの引用だけを載せています（全文ではありません）。前の『百縁経』の引用は、婆羅門が道で仏をさえぎって五百金銭を求める話です。離越の話の引用の後には、口業を護って人を謀謗してはならないという道世の結びがあります。</p>
+      <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#h-honbun">凡例</a>へ</p>
+    </div>
+    <div class="only" role="note"><p><b>校閲中</b></p><ul><li>巻第五十七 債負篇 引證部のうち、三つの引用だけを抜き出したものです。</li><li>本文は CBETA 版『大正新脩大藏經』のままです。句読点も CBETA 版によりますが、書き下しを添えるので、新式の記号は除き、句点・読点に改めました。</li><li>書き下しは AI（Claude）による下書きです（2026-12-11）。他の書き下しとの突き合わせはしていません。「書き下しの比較」の層はありません。</li><li>「本文の異同」は大正蔵（CBETA 版）の校勘記を載せたものです。題の行にかかる校勘記（宋本が経名を冠するなど）は載せていません。</li><li>段は CBETA の段落のままです。段の題は AI（Claude）が付けたものです。</li><li>改邪鈔・帖内御文章 三帖目第十一通の「牛盗人」の言葉と並べて読むための資料として載せました。覚如上人・蓮如上人がこの書を引いておられるわけではありません。</li></ul></div>
+  </header>
+  <div class="controls" role="group" aria-label="表示の切り替え">
+    <span class="seg"><button type="button" id="b-dan" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" id="b-all" data-mode="all" aria-pressed="false">通して読む</button></span>
+    <label class="chk"><input type="checkbox" id="c-ruby" checked>ルビ</label>
+    <label class="chk"><input type="checkbox" id="c-k" data-l="k" checked>本文</label>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-v" data-l="v" checked>異同</label>
+    <label class="chk"><input type="checkbox" id="c-y" data-l="y" checked>書き下し</label>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-w" data-l="w" checked>書き下しの比較</label>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-c" data-l="c" checked>メモ</label>
+    <label class="chk opt"><input type="checkbox" id="c-g" checked>用語</label>
+    <select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option></select>
+    <button type="button" class="more" aria-expanded="false">その他</button>
+  </div>
+  <details class="tocd" id="tocd"><summary>段の目次</summary>
+  <nav class="toc" aria-label="段の目次"><ol id="toc"></ol></nav>
+  </details>
+<script>(()=>{const d=document.getElementById('tocd');})();</script>
+  <main class="dans" id="dans"></main>
+  <div class="all" id="all">
+    <div class="Lk"><h3>本文<span class="cpy"><button type="button" class="cb" data-t="k" data-n="all" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="all" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></h3><div class="kan" id="all-k"></div></div>
+    <div class="Ly"><h3>書き下し<span class="cpy"><button type="button" class="cb" data-t="y" data-n="all" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></h3><div class="yomi" id="all-y"></div></div>
+  </div>
+
+  <footer>
+    <h3>出典と状態</h3>
+    <p>本文：『大正新脩大藏經』第53巻 No.2122 法苑珠林 巻第五十七（CBETA 版、CC BY-NC-SA 4.0）。債負篇 引證部の三つの引用だけを抜き出した。句読点は CBETA 版により、新式の記号は除いて句点・読点に改めた。段は CBETA の段落による。</p>
+    <p>書き下し：AI（Claude）による下書き。他の書き下しとの突き合わせはしていない。</p>
+    <p>本文の異同：大正蔵の校勘記（宋・元・明本など。CBETA 版）による違い。</p>
+    <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>
+  </footer>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。題の横に「校閲中」の札があるページは、編者の確認が済んでいません。札のないページも、原典との一字ずつの照合はこれからです。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-11</span></p></footer><style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+<script>
+const S = {"id": "hoonjurin", "title": "法苑珠林", "taisho": {"vol": "53", "no": "2122"}, "bun": {"hoonjurin-01": "債負篇 引證部"}, "k_tag": "CBETA版", "v_empty": "大正蔵の校勘記に異同なし。", "v_tag": "校勘記・各派の本文", "y_tag": "校閲中", "w_empty": "目立った分かれ目なし。", "hk_book": "註釈版七祖篇"};
+const TNO=S.taisho.no,TVOL=S.taisho.vol;const tl=r=>{const m=r.match(/^(\d+)([abc]\d\d)/);return m[1].padStart(4,'0')+m[2]};const sat=r=>'https://21dzk.l.u-tokyo.ac.jp/SAT2018/T'+TNO+'_.'+TVOL+'.'+tl(r)+'.html';const cb=r=>'https://cbetaonline.dila.edu.tw/zh/T'+TVOL+'n'+TNO+'_p'+tl(r);
+const REPORT='https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform?usp=pp_url&entry.798515969=';
+const D = [{"n": 1, "t": "百縁経（婆羅門の五百金銭）", "kamon": "債負篇 引證部", "tref": "718a13–718a25", "hp": "", "op": "", "k": "又百緣經云。佛入舍衛城乞食。至一衖中逢一婆羅門。以指畫地不聽佛去。語佛言。汝今還我五百金錢。爾乃聽過。若不與我者終不聽過。佛默然住不能前進。波斯匿王等聞佛被留難。各送珍寶與婆羅門然不肯受。須達聞之取五百金錢與婆羅門。乃聽佛過。比丘問佛。何緣乃爾。佛言。過去波羅奈國梵摩達王太子名善生。游行見一戲人共輔相子樗蒱。賭五百金錢。時輔相子負戲人錢。尋索不償。太子語言。彼若不與我當代償。後竟不償。從是以來無量世中常為戲人從我索錢。佛言。昔太子者今我身是。輔相子者今須達是。昔戲人者今婆羅門是也。", "y": "また百縁経にいはく、「仏、舎衛城に入りて乞食したまふに、ひとつの衖《ちまた》のなかに至りて、ひとりの婆羅門に逢ひたまふ。指をもつて地に画きて、仏の去りたまふことを聴さず。仏に語りていはく、『汝いまわれに五百金銭を還せ。しかればすなはち過ぐることを聴さん。もしわれに与へずは、つひに過ぐることを聴さじ』と。仏、黙然として住して、前み進むことあたはず。波斯匿王ら、仏の留難せらるるを聞きて、おのおの珍宝を送りて婆羅門に与ふれども、しかも受くることを肯ぜず。須達これを聞きて、五百金銭を取りて婆羅門に与ふれば、すなはち仏の過ぐることを聴す。比丘、仏に問ひたてまつる、『なんの縁ありてか、すなはちしかる』と。仏ののたまはく、『過去に波羅奈国の梵摩達王の太子、名を善生といふ。游行して、ひとりの戯人の輔相の子と樗蒱《ちょぼ》して、五百金銭を賭くるを見る。時に輔相の子、戯人の銭を負ひて、尋ね索むれども償はず。太子語りていはく、「かれもし与へずは、われまさに代はりて償ふべし」と。のちにつひに償はず。これより以来、無量世のなかに、つねに戯人のためにわれより銭を索めらる』と。仏ののたまはく、『昔の太子とは、いまのわが身これなり。輔相の子とは、いまの須達これなり。昔の戯人とは、いまの婆羅門これなり』」と。", "v": [], "w": [], "c": "", "id": "hoonjurin-01", "no": 1}, {"n": 2, "t": "雑宝蔵経（離越の謗られ）", "kamon": "債負篇 引證部", "tref": "718a26–718b19", "hp": "", "op": "", "k": "又雜寶藏經云。昔罽賓國中有阿羅漢。名曰離越。山中坐禪。時有一人失牛逐蹤至離越所。時值離越煮草染衣。衣即自然變作牛皮。染汁自然變作牛血。所煮染草變成牛肉。所持鉢盂變作牛頭。牛主見已即捉收縛將詣王所。王即付獄。經十二年。常與獄監𩚅馬除糞。離越弟子得阿羅漢者有五百人。觀覓其師不知所在。業緣欲盡有一弟子。觀見師在罽賓獄中。即來告王。我師在獄。願王斷理。王即遣人就獄檢校。使至獄中唯見有人威色樵瘁鬚髮極長。而為獄監𩚅馬除糞。使還白王。獄中都不見有沙門。離越弟子復白王言。願王說教。有比丘者悉聽出獄。王即宣令有僧悉遣出獄。離越聞已鬚髮自落袈裟著身。踊出虛空作十八變。王見是事五體投地。白言。尊者。願受我懺悔。王即問言。以何業緣在獄受苦。離越答言。我於往昔亦曾失牛。逐蹤謀他經一日夜。後墮三塗受苦無量。餘殃不盡。今得羅漢猶被謀謗。以是因緣一切眾生應護口業莫謀謗他。離越昔所謀人是辟支佛。以是因緣故得此報。依法華經說。謗誦經人。若實若不實。現世得白癩病。", "y": "また雑宝蔵経にいはく、「昔、罽賓《けいひん》国のなかに阿羅漢あり、名づけて離越《りおつ》といふ。山中に坐禅す。時にひとりの人ありて牛を失ひ、蹤を逐ひて離越の所に至る。時に離越の草を煮て衣を染むるに値ふ。衣すなはち自然に変じて牛皮となり、染汁自然に変じて牛の血となり、煮るところの染草変じて牛肉となり、持つところの鉢盂変じて牛頭となる。牛主見をはりて、すなはち捉へて収縛し、将ゐて王の所に詣る。王すなはち獄に付す。十二年を経て、つねに獄監のために馬を𩚅《か》ひ糞を除く。離越の弟子の阿羅漢を得たる者、五百人あり。その師を観覓すれども所在を知らず。業縁尽きなんとするに、ひとりの弟子あり、師の罽賓の獄中にあるを観見して、すなはち来りて王に告ぐ、『わが師、獄にあり。願はくは王、断理したまへ』と。王すなはち人を遣はして、獄に就きて検校せしむ。使、獄中に至るに、ただ人ありて、威色樵瘁《しょうすい》し、鬚髪きはめて長くして、獄監となりて馬を𩚅ひ糞を除くを見るのみ。使還りて王に白さく、『獄中にはすべて沙門あるを見ず』と。離越の弟子また王に白してまうさく、『願はくは王、教を説きて、比丘ある者はことごとく出獄を聴したまへ』と。王すなはち宣令して、僧あらばことごとく遣はして獄を出ださしむ。離越聞きをはりて、鬚髪おのづから落ち、袈裟身に著き、踊りて虚空に出でて十八変をなす。王この事を見て、五体を地に投げて、白してまうさく、『尊者、願はくはわが懺悔を受けたまへ』と。王すなはち問ひていはく、『なんの業縁をもつてか、獄にありて苦を受けたまへる』と。離越答へていはく、『われ往昔において、またかつて牛を失ひ、蹤を逐ひて他を謀《はか》ること一日一夜を経たり。のちに三塗に堕して苦を受くること無量なり。余殃尽きずして、いま羅漢を得れども、なほ謀謗せらる』」と。この因縁をもつて、一切衆生はまさに口業を護りて、他を謀謗することなかるべし。離越の昔謀りし人は、これ辟支仏なり。この因縁をもつての故に、この報を得たり。法華経の説によらば、誦経の人を謗ずれば、もしは実にもあれ、もしは不実にもあれ、現世に白癩の病を得、と。", "v": ["衣。「衣」即自（大正蔵）／「衣」なし（宋・元・明・宮本）", "持鉢「盂」變作（大正蔵）／「孟」（宋本）", "已即「捉」收縛（大正蔵）／「投」（宮本）", "年。「常」與獄（大正蔵）／「恒」（宋・元・明・宮本）", "獄監「𩚅」馬除（大正蔵）／「飼」（宋・元・明本）", "威色「樵瘁」鬚髮（大正蔵）／「憔悴」（宋・元・明・宮本）", "。願「王」說教（大正蔵）／「王」なし（宋・元・明・宮本）", "願受「我」懺悔（大正蔵）／「我懺尋即來下受王」（宋・元・明・宮本）", "逐蹤「謀」他經（大正蔵）／「誣」（宋・元・明・宮本）", "經一「日」夜。（大正蔵）／「日一」（宋・元・明・宮本）", "猶被「謀」謗。（大正蔵）／「誣」（宋・元・明・宮本）", "業莫「謀」謗他（大正蔵）／「誣」（宋・元・明・宮本）", "昔所「謀」人是（大正蔵）／「誣」（宋・元・明・宮本）"], "w": [], "c": "", "kt": "又雜寶藏經云。昔罽賓國中有阿羅漢。名曰離越。山中坐禪。時有一人失牛逐蹤至離越所。時值離越煮草染衣。衣即自然變作牛皮。染汁自然變作牛血。所煮染草變成牛肉。所持鉢盂變作牛頭。牛主見已即捉收縛將詣王所。王即付獄。經十二年。常與獄監𩚅馬除糞。離越弟子得阿羅漢者有五百人。觀覓其師不知所在。業緣欲盡有一弟子。觀見師在罽賓獄中。即來告王。我師在獄。願王斷理。王即遣人就獄檢校。使至獄中唯見有人威色樵瘁鬚髮極長。而為獄監𩚅馬除糞。使還白王。獄中都不見有沙門。離越弟子復白王言。願王說教。有比丘者悉聽出獄。王即宣令有僧悉遣出獄。離越聞已鬚髮自落袈裟著身。踊出虛空作十八變。王見是事五體投地。白言。尊者。願受我懺悔。王即問言。以何業緣在獄受苦。離越答言。我於往昔亦曾失牛。逐蹤謀他經一日夜。後墮三塗受苦無量。餘殃不盡。今得羅漢猶被謀謗。以是因緣一切shujo眾生應護口業莫謀謗他。離越昔所謀人是辟支佛。以是因緣故得此報。依法華經說。謗誦經人。若實若不實。現世得白癩病。", "yt": "また雑宝蔵経にいはく、「昔、罽賓《けいひん》国のなかに阿羅漢あり、名づけて離越《りおつ》といふ。山中に坐禅す。時にひとりの人ありて牛を失ひ、蹤を逐ひて離越の所に至る。時に離越の草を煮て衣を染むるに値ふ。衣すなはち自然に変じて牛皮となり、染汁自然に変じて牛の血となり、煮るところの染草変じて牛肉となり、持つところの鉢盂変じて牛頭となる。牛主見をはりて、すなはち捉へて収縛し、将ゐて王の所に詣る。王すなはち獄に付す。十二年を経て、つねに獄監のために馬を𩚅《か》ひ糞を除く。離越の弟子の阿羅漢を得たる者、五百人あり。その師を観覓すれども所在を知らず。業縁尽きなんとするに、ひとりの弟子あり、師の罽賓の獄中にあるを観見して、すなはち来りて王に告ぐ、『わが師、獄にあり。願はくは王、断理したまへ』と。王すなはち人を遣はして、獄に就きて検校せしむ。使、獄中に至るに、ただ人ありて、威色樵瘁《しょうすい》し、鬚髪きはめて長くして、獄監となりて馬を𩚅ひ糞を除くを見るのみ。使還りて王に白さく、『獄中にはすべて沙門あるを見ず』と。離越の弟子また王に白してまうさく、『願はくは王、教を説きて、比丘ある者はことごとく出獄を聴したまへ』と。王すなはち宣令して、僧あらばことごとく遣はして獄を出ださしむ。離越聞きをはりて、鬚髪おのづから落ち、袈裟身に著き、踊りて虚空に出でて十八変をなす。王この事を見て、五体を地に投げて、白してまうさく、『尊者、願はくはわが懺悔を受けたまへ』と。王すなはち問ひていはく、『なんの業縁をもつてか、獄にありて苦を受けたまへる』と。離越答へていはく、『われ往昔において、またかつて牛を失ひ、蹤を逐ひて他を謀《はか》ること一日一夜を経たり。のちに三塗に堕して苦を受くること無量なり。余殃尽きずして、いま羅漢を得れども、なほ謀謗せらる』」と。この因縁をもつて、一切shujo衆生はまさに口業を護りて、他を謀謗することなかるべし。離越の昔謀りし人は、これ辟支仏なり。この因縁をもつての故に、この報を得たり。法華経の説によらば、誦経の人を謗ずれば、もしは実にもあれ、もしは不実にもあれ、現世に白癩の病を得、と。", "kd": "又雜寶藏經云。昔罽賓國中有阿羅漢。名曰離越。山中坐禪。時有一人失牛逐蹤至離越所。時值離越煮草染衣。衣1即自然變作牛皮。染汁自然變作牛血。所煮染草變成牛肉。所持鉢盂2變作牛頭。牛主見已即捉3收縛將詣王所。王即付獄。經十二年。常4與獄監𩚅5馬除糞。離越弟子得阿羅漢者有五百人。觀覓其師不知所在。業緣欲盡有一弟子。觀見師在罽賓獄中。即來告王。我師在獄。願王斷理。王即遣人就獄檢校。使至獄中唯見有人威色樵瘁6鬚髮極長。而為獄監𩚅馬除糞。使還白王。獄中都不見有沙門。離越弟子復白王言。願王7說教。有比丘者悉聽出獄。王即宣令有僧悉遣出獄。離越聞已鬚髮自落袈裟著身。踊出虛空作十八變。王見是事五體投地。白言。尊者。願受我8懺悔。王即問言。以何業緣在獄受苦。離越答言。我於往昔亦曾失牛。逐蹤謀9他經一日10夜。後墮三塗受苦無量。餘殃不盡。今得羅漢猶被謀11謗。以是因緣一切shujo眾生應護口業莫謀12謗他。離越昔所謀13人是辟支佛。以是因緣故得此報。依法華經說。謗誦經人。若實若不實。現世得白癩病。", "vr": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "id": "hoonjurin-02", "no": 2, "dn": "改邪鈔（段05）と帖内御文章 三帖目第十一通に「たとい牛盗人とは…」の言葉がある。この引用は、それと並べて読むための資料として載せた（覚如上人・蓮如上人がこの書を引いておられるわけではない）。"}, {"n": 3, "t": "毘婆沙論（五百世の怨）", "kamon": "債負篇 引證部", "tref": "718b20–718b26", "hp": "", "op": "", "k": "又毘婆沙論云。曾聞有一女人為餓鬼所持。即以呪術而問鬼言。何以惱他女人。鬼答之言。此女人者是我怨家。五百世中而常殺我。我亦五百世中斷其命根。若彼能捨舊怨之心。我亦能捨。爾時女人作如是言。我今已捨怨心。鬼觀女人雖口言捨而心不放。即斷其命。", "y": "また毘婆沙論にいはく、「かつて聞く、ひとりの女人ありて、餓鬼のために持《ぢ》せらる。すなはち呪術をもつて鬼に問ひていはく、『なにをもつてか他の女人を悩ます』と。鬼これに答へていはく、『この女人はこれわが怨家なり。五百世のなかに、つねにわれを殺せり。われもまた五百世のなかに、その命根を断てり。もしかれよく旧怨の心を捨てば、われもまたよく捨てん』と。その時、女人かくのごとき言をなさく、『われいますでに怨心を捨てたり』と。鬼、女人の口には捨つといへども心には放たざるを観じて、すなはちその命を断つ」と。", "v": [], "w": [], "c": "", "id": "hoonjurin-03", "no": 3}];
+const G = {"amida": {"term": "阿弥陀仏", "reading": "あみだぶつ", "body": "西方の極楽浄土の仏。『無量寿経』では、法蔵菩薩が四十八の願をおこし、長い修行の末にその願を成就して仏となったと説かれる。名は梵語の「無量の光」「無量の寿」に由来し、経典では無量寿仏とも呼ばれる。", "sanskrit": "", "status": "下書き"}, "gokuraku": {"term": "極楽", "reading": "ごくらく", "body": "阿弥陀仏の国土。『阿弥陀経』では、そこに生まれる者にはもろもろの苦がなく、ただもろもろの楽を受けるので極楽と名づける、と説かれる。『無量寿経』では安楽などとも呼ばれる。", "sanskrit": "", "status": "下書き"}, "jodo": {"term": "浄土", "reading": "じょうど", "body": "仏が住し、煩悩のけがれを離れた清らかな国土。浄土真宗では、とくに阿弥陀仏の極楽浄土をいう。", "sanskrit": "", "status": "下書き"}, "sharihotsu": {"term": "舎利弗", "reading": "しゃりほつ", "body": "釈尊の十大弟子の一人で、智慧第一と称された。『阿弥陀経』は、誰に問われることもなく釈尊がみずから説き始め、舎利弗に呼びかける形で進む。", "sanskrit": "", "status": "下書き"}, "hongan": {"term": "本願", "reading": "ほんがん", "body": "仏・菩薩が仏になる前におこした誓願。浄土真宗では、とくに阿弥陀仏（法蔵菩薩）の四十八願、なかでも第十八願を指していうことが多い。", "sanskrit": "", "status": "下書き"}, "hozo": {"term": "法蔵菩薩", "reading": "ほうぞうぼさつ", "body": "阿弥陀仏が仏になる前の名。『無量寿経』では、ある国王が世自在王仏の説法を聞いて国を捨てて出家し、法蔵比丘と名のって四十八願をおこしたと説かれる。", "sanskrit": "Dharmākara", "status": "下書き"}, "sejizaio": {"term": "世自在王仏", "reading": "せじざいおうぶつ", "body": "『無量寿経』に説かれる過去の仏。法蔵比丘はこの仏のもとで諸仏の国土のありさまを見せられ、五劫のあいだ思惟して四十八願をおこした。", "sanskrit": "Lokeśvararāja", "status": "下書き"}, "nenbutsu": {"term": "念仏", "reading": "ねんぶつ", "body": "仏を念ずること。経典では仏の姿や功徳を心に思い浮かべることも含むが、浄土真宗では、阿弥陀仏の名号「南無阿弥陀仏」を称えることをいう。", "sanskrit": "", "status": "下書き"}, "ojo": {"term": "往生", "reading": "おうじょう", "body": "この世の命を終えて、阿弥陀仏の浄土に生まれること。浄土真宗では、浄土に生まれることが、そのまま仏のさとりを開くことであると受けとめる。", "sanskrit": "", "status": "下書き"}, "sokutokuojo": {"term": "即得往生", "reading": "そくとくおうじょう", "body": "本願成就文の句。親鸞聖人は、信心を得たそのとき、時を経ず日をへだてずに正定聚の位に定まることと釈される（『一念多念文意』『唯信鈔文意』）。命を終えて浄土に生まれることとは分けて読まれる。", "sanskrit": "", "status": "下書き"}, "shujo": {"term": "衆生", "reading": "しゅじょう", "body": "生きとし生けるもの。迷いの世界に生まれかわり死にかわりしている、命あるもののすべて。", "sanskrit": "", "status": "下書き"}, "seson": {"term": "世尊", "reading": "せそん", "body": "仏の尊称の一つで、世に尊ばれる方の意。経典ではおもに釈尊を指す。", "sanskrit": "", "status": "下書き"}, "idaike": {"term": "韋提希", "reading": "いだいけ", "body": "『観無量寿経』に登場する、マガダ国の頻婆娑羅王の妃。子の阿闍世によって幽閉され、釈尊に憂いや悩みのない世界を求めたことから、この経が説かれる。", "sanskrit": "", "status": "下書き"}, "myogo": {"term": "名号", "reading": "みょうごう", "body": "仏・菩薩の名。浄土真宗では、阿弥陀仏の名である「南無阿弥陀仏」（六字の名号）をいう。", "sanskrit": "", "status": "下書き"}, "kudoku": {"term": "功徳", "reading": "くどく", "body": "善い行いによってそなわるすぐれた徳。また、仏や浄土にそなわるすぐれたはたらき。", "sanskrit": "", "status": "下書き"}, "shogaku": {"term": "正覚", "reading": "しょうがく", "body": "仏のさとり。『無量寿経』の四十八願の多くは「……ならば、正覚を取らじ」と結ばれ、願が成就しないかぎり仏にはならないと誓われている。", "sanskrit": "", "status": "下書き"}, "anan": {"term": "阿難", "reading": "あなん", "body": "釈尊の十大弟子の一人で、多聞第一と称された。長く釈尊に侍者として仕えた。『無量寿経』では、釈尊の輝くお姿に気づいて問いを起こし、説法の聞き手となる。", "sanskrit": "", "status": "下書き"}, "miroku": {"term": "弥勒", "reading": "みろく", "body": "釈尊の次に仏となると説かれる菩薩。『無量寿経』の終わり近くでは、釈尊は弥勒菩薩に向かって説き、この教えをのちの世に伝えるよう託される。", "sanskrit": "", "status": "下書き"}};
+const wn=s=>s.replace(/〔([^〔〕\n]*)〕/g,'<span class="wn">〔$1〕</span>');
+const tm=s=>s.replace(/\ue000([^\ue001]+)\ue001([\s\S]*?)\ue002/g,(m,i,t)=>G[i]?'<button type="button" class="term" data-t="'+i+'" aria-expanded="false">'+t+'</button>':t);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ruby=s=>esc(s).replace(/(?:｜([^《｜]+)|([一-鿿㐀-䶿\u{20000}-\u{2a6df}々]+))《([^》]+)》/gu,(m,a,b,r)=>'<ruby>'+(a||b)+'<rt>'+r+'</rt></ruby>').replace(/｜/g,'');
+const nr=(s,id)=>{const seen=new Set();return s.replace(/(\d+)(q?)/g,(m,n,q)=>{const f=!seen.has(n);seen.add(n);return '<a class="nref'+(q?' qkn':'')+'"'+(f?' id="'+id+'-r'+n+'"':'')+' href="#'+id+'-n'+n+'" title="本文の異同 '+n+'へ">'+n+'</a>'}).replace(//g,'<span class="qk">').replace(//g,'</span>')};
+const vli=(x,i,id,d)=>{const n=i+1,has=(d.vr||[]).includes(n),kc=d.vk===n;return '<li id="'+id+'-n'+n+'"'+(kc?' class="kcn"':'')+'>'+(has?'<a class="back" href="#'+id+'-r'+n+'" title="本文の該当箇所へ">'+n+'</a>':'<span class="nn">'+n+'</span>')+'<span>'+esc(x)+'</span></li>'};
+const paras=s=>s.split('\n').map(p=>'<p>'+tm(wn(ruby(p)))+'</p>').join('');
+const BUN=S.bun||{};
+const qh=l=>{const m=l.match(/^([「『]+)/);return m?[' hq hq'+m[1].length,'<span class="q">'+m[1]+'</span>'+l.slice(m[1].length)]:['',l]};
+const kl=s=>s.split('\n').map(l=>{const [c,h]=qh(l);return '<span class="kl'+c+'">'+h+'</span>'}).join('');
+const toc=document.getElementById('toc'), dans=document.getElementById('dans');
+const N=D.map(x=>x.id),IX={};D.forEach((x,i)=>IX[x.id]=x);
+const pn=id=>{const i=N.indexOf(id);return '<span class="pnw">'+(i>0?'<a class="pn" href="#'+N[i-1]+'">‹ 段'+IX[N[i-1]].no+'</a>':'')+(i<N.length-1?'<a class="pn" href="#'+N[i+1]+'">段'+IX[N[i+1]].no+' ›</a>':'')+'</span>'};
+D.forEach(d=>{
+  const id=d.id;
+  toc.insertAdjacentHTML('beforeend',(BUN[d.id]?'<li><span class="bun">'+BUN[d.id]+'</span></li>':'')+'<li><a href="#'+id+'"><span>'+d.no+'</span>'+esc(d.t)+'</a></li>');
+  const v=d.v.length?'<ul class="list vn">'+d.v.map((x,i)=>vli(x,i,id,d)).join('')+'</ul>':'<p class="com empty">'+S.v_empty+'</p>';
+  const w=d.w.length?'<div class="w">'+d.w.map(x=>'<div class="item"><div class="h">'+esc(x.h)+'</div><dl><dt>この書き下し</dt><dd>「'+esc(x.ai)+'」</dd>'+(x.hk?'<dt>本願寺派</dt><dd>「'+esc(x.hk)+'」<span class="src">　'+S.hk_book+' '+x.hp+'頁</span></dd>':'')+(x.ot?'<dt>大谷派</dt><dd>「'+esc(x.ot)+'」<span class="src">　真宗聖典 '+x.op+'頁</span></dd>':'')+'</dl>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'</div>').join('')+'</div>':'<p class="com empty">'+(S.w_empty||'目立った分かれ目なし。')+'</p>';
+  dans.insertAdjacentHTML('beforeend',
+   '<section class="dan" id="'+id+'"><div class="dh"><span class="no">段 '+d.no+'</span><h2>'+esc(d.t)+'</h2><span class="kamon">'+(d.kamon?esc(d.kamon)+'　／　':'')+(d.tref?'大正蔵 <a href="'+sat(d.tref)+'" target="_blank" rel="noopener" title="SAT大蔵経テキストデータベースで開く">'+d.tref+'</a>（<a href="'+cb(d.tref)+'" target="_blank" rel="noopener" title="CBETAで開く">CBETA</a>）':'大正蔵になし')+(d.hp?'　／　'+S.hk_book+' '+d.hp+'頁':'')+(d.op?'・真宗聖典 <a href="https://shinshuseiten.higashihonganji.or.jp/contents.html?id=2&amp;page='+parseInt(d.op)+'" target="_blank" rel="noopener" title="真宗聖典検索（東本願寺）で開く">'+d.op+'頁</a>':'')+'</span></div>'+(d.dn?'<p class="dnote">'+esc(d.dn)+'</p>':'')+
+   '<div class="layer Lk"><div class="lab">本文<span class="tag">'+S.k_tag+'</span><span class="cpy"><button type="button" class="cb" data-t="k" data-n="'+d.id+'" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="'+d.id+'" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></div>'+(d.k?'<div class="kan">'+nr(kl(wn(tm(esc(d.kd||d.kt||d.k)))),id)+'</div>':'<p class="com empty">（大正蔵の本文にこの段に当たる文はありません）</p>')+'</div>'+
+   '<div class="layer Lv"><div class="lab">本文の異同<span class="tag">'+S.v_tag+'</span></div>'+v+(d.fn?'<ul class="fnl">'+d.fn.map(x=>'<li><b>'+esc(x[0])+'</b>'+(x[0]==='梵語'?'<i>'+esc(x[1])+'</i>'+(x[2]?'（'+esc(x[2])+'）':''):esc(x[1]))+'</li>').join('')+'</ul>':'')+'</div>'+
+   '<div class="layer Ly"><div class="lab">書き下し<span class="tag">'+S.y_tag+'</span><span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.id+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div>'+(d.y?'<div class="yomi">'+paras(d.yt||d.y)+'</div>':'<p class="com empty">—</p>')+'</div>'+
+   '<div class="layer Lw"><div class="lab">書き下しの比較</div>'+w+'</div>'+
+   '<div class="layer Lc"><div class="lab">メモ</div>'+(d.c?'<p class="com">'+esc(d.c)+'<br><span class="src">— 編者</span></p>':'<p class="com empty">まだありません。</p>')+'</div>'+
+   '<div class="foot">'+pn(d.id)+'<span class="r"><button type="button" class="cp" data-id="'+id+'">この段へのリンクをコピー</button><a class="report" target="_blank" rel="noopener" href="'+REPORT+encodeURIComponent(S.title+' 段'+d.no+'（'+d.t+'）')+'">この段の誤りを報告</a></span></div></section>');
+  document.getElementById('jump').insertAdjacentHTML('beforeend','<option value="'+id+'">段'+d.no+'　'+esc(d.t)+'</option>');
+});
+const num=(n,s)=>s.split('\n').map((p,j)=>{const [c,h]=qh(p);return '<p class="'+c.trim()+'">'+(j===0?'<sup>'+n+'</sup>':'')+h+'</p>'}).join('');
+document.getElementById('all-k').innerHTML=D.map(d=>(BUN[d.id]?'<h4 class="jh">'+BUN[d.id]+'</h4>':'')+num(d.no,wn(tm(esc(d.kt||d.k))))).join('');
+document.getElementById('all-y').innerHTML=D.map(d=>(BUN[d.id]?'<h4 class="jh">'+BUN[d.id]+'</h4>':'')+(d.yt||d.y).split('\n').map((p,j)=>'<p>'+(j===0?'<sup>'+d.no+'</sup>':'')+tm(ruby(p))+'</p>').join('')).join('');
+const root=document.getElementById('root');
+const st={};try{Object.assign(st,JSON.parse(localStorage.getItem('arc-'+S.id)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('arc-'+S.id,JSON.stringify(st))}catch(e){}};
+function mode(m){root.dataset.mode=m;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));st.m=m;save();}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>mode(b.dataset.mode)));
+const rb=document.getElementById('c-ruby');rb.addEventListener('change',()=>{root.dataset.ruby=rb.checked?'on':'off';st.r=rb.checked;save();});
+document.querySelectorAll('input[data-l]').forEach(i=>{const l=i.dataset.l;if(st['h'+l]){i.checked=false;root.setAttribute('data-hide-'+l,'');}
+  i.addEventListener('change',()=>{i.checked?root.removeAttribute('data-hide-'+l):root.setAttribute('data-hide-'+l,'');st['h'+l]=!i.checked;save();});});
+if(st.r===false){rb.checked=false;root.dataset.ruby='off';}
+mode(st.m==='all'?'all':'dan');
+</script>
+
+<style>
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--muted);display:grid;place-items:center;text-decoration:none;font-size:18px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:5}
+.totop.on{opacity:1;visibility:visible}
+.totop:hover{color:var(--accent);border-color:var(--accent)}
+.totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.totop{display:none}}
+</style>
+<a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>
+<script>
+(()=>{const t=document.getElementById('totop');/* 出し入れは reader.js（IntersectionObserver）。scroll の見張りは置かない（2026-11-01 夜） */
+t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});})();
+</script>
+<script>
+(()=>{const j=document.getElementById('jump');j.addEventListener('change',()=>{const t=document.getElementById(j.value);if(t){t.scrollIntoView();history.replaceState(null,'','#'+j.value)}j.value='';});
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const u=location.origin+'/s/'+location.pathname.replace(/^\/|\.html$|\/$/g,'').replace(/\//g,'-')+'/'+b.dataset.id;const o=b.textContent;
+try{await navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(_){history.replaceState(null,'','#'+b.dataset.id);b.textContent='アドレス欄のURLをお使いください'}setTimeout(()=>b.textContent=o,2000);});})();
+</script>
+
+<div class="tcard" id="tcard" role="dialog" aria-label="語の説明" hidden><button type="button" class="x" aria-label="閉じる">×</button><div class="tw"></div><p class="tb"></p><p class="ts"></p><a class="tl" href="glossary.html">用語集で見る</a></div>
+<script>
+(()=>{const c=document.getElementById('tcard');let cur=null;
+const hide=()=>{c.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur=null}};
+const show=b=>{const g=G[b.dataset.t];if(!g)return;if(cur===b){hide();return}if(cur)cur.setAttribute('aria-expanded','false');cur=b;b.setAttribute('aria-expanded','true');
+ c.querySelector('.tw').innerHTML=esc(g.term)+(g.reading?'<small>'+esc(g.reading)+'</small>':'')+(g.sanskrit?'<span class="sk">'+esc(g.sanskrit)+'</span>':'');
+ c.querySelector('.tb').textContent=g.body;
+ c.querySelector('.ts').textContent=g.status==='確認済み'?'説明：AI（Claude）による生成・編者確認済み':'説明：AI（Claude）による生成';
+ c.querySelector('.tl').href='glossary.html#'+b.dataset.t;
+ c.hidden=false;const r=b.getBoundingClientRect(),w=c.offsetWidth,h=c.offsetHeight;
+ let x=r.left+scrollX;x=Math.max(scrollX+16,Math.min(x,scrollX+document.documentElement.clientWidth-16-w));
+ let y=r.bottom+scrollY+6;if(r.bottom+6+h>innerHeight&&r.top-6-h>0)y=r.top+scrollY-6-h;
+ c.style.left=x+'px';c.style.top=y+'px';};
+document.addEventListener('click',e=>{const b=e.target.closest('.term');if(b){e.preventDefault();show(b);return}if(!e.target.closest('#tcard'))hide();});
+c.querySelector('.x').addEventListener('click',hide);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!c.hidden){const b=cur;hide();if(b)b.focus()}});
+const gb=document.getElementById('c-g'),root=document.getElementById('root');let s={};try{s=JSON.parse(localStorage.getItem('arc-terms')||'{}')}catch(_){}
+if(s.off){gb.checked=false;root.dataset.terms='off'}
+gb.addEventListener('change',()=>{root.dataset.terms=gb.checked?'on':'off';if(!gb.checked)hide();try{localStorage.setItem('arc-terms',JSON.stringify({off:!gb.checked}))}catch(_){}});})();
+</script>
+<script>
+(()=>{const plainY=s=>s.replace(/《[^》]*》/g,'').replace(/｜/g,'');
+const haku=s=>s.replace(/[、。，．・：；！？「」『』（）〈〉\s]/g,'');
+const txt=(t,n)=>{const ds=n==='all'?D:D.filter(x=>x.id===n);if(t==='y')return ds.map(d=>plainY(d.y)).join('\n\n');const k=ds.map(d=>d.k).join('\n');return t==='h'?haku(k):k};
+document.addEventListener('click',async e=>{const b=e.target.closest('.cb');if(!b)return;const o=b.innerHTML,ti=b.title;
+try{await navigator.clipboard.writeText(txt(b.dataset.t,b.dataset.n));b.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(b.querySelector('span')?'<span>コピーしました</span>':'');b.classList.add('ok');b.title='コピーしました'}catch(_){b.title='コピーできませんでした'}setTimeout(()=>{b.innerHTML=o;b.classList.remove('ok');b.title=ti},1600);});})();
+</script>
+<script>/* 2026-10-22 注のリンクの印・切り替え欄の「その他」 */(()=>{let ht;const hc=()=>{clearTimeout(ht);document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'))};
+document.addEventListener('click',e=>{hc();const a=e.target.closest('a.nref,a.back');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t){t.classList.add('hit');ht=setTimeout(hc,2500)}});
+const m=document.querySelector('.controls .more');if(m)m.addEventListener('click',()=>{const c=m.closest('.controls');const o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他'});})();</script>
+<script src="/reader.js?v=450cd1b2"></script>
+</body>
+</html>

@@ -14,7 +14,7 @@ RUBY = re.compile(r'《[^》]*》|｜')
 
 # 結果に出てくる作品の並び（トップの収録の順）
 ORDER = ['daikyo', 'kangyo', 'amida', 'gobunsho', 'kyogyo', 'jodowasan', 'kosowasan', 'shozomatsuwasan', 'igyobon', 'joron', 'ronchu', 'sanamidabutsuge', 'ryakuron', 'anrakushu',
-         'kangyosho', 'hojisan', 'kannenbomon', 'ojoraisan', 'hanjusan', 'daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo', 'ichimaikishomon', 'etchukomyobo', 'kurodashonin', 'shichikajo', 'junimondo', 'nenbutsuojogi', 'nenbutsudai', 'senchakushu', 'wagotoroku-1', 'wagotoroku-2', 'wagotoroku-3', 'wagotoroku-4', 'wagotoroku-5', 'shuiwagotoroku-6', 'shuiwagotoroku-7', 'ojoyoshu-jo-hon', 'ojoyoshu-jo-matsu', 'ojoyoshu-chu-hon', 'ojoyoshu-chu-matsu', 'ojoyoshu-ge-hon', 'ojoyoshu-ge-matsu', 'nijugozanmaikisho', 'rinjugyogi', 'ichigotaiyohimitsushu']
+         'kangyosho', 'hojisan', 'kannenbomon', 'ojoraisan', 'hanjusan', 'daiamidakyo', 'byodogakukyo', 'nyoraie', 'shogongyo', 'shosankyo', 'ichimaikishomon', 'etchukomyobo', 'kurodashonin', 'shichikajo', 'junimondo', 'nenbutsuojogi', 'nenbutsudai', 'senchakushu', 'wagotoroku-1', 'wagotoroku-2', 'wagotoroku-3', 'wagotoroku-4', 'wagotoroku-5', 'shuiwagotoroku-6', 'shuiwagotoroku-7', 'ojoyoshu-jo-hon', 'ojoyoshu-jo-matsu', 'ojoyoshu-chu-hon', 'ojoyoshu-chu-matsu', 'ojoyoshu-ge-hon', 'ojoyoshu-ge-matsu', 'nijugozanmaikisho', 'rinjugyogi', 'ichigotaiyohimitsushu', 'zohozokyo', 'hoonjurin']
 
 
 def clean(s):
