@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-hon-100",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 100,
+ "no": 100,
+ "kan": "hon",
+ "title": "御一代聞書　（南無阿弥陀仏に身をまるめる）",
+ "page": "72〜73",
+ "koma": 103,
+ "text": "一前々住上人　仰ラレ候　弥陀ヲタノメル人ハ　南无阿弥陀佛ニ　身ヲハマルメタル事ナリト　仰ラレ候ト云云　弥冥加ヲ　存スヘキノ由ニ候",
+ "yomi": "一、前々住上人仰せられ候う、「弥陀をたのめる人は、南無阿弥陀仏に身をばまるめたることなり」と仰せられ候うと云々。いよいよ冥加を存ずべきの由に候う。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』巻二十一（第5冊、護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-58"
+}

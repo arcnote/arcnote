@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-148",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 148,
+ "no": 148,
+ "kan": "matsu",
+ "title": "御一代聞書　（御恩を忘れぬこと）",
+ "page": "56",
+ "koma": 134,
+ "text": "一　蓮如上人物ヲキコシメシ候ニモ　如來聖人ノ御恩ニテマシ〳〵候ヲ御忘ナシト仰ラレ候　一口キコシメシテモ思召出サレ候由仰ラレ候ト云云",
+ "yomi": "一、蓮如上人、物をきこしめし候うにも、如来・聖人の御恩にてましまし候うを御忘れなしと仰せられ候う。一口きこしめしても思し召し出だされ候う由仰せられ候うと云々。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』第5冊（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-182"
+}

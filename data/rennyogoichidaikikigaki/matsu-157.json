@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-157",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 157,
+ "no": 157,
+ "kan": "matsu",
+ "title": "御一代聞書　（以て弘誓に託す）",
+ "page": "58",
+ "koma": 135,
+ "text": "一　嘆徳ノ文ニ　以テ弘誓ニ託スト申スコトヲ　以テヲ抜テハヨマス候ト云云",
+ "yomi": "一、『嘆徳文』に「以て弘誓《ぐぜい》に託す」と申すことを、「以て」を抜きてはよまず候うと云々。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』第5冊（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": ""
+}

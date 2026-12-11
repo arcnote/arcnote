@@ -1,0 +1,25 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-160",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 160,
+ "no": 160,
+ "kan": "matsu",
+ "title": "御一代聞書　（坊主の我が身の勧化）",
+ "page": "59〜60",
+ "koma": 135,
+ "koma_to": 136,
+ "text": "一　坊主ハ人ヲサヘ勸化セラレ候ニ　我身ヲ勸化セラレヌハアサマシキコトナリト云云",
+ "yomi": "一、坊主は人をさえ勧化せられ候うに、我が身を勧化せられぬは、あさましきことなりと云々。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』第5冊（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": ""
+}

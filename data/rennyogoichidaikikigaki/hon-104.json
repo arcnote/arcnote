@@ -1,0 +1,25 @@
+{
+ "id": "rennyogoichidaikikigaki-hon-104",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 104,
+ "no": 104,
+ "kan": "hon",
+ "title": "御一代聞書　（御影の大事）",
+ "page": "73〜74",
+ "koma": 103,
+ "koma_to": 104,
+ "text": "一同仰ニテイハク　聖人ノ御影ヲ申スハ　大事ノコトナリ　昔ハ　御本尊ヨリ外ハ　御座ナキコトナリ　信ナクハ　必御罸ヲ蒙ルヘキ由仰ラレ候",
+ "yomi": "一、同じく仰せにていわく、「聖人の御影をもうすは、大事のことなり。昔は御本尊よりほかは御座なきことなり。信なくは、必ず御罰を蒙るべき」由、仰せられ候う。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』巻二十一（第5冊、護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-60"
+}

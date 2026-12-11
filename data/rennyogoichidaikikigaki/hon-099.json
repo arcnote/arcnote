@@ -1,0 +1,25 @@
+{
+ "id": "rennyogoichidaikikigaki-hon-099",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 99,
+ "no": 99,
+ "kan": "hon",
+ "title": "御一代聞書　（久遠の弥陀）",
+ "page": "71〜72",
+ "koma": 102,
+ "koma_to": 103,
+ "text": "一久遠劫ヨリ　久キ佛ハ　阿弥陀佛ナリ　カリニ　果後ノ方便ニ　ヨリテ　誓願ヲマウケ　タマフコトナリ",
+ "yomi": "一、久遠劫より久しき仏は、阿弥陀仏なり。かりに果後《かご》の方便によりて、誓願をもうけたまうことなり。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』巻二十一（第5冊、護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "rennyogoichidaikikigaki-hon-068",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 68,
+ "no": 68,
+ "kan": "hon",
+ "title": "御一代聞書　（今日ばかり）",
+ "page": "60〜61",
+ "koma": 97,
+ "text": "一今日ハカリ　オモフコヽロヲ　ワスルナヨ　サナキハイトヽ　ノソミオホキニ〔覺如様御歌〕",
+ "yomi": "一、「今日ばかりおもうこころをわするなよ　さなきはいとどのぞみおおきに」〔覚如様御歌〕。",
+ "notes": [
+  {
+   "w": "〔覺如様御歌〕",
+   "t": "行末の小字",
+   "dq": false
+  }
+ ],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』巻二十一（第5冊、護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": ""
+}

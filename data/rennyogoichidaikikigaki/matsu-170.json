@@ -1,0 +1,25 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-170",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 170,
+ "no": 170,
+ "kan": "matsu",
+ "title": "御一代聞書　（御文は宝）",
+ "page": "61〜62",
+ "koma": 136,
+ "koma_to": 137,
+ "text": "一　毎日〳〵ニ御文ノ御金言ヲ聽聞サセラレ候コトハ　寶ヲ御賜リ候コトニ候ト云云",
+ "yomi": "一、毎日毎日に御文の御金言を聴聞させられ候うことは、宝を御賜り候うことに候うと云々。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』第5冊（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": ""
+}

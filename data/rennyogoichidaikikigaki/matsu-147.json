@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-147",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 147,
+ "no": 147,
+ "kan": "matsu",
+ "title": "御一代聞書　（無用のことは冥加なし）",
+ "page": "54〜55",
+ "koma": 133,
+ "text": "一　毎事无用ナルコトヲ仕候義　冥加ナキ由　條〻イツモ仰ラレ候由ニ候",
+ "yomi": "一、毎事無用なることを仕り候う義、冥加なき由、条々いつも仰せられ候う由に候う。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』第5冊（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": ""
+}

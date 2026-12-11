@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-hon-114",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 114,
+ "no": 114,
+ "kan": "hon",
+ "title": "御一代聞書　（身を捨てよ）",
+ "page": "76〜77",
+ "koma": 105,
+ "text": "一同仰ニ　マコトニ　一人ナリトモ　信ヲトルヘキ　ナラハ　身ヲ捨ヨ　ソレハスタラヌト　仰ラレ候",
+ "yomi": "一、同じく仰せに、「まことに一人なりとも信をとるべきならば、身を捨てよ。それはすたらぬ」と仰せられ候う。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』巻二十一（第5冊、護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": ""
+}

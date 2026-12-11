@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-176",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 176,
+ "no": 176,
+ "kan": "matsu",
+ "title": "御一代聞書　（一大事の御客人）",
+ "page": "64〜65",
+ "koma": 138,
+ "text": "一　開山聖人ノ一大事ノ御客人ト申スハ　御門徒衆ノ事ナリト仰ラレシト云云",
+ "yomi": "一、開山聖人の一大事の御客人と申すは、御門徒衆の事なりと仰せられしと云々。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』第5冊（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": ""
+}

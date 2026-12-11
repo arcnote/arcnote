@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-155",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 155,
+ "no": 155,
+ "kan": "matsu",
+ "title": "御一代聞書　（嘆徳文の読み方）",
+ "page": "58",
+ "koma": 135,
+ "text": "一　嘆徳ノ文ニ　親鸞聖人ト申セハ　ソノ恐アル故ニ　祖師聖人トヨミ候又開山聖人トヨミ申モ　オソレアル子細ニテ御入候ト云云",
+ "yomi": "一、『嘆徳文《たんとくもん》』に、親鸞聖人と申せば、その恐れある故に、祖師聖人とよみ候う。また開山聖人とよみ申すも、おそれある子細にて御入り候うと云々。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』第5冊（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-185"
+}

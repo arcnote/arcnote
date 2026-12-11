@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-hon-083",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 83,
+ "no": 83,
+ "kan": "hon",
+ "title": "御一代聞書　（冥加を存ずべし）",
+ "page": "66〜67",
+ "koma": 100,
+ "text": "一一心ニ　タノミ奉ル機ハ　如來ノヨク　シロシメスナリ　弥陀ノ唯シロシメスヤウニ　心中ヲモツヘシ　冥加ヲオソロシク　存スヘキコトニテ　候トノ義ニ候",
+ "yomi": "一、一心にたのみ奉る機は、如来のよくしろしめすなり。弥陀のただしろしめすように、心中をもつべし。冥加をおそろしく存ずべきことにて候うとの義に候う。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』巻二十一（第5冊、護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-50"
+}

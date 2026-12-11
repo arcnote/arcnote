@@ -1,0 +1,24 @@
+{
+ "id": "rennyogoichidaikikigaki-matsu-152",
+ "sutra": "rennyogoichidaikikigaki",
+ "n": 152,
+ "no": 152,
+ "kan": "matsu",
+ "title": "御一代聞書　（仏法を違例にすること）",
+ "page": "57",
+ "koma": 134,
+ "text": "一　不法ノ人ハ佛法ヲ違例ニスルト仰ラレ候　佛法御讃嘆アレハ　アラ氣ツマリヤ　疾ハテヨカシト思フハ　違例ニスルニテハナキカト仰ラレ候ト云云",
+ "yomi": "一、不法の人は仏法を違例《いれい》にすると仰せられ候う。仏法御讃嘆あれば、あら気つまりや、とくはてよかしと思うは、違例にするにてはなきかと仰せられ候うと云々。",
+ "notes": [],
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "本文は AI（Claude）が版面から読み取ったもの、照合前。現代仮名は AI（Claude）の下書き（試作）。"
+ },
+ "made": {
+  "text": "文如 編『真宗法要』第5冊（護法館、1890年）（国会図書館 pid 821720）の版面から AI（Claude）が読み取った（2026-11-02）",
+  "yomi": "AI（Claude）が下書き（2026-11-02）"
+ },
+ "memo": "",
+ "old_id": "rennyogoichidaikikigaki-183"
+}
