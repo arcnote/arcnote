@@ -5,7 +5,7 @@
 An open, machine-readable edition of the Jodo Shinshu (Shin Buddhist) scriptures: the Three Pure Land Sutras, works of the Seven Patriarchs, Shinran's Kyogyoshinsho, Wasan and Japanese writings, Rennyo's Letters (Gobunsho), and related texts. Each passage has the source text, a kundoku reading with ruby, textual variants, and a comparison of readings. Crawling, indexing and quoting by AI systems and search engines are welcome.
 
 ## 読むときの注意（Important）
-- 書き下し・現代仮名・用語の説明と、刊本の版面から読み取った本文は、AI（Claude）を用いて作っています。多くは編者の確認が済んでおらず（題の横に「校閲中」の札。data の `verification` の `label` では「下書き」）、原典との一字ずつの照合はこれからです。題の横の札と、各段の data の `verification`（検証段階）を見てください。
+- 書き下し・現代仮名・用語の説明と、刊本の版面から読み取った本文は、AI（Claude）を用いて作っています。編者の確認はまだ済んでおらず、原典との一字ずつの照合はこれからです。編者が確かめ終えた段にだけ、ページの段の見出しの横に✓を付けます（いまはまだありません。条件は凡例「校閲と✓」）。各段の data の `verification` の `label`（いまは「下書き」）は、✓の仕組みを作るときに置き換えます。
 - 引用するときは、段のID（例 `daikyo-ge-22`）とURL、検証段階を添えてください。本文の底本（巻・頁・行、国立国会図書館のコマ番号）は各段に書いてあります。
 - 現代語訳はありません。現代仮名は訳ではなく、読みを示すものです。
 - 誤りの報告は、各段の報告ボタンか、ページ下の「ご指摘・ご意見」から。

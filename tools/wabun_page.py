@@ -29,6 +29,11 @@ def e(s):
     return html.escape(s or '', quote=False)
 
 
+def yomi_lab(sut):
+    # 2026-12-12 「校閲中」の札・見出しをやめた（検証段階.md）。data の（下書き）・（校閲中）は読み替える
+    return re.sub(r'（(?:下書き|試作|校閲中)）', '', sut.get('yomi_label_long') or '現代仮名')
+
+
 def ruby(s):
     """エスケープ済みの文字列の 漢字《よみ》 を <ruby> にする"""
     def rep(m):
@@ -268,7 +273,7 @@ def render(sut, recs):
              '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
              '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">\n'
              '<style>' + CSS + (WASAN_CSS if WASAN else '') + '</style>\n</head>\n<body>\n<div class="wrap" id="root" data-ruby="on" data-mode="dan">\n')
-    o.append('  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b><span>校閲中</span></div>\n')
+    o.append('  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n')
     o.append('  <header class="sutra">\n'
              '    <nav class="crumb"><a href="/" style="color:inherit">トップ</a><span>›</span><a href="/#' + sut.get('crumb_hid','h-nihon') + '" style="color:inherit">' + e(sut.get('crumb_group','七高僧のうち日本の二祖')) + '</a><span>›</span><span>' + e(sut['crumb']) + '</span></nav>\n'
              '    <h1>' + title_html(sut['title']) + '</h1>\n'
@@ -322,7 +327,7 @@ def render(sut, recs):
         if r.get('sakun'):
             o.append('    <div class="layer Ls"><div class="lab">左訓（語の左の小さな仮名）</div><ul class="sakun">' + ''.join('<li><span class="sw">' + e(x['w']) + '</span>' + e(x['t']) + '</li>' for x in r['sakun']) + '</ul></div>\n')
         if r.get('yomi'):
-            o.append('    <div class="layer Ly"><div class="lab">' + e(sut.get('yomi_label_long','現代仮名（校閲中）')) + '</div><div class="yomi">' + (ku_lines(ruby(e(r['yomi']))) if is_ku(r) else paras(wn(ruby(e(r['yomi']))))) + '</div></div>\n')
+            o.append('    <div class="layer Ly"><div class="lab">' + e(yomi_lab(sut)) + '</div><div class="yomi">' + (ku_lines(ruby(e(r['yomi']))) if is_ku(r) else paras(wn(ruby(e(r['yomi']))))) + '</div></div>\n')
         memo = r.get('memo') or ''
         o.append('    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div>'
                  + ('<div class="yomi">' + paras(e(memo)) + '</div>' if memo else '<p class="com">まだありません。</p>') + '</div>\n')
@@ -331,12 +336,12 @@ def render(sut, recs):
     o.append('  </div>\n  <div class="all">\n'
              '    <div class="layer Lk"><h3>本文（底本どおり）</h3><div class="kan">'
              + ''.join((('<p class="sec">' + e(r['heading']) + '</p>') if isinstance(r.get('heading'), str) and r['heading'] else '') + ''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ln + '</p>' for i, ln in enumerate(x for x in e(tx(r)).split('\n') if x.strip())) for r in recs) + '</div></div>\n'
-             '    <div class="layer Ly"><h3>' + e(sut.get('yomi_label_long','現代仮名（校閲中）')) + '</h3><div class="yomi">'
+             '    <div class="layer Ly"><h3>' + e(yomi_lab(sut)) + '</h3><div class="yomi">'
              + ''.join((('<p class="sec">' + e(r['heading']) + '</p>') if isinstance(r.get('heading'), str) and r['heading'] else '') + ''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ruby(ln) + '</p>' for i, ln in enumerate(x for x in e(ty(r)).split('\n') if x.strip())) for r in recs) + '</div></div>\n'
              '  </div>\n')
     o.append('  <footer class="src">\n    <h3>出典と状態</h3>\n'
              '    <p>' + e(src['citation']) + '　<a href="' + koma_url(src['koma']) + '" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>（DOI ' + e(src['doi']) + '、コマ' + str(src['koma']) + '）。</p>\n'
-             '    <p>状態：本文は底本の版面から AI（Claude）が読み取った下書き、' + e(sut.get('yomi_label', '現代仮名')) + 'も AI（Claude）による下書きです。照合前（検証段階0）で、編者の確認はこれからです。</p>\n'
+             '    <p>状態：本文は底本の版面から AI（Claude）が読み取った下書き、' + e(sut.get('yomi_label', '現代仮名')) + 'も AI（Claude）による下書きです。照合前で、編者の確認はこれからです。</p>\n'
              '  </footer>\n')
     o.append('<!--SITEFOOT--><!--/SITEFOOT-->\n</div>\n' + SCRIPT + '</body>\n</html>\n')
     return ''.join(o)

@@ -8,7 +8,7 @@ import json, os, re, html
 FOOT_SRC = '本文は高田山専修寺刊『教行信証』（明治45年。国立国会図書館デジタルコレクション）の版面によります。'
 # 2026-12-08 書名は「顕浄土真実教行証文類」。検索・AI に「教行信証」と同じ書だと伝えるため、説明文と JSON-LD に別名を書く
 SITE_URL = 'https://arcnote.org'
-INDEX_DESC = '親鸞聖人の顕浄土真実教行証文類（教行信証）。総序・教・行・信・証・真仏土・化身土の全6巻の本文・訓点・書き下し・本文の異同（校閲中）。段の一覧から各巻へ。'
+INDEX_DESC = '親鸞聖人の顕浄土真実教行証文類（教行信証）。総序・教・行・信・証・真仏土・化身土の全6巻の本文・訓点・書き下し・本文の異同。段の一覧から各巻へ。'
 BOOK = {'@context': 'https://schema.org', '@type': 'Book', 'name': '顕浄土真実教行証文類', 'alternateName': ['教行信証'],
         'author': {'@type': 'Person', 'name': '親鸞', 'alternateName': ['親鸞聖人']}, 'url': SITE_URL + '/kyogyo',
         'isPartOf': {'@type': 'WebSite', 'name': '浄土真宗聖教ノート', 'url': SITE_URL + '/'}}
@@ -85,7 +85,7 @@ def index_page(b, kans, recs_of, has_inmon=False):
     lead = ('親鸞聖人の主著。この書は ' + str(len(kans)) + ' ページに分けて載せています（全' + str(total) + '段）。巻の名を押すと、その巻のページが開きます。段の題から探すときは、下の「段から探す」を開いてください。'
             '本文・訓点・書き下しは、高田山専修寺刊の活字本（明治45年、国立国会図書館デジタルコレクション）の版面から AI（Claude）が起こした下書きで、照合前です。'
             '句点・改行は大正蔵（SAT大蔵経テキストデータベース）のものを写し、大正蔵との字の違いと大正蔵の校異を本文の異同に記しています。段の題は編者側で付けたものです。')
-    badge = '<span class="badge b-shisaku">校閲中</span>'
+    badge = ''
     return ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">\n'
             '<title>顕浄土真実教行証文類</title>\n'
             '<meta name="description" content="' + e(INDEX_DESC) + '">\n'
@@ -217,10 +217,10 @@ def inmon_page(b, kans, recs_of, rows):
     body = (sec('三部経・七祖の書', 'in', '書の名を押すとその書へ、段を押すと引かれている所へ移ります。')
             + sec('三部経・七祖のほかの書', 'ex', '番地は大正蔵・続蔵の巻の中の頁・段・行です（例 25c03 は 25頁下段3行）。リンクは関係典籍の抜き出しへ移ります（抜き出しの各段から SAT・CBETA Online へも行けます）。')
             + sec('所在のわからないもの', 'no', 'もとの書が伝わらないか、手元の本文では当たらなかったものです。'))
-    badge = '<span class="badge b-shisaku">校閲中</span>'
+    badge = ''
     return ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">\n'
             '<title>顕浄土真実教行証文類　引文の一覧</title>\n'
-            '<meta name="description" content="' + e('親鸞聖人が顕浄土真実教行証文類（教行信証）に引かれている経・論・釈の一覧。もとの書ごとに、引かれている段と、もとの書の該当箇所へのリンクを示す（校閲中）。') + '">\n'
+            '<meta name="description" content="' + e('親鸞聖人が顕浄土真実教行証文類（教行信証）に引かれている経・論・釈の一覧。もとの書ごとに、引かれている段と、もとの書の該当箇所へのリンクを示す。') + '">\n'
             '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">\n'
             '<style>\n' + b.SERIES_STYLE + INMON_STYLE + '</style>\n</head><body><div class="wrap">\n'
             '<div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n'
@@ -298,7 +298,7 @@ def render_cmp(root, r, h):
             if x.get('yomi'):
                 ys += '<p class="hy"><a href="' + e(url) + '">' + e(lab) + '</a>　' + e(_yomi_plain(x['yomi'])).replace('\n', '<br>') + '</p>'
         if ys:
-            out += '<details class="hyd"><summary>原典の書き下し（このノートの読み。校閲中）</summary>' + ys + '</details>'
+            out += '<details class="hyd"><summary>原典の書き下し（このノートの読み）</summary>' + ys + '</details>'
     return out + '</div>'
 
 

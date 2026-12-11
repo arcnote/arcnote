@@ -98,7 +98,7 @@ footer.src p{margin:0}
   <footer class="src">
     <h3>出典と状態</h3>
     <p id="srcline"></p>
-    <p>状態：全段 検証段階0（校閲中）。本文は CBETA 版のままで、編者による原典との照合はこれからです。</p>
+    <p>状態：本文は CBETA 版のままで、編者による原典との照合はこれからです。</p>
     <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>
   </footer>
 <!--SITEFOOT--><!--/SITEFOOT-->
@@ -134,7 +134,7 @@ for(const d of D){
     +'<span class="ref">'+(d.taisho.ref?CSH+' 第'+(+TVOL)+'巻 '+esc(d.taisho.ref)+(CAN==='T'?'　<a href="'+sat(d.taisho.ref)+'" target="_blank" rel="noopener">SAT</a>':'')+'　<a href="'+cb(d.taisho.ref)+'" target="_blank" rel="noopener">CBETA</a>':'')+(d.hp?'　／　註釈版七祖篇 '+esc(d.hp)+'頁':'')+'</span></div>'
     +ibh(d)
     +(d.text?'<p class="kan'+(d.verse?' verse':'')+'">'+mk(d.text,d.hl)+'</p>':'<p class="kan empty">（大正蔵の本文にこの段に当たる文はありません）</p>')
-    +'<div class="foot"><span class="st">本文のみ　検証段階0（校閲中）</span><a class="report" href="'+REPORT+encodeURIComponent(id)+'" target="_blank" rel="noopener">この段の誤りを報告</a></div></section>';
+    +'<div class="foot"><span class="st">本文のみ</span><a class="report" href="'+REPORT+encodeURIComponent(id)+'" target="_blank" rel="noopener">この段の誤りを報告</a></div></section>';
   if(d.text)ah+='<p style="white-space:pre-line"><sup>'+d.no+'</sup>'+mk(d.text,d.hl)+'</p>';
 }
 toc.innerHTML=th;dans.innerHTML=dh;allk.innerHTML=ah;jump.insertAdjacentHTML('beforeend',jh);
