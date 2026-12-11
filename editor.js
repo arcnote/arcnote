@@ -20,6 +20,7 @@
    - しおり（2026-12-10）：段の見出しの右の「🔖」で挟む・外す。/api/edit/shiori に置く。一覧は /edit。
    - 校閲の色（2026-12-12）：段の見出しの ●（赤・黄・緑・青✓）を押して「通読した」「校閲済みにする」。題の下に「校閲の進み」の表。
      記録は /api/edit/kensho（KV の v:<ページID>）。指紋が変わった段は最初から。決まりは claude/検証段階.md。
+   - 赤字の「このままでOK」（2026-12-12）：赤字を押すと下に帯。OK は /api/edit/akaok（KV の a:<ページID>）、公開のとき林が data に当てる。
 
    reader.js の教訓どおり、スクロール・リサイズの見張りは置かない（selectionchange だけ。配置は読まない）。 */
 (function(){
@@ -826,11 +827,137 @@
     });
   });
   var ksBox = document.getElementById('dans');
-  if (ksBox && 'MutationObserver' in window) new MutationObserver(function(){ bmDraw(); ksDraw(); }).observe(ksBox, {childList: true});
+  if (ksBox && 'MutationObserver' in window) new MutationObserver(function(){ bmDraw(); ksDraw(); akDraw(); }).observe(ksBox, {childList: true});
+
+  /* ---------- 赤字の「このままでOK」（2026-12-12。慈海さん） ---------- */
+  /* 編者モードで赤字を押すと、下に小さな帯：注の赤字・[?] は「このままでOK」「直す」、〔？〕は「読みを入れる」、
+     報告確認中の一行は「誤りではなかった」。OK は /api/edit/akaok（KV a:<ページID>）に置き、その場で灰色にする。
+     ページの赤字が外れるのは、公開のときに林が tools/akaok_apply.py で data に当ててから（注には何も残さない）。 */
+  var AK = [], akCur = null;
+  var akCss = document.createElement('style');
+  akCss.textContent =
+    '.ak-ok,.ak-ok *{color:#9a9a9a!important;text-decoration:line-through;text-decoration-color:#9a9a9a}' +
+    'section[id] .dq,section[id] a.nref.dq,section[id] .kun .uq,section[id] .wn.q{cursor:pointer}' +
+    '.rv-akbar{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:94vw;box-sizing:border-box;bottom:16px;z-index:9998;display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;background:#fffdf7;border:1px solid #c8102e;border-radius:16px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.2)}' +
+    '.rv-akbar.on{display:flex}@media (max-width:600px){.rv-akbar{bottom:120px}}' +
+    '.rv-akbar .t{font-size:13px;color:#555;max-width:80vw}' +
+    '.rv-akbar button{font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid #555;background:#fff;color:#333;cursor:pointer;white-space:nowrap}' +
+    '.rv-akbar button.ok{border-color:#2e8b57;background:#2e8b57;color:#fff}.rv-akbar button.fx{border-color:#b45309;color:#b45309}' +
+    '.rpnote .rv-akrp{margin-left:.8em;font-size:12px;padding:1px 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}' +
+    '@media (prefers-color-scheme:dark){.rv-akbar{background:#1f1d1a}.rv-akbar .t{color:#ccc}.rv-akbar button{background:#1f1d1a;color:#eee;border-color:#888}}';
+  document.head.appendChild(akCss);
+  var akBar = el('div', 'rv-akbar'); document.body.appendChild(akBar);
+  function akSec(e){ return e.closest('section[id]'); }
+  function akNote(e){                              /* 注の赤字の番号（1から）と、注の語 */
+    var a = e.matches('a.nref') ? e : e.matches('li.dq') ? null : (e.nextElementSibling && e.nextElementSibling.matches('a.nref.dq') ? e.nextElementSibling : e.querySelector('a.nref.dq'));
+    var id = a ? a.id : e.id, m = /-(\d+)$/.exec(id || '');
+    return m ? {k: +m[1], ref: a} : null;
+  }
+  function akUqs(sec){ return [].slice.call(sec.querySelectorAll('.layer.Lk .uq')); }
+  function akTarget(e){
+    var sec = akSec(e); if (!sec) return null;
+    if (e.closest('.kun .uq')) { var u = e.closest('.uq'), list = akUqs(sec); return {kind: 'q', dan: sec.id, n: list.indexOf(u), cnt: list.length, el: u, w: u.textContent.slice(0, 10)}; }
+    if (e.closest('.wn.q')) return {kind: 'wq', dan: sec.id, el: e.closest('.wn.q')};
+    var d = e.closest('a.nref.dq, span.dq, li.dq');
+    if (d) { var nt = akNote(d); if (!nt) return null; var sp = nt.ref && nt.ref.previousElementSibling && nt.ref.previousElementSibling.matches('span.dq') ? nt.ref.previousElementSibling : null;
+      return {kind: 'dq', dan: sec.id, k: nt.k, el: sp || nt.ref || d, ref: nt.ref, w: (sp ? sp.textContent : '').slice(0, 20)}; }
+    return null;
+  }
+  function akFind(t){
+    return AK.filter(function(x){ return x.dan === t.dan && x.kind === t.kind && (t.kind !== 'dq' || x.k === t.k) && (t.kind !== 'q' || (x.n === t.n && x.cnt === t.cnt)); })[0] || null;
+  }
+  function akDraw(){
+    document.querySelectorAll('.ak-ok').forEach(function(x){ x.classList.remove('ak-ok'); });
+    AK.forEach(function(x){
+      var sec = document.getElementById(x.dan); if (!sec) return;
+      if (x.kind === 'dq') {
+        var ref = document.getElementById('r-' + x.dan + '-' + x.k), li = document.getElementById('n-' + x.dan + '-' + x.k);
+        [ref, ref && ref.previousElementSibling && ref.previousElementSibling.matches('span.dq') ? ref.previousElementSibling : null, li].forEach(function(e){ if (e) e.classList.add('ak-ok'); });
+      } else if (x.kind === 'q') {
+        var list = akUqs(sec); if (list.length === x.cnt && list[x.n]) list[x.n].classList.add('ak-ok');
+      } else if (x.kind === 'rp') {
+        var rp = sec.querySelector('.rpnote'); if (rp) rp.classList.add('ak-ok');
+      }
+    });
+    document.querySelectorAll('.rpnote').forEach(function(rp){
+      if (rp.querySelector('.rv-akrp')) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'rv-ui rv-akrp'; b.textContent = '誤りではなかった';
+      rp.appendChild(b);
+    });
+    document.querySelectorAll('.rpnote').forEach(function(rp){
+      var sec = akSec(rp), b = rp.querySelector('.rv-akrp');
+      if (b && sec) b.textContent = AK.some(function(x){ return x.dan === sec.id && x.kind === 'rp'; }) ? '取り消す' : '誤りではなかった';
+    });
+  }
+  function akApi(body){
+    body.page = PAGE; body.path = location.pathname; body.title = document.title.replace(/｜.*$/, '');
+    return api('/api/edit/akaok', body).then(function(j){ if (j && j.ok) { AK = j.items || []; akDraw(); } return j; });
+  }
+  function akLoad(){ return api('/api/edit/akaok?page=' + encodeURIComponent(PAGE)).then(function(j){ if (j && j.ok) { AK = j.items || []; akDraw(); } }).catch(function(){}); }
+  function akOff(){ akBar.classList.remove('on'); akCur = null; }
+  function akSelect(t){                            /* 「直す」：赤字の所を選んだことにして、置き換え指示を開く */
+    var r = document.createRange(), e = t.el;
+    if (t.kind === 'dq' && !e.matches('span.dq') && t.ref) {
+      var p = t.ref.previousSibling;
+      if (!p || p.nodeType !== 3 || !p.textContent.length) return null;
+      r.setStart(p, Math.max(0, p.textContent.length - 2)); r.setEnd(p, p.textContent.length);
+    } else r.selectNodeContents(e);
+    var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    var o = capture(); sel.removeAllRanges(); return o;
+  }
+  function akShow(t){
+    akCur = t;
+    var done = akFind(t), lab;
+    if (t.kind === 'dq') {
+      var li = document.getElementById('n-' + t.dan + '-' + t.k), nt = li ? (li.querySelector('span') || li).textContent.trim() : '';
+      lab = '注 ' + t.k + (t.w ? '「' + t.w + '」' : '') + (nt ? '：' + (nt.length > 90 ? nt.slice(0, 90) + '…' : nt) : '');
+    }
+    else if (t.kind === 'q') lab = '訓点の [?]（この段の ' + (t.n + 1) + ' / ' + t.cnt + '）';
+    else lab = '〔？〕（読めない・読みに自信がない所）';
+    akBar.innerHTML = '<span class="t">' + esc(lab) + (done ? '　OK済み（公開すると赤字が外れます）' : '') + '</span>' +
+      (t.kind === 'wq' ? '<button type="button" class="fx" data-ak="fix">読みを入れる</button>'
+        : (done ? '<button type="button" data-ak="undo">OKを取り消す</button>' : '<button type="button" class="ok" data-ak="ok">このままでOK</button>') +
+          '<button type="button" class="fx" data-ak="fix">直す</button>') +
+      '<button type="button" data-ak="x">閉じる</button>';
+    akBar.classList.add('on');
+  }
+  document.addEventListener('click', function(e){
+    var rpb = e.target.closest && e.target.closest('.rv-akrp');
+    if (rpb) {
+      e.preventDefault();
+      if (state === 'login') { say('ログインが切れています。左下の札から入り直してください', 6000); return; }
+      var sec = akSec(rpb), had = AK.filter(function(x){ return x.dan === sec.id && x.kind === 'rp'; })[0];
+      (had ? akApi({op: 'del', id: had.id}) : akApi({op: 'add', item: {dan: sec.id, kind: 'rp'}})).then(function(j){
+        say(j && j.ok ? (had ? '取り消しました' : '「誤りではなかった」にしました（公開すると、この一行が外れます）') : 'できませんでした：' + errMsg(j), 5000);
+      });
+      return;
+    }
+    var b = e.target.closest && e.target.closest('[data-ak]');
+    if (b && akCur) {
+      e.preventDefault();
+      var t = akCur, op = b.getAttribute('data-ak');
+      if (op === 'x') { akOff(); return; }
+      if (op === 'fix') { var o = akSelect(t); akOff(); if (o) openFix(o); else say('この所はうまく選べませんでした。語句を指で選んで「✎ 直す」から送ってください', 6000); return; }
+      if (state === 'login') { say('ログインが切れています。左下の札から入り直してください', 6000); return; }
+      b.disabled = true;
+      var done = akFind(t);
+      (op === 'undo' && done ? akApi({op: 'del', id: done.id}) : akApi({op: 'add', item: {dan: t.dan, kind: t.kind, k: t.k, n: t.n, cnt: t.cnt, w: t.w}})).then(function(j){
+        if (j && j.ok) { say(op === 'undo' ? 'OK を取り消しました' : 'このままでOK にしました（公開すると赤字が外れます）'); akShow(t); }
+        else { b.disabled = false; say('できませんでした：' + errMsg(j), 6000); }
+      });
+      return;
+    }
+    if (e.target.closest && e.target.closest('.rv-akbar')) return;
+    if (getSelection && !getSelection().isCollapsed) return;   /* 語句を選んでいるときは、いつもの「直す」「メモ」 */
+    var t2 = e.target.closest && akTarget(e.target);
+    if (t2) { e.preventDefault(); e.stopPropagation(); akShow(t2); return; }
+    if (akBar.classList.contains('on') && !(e.target.closest && e.target.closest('.rv-sheet'))) akOff();
+  }, true);
 
   setBadge();
   bmDraw();
   ksLoad();
+  akLoad();
   var goMemo = new URLSearchParams(location.search).get('memo');
   refresh().then(function(){ flush(false); bmLoad(); return hlLoad(false); }).then(function(){
     /* 入口の一覧からメモを押して来たとき（?memo=<メモの id>）は、そのメモの所へ */
