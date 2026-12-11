@@ -792,7 +792,7 @@
     "date": "2026-12-11"
   },
   "log.html": {
-    "sha256": "bd53d7fc419a0c5b0571bf2661cd5de9a53c986f0c5308a296ecc02a1309107e",
+    "sha256": "9b63d204742a7a55074000245f2738f9ac515b09fd0bc9a6b426469670b40315",
     "date": "2026-12-11"
   },
   "makashikan.html": {
@@ -848,8 +848,12 @@
     "date": "2026-12-10"
   },
   "notes/index.html": {
-    "sha256": "37803e7544fee887605c87dc2e057920572c395d4f482262a38e0eb36119b2b3",
-    "date": "2026-12-10"
+    "sha256": "3ca8aeda78bbcce318e2f6bbe6423f83a8c94b4785644a395a1b467c42706478",
+    "date": "2026-12-11"
+  },
+  "notes/nenbutsu-shinjin-hoon-1.html": {
+    "sha256": "9e947fcf46de2216f9e9adcf1390f1c2e6034e4ead5aa2d1bb92e9b192f0af88",
+    "date": "2026-12-11"
   },
   "notes/rinjugyogi.html": {
     "sha256": "b32c9d5d566b333856feb6d4866a71ff6651dcd619a214a18663a46529b5d97b",

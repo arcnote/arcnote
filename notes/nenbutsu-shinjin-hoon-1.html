@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://arcnote.org/notes/nenbutsu-shinjin-hoon-1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>念仏は信心か報恩か　第一部｜学習ノート｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+.body li[id]{scroll-margin-top:12px}
+.body li:target{background:var(--soft)}
+/* このノートについて：誰が・なぜ作っているか。作り方は凡例へ。入口ページと同じ白地のノート。実際にやっていることだけを、仕組みが整った分から書き足す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px;gap:12px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.top{padding-block:44px 28px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--f-text);font-size:clamp(26px,5.6vw,36px);font-weight:700;margin:0;letter-spacing:.1em;line-height:1.35}
+.lead{font-size:14px;margin:0;max-width:40em}
+section{padding-block:28px 24px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+h2{font-family:var(--f-text);font-size:18px;font-weight:700;letter-spacing:.06em;margin:0}
+.body{font-size:14px;display:grid;gap:8px;max-width:40em}
+p.body{display:block}/* 2026-10-22 段落の中のリンクで行が割れないように */
+.body p,.body ul{margin:0}
+.body ul{padding-left:1.2em;display:grid;gap:4px}
+code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:3px}
+footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+footer p{margin:0}
+/* 体裁の調整（2026-10-18）：説明・注記も本文と同じ幅に。文字を少し大きく、注の行間は詰める */
+body{font-size:16px}
+.lead,.body,.phase,.entry .body,.lead p{max-width:none}
+.body{font-size:15px;line-height:1.8}
+.note{font-size:13.5px;line-height:1.7}
+.ai-note{max-width:none;font-size:13.5px;line-height:1.75}
+dl.layers dd{font-size:14.5px;line-height:1.75}
+.meta,.count,.go{font-size:13px}
+.entry .meta{font-size:13px;line-height:1.65}
+.refs{font-size:13.5px;line-height:1.7}
+ol.log p{font-size:14.5px;line-height:1.75}
+.body li{line-height:1.75}
+footer{font-size:13px;line-height:1.7}
+.body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
+.voice{font-family:var(--f-text);font-size:16px;line-height:2;display:grid;gap:10px;padding:16px 18px;background:var(--soft);border-radius:6px}
+.voice p{margin:0}
+.who{font-family:var(--f-text);font-size:17px;letter-spacing:.06em}
+.who small{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin-left:.8em;letter-spacing:.02em}
+</style>
+<meta name="description" content="『御文章』の「御恩報尽の念仏」から出る問い「念仏は信心か報恩か」を、三部に分けて読む学習ノートの第一部。法然聖人の「念仏を本とす」、行巻の大行と正定の業、信巻の「涅槃の真因はただ信心」、『尊号真像銘文』『一念多念文意』の釈、第十八願の「乃至十念」を、聖教ノートの本文から抜き出して並べた。">
+<style>
+/* 学習ノートの記事（2026-12-07） */
+.crumb{font-size:14px;color:var(--muted);margin:18px 0 0}.crumb a{color:inherit;text-underline-offset:3px}
+header.top .sub{font-family:var(--f-text);font-size:17px;margin:6px 0 0;color:var(--muted)}
+header.top .meta{font-size:13px;color:var(--muted);margin:8px 0 0}
+.notice{border:1px solid var(--rule);border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.8;margin:20px 0;background:var(--soft)}
+.notice p{margin:0 0 4px}
+nav.ntoc{margin:24px 0}nav.ntoc h2{font-size:15px;margin:0 0 6px;font-family:var(--f-ui)}nav.ntoc ol{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9}
+article.note section{margin:36px 0}
+article.note h2{font-family:var(--f-text);font-size:21px;line-height:1.5;margin:0 0 14px;padding-top:6px;border-top:1px solid var(--rule)}
+article.note h3{font-family:var(--f-text);font-size:17px;margin:26px 0 8px}
+article.note p,article.note li{font-family:var(--f-text);font-size:16px;line-height:1.95}
+article.note blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--rule);background:var(--soft)}
+article.note blockquote p{margin:0 0 6px}
+article.note table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+article.note th,article.note td{border:1px solid var(--rule);padding:4px 8px;text-align:left;vertical-align:top}
+article.note a{color:var(--accent);text-underline-offset:3px}
+.ai-made{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+</style>
+<!--META--><meta property="og:type" content="website">
+<meta property="og:site_name" content="浄土真宗聖教ノート">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="念仏は信心か報恩か　第一部｜学習ノート">
+<meta property="og:description" content="『御文章』の「御恩報尽の念仏」から出る問い「念仏は信心か報恩か」を、三部に分けて読む学習ノートの第一部。法然聖人の「念仏を本とす」、行巻の大行と正定の業、信巻の「涅槃の真因はただ信心」、『尊号真像銘文』『一念多念文意』の釈、第十八願の「乃至十念」を、聖教ノートの本文から抜き出して並べた。">
+<meta property="og:url" content="https://arcnote.org/notes/nenbutsu-shinjin-hoon-1">
+<meta property="og:image" content="https://arcnote.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/META-->
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+  <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> › <a href="/notes/">学習ノート</a> › 念仏は信心か報恩か　第一部</nav>
+  <header class="top">
+    <h1>念仏は信心か報恩か</h1>
+    <p class="sub">第一部　業と因　念仏か、信心か</p>
+    <p class="meta">2026年12月11日</p>
+  </header>
+  <nav class="ntoc" aria-label="目次"><h2>目次</h2>
+    <ol>
+      <li><a href="#s2">はじめに</a></li>
+      <li><a href="#s3">一　問いが重なっている</a></li>
+      <li><a href="#s4">二　念仏を本とす</a></li>
+      <li><a href="#s5">三　正定の業</a></li>
+      <li><a href="#s6">四　因は信心ひとつ</a></li>
+      <li><a href="#s7">五　離れない、けれど逆は言えない</a></li>
+      <li><a href="#s8">六　乃至十念</a></li>
+      <li><a href="#s9">七　信と行を別々に見れば</a></li>
+      <li><a href="#s10">凡例</a></li>
+      <li><a href="#s11">引いた文</a></li>
+    </ol>
+  </nav>
+  <article class="note">
+  <section>
+<h2 id="s2">はじめに</h2>
+<p>「念仏は信心か報恩か」という問いは、いくつもの問いが重なったまま口にされることが多い。答えのほうは、「信心正因・称名報恩」の八字ですぐに出てくる。けれど、その八字で何が言われていて、何が言われていないのか。それをお聖教の文で確かめておきたい。</p>
+<p>このノートは三部に分けて書く。</p>
+<p>第一部では、お念仏とご信心の間柄を読む。往生の業は念仏、因は信心。この二つは、親鸞聖人のお書きものの中でどうつながっているのか。</p>
+<p>第二部では、報恩という言葉を読む。親鸞聖人、覚如上人、蓮如上人と、「御恩報尽の念仏」はどう言われてきたのか。報恩報謝とは、お礼のことなのか。</p>
+<p>第三部では、蓮如上人の強い言葉を読む。「往生せず」「地獄におちん」。こういう言葉は誰に向いているのか。あわせて、称えたことを因に数えない、という教えの受け取り違いを考える。</p>
+<p>根拠はお聖教の文に置く。浄土真宗聖教ノートに収めた本文から関係する文を抜き出して、並べていく。</p>
+  </section>
+  <section>
+<h2 id="s3">一　問いが重なっている</h2>
+<p>『御文章』五帖目第十通、聖人一流章の結びはこうなっている。</p>
+<blockquote>
+<p>そのうえの称名念仏は、如来わが往生をさだめたまいし御恩報尽の念仏とこころうべきなり。
+（『御文章』五帖目第十通　<a href="/gobunsho/5#gobunsho-5-10">聖人一流の章</a>）</p>
+</blockquote>
+<p>称名は御恩報尽の念仏だ、と蓮如上人はおっしゃる。浄土真宗でお念仏といえば報恩、と習うもとの一つがここにある。</p>
+<p>けれども親鸞聖人のお書きものを開くと、念仏のことを報恩とだけおっしゃっているわけではない。そこで「念仏は信心か報恩か」と聞きたくなるのだが、この聞き方には問いがいくつか重なっていると思う。</p>
+<p>一つは、往生の業は何か。念仏か、ほかの行か。</p>
+<p>一つは、その念仏のうちで因と呼ばれるのは何か。称えることか、信心か。</p>
+<p>もう一つは、信心が定まったうえで称える念仏を、どう心得るか。</p>
+<p>第一部では前の二つを読む。報恩という言葉は三つめの問いで出てくるので、第二部に回す。</p>
+  </section>
+  <section>
+<h2 id="s4">二　念仏を本とす</h2>
+<p>親鸞聖人は行巻に、法然聖人の『選択集』を引いておられる。はじめの標宗の文と、結びの三選の文である。</p>
+<blockquote>
+<p>『選択本願念仏集』（源空集）にいはく、「南無阿弥陀仏（往生の業は念仏を本とす）」と。
+（行巻　<a href="/kyogyo-gyo#dan67">選択集　標宗</a>）</p>
+<p>またいはく、「それすみやかに生死を離れんと欲はば、二種の勝法のなかに、しばらく聖道門を閣きて、選びて浄土門に入れ。浄土門に入らんと欲はば、正雑二行のなかに、しばらくもろもろの雑行を抛てて、選びて正行に帰すべし。正行を修せんと欲はば、正助二業のなかに、なほ助業を傍らにして、選びて正定をもつぱらにすべし。正定の業とは、すなはちこれ仏の名を称するなり。称名はかならず生を得。仏の本願によるがゆゑに」と。
+（行巻　<a href="/kyogyo-gyo#dan68">選択集　三選の文</a>）</p>
+</blockquote>
+<p>聖道門をさしおいて浄土門へ。雑行をなげうって正行へ。助業を傍らにして正定の業へ。三度選んで、残ったのが「仏の名を称する」ことである。</p>
+<p>「念仏を本とす」は、こうしてほかの行と並べたうえで言われている。聖道門の行でもなく、雑行でもなく、念仏。念仏と信心とを比べて、念仏のほうが本だ、とおっしゃっているのではない。</p>
+<p>この二つの文には、信心という言葉も、報恩という言葉も出てこない。往生の業は念仏、称名はかならず生を得、とだけある。わけは「仏の本願によるがゆゑに」。親鸞聖人はまずこれをそのまま受けておられる。</p>
+  </section>
+  <section>
+<h2 id="s5">三　正定の業</h2>
+<p>行巻のはじめに、大行の釈がある。</p>
+<blockquote>
+<p>謹んで往相の回向を按ずるに、大行あり、大信あり。大行とはすなはち無碍光如来の名を称するなり。この行はすなはちこれもろもろの善法を摂し、もろもろの徳本を具せり。極速円満す、真如一実の功徳宝海なり。ゆゑに大行と名づく。しかるにこの行は大悲の願より出づ。
+（行巻　<a href="/kyogyo-gyo#dan01">大行とは</a>）</p>
+</blockquote>
+<p>大行とは「無碍光如来の名を称するなり」。称えることが、そのまま大行と呼ばれている。</p>
+<blockquote>
+<p>しかれば名を称するに、よく衆生の一切の無明を破す、よく衆生の一切の志願を満てたまふ。称名はすなはちこれ最勝真妙の正業なり。正業はすなはちこれ念仏なり。念仏はすなはちこれ南無阿弥陀仏なり。南無阿弥陀仏はすなはちこれ正念なりと、知るべし。
+（行巻　<a href="/kyogyo-gyo#dan12">称名破満</a>）</p>
+</blockquote>
+<p>称名は「最勝真妙の正業」。そう言ってすぐ、正業は念仏、念仏は南無阿弥陀仏、と言葉が移っていく。称える私のおこないの話として始まった文が、南無阿弥陀仏という名号のところへ行き着いている。</p>
+<p>「正定の業」という言葉も、同じように動く。</p>
+<p>三選の文では「正定の業とは、すなはちこれ仏の名を称するなり」。称えることである。</p>
+<p>正信偈では、名号である。</p>
+<blockquote>
+<p>本願の名号は正定の業なり。至心信楽の願を因とす。
+（行巻　正信念仏偈　<a href="/kyogyo-gyo#dan102">正信念仏偈</a>）</p>
+</blockquote>
+<p>『一念多念文意』では、善導大師の「是名正定之業」をこう読んでおられる。</p>
+<blockquote>
+<p>「是名正定之業順彼仏願故」というは、弘誓を信ずるを報土の業因とさだまるを、正定の業となづくという、仏の願にしたがうがゆえにともうす文なり。
+（『一念多念文意』　<a href="/ichinentanenmoni#ichinentanenmoni-21">是名正定之業</a>）</p>
+</blockquote>
+<p>「弘誓を信ずるを」。ここでは信ずることが正定の業と名づけられている。</p>
+<p>称えること、名号、信ずること。同じ「正定の業」が、三つのところで言われている。どれか一つが正しくて、あとは違う、という書き方にはなっていない。</p>
+<p>覚如上人の『執持鈔』に、名号を正定業と呼ぶわけが書いてある。</p>
+<blockquote>
+<p>名号を正定業となづくることは、仏の不思議力をたもてば、往生の業まさしくさだまるゆえなり。もし弥陀の名願力を称念すとも、往生なお不定ならば、正定業とはなづくべからず。
+（『執持鈔』　<a href="/shujisho#shujisho-07">平生の一念に往生定まる</a>）</p>
+</blockquote>
+<p>往生の業がまさしく定まるから、正定業と名づける。称念していても往生がなお不定なら、そうは名づけない。称えていれば正定の業だ、とは言えないことになる。定めるのは「仏の不思議力」のほうである。</p>
+<p>行巻には、称える行を私のものに数えない文が、はじめから置かれている。大行は「大悲の願より出づ」とあった。『選択集』を引いたすぐあとにも、こうある。</p>
+<blockquote>
+<p>明らかに知んぬ、これ凡聖自力の行にあらず。ゆゑに不回向の行と名づくるなり。
+（行巻　<a href="/kyogyo-gyo#dan69">不回向の行</a>）</p>
+</blockquote>
+<p>南無阿弥陀仏の六字の釈では、「帰命」をこう読んでおられる。</p>
+<blockquote>
+<p>ここをもつて帰命は本願招喚の勅命なり。発願回向といふは、如来すでに発願して、衆生の行を回施したまふの心なり。即是其行といふは、すなはち選択本願これなり。
+（行巻　<a href="/kyogyo-gyo#dan34">六字釈</a>）</p>
+</blockquote>
+<p>帰命は、私が如来に向かう言葉のはずである。それを「本願招喚の勅命」、如来が招き喚んでおられる仰せだ、と読まれた。称えているのは私の口だけれど、称えられているのは喚び声だ、ということになる。</p>
+<p>『一念多念文意』には、こういう一句もある。</p>
+<blockquote>
+<p>名号を称すること、とこえひとこえ、きくひと、うたがうこころ一念もなければ、実報土へうまるともうすこころなり。
+（『一念多念文意』　<a href="/ichinentanenmoni#ichinentanenmoni-32">及称名号</a>）</p>
+</blockquote>
+<p>称えることを言いながら、「きくひと」と書いておられる。称える人、ではない。</p>
+  </section>
+  <section>
+<h2 id="s6">四　因は信心ひとつ</h2>
+<p>信巻では、往生の因がはっきり信心に絞られる。</p>
+<blockquote>
+<p>愚鈍の衆生、解了易からしめんがために、弥陀如来、三心を発したまふといへども、涅槃の真因はただ信心をもつてす。このゆゑに論主三を合して一とせるか。
+（信巻　<a href="/kyogyo-shin1#dan19">三心一心問答</a>）</p>
+</blockquote>
+<p>「涅槃の真因はただ信心をもつてす」。因を問うなら、答えは信心ひとつである。正信偈の「本願の名号は正定の業なり」も、「至心信楽の願を因とす」と続いていた。業は名号、因は信心の願、と言葉が分けてある。</p>
+<p>ところが、親鸞聖人ご自身に、称名を因と書かれた文がある。『尊号真像銘文』で、さきの『選択集』の二つの文を釈されたところである。</p>
+<blockquote>
+<p>「南無阿弥陀仏　往生之業　念仏為本」というは、安養浄刹の往生の正因は、念仏を本とすともうすみことなり。正因というは、浄土へうまるるたねともうすなり。
+（『尊号真像銘文』　<a href="/songoshinzomeimon#songoshinzomeimon-15">日本源空聖人・選択集の文</a>）</p>
+<p>「正定之業者　即是称仏名」というは、正定の業因は、すなわちこれ仏名を称するなり。正定因というは、かならず無上涅槃のさとりをひらくたねともうすなり。
+（同）</p>
+</blockquote>
+<p>往生の正因は念仏を本とす。正定の業因は仏名を称するなり。字のとおりに読めば、称えることが因である。</p>
+<p>同じ段は、このあとこう続く。</p>
+<blockquote>
+<p>「以疑為所止」というは、大願の不思議力をうたがうこころをもて、六道・四生・二十五有にとまるなり、いまにまようとしるべしとなり。（中略）「以信為能入」というは、真実の信心をえたる人のみ、本願の実報土によくいるとしるべしとなり。
+（同）</p>
+</blockquote>
+<p>迷いにとどまるのは疑うこころによる。報土に入るのは「真実の信心をえたる人のみ」。称名を因と書かれた同じ段のうちで、入るか入らないかは信と疑で分けておられる。正信偈の法然聖人のところも同じである。</p>
+<blockquote>
+<p>生死輪転の家に還来ることは、決するに疑情をもつて所止とす。
+すみやかに寂静無為の楽に入ることは、かならず信心をもつて能入とすといへり。
+（行巻　正信念仏偈　<a href="/kyogyo-gyo#dan102">正信念仏偈</a>）</p>
+</blockquote>
+<p>親鸞聖人は、法然聖人の「念仏を本とす」を引っこめて、信心に替えられたのではない。法然聖人のおっしゃる念仏を、そのまま信心と見ておられるのだと思う。だから同じ段のうちで、往生の正因は念仏と書き、報土に入るのは信心をえたる人のみと書いて、言い直しもされない。</p>
+<p>覚如上人は、ここを取り違えることを強い言葉で止めておられる。</p>
+<blockquote>
+<p>正行五種のうちに、第四の称名をもて正定業とすぐりとり、余の四種をば助業といえり。正定業たる称名念仏をもて往生浄土の正因とはからいつのるすら、なおもて凡夫自力のくわだてなれば、報土往生かなうべからずと云々。そのゆえは、願力の不思議をしらざるによりてなり。
+（『改邪鈔』　<a href="/gaijasho#gaijasho-18">一向専修の名言のみをさきとすること</a>）</p>
+</blockquote>
+<p>称名を正定業とすぐりとる。そこまでは認めたうえで、その称名を「往生浄土の正因とはからいつのる」のは凡夫自力のくわだてだ、と。</p>
+<p>親鸞聖人は「正定の業因は仏名を称するなり」と書かれた。覚如上人は、称名を正因とはからうな、と書かれた。言葉だけ並べると逆を向いている。けれど覚如上人が止めておられるのは「はからいつのる」こと、「願力の不思議をしらざる」ことである。称える私が、称えたことを因に立てる。それを止めておられる。</p>
+  </section>
+  <section>
+<h2 id="s7">五　離れない、けれど逆は言えない</h2>
+<p>『教行信証』のはじめ、総序に、行と信が並んで出てくる。</p>
+<blockquote>
+<p>ことに如来の発遣を仰ぎ、かならず最勝の直道に帰して、もつぱらこの行に奉へ、ただこの信を崇めよ。
+（総序　<a href="/kyogyo-kyo#dan01">総序</a>）</p>
+</blockquote>
+<p>この行に奉え、この信を崇めよ。因は信心ひとつと読んだけれど、行を抜いて信だけを取り出しておられるのではない。</p>
+<p>行と信をどう分けるのか。これを親鸞聖人に尋ねた人がいた。お返事が『末灯鈔』に残っている。</p>
+<blockquote>
+<p>さては、おおせられたること、信の一念・行の一念ふたつなれども、信をはなれたる行もなし、行の一念をはなれたる信の一念もなし。そのゆえは、行ともうすは、本願の名号をひとこえとなえて往生すともうすことをききて、ひとこえをもとなえ、もしは十念をもせんは行なり。この御ちかいをききて、うたがうこころのすこしもなきを信の一念ともうすなり。信と行とふたつときけども、行をひとこえするとききてうたがわねば、行をはなれたる信はなしとききてそうろう。また、信をはなれたる行なしとおぼしめすべし。これみな弥陀の御ちかいともうすことをこころうべし。行と信とは御ちかいをもうすなり。
+（『末灯鈔』　<a href="/mattosho#mattosho-14">信の一念・行の一念</a>）</p>
+</blockquote>
+<p>ひとこえ称えて往生すると聞いて称えるのが行。その御ちかいを聞いて疑わないのが信。信の中身は「行をひとこえするとききてうたがわねば」である。称えて往生するという御ちかいを疑わないのが信なのだから、信から行を抜くと、信の中身がなくなる。</p>
+<p>そして「行と信とは御ちかいをもうすなり」とおっしゃる。</p>
+<p>称えるのは私の口で、疑わないのは私の心である。そう考えるのがふつうだと思う。けれど親鸞聖人は、行は私のすること、信は私の心、という分け方をされていない。行も信も、御ちかいのことだとおっしゃる。「これみな弥陀の御ちかいともうすことをこころうべし」と、その前にも念を押しておられる。</p>
+<p>『歎異抄』第一条も同じ形をしている。</p>
+<blockquote>
+<p>弥陀の誓願不思議にたすけられまいらせて、往生をばとぐるなりと信じて念仏もうさんとおもいたつこころのおこるとき、すなわち摂取不捨の利益にあずけしめたまうなり。弥陀の本願には老少善悪のひとをえらばれず、ただ信心を要とすとしるべし。
+（『歎異抄』第一条　<a href="/tannisho#tannisho-02">第一条</a>）</p>
+</blockquote>
+<p>「信じて念仏もうさんとおもいたつこころ」。信と念仏がひと息に言われて、そのうえで「ただ信心を要とす」とある。</p>
+<p>離れない。けれど、どちらから言っても同じ、ではない。信巻の三心の釈の結びに、こうある。</p>
+<blockquote>
+<p>真実の信心はかならず名号を具す。名号はかならずしも願力の信心を具せざるなり。
+（信巻　<a href="/kyogyo-shin1#dan50">三心結釈</a>）</p>
+</blockquote>
+<p>真実の信心には、かならず名号がついている。けれど名号があるからといって、願力の信心があるとはかぎらない。信心のあるところに称名は出る。称えているから信心がある、とは言えない。</p>
+<p>四で、親鸞聖人は法然聖人の念仏をそのまま信心と見ておられる、と書いた。それなら、称えていれば信心がある、と言えそうなものである。けれどここには、そうは言えないと書いてある。一つだと読んだ端から、二つに分かれる。</p>
+<p>分かれるのは、名号のほうではないと思う。「願力の信心」とある。称える私が、称えることを願力から離して、私のすることとして持つ。そのときに、信心を具せざる名号、ということが起こるのだろう。</p>
+  </section>
+  <section>
+<h2 id="s8">六　乃至十念</h2>
+<p>因は信心ひとつ。それなら、本願に称えることまで誓われているのはなぜだろう。</p>
+<blockquote>
+<p>たとひわれ仏を得たらんに、十方の衆生、至心に信楽して、わが国に生ぜんと欲ひて、乃至十念せん。もし生ぜずは、正覚を取らじ。ただ五逆と誹謗正法とを除く。
+（『大経』巻上　<a href="/daikyo-jo#dan07">四十八願</a>）</p>
+</blockquote>
+<p>親鸞聖人は「乃至十念」をこう釈しておられる。</p>
+<blockquote>
+<p>「乃至十念」ともうすは、如来のちかいの名号をとなえんことをすすめたまうに、遍数のさだまりなきほどをあらわし、時節をさだめざることを衆生にしらせんとおぼしめして、乃至のみことを十念のみなにそえてちかいたまえるなり。如来より御ちかいをたまわりぬるには、尋常の時節をとりて、臨終の称念をまつべからず。ただ如来の至心信楽をふかくたのむべし。
+（『尊号真像銘文』　<a href="/songoshinzomeimon#songoshinzomeimon-01">大経　至心信楽の願</a>）</p>
+</blockquote>
+<p>名号を称えることを「すすめたまう」誓いである。そこに「乃至」の二字をそえて、数を定めず、時を定めないことを知らせておられる、と。</p>
+<p>十遍称えよ、ではない。何遍か称えれば足りる、でもない。臨終に称えよ、でもない。称えることは誓われているのに、称えた数も、称える時も、往生の条件にはされていない。そして結びは「ただ如来の至心信楽をふかくたのむべし」である。</p>
+<p>信巻のはじめで、親鸞聖人は信心の出どころをこう書いておられる。</p>
+<blockquote>
+<p>この心すなはちこれ念仏往生の願より出づ。この大願を選択本願と名づく
+（信巻　<a href="/kyogyo-shin1#dan01">大信とは</a>）</p>
+</blockquote>
+<p>信心は「念仏往生の願」から出る。信心を明かす巻のはじめに、願の名は念仏往生である。『末灯鈔』にも同じ名が出る。</p>
+<blockquote>
+<p>また他力ともうすことは、弥陀如来の御ちかいのなかに選択摂取したまえる第十八の念仏往生の本願を信楽するを他力ともうすなり。
+（『末灯鈔』　<a href="/mattosho#mattosho-03">笠間の念仏者の疑い問われたること</a>）</p>
+</blockquote>
+<p>「念仏往生の本願を信楽する」。信ずる中身は、念仏して往生するという本願である。</p>
+<p>一念で足りるのか、多く称えるべきなのか、という争いが当時あった。『一念多念文意』の結びは、どちらにもつかない。</p>
+<blockquote>
+<p>浄土真宗のならいには、念仏往生ともうすなり。まったく一念往生・多念往生ともうすことなし。
+（『一念多念文意』　<a href="/ichinentanenmoni#ichinentanenmoni-33">念仏往生</a>）</p>
+</blockquote>
+<p>数で往生を言わない。念仏往生と言う。</p>
+<p>ここまでの文を並べると、「念仏か、信心か」に一行で答えようとするたびに、どれかの文が落ちる。</p>
+<p>因を問えば、信心ひとつ。称えた私が、称えたことを因に立てるのは止められている。けれど往生の業は念仏を本とすと受けられ、称えることが大行と呼ばれ、信心の出てくる願は念仏往生の願と呼ばれている。称えることは、どこでも外されていない。</p>
+  </section>
+  <section>
+<h2 id="s9">七　信と行を別々に見れば</h2>
+<p>どれかの文が落ちるのは、文のほうに食い違いがあるからではないと思う。</p>
+<p>お念仏を申すということを、私のする行為として見てしまえば、お念仏が信心から離れる。称えているのに信心がない、ということが起こる。五で読んだ「名号はかならずしも願力の信心を具せざるなり」である。</p>
+<p>それならと信心を先に立てれば、今度は信心がお念仏から離れる。信心さえあればよくて、称えるかどうかは二の次になる。</p>
+<p>どちらも、信と行を別々のものとして見たところから出てくる話だ。別々に見るから、どちらが因か、どちらが先か、と比べることになる。親鸞聖人は「行と信とは御ちかいをもうすなり」とおっしゃっていた。比べる二つが、はじめからない。</p>
+<p>そう読めた、と思う。でも、称えているのは私の口で、信じるのも私の心だ、というところから、私はなかなか離れられない。離れられないまま、どちらが因かと聞いている。</p>
+<p>「念仏は信心か報恩か」という問いも、同じところに行くのかもしれない。お念仏を私のする行為として見たまま、その行為に信心という名をつけるのか、報恩という名をつけるのか、と聞いている。</p>
+<p>次は、報恩ということについて深めていきたい。</p>
+  </section>
+  <section>
+<h2 id="s10">凡例</h2>
+<ul>
+<li>聖教の文は、浄土真宗聖教ノート（arcnote.org）の本文から引いた。『教行信証』と『大経』は書き下し、和文の書は現代仮名の欄による。どれも校閲中の下書きである。</li>
+<li>引用の字句は、聖教ノートのデータから抜き出した。振り仮名は外した。長い段は、要る所だけを引いた。</li>
+<li>引いた文のあとの地の文は編者の読みで、聖教の文そのものではない。七は編者の考えである。</li>
+</ul>
+  </section>
+  <section>
+<h2 id="s11">引いた文</h2>
+<ul>
+<li><a href="/gobunsho/5#gobunsho-5-10">『御文章』五帖目第十通　聖人一流の章</a></li>
+<li><a href="/kyogyo-gyo#dan67">行巻　選択集　標宗</a></li>
+<li><a href="/kyogyo-gyo#dan68">行巻　選択集　三選の文</a></li>
+<li><a href="/kyogyo-gyo#dan01">行巻　大行とは</a></li>
+<li><a href="/kyogyo-gyo#dan12">行巻　称名破満</a></li>
+<li><a href="/kyogyo-gyo#dan102">行巻　正信念仏偈</a></li>
+<li><a href="/ichinentanenmoni#ichinentanenmoni-21">『一念多念文意』　是名正定之業</a></li>
+<li><a href="/shujisho#shujisho-07">『執持鈔』　平生の一念に往生定まる</a></li>
+<li><a href="/kyogyo-gyo#dan69">行巻　不回向の行</a></li>
+<li><a href="/kyogyo-gyo#dan34">行巻　六字釈</a></li>
+<li><a href="/ichinentanenmoni#ichinentanenmoni-32">『一念多念文意』　及称名号</a></li>
+<li><a href="/kyogyo-shin1#dan19">信巻　三心一心問答</a></li>
+<li><a href="/songoshinzomeimon#songoshinzomeimon-15">『尊号真像銘文』　日本源空聖人・選択集の文</a></li>
+<li><a href="/gaijasho#gaijasho-18">『改邪鈔』　一向専修の名言のみをさきとすること</a></li>
+<li><a href="/kyogyo-kyo#dan01">総序</a></li>
+<li><a href="/mattosho#mattosho-14">『末灯鈔』　信の一念・行の一念</a></li>
+<li><a href="/tannisho#tannisho-02">『歎異抄』第一条</a></li>
+<li><a href="/kyogyo-shin1#dan50">信巻　三心結釈</a></li>
+<li><a href="/daikyo-jo#dan07">『大経』巻上　四十八願</a></li>
+<li><a href="/songoshinzomeimon#songoshinzomeimon-01">『尊号真像銘文』　大経　至心信楽の願</a></li>
+<li><a href="/kyogyo-shin1#dan01">信巻　大信とは</a></li>
+<li><a href="/mattosho#mattosho-03">『末灯鈔』　笠間の念仏者の疑い問われたること</a></li>
+<li><a href="/ichinentanenmoni#ichinentanenmoni-33">『一念多念文意』　念仏往生</a></li>
+</ul>
+  </section>
+  </article>
+  <p class="ai-made">このノートは AI（Claude）を使用してまとめました。</p>
+
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。題の横に「校閲中」の札があるページは、編者の確認が済んでいません。札のないページも、原典との一字ずつの照合はこれからです。</p><p>本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-11</span></p></footer><style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+</body>
+</html>
