@@ -22,6 +22,8 @@
      記録は /api/edit/kensho（KV の v:<ページID>）。指紋が変わった段は最初から。決まりは claude/検証段階.md。
    - 赤字の「このままでOK」（2026-12-12）：赤字を押すと下に帯。OK は /api/edit/akaok（KV の a:<ページID>）、公開のとき林が data に当てる。
 
+   - 「本文のみ」の引かれる書（2026-12-13）：本文が段の直下の p.kan にあるページも、本文の層として線・直す・メモが使える。
+
    reader.js の教訓どおり、スクロール・リサイズの見張りは置かない（selectionchange だけ。配置は読まない）。 */
 (function(){
   'use strict';
@@ -34,6 +36,9 @@
   var SKIP = '.lab,rt,rp,a.nref,a.back,a.ban,button,.cpy,script,style,.rv-ui,.mz-tools';
   var LAYER = {Lk: '本文', Ly: '書き下し', Ln: '注', Lc: 'メモ', Lv: '本文の異同', Lw: '書き下しの比較'};
   var PAGE = M.page;
+  /* 本文の層。「本文のみ」の引かれる書（honbun.tpl）は、本文が層に包まれず段の直下の p.kan にある。それも本文（Lk）として扱う（2026-12-13） */
+  var LSEL = '.layer, section.dan > .kan, section.tsu > .kan';
+  function lcls(el){ return el.classList.contains('layer') ? ((el.className.match(/\bL[a-z]\b/) || [])[0] || '') : 'Lk'; }
   var state = 'checking';                     /* checking / ok / login */
 
   /* ---------- 見た目 ---------- */
@@ -206,7 +211,7 @@
     return work.replace(/-(jo|ge)$/, '') + '-' + m[1];
   }
   function layerName(layer){
-    var cls = (layer.className.match(/\bL[a-z]\b/) || [])[0] || '';
+    var cls = lcls(layer);
     var lab = layer.querySelector('.lab'), t = lab ? (lab.firstChild && lab.firstChild.nodeType === 3 ? lab.firstChild.nodeValue : lab.textContent) : '';
     t = (t || '').trim();
     if (cls === 'Ly') return /^書き下し/.test(t) ? '書き下し' : '現代仮名';
@@ -218,8 +223,8 @@
     var sel = getSelection();
     if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
     var r = sel.getRangeAt(0);
-    var layer = closest(r.startContainer, '.layer'), sec = closest(r.startContainer, 'section[id]');
-    if (!layer || !sec || closest(r.endContainer, '.layer') !== layer) return null;
+    var layer = closest(r.startContainer, LSEL), sec = closest(r.startContainer, 'section[id]');
+    if (!layer || !sec || closest(r.endContainer, LSEL) !== layer) return null;
     if (closest(r.startContainer, '.lab') || closest(r.startContainer, '.mz-tools')) return null;
     var work = PAGE, id = sec.id;
     var o = {work: work, dan: id, sheetDan: sheetDan(work, id), layer: layerName(layer),
@@ -385,18 +390,18 @@
   var HK = 'arcHlColor';
   var marks = [], hlLost = 0, hlAt = 0, hlChain = Promise.resolve();
 
-  function hlLayers(){ return document.querySelectorAll('section.dan[id] .layer, section.tsu[id] .layer'); }
+  function hlLayers(){ return document.querySelectorAll('section.dan[id] .layer, section.tsu[id] .layer, section.dan[id] > .kan, section.tsu[id] > .kan'); }
   function hlKeyOf(layer){
-    var cls = (layer.className.match(/\bL[a-z]\b/) || [])[0];
+    var cls = lcls(layer);
     var sec = layer.closest('section[id]');
     if (!cls || cls === 'Lc' || !sec) return null;
-    var same = Array.prototype.filter.call(sec.querySelectorAll('.layer'), function(x){ return x.classList.contains(cls); });
+    var same = Array.prototype.filter.call(sec.querySelectorAll(LSEL), function(x){ return lcls(x) === cls; });
     return {dan: sec.id, layer: cls + ':' + same.indexOf(layer)};
   }
   function hlFind(dan, key){
     var sec = document.getElementById(dan);
     if (!sec) return null;
-    var p = key.split(':'), same = Array.prototype.filter.call(sec.querySelectorAll('.layer'), function(x){ return x.classList.contains(p[0]); });
+    var p = key.split(':'), same = Array.prototype.filter.call(sec.querySelectorAll(LSEL), function(x){ return lcls(x) === p[0]; });
     return same[+p[1]] || null;
   }
   /* 層の文字を、数える文字のノードの並びとして読む */
@@ -430,8 +435,8 @@
     var sel = getSelection();
     if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
     var r = sel.getRangeAt(0);
-    var layer = closest(r.startContainer, '.layer');
-    if (!layer || closest(r.endContainer, '.layer') !== layer) return null;
+    var layer = closest(r.startContainer, LSEL);
+    if (!layer || closest(r.endContainer, LSEL) !== layer) return null;
     if (closest(r.startContainer, '.lab') || closest(r.startContainer, '.mz-tools')) return null;
     var k = hlKeyOf(layer);
     if (!k) return null;
@@ -853,7 +858,7 @@
     var id = a ? a.id : e.id, m = /-(\d+)$/.exec(id || '');
     return m ? {k: +m[1], ref: a} : null;
   }
-  function akUqs(sec){ return [].slice.call(sec.querySelectorAll('.layer.Lk .uq')); }
+  function akUqs(sec){ return [].slice.call(sec.querySelectorAll('.layer.Lk .uq, :scope > .kan .uq')); }
   function akTarget(e){
     var sec = akSec(e); if (!sec) return null;
     if (e.closest('.kun .uq')) { var u = e.closest('.uq'), list = akUqs(sec); return {kind: 'q', dan: sec.id, n: list.indexOf(u), cnt: list.length, el: u, w: u.textContent.slice(0, 10)}; }
