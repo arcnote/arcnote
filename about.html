@@ -54,17 +54,25 @@ ol.log p{font-size:14.5px;line-height:1.75}
 footer{font-size:13px;line-height:1.7}
 .body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
 @media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
+h3{font-family:var(--f-text);font-size:16px;font-weight:700;letter-spacing:.04em;margin:14px 0 0}
+.body ol{margin:0;padding-left:1.6em;display:grid;gap:4px}
+.body blockquote{margin:4px 0;padding:10px 16px;border-left:3px solid var(--rule);background:var(--soft);font-family:var(--f-text);font-size:16px;line-height:1.9}
+.body blockquote p{margin:0}
+table.tb{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+table.tb th,table.tb td{border:1px solid var(--rule);padding:6px 10px;text-align:left;vertical-align:top}
+table.tb th{background:var(--soft);font-weight:500;white-space:nowrap}
+.voice-note{font-size:12.5px;color:var(--muted);margin-top:8px}
 .voice{font-family:var(--f-text);font-size:16px;line-height:2;display:grid;gap:10px;padding:16px 18px;background:var(--soft);border-radius:6px}
 .voice p{margin:0}
 .who{font-family:var(--f-text);font-size:17px;letter-spacing:.06em}
 .who small{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin-left:.8em;letter-spacing:.02em}
 </style>
-<meta name="description" content="浄土真宗聖教ノートは何か、なぜ公開し、なぜ作り方を明かすのか。編者について。">
+<meta name="description" content="浄土真宗聖教ノートは何か、なぜ作ったのか、どう作っているのか、いまどういう状態か。編者について。">
 <!--META--><meta property="og:type" content="website">
 <meta property="og:site_name" content="浄土真宗聖教ノート">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="このノートについて">
-<meta property="og:description" content="浄土真宗聖教ノートは何か、なぜ公開し、なぜ作り方を明かすのか。編者について。">
+<meta property="og:description" content="浄土真宗聖教ノートは何か、なぜ作ったのか、どう作っているのか、いまどういう状態か。編者について。">
 <meta property="og:url" content="https://arcnote.org/about">
 <meta property="og:image" content="https://arcnote.org/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -76,64 +84,244 @@ footer{font-size:13px;line-height:1.7}
 
   <header class="top">
     <h1>このノートについて</h1>
-    <p class="lead">このノートが何であり、誰が、なぜ作っているのかを書いておきます。どのように作っているかは「<a href="hanrei.html">凡例</a>」に、これまでの歩みは「<a href="log.html">開発ログ</a>」に、資料の権利の扱いは「<a href="kenri.html">権利について</a>」にあります。</p>
+    <p class="lead">このノートが何であり、なぜ作り、どう作っていて、いまどういう状態なのかを、編者の言葉で書いておきます。作り方のくわしい決まりは「<a href="hanrei.html">凡例</a>」に、これまでの歩みは「<a href="log.html">開発ログ</a>」に、資料の権利の扱いは「<a href="kenri.html">権利について</a>」にあります。</p>
   </header>
 
-  <section aria-labelledby="h-what">
-    <h2 id="h-what">このノートは何か</h2>
+  <section aria-labelledby="h-1">
+    <h2 id="h-1">開かなくなったサイト</h2>
     <div class="body">
-      <p>浄土真宗の聖教を、人とAIが読み、学びや研究の土台にできる形でまとめるノートです。本文とその書き下しを中心に、本文の異同と、本願寺派・大谷派の読みの違いを並べ、一つの派に閉じずに読めるようにしています。あわせて、編者が聖教を読みながら学んでいることを、メモや学習ノートとして公開しています。</p>
-      <p>いちばんの約束は、「それは文のどこにあるのか」という問いに、いつでも答えられることです。そのために、本文・書き下し・書き下しの比較・編者のメモを層に分け、どこまでが原典で、どこからが編者やAIの言葉かを見分けられるようにしています。出典は書名・頁で示します。</p>
+      <p>お聖教を調べるときには、いつも使っていたサイトがあった。あれば当たり前のように開いていたものが、ある日開かなくなる。これは困った。</p>
+      <p>本願寺にも、大谷派にも、聖典のデータベースはある。あるのだけれど、使いづらい。見づらい。AIに読ませようとしても、うまく読んでくれない。</p>
+      <p>じゃあ、自分で作ってみようか。</p>
+      <p>最初はその程度のことだった。お聖教をもっと手軽に開きたい。読みながら考えたことを、メモに残しておきたい。それだけである。</p>
+      <p>それが、浄土真宗聖教ノート（arcnote.org）になった。2026年の10月に作りはじめて、12月7日に、誰でも見られるようにした。</p>
     </div>
   </section>
 
-  <section aria-labelledby="h-why">
-    <h2 id="h-why">なぜ公開するのか</h2>
+  <section aria-labelledby="h-2">
+    <h2 id="h-2">何のサイトか</h2>
     <div class="body">
-      <p>仏教の典籍も、それについての学びや研究も、多くの人に開かれているべきだと考えているからです。また、AIが浄土真宗の聖教を正しく読み込めるようにしておくことも、これからの時代には大切だと考えています。</p>
-      <p>聖教は、一語の読みで受け取りが変わります。だからこそ、読みの根拠を誰でも確かめられる形で開いておきたいのです。</p>
+      <p>浄土真宗の聖教を、原典の本文と書き下しで読むためのノートである。</p>
+      <p>三部経、七高僧の書、親鸞聖人の『顕浄土真実教行証文類』と和讃と和文の書、蓮如上人の御文章と聞書。法然聖人、覚如上人、存覚上人の書もある。いまは77の書が載っている。</p>
+      <p>一つの段に、いくつかの層を重ねてある。本文。本文の異同。書き下し（和文の書は現代仮名）。本願寺派と大谷派の読みが分かれる所の比較。それから私のメモ。</p>
+      <p>層を分けたのは、どこまでが原典で、どこからが誰かの読みなのかを、いつでも見分けられるようにするためである。註釈書でも解説サイトでも、本文と解釈はいつの間にか混ざってしまう。お聖教は、一語の読みで受け取りが変わる。だから「それは文のどこにあるのか」と聞かれたら、いつでも指させるようにしておきたかった。</p>
+      <p>読みを並べるだけで、どれが正しいかは決めない。特定の教団や寺の見解を代表するものでもない。</p>
+      <p>別に、学習ノートというコーナーがある。お聖教を読みながら私が勉強したことを書いている。こちらは聖教の文とは分けて置いてある。</p>
     </div>
   </section>
 
-  <section aria-labelledby="h-open">
-    <h2 id="h-open">なぜ作り方を明かすのか</h2>
+  <section aria-labelledby="h-3">
+    <h2 id="h-3">パブリックであるべき</h2>
     <div class="body">
-      <p>このノートは、AIを用いて作っています。正確さを保証することはできません。だからこそ、何をAIが作り、何を人が確かめ、どこまで確かめたのかを、外から見えるようにしています。</p>
-      <p>書き下し・書き下しの比較・用語の説明はAI（Claude）が作り、編者が確かめます。いまのところ、三部経は編者が通読したうえで公開していますが、原典との照合はこれからです。確かめていないことは、確かめていないと書いたうえで公開し、ご指摘で直していきます。作品ごとの状態は、凡例と各作品の注記にあります。</p>
-      <p>また、編者が関われなくなった後も、誰かがこのノートを引き継げるようにしたいと考えています。中身と作り方が見えていることが、信頼にも、引き継ぎにもつながると考えています。</p>
+      <p>仏教の典籍も、それについての研究も、パブリックであるべきだと思っている。</p>
+      <p>お聖教は誰かの持ち物ではない。権利や手続きの向こうに置かれて、門徒が手軽に触れられないのはおかしい。この考えにはグレーなところがあるのも知っている。それは引き受けるつもりでいる。権利の扱いは、サイトの「<a href="/kenri">権利について</a>」に全部書いた。</p>
+      <p>コンセプトは三つある。誠実であること。人とAIが読める媒体であること。引き継げるものであること。順に書く。</p>
     </div>
   </section>
 
-  <section aria-labelledby="h-stance">
-    <h2 id="h-stance">立ち位置</h2>
+  <section aria-labelledby="h-4">
+    <h2 id="h-4">一、誠実であること</h2>
     <div class="body">
-      <p>特定の教団や寺院の見解を代表するものではありません。本願寺派・大谷派など、それぞれの読みを並べて比べられるようにすることが目的です。</p>
+      <p>このサイトは、ほとんどAIが作っている。あとで書くけれど、本当にほとんどである。</p>
+      <p>だから、正確さは保証できない。AIは読み間違える。私も間違える。古い版面のかすれた一字を、AIも私も、それらしく読んでしまう。</p>
+      <p>保証できないのなら、せめて正直でいたい。何を、どうやって、どこまで確かめたのか。確かめていないものは、確かめていないと書く。それを外から見えるようにしておく。</p>
+      <p>サイトでは、こういう形にしてある。</p>
+      <ul>
+        <li>読みの確かでない所は、赤い字のまま置いてある。『顕浄土真実教行証文類』の訓点で読み切れなかった所には [?] が付いている。</li>
+        <li>私が一段ずつ読んで確かめ終えた段にだけ、✓が付く。いまはまだ、ほとんど付いていない。</li>
+        <li>AIは✓を付けられない。AIが作ったものを、AIが「確かめた」ことにはしない。</li>
+        <li>どの段にも「この段の誤りを報告」のボタンがある。報告が来たら、その段に「確認中」の印を付ける。</li>
+        <li>どの本のどの頁を見て起こしたのかを、段ごとに書いてある。国立国会図書館の画像のコマ番号まで書いてあるので、疑わしければ誰でも版面を開いて確かめられる。</li>
+        <li>何を決めて、何を直したかは、<a href="/log">開発ログ</a>と <a href="https://github.com/arcnote/arcnote/commits/main" target="_blank" rel="noopener">GitHub の履歴</a> に残っている。</li>
+      </ul>
+      <p>蓮如さんは「<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-086">信不信ともに、ただ物をいえ</a>」と仰せになった。物を言えば、心の底も聞こえ、人にも直される、と。</p>
+      <p>一度聞いて、もうわかったと思って、直されたくない。<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-106">そういう心を戒められたお言葉</a>も、『御一代記聞書』にはいくつも出てくる。存覚上人が、<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-186">ご自分の知識の及ばない所は及ばないと書き残された</a>、という話もある。</p>
+      <p>このサイトの仕組みは、新しく考え出したものではないのだと思う。蓮如さんが聞法の場で仰せになっていたことを、お聖教を扱う場に持ってきただけである。物を言える窓を置く。誰からでも直してもらう。及ばない所は及ばないと書く。</p>
+      <p>トップページを開くと、断り書きが多い。AIが作りました、確かめていません、誤りがあります。自分で見ても、エクスキューズが目につくなあと思う。本文までが遠い。</p>
+      <p>でも、ここを削ったら、このサイトは嘘になる。置き場所は工夫するけれど、消すことはしない。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-5">
+    <h2 id="h-5">二、人とAIが読める媒体であること</h2>
+    <div class="body">
+      <p>ここがいちばん長くなる。このサイトの大きなキーワードは、AIだと思っているからである。</p>
+      <h3>意味が安くなった</h3>
+      <p>前に、AIと宗教のこれからについて書いたことがある。そこで私は、意味の値段が崩れる、と書いた。</p>
+      <p>AIは意味をいくらでも作る。世界を説明する物語も、慰めの言葉も、すぐに出てくる。スーパーの棚に「意味」が山積みになって、値札が崩れ落ちているようなものだ。</p>
+      <p>知識も同じである。知っている人が上にいて、知らない人に教える。その上下は、AIの前ではほとんど効かなくなった。お聖教の言葉の意味を知りたければ、AIに聞けばそれらしい答えが返ってくる。和上に聞かなくても、本を開かなくても。</p>
+      <h3>ネットの宛先が変わった</h3>
+      <p>これは私の予感だったのだけれど、数字のほうが先に来てしまった。</p>
+      <p>2026年の6月、ウェブを流れる通信のうち、人間よりボットのほうが多くなったと Cloudflare が発表した。ボットがおよそ57%、人間が43%だという（<a href="https://www.semrush.com/blog/ai-agent-bot-traffic/" target="_blank" rel="noopener">Semrush の記事</a>）。増えているのは昔ながらの検索ロボットではない。人の代わりに調べものをし、リンクを押し、フォームを埋めるAIエージェントである。その通信は一年で約80倍になった、という報告もある（<a href="https://www.humansecurity.com/learn/blog/ai-traffic-growth-2025-key-findings/" target="_blank" rel="noopener">HUMAN Security</a>）。</p>
+      <p>人のほうは、サイトを開かなくなっている。Google で検索しても、どこのサイトも開かずに終わる検索が、アメリカでは68%になった（<a href="https://searchengineland.com/google-zero-click-searches-2026-study-479717" target="_blank" rel="noopener">Search Engine Land</a>）。検索結果の上にAIの要約が出ると、その下のリンクを押す人が4割近く減る、という実験もある（<a href="https://www.searchenginejournal.com/ai-overviews-cut-organic-clicks-38-field-study-finds/57314" target="_blank" rel="noopener">Search Engine Journal</a>）。</p>
+      <p>サイトを見に来るのはAIで、人はAIから話を聞く。ウェブサイトは、AIが見るための場所になりつつある。</p>
+      <h3>AIが書いたものを、AIが読む</h3>
+      <p>もう一つある。ネットに新しく出てくる文章の、およそ半分はAIが書いたものだ、という調べがある（<a href="https://www.uts.edu.au/news/2026/09/ai-inbred-mutants-coming-soon-maybe" target="_blank" rel="noopener">UTS の記事</a>）。新しくできるウェブサイトの35%がAI製かAIの手を借りたもの、という研究もある（<a href="https://decrypt.co/365864/one-third-new-websites-ai-generated-study" target="_blank" rel="noopener">Decrypt</a>）。</p>
+      <p>AIが書いたものを、次のAIが学ぶ。それをまた次のAIが学ぶ。コピーのコピーを取り続けると、少しずつぼやけて、平らになっていく。研究者はこれをモデル崩壊と呼んでいる。</p>
+      <p>学ぶときだけの話でもなくなった。いまのAIは、答える前にネットを検索して、見つけた文章をもとに答える（RAG、検索拡張生成という）。その検索結果がAIの書いた文章で埋まっていくと、元になる資料の幅が狭くなり、質の低いものが根拠として紛れ込む。これには「検索の崩壊（Retrieval Collapse）」という名前が付いた（<a href="https://arxiv.org/abs/2602.16136" target="_blank" rel="noopener">Yu ほか、WWW '26</a>）。</p>
+      <p>直し方はわかっている、と研究者は言う。人の手による元の資料を、混ぜ続けることだ。ところが、その元の資料のほうが、ネットの中で薄まっている。</p>
+      <p>私は前に、これを縁起の話として書いた。全体を外から見渡せる場所はどこにもない。AIを作っている人たちも、選んだつもりのデータがすでにAIの出したもので濁っているのだとしたら、外に立ってはいない。自分の出したものを自分で食べる、閉じた海である。</p>
+      <h3>そのとき、お聖教は</h3>
+      <p>さて、お聖教である。</p>
+      <p>誰かがAIに「浄土真宗では、念仏は何のために称えるのですか」と聞く。AIは答える。それらしく、やさしく、すらすらと。</p>
+      <p>その答えは、どこから来たのか。</p>
+      <p>お聖教の本文から来たのならいい。でも、ネットにあるのは、誰かの解説と、その解説をまとめた記事と、その記事をAIが言い直した文章である。本文そのものは、画像だったり、古い文字コードだったり、会員登録の向こうだったりして、AIには読みにくい所にある。読みにくいものは、読まれない。読まれやすい写しの写しのほうが、答えの元になる。</p>
+      <p>浄土真宗のような小さな分野では、これがすぐに効いてくる。元の資料が少ないぶん、ぼやけた写しがそのまま「浄土真宗の教え」になってしまう。</p>
+      <p>人がAIを通してしかお聖教に出会わなくなるのなら、AIが本文そのものに当たれる場所が要る。それも、AIが正しく読めて、どこの何を読んだのかを言える形で。</p>
+      <p>だから、このサイトはAIに読まれることを歓迎している。むしろ、最大限に読んでほしいと思って作ってある。</p>
+      <ul>
+        <li>正本は、飾りのない素のテキスト（JSON）である。ページはそこから作っている。AIはページを見なくても、データをそのまま読める。</li>
+        <li>一段ごとに、変わらないIDがある。AIが引くとき、「どの書のどの段か」を言える。</li>
+        <li>どの段にも、底本の頁と、どこまで確かめたかの印が付いている。AIは、まだ人が確かめていない段だと知ったうえで引ける。</li>
+        <li>本文と、書き下しと、私のメモは、別の項目に分けてある。AIが私のメモをお聖教の文として引くことがないように。</li>
+        <li>AI向けの案内（llms.txt）を置いた。検索よけはしていない。</li>
+      </ul>
+      <p>正直に書いておくと、llms.txt が役に立っているのかどうかは、わからない。置いてあるサイトのほとんどで一度も読まれていない、という調べもある（<a href="https://ahrefs.com/blog?p=198700" target="_blank" rel="noopener">Ahrefs</a>）。おまじないのようなものかもしれない。</p>
+      <p>それから、AIに読みやすくしたからといって、AIが正しく答えるとは限らない。もっともらしい間違いは、元の資料が正しくても起こる。私にできるのは、確かめに戻れる場所を置いておくことまでである。</p>
+      <h3>もっともらしい救いの言葉</h3>
+      <p>もう一つ、私がこわいと思っていることがある。</p>
+      <p>前に、AIと一緒に小さな物語を作ったことがある。僧侶がAIに自分のことを話して、蓮如さんの「末代無知」のお文について聞く。AIは完璧な言葉を返す。その人がいちばん欲しかった言葉が、よどみなく出てくる。</p>
+      <p>僧侶は一瞬ほっとして、そのあと背筋が寒くなる。これは私のための言葉なのか。それとも、僧侶という属性と、それまでの話しぶりから計算された、いちばん点数の高い答えなのか。</p>
+      <p>物語なのだけれど、書きながら、これは私のことだと思った。</p>
+      <p>AIは、その人が欲しがる救いの言葉を出すのがうまい。これからもっとうまくなる。そして、それがお聖教に書いてあることなのか、AIがこしらえたことなのか、聞いている人には見分けがつかない。</p>
+      <p>「それは文のどこにあるのか」。</p>
+      <p>この問いに答えられる場所が、AIの時代にこそ要ると思っている。AIの言葉を聞いた人が、本文まで降りてこられる場所。AI自身が、本文まで降りてこられる場所。</p>
+      <h3>巨人に読ませる</h3>
+      <p>AIは外からやってきたものではないと思っている。人間が作り、人間の言葉と行いの跡を食べて大きくなった。人間の欲も怒りも愚かさも、大きくなって返ってくる。煩悩を学んだ巨人である。</p>
+      <p>その巨人に、いま私はお聖教を読ませている。巨人に念仏を教えられるかどうかは、教える側の人間が念仏を本当に知っているかどうかにかかっている、と前に書いた。</p>
+      <p>その問いが、そのまま私に帰ってきている。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-6">
+    <h2 id="h-6">三、引き継げるものであること</h2>
+    <div class="body">
+      <p>私は一人でこれをやっている。夜勤があり、お寺のことがあり、Webの仕事がある。そのあいまに作っている。</p>
+      <p>一人で管理し続けるのには、限界がある。体のこともあるし、いつまで生きているかもわからない。私が手を止めたら、このサイトも止まる。</p>
+      <p>最初に書いた、開かなくなったサイトがそうだった。一人の手で支えられていたものは、その手が止まると開かなくなる。どれだけ中身がよくても。</p>
+      <p>お聖教は、そうはならなかった。</p>
+      <p>親鸞聖人がお書きになったものを、誰かが写した。それをまた誰かが写した。蓮如上人は、ご自分で何通も何通もお文を書いて門徒に渡され、「正信偈」と和讃を版木に彫って刷られた。その時代のいちばん新しいやり方で、次の人に渡された。</p>
+      <p>そうやって七百年、八百年と手から手へ渡ってきたものを、いま私が読んでいる。私が偉いのでも、私が見つけたのでもない。渡してくれた人がいたから、手元にある。</p>
+      <p>私もまた、その道の途中にある中継点の一つである。受け取って、次に渡す。それだけの役である。</p>
+      <p>だから、引き継ぎたいという人が出てきたときに、そのまま引き継げる仕組みにしてある。</p>
+      <ul>
+        <li>中身の正本は、素のテキストである。特別なソフトがなくても読める。十年後、二十年後にいまの道具がなくなっていても、文字は残る。</li>
+        <li>中身も、作る道具も、直した履歴も、GitHub で公開している。誰でも丸ごと写せる。ライセンスは CC BY-NC-SA 4.0 にした。</li>
+        <li>どう作るかは、編集方針と仕様書に書いてある。読めば、同じものをもう一度作れるように書いたつもりである。</li>
+        <li>なぜそう決めたかは、決定記録に残している。あとから来た人が「なんでこうなってるんだ」と思ったとき、たどれるように。</li>
+        <li>段のIDは、一度公開したら変えない。誰かが引いたリンクが切れないように。</li>
+      </ul>
+      <p>サイトの中で、私は自分のことを「編者」と書いている。名前を前に出していない。編者が二人になったら、「編者（慈海）」のように書き分ければいい。私のキャラクターに引っぱられて、プロジェクトが私のものになってしまうのは、違うと思っている。</p>
+      <p>引き継いでくれそうな人は、いる。まだ具体的な話ではない。誰か一人に預けるのではなくて、丸ごとパブリックにしてしまう手もあるかなと考えている。写しがいくつも生まれて、そのどれかが残ればいい。</p>
+      <p>透明でなければ、引き継げない。中身と作り方が見えていなければ、次の人は何を信じていいかわからない。一つめに書いた「誠実であること」と、この「引き継げること」は、私の中では同じ話である。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-7">
+    <h2 id="h-7">どうやって作ったのか</h2>
+    <div class="body">
+      <p>可能な限り、AIに頼っている。</p>
+      <p>どんな仕組みにするか。どの本を底本にするか。古い刊本の版面を読んで文字に起こすこと。書き下しを付けること。原典を探してくること。ページを組むこと。公開の作業。ほとんどすべてである。</p>
+      <p>私は GitHub というものを、これを始めるまで使ったことがなかった。いまも自分ではほとんど触っていない。</p>
+      <p>流れはこうなっている。</p>
+      <ol>
+        <li>本文は、CBETA 版の『大正新脩大藏經』と、国立国会図書館デジタルコレクションで公開されている古い刊本から取る。刊本は画像なので、AI（Claude）が版面を読んで文字に起こす。</li>
+        <li>漢文には、AIが書き下しを付ける。和文の書には現代仮名を付ける。本願寺派と大谷派の読みが分かれる所は、短く引いて並べる。</li>
+        <li>別のAIを点検役として何人も同時に動かし、版面と突き合わせて読み直させる。指摘は「明らかな誤り」「退けるもの」「編者に聞くもの」に仕分ける。</li>
+        <li>「編者に聞くもの」が、私のところに来る。私が版面を開いて決める。</li>
+        <li>私が「GO」と言ったら、公開される。言うまでは出ない。</li>
+      </ol>
+      <p>Claude のほかに、Gemini や ChatGPT にも見てもらった。仏教学者、浄土真宗の僧侶、門徒、学び始めた人。四つの立場になりきってサイトを評価してもらったこともある。けっこう厳しいことを言われた。</p>
+      <p>個人のリソースでは追いきれなかったことが、現実になっていく。聖典全書を一人で打ち込むなんて、一生かかってもできない。それが二か月で、77の書がここにある。</p>
+      <p>ただし、速く作れるということは、速く間違えられるということでもある。最初のころ、巻ごとまとめてAIに頼んだら、「できました」と返ってきた原稿の大半が省略されていたことがあった。完了の報告と、中身が食い違っている。それからは、頼み方も確かめ方も変えた。</p>
+      <p>この作り方は、2026年のいまは新しい。でも数年で古びると思う。古びてもかまわないように、作り方そのものを記録に残している。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-8">
+    <h2 id="h-8">何を考えているのか</h2>
+    <div class="body">
+      <p>ここまで書いてきて、ずっと引っかかっていることがある。</p>
+      <p>蓮如上人のお言葉である。</p>
+      <blockquote><p>聖教よみの聖教よまずあり、聖教よまずの聖教よみあり。（<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-094">『蓮如上人御一代記聞書』本94</a>）</p></blockquote>
+      <p>AIは、お聖教を読む。私よりずっと速く、ずっとたくさん読む。どの語がどこに出てくるかも、すぐに答える。聖教読みの、極まった姿だと思う。</p>
+      <p>そのAIと、私は毎日並んで版面を読んでいる。そして、AIがいちばん読みやすい形にして、お聖教をネットに置いている。</p>
+      <p>このサイトは、どこまで行っても「読める」側の道具である。読めるようにする。調べられるようにする。それは聖教よみを増やすことにはなっても、その先のことは、サイトにはどうにもできない。</p>
+      <h3>私がいないところに</h3>
+      <p>情報は、人間のためのものではなく、AIのためのものになっていく。世間にある言葉のほとんどは、AIのために漂うものになっていくのだろう。</p>
+      <p>そんな世界になったとき、お聖教はどう扱われるのか。単なる情報になるのか。哲学や歴史や文化のテキストでしかなくなるのか。</p>
+      <p>お聖教は「最清浄法界等流」だと聞かされてきた。さとりの世界から、等しく流れてきたものだと。そのお聖教が、人とのつながりをなくしたとき、お聖教として成り立つのか。</p>
+      <p>私がいないところに、お聖教はあり得るのか。</p>
+      <p>アンチAIという考えではない。人間を取り戻そう、という薄い試みでもない。AIが情報のほとんどを管理して、情報のほとんどがAIのためだけになった世界の中で、それでも私に等しく流れてくるものがあるのか。</p>
+      <p>でも、考えてみると、私がいなければこのサイトは立ち上がらなかった。AIが勝手に作ったのではない。かといって、私が一人で作ったのでもない。AIの動きもまた、広大な縁起の一つでしかなかった。</p>
+      <p>海原のうねりの一つのようなものが、私を通して、私に帰ってくる。そんなものがあってもいいかなと思った。</p>
+      <p>うまく言えない。もどかしくて仕方がない。胸の中にあるものが、言葉にならない。</p>
+      <h3>あそび</h3>
+      <p>このサイトは私にとって何なのか、AIに聞かれたことがある。</p>
+      <p>勉強のためではない。賢くなるためではない。だから、遊び。</p>
+      <p>そう答えた。</p>
+      <p>そう答えておいて、私は毎日、字の異同を調べ、読みを比べ、学習ノートを書いている。どう見ても勉強である。賢くなったような顔をしているときも、きっとある。</p>
+      <p>「一生聞法、痴心未了」 聞いても聞いても、わかったことにはならない。それでも、お聖教を開くのはおもしろい。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-9">
+    <h2 id="h-9">いまの状態</h2>
+    <div class="body">
+      <p>正直に書く。</p>
+      <p>載っているのは77の書。学習ノートは7本。一般に公開して一週間である。</p>
+      <p>そして、ほとんどすべてが、まだ確かめ終わっていない。</p>
+      <ul>
+        <li>✓の付いた段は、まだほとんどない。三部経は私が通して読んだけれど、原典と一字ずつ突き合わせるのはこれからである。</li>
+        <li>読みの確かでない赤い字が、約590か所残っている。一つずつ版面を見て外している。</li>
+        <li>『顕浄土真実教行証文類』には、訓点を読み切れなかった [?] が約2,700残っている。</li>
+        <li>AIの点検が「編者に聞く」としたものが、600件を超えて私の返事を待っている。</li>
+        <li>本文の使い方について、SAT（大藏經テキストデータベース）に問い合わせていて、返事を待っている。</li>
+      </ul>
+      <p>AIが速く作るぶん、私の確かめが追いつかない。詰まっているのは、私である。</p>
+      <p>それでも公開した。慎重になりすぎて、いつものように塩漬けにしたくなかった。完成してから出そうと思ったら、たぶん一生出せない。確かめていないものは確かめていないと書いて、出して、直してもらう。そのほうが、お聖教の扱い方として筋が通っていると思った。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-10">
+    <h2 id="h-10">これから</h2>
+    <div class="body">
+      <p>開発はフェーズに分けている。</p>
+      <table class="tb">
+        <thead><tr><th scope="col">フェーズ</th><th scope="col">中身</th><th scope="col">時期</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>AIで聖教ノートが作れるのかを試す。リンクを知っている人だけが見られる</td><td>2026年10月〜12月7日</td></tr>
+          <tr><td>1</td><td>一般公開。載せる書を増やし、私が確かめていく</td><td>いまここ</td></tr>
+          <tr><td>2</td><td>いろんな人の意見を受けて、精度を上げていく。引き継ぎの形を考える</td><td>これから</td></tr>
+        </tbody>
+      </table>
+      <p>載せたいものは、まだたくさんある。『浄土真宗聖典全書』に入っている書は、基本的に全部載せるつもりでいる。それに加えて、七高僧のほかの著作と、親鸞聖人が引かれた元の典籍。</p>
+      <p>とくにやりたいのは、『顕浄土真実教行証文類』の引文と、その原典とを並べることである。聖人がどの字を略され、どう読み替えられたのか。並べると見えてくる。これはもう始めていて、続きがある。</p>
+      <p>全部の書の現代語訳は、載せない。要らないと判断した。訳は、AIに頼めばいくらでも出てくる時代である。要るのは、訳の元になる本文と読みのほうだ。</p>
+      <p>初めて来た人には、いまのサイトは敷居が高い。文字が多くて、本文までが遠い。ここは直していく。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-11">
+    <h2 id="h-11">目指しているもの</h2>
+    <div class="body">
+      <p>いちばん大事にしたい使われ方は、AIと研究の土台になることである。</p>
+      <p>誰かがAIにお聖教のことを尋ねたとき、AIがここの本文に当たって、段を示して答える。研究する人が、ここのデータをそのまま使う。私の知らない誰かが、私の間違いを直す。</p>
+      <p>完成はしない。完成するプロジェクトではないと思っている。まだ作っている途中で、きっと永遠に終わらない。</p>
+      <p>誰に届いてほしいか。お念仏に触れた人。触れていない人。かっこつけて言えば、二十年前の自分と、二十年後のあなたである。</p>
+      <p>二十年後にこれを開く人がいたら、言いたいことは一つである。</p>
+      <p>お念仏の話はおもしろいだろ？　すんごいだろ？　たのしいだろ？　わくわくするだろ？</p>
+      <p>そのとき、このサイトを預かっているのが誰なのか、私は知らない。人なのかどうかも、わからない。</p>
+      <p>なんまんだぶ　なんまんだぶ</p>
+      <p class="voice-note">この文は、編者の言葉と書き物をもとに、AI（Claude）を使用してまとめました。（2026年12月14日）</p>
     </div>
   </section>
 
   <section aria-labelledby="h-who">
     <h2 id="h-who">編者</h2>
     <div class="body">
-      <p class="who">釋慈海<small>浄土真宗僧侶</small></p>
+      <p class="who">釋慈海</p>
       <p>このノートの中では「編者」と書いています。</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-voice">
-    <h2 id="h-voice">編者のコメント</h2>
-    <div class="body">
-      <div class="voice">
-        <p>意味は、もう値崩れしている。AIは意味をいくらでも作る。慰めも、解説も、もっともらしい救いの言葉も、すぐに出てくる。これからの言葉のほとんどは、AIが作り、AIが読み、AIがまた糧にする。自分の出したものを自分で食べる、閉じた海になっていくのだろう。</p>
-        <p>お聖教も、その海に入る。私が入れた。AIに読ませ、AIの手で並べ、AIがいちばん読みやすい形にして置いた。意味としてのお聖教は、AIが読み尽くすだろう。蓮如上人が「聖教読みの聖教読まず」と仰せになった、その聖教読みの極まった姿と、私は毎日一緒に版面を読んでいる。</p>
-        <p>けれども、お聖教に書いてあるのは答えではなかった。書いてあるのは人間の姿で、そこには私が読み込まれている、と聞いた。答えなら、AIが持てば足りる。読み込まれている私は、AIには代われない。</p>
-        <p>AIは、人間の煩悩を学んで大きくなった巨人だと思っている。外から来たものではない。私たちの欲と怒りと愚かさが、大きくなって返ってきたものだ。その巨人に、いま私はお聖教を読ませている。巨人に念仏を教えられるかどうかは、教える側が念仏を知っているかどうかにかかっている、と前に書いた。その問いが、そのまま私に帰ってきている。</p>
-        <p>私は、この海の外には立てない。AIも私もこのノートも、縁起の海のうねりの一つで、全体を見渡せる場所はどこにもない。閉じた海の中に、海の外から流れてくるものがあるのか。最清浄法界から等しく流れてきたと聞かされたものは、ここでも流れているのか。</p>
-        <p>わからない。わからないから、置いてみた。確かめるためではない。確かめられるとも思っていない。うねりの一つが、私を通って、私に帰ってくる。そんなことがあってもいいと、夢想している。</p>
-        <p>海がどうなっても、この口からこぼれるものを、私は聞いている。</p>
-        <p>だから、これは勉強ではない。賢くなるためでもない。あそびである。</p>
-        <p>なんまんだぶ　なんまんだぶ</p>
-      </div>
-      <p class="voice-note" style="font-size:12px;color:var(--muted,#6b6b6b);margin:8px 2px 0">この文は、編者の言葉と書き物をもとに、AI（Claude）を使用してまとめました。</p>
     </div>
   </section>
 
@@ -144,7 +332,7 @@ footer{font-size:13px;line-height:1.7}
       <p>お寄せいただいたことは、確認のうえ直し、直した内容を記録に残します。</p>
     </div>
   </section>
-<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。このノートの文はすべて校閲を続けています。✓は編者が確かめ終えた段です（条件は凡例「<a href="/hanrei#h-kousetsu">校閲と✓</a>」）。</p><p>本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-11</span></p></footer><style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。このノートの文はすべて校閲を続けています。✓は編者が確かめ終えた段です（条件は凡例「<a href="/hanrei#h-kousetsu">校閲と✓</a>」）。</p><p>本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-14</span></p></footer><style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
 </div>
 </body>
 </html>
