@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://arcnote.org/notes/myogo">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>称えれば往生するのか｜学習ノート｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+.body li[id]{scroll-margin-top:12px}
+.body li:target{background:var(--soft)}
+/* このノートについて：誰が・なぜ作っているか。作り方は凡例へ。入口ページと同じ白地のノート。実際にやっていることだけを、仕組みが整った分から書き足す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px;gap:12px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.top{padding-block:44px 28px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--f-text);font-size:clamp(26px,5.6vw,36px);font-weight:700;margin:0;letter-spacing:.1em;line-height:1.35}
+.lead{font-size:14px;margin:0;max-width:40em}
+section{padding-block:28px 24px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+h2{font-family:var(--f-text);font-size:18px;font-weight:700;letter-spacing:.06em;margin:0}
+.body{font-size:14px;display:grid;gap:8px;max-width:40em}
+p.body{display:block}/* 2026-10-22 段落の中のリンクで行が割れないように */
+.body p,.body ul{margin:0}
+.body ul{padding-left:1.2em;display:grid;gap:4px}
+code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:3px}
+footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+footer p{margin:0}
+/* 体裁の調整（2026-10-18）：説明・注記も本文と同じ幅に。文字を少し大きく、注の行間は詰める */
+body{font-size:16px}
+.lead,.body,.phase,.entry .body,.lead p{max-width:none}
+.body{font-size:15px;line-height:1.8}
+.note{font-size:13.5px;line-height:1.7}
+.ai-note{max-width:none;font-size:13.5px;line-height:1.75}
+dl.layers dd{font-size:14.5px;line-height:1.75}
+.meta,.count,.go{font-size:13px}
+.entry .meta{font-size:13px;line-height:1.65}
+.refs{font-size:13.5px;line-height:1.7}
+ol.log p{font-size:14.5px;line-height:1.75}
+.body li{line-height:1.75}
+footer{font-size:13px;line-height:1.7}
+.body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
+.voice{font-family:var(--f-text);font-size:16px;line-height:2;display:grid;gap:10px;padding:16px 18px;background:var(--soft);border-radius:6px}
+.voice p{margin:0}
+.who{font-family:var(--f-text);font-size:17px;letter-spacing:.06em}
+.who small{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin-left:.8em;letter-spacing:.02em}
+</style>
+<meta name="description" content="お念仏ひとつで往生すると聞くが、称える私の声が往生を定めるのか。名号と称名のつながりを、『御文章』の「南無阿弥陀仏」の言い方、第十七願と「聞其名号」、行巻の大行、『御一代記聞書』の「木像よりは絵像、絵像よりは名号」から読む学習ノート。称える声で往生を定める、礼拝すれば報恩になる、という二つの受け取り違いを、聖教ノートの本文で確かめた。">
+<style>
+/* 学習ノートの記事（2026-12-07） */
+.crumb{font-size:14px;color:var(--muted);margin:18px 0 0}.crumb a{color:inherit;text-underline-offset:3px}
+header.top .sub{font-family:var(--f-text);font-size:17px;margin:6px 0 0;color:var(--muted)}
+header.top .meta{font-size:13px;color:var(--muted);margin:8px 0 0}
+.notice{border:1px solid var(--rule);border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.8;margin:20px 0;background:var(--soft)}
+.notice p{margin:0 0 4px}
+nav.ntoc{margin:24px 0}nav.ntoc h2{font-size:15px;margin:0 0 6px;font-family:var(--f-ui)}nav.ntoc ol{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9}
+article.note section{margin:36px 0}
+article.note h2{font-family:var(--f-text);font-size:21px;line-height:1.5;margin:0 0 14px;padding-top:6px;border-top:1px solid var(--rule)}
+article.note h3{font-family:var(--f-text);font-size:17px;margin:26px 0 8px}
+article.note p,article.note li{font-family:var(--f-text);font-size:16px;line-height:1.95}
+article.note blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--rule);background:var(--soft)}
+article.note blockquote p{margin:0 0 6px}
+article.note table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+article.note th,article.note td{border:1px solid var(--rule);padding:4px 8px;text-align:left;vertical-align:top}
+article.note a{color:var(--accent);text-underline-offset:3px}
+.ai-made{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+</style>
+<!--META--><meta property="og:type" content="website">
+<meta property="og:site_name" content="浄土真宗聖教ノート">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="称えれば往生するのか｜学習ノート">
+<meta property="og:description" content="お念仏ひとつで往生すると聞くが、称える私の声が往生を定めるのか。名号と称名のつながりを、『御文章』の「南無阿弥陀仏」の言い方、第十七願と「聞其名号」、行巻の大行、『御一代記聞書』の「木像よりは絵像、絵像よりは名号」から読む学習ノート。称える声で往生を定める、礼拝すれば報恩になる、という二つの受け取り違いを、聖教ノートの本文で確かめた。">
+<meta property="og:url" content="https://arcnote.org/notes/myogo">
+<meta property="og:image" content="https://arcnote.org/og/notes/myogo.png?v=db9e9b886d">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/META-->
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+  <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> › <a href="/notes/">学習ノート</a> › 称えれば往生するのか</nav>
+  <header class="top">
+    <h1>称えれば往生するのか</h1>
+    <p class="sub">名号と称名、大行</p>
+    <p class="meta">2026年12月14日</p>
+  </header>
+<!--NOTENAV--><style>.rbar{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--rule);margin:10px -16px 0;padding:0 16px}.rbar .in{padding:7px 0;display:flex;align-items:center;gap:6px 14px}.rbar .t{flex:1 1 auto;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);font-family:var(--f-text);font-size:14px;font-weight:700;letter-spacing:.06em;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rbar .t:hover{color:var(--accent)}.rbar select{flex:0 1 auto;min-width:0;width:13em;max-width:32%;font:inherit;font-family:var(--f-ui);font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line-ui,#767676);border-radius:4px;padding:6px 8px}@media (max-width:600px){.rbar .in{flex-wrap:wrap;padding:6px 0 8px}.rbar .t{flex:1 0 100%}.rbar select{flex:1 1 0;width:auto;max-width:none}}article.note h2[id]{scroll-margin-top:var(--nbar,64px)}.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--muted);display:grid;place-items:center;text-decoration:none;font-size:18px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:5;transform:translateY(calc(100% + 40px));will-change:transform}.totop.on{transform:translateY(0)}.totop:hover{color:var(--accent);border-color:var(--accent)}.totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}nav.volnext{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:8px 0 40px}nav.volnext a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid var(--line-ui,#767676);border-radius:8px;font-family:var(--f-text);font-size:17px;color:var(--ink);text-decoration:none}nav.volnext a.nx{margin-left:auto;font-weight:700}nav.volnext a small{font-family:var(--f-ui);font-size:13px;font-weight:400;color:var(--muted);margin-right:.7em}nav.volnext a:hover,nav.volnext a:focus-visible{color:var(--accent);border-color:var(--accent)}@media print{.rbar,.totop,nav.volnext{display:none}}</style>
+<div class="rsent" aria-hidden="true"></div><div class="rbar" role="navigation" aria-label="学習ノートの中の移動"><div class="in"><button type="button" class="t" aria-label="ページの頭へ（称えれば往生するのか）">称えれば往生するのか</button><select class="nsel" aria-label="学習ノートを選ぶ"><option value="" selected>学習ノート…</option><option value="/notes/">学習ノートの一覧</option><option value="/notes/myogo" disabled>称えれば往生するのか（このノート）</option><option value="/notes/nenbutsu-shinjin-hoon-3">念仏は信心か報恩か　第三部</option><option value="/notes/nenbutsu-shinjin-hoon-2">念仏は信心か報恩か　第二部</option><option value="/notes/nenbutsu-shinjin-hoon-1">念仏は信心か報恩か　第一部</option><option value="/notes/seikakuhoin">聖覚法印の言葉</option><option value="/notes/gojunogi">五重の義</option><option value="/notes/rinjugyogi">臨終行儀</option></select><select class="njump" aria-label="目次"><option value="">目次…</option><option value="s2">はじめに</option><option value="s3">一　仏がなられたすがた</option><option value="s4">二　聞く名号</option><option value="s5">三　称える名号　一つめの受け取り違い</option><option value="s6">四　大行</option><option value="s7">五　かたちと名</option><option value="s8">六　絵像よりは名号</option><option value="s9">七　拝むこと　二つめの受け取り違い</option><option value="s10">八　お名号の前で</option><option value="s11">おわりに</option><option value="s12">凡例</option><option value="s13">引いた文</option></select></div></div><!--/NOTENAV-->
+  <nav class="ntoc" aria-label="目次"><h2>目次</h2>
+    <ol>
+      <li><a href="#s2">はじめに</a></li>
+      <li><a href="#s3">一　仏がなられたすがた</a></li>
+      <li><a href="#s4">二　聞く名号</a></li>
+      <li><a href="#s5">三　称える名号　一つめの受け取り違い</a></li>
+      <li><a href="#s6">四　大行</a></li>
+      <li><a href="#s7">五　かたちと名</a></li>
+      <li><a href="#s8">六　絵像よりは名号</a></li>
+      <li><a href="#s9">七　拝むこと　二つめの受け取り違い</a></li>
+      <li><a href="#s10">八　お名号の前で</a></li>
+      <li><a href="#s11">おわりに</a></li>
+      <li><a href="#s12">凡例</a></li>
+      <li><a href="#s13">引いた文</a></li>
+    </ol>
+  </nav>
+  <article class="note">
+  <section>
+<h2 id="s2">はじめに</h2>
+<p>お内仏やお寺の本堂の真ん中におられるのは、阿弥陀仏の木像や絵像であることが多い。</p>
+<p>一方で、『御一代記聞書』には、こういう一条がある。</p>
+<blockquote>
+<p>一、他流には、名号よりは絵像、絵像よりは木像というなり。当流には、木像よりはえぞう、絵像よりは名号というなり。
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-069">名号と絵像・木像</a>）</p>
+</blockquote>
+<p>よその流れでは、名号より絵像、絵像より木像を重んじる。当流は、その順がひっくり返っている。</p>
+<p>この一条をもとに、礼拝するなら名号だろう、という声もある。木像や絵像より、六字の名号のほうが当流らしい、と。</p>
+<p>木像でも絵像でも名号でも、同じことである。それなら、なぜ順が付けてあるのだろう。</p>
+<p>浄土真宗では、お念仏ひとつで往生すると習う。そう習いながら、お内仏の前に座れば手を合わせている。口から出て消えていく南無阿弥陀仏と、前におられる阿弥陀仏。</p>
+<p>お念仏で往生が定まるのなら、お名号とは何なのだろう。称えることと、どうつながるのか。手を合わせることは、何をしていることになるのか。</p>
+<p>学習ノート「念仏は信心か報恩か」で確かめたのは、称えたお念仏を私の手柄に数えない、ということだった。そこから、受け取り違いが二つ出てくる。</p>
+<p>一つは、私の称えるお念仏の声が、私の往生を定める、という受け取り。</p>
+<p>もう一つは、ご本尊に礼拝すれば、それが報恩になる、という受け取り。</p>
+<p>どちらも、まるきりの間違いとは言いにくい。往生は念仏往生で、礼拝も報謝のうちに入るからである。どこで違ってくるのかを、お聖教の文で確かめておきたい。</p>
+  </section>
+  <section>
+<h2 id="s3">一　仏がなられたすがた</h2>
+<p>帖内の御文章八十通を、機械にかけて数えてみた。</p>
+<p>「名号」という語は、十三通にしか出てこない。機法一体を説く四通（三帖目第七通、四帖目第八通・第十一通・第十四通）には、一度も出てこない。蓮如上人は、たいてい「南無阿弥陀仏」とおっしゃる。あるいは「六字」と。こちらは三十二通に出る。</p>
+<p>三つの語が出る文を拾うと、八十七あった。言い方は、おおよそ四つに分かれる。南無阿弥陀仏は信心の体である、すがたである。名号を聞く。ただ称えるだけではたすからない。称えるのは御恩を報ずる念仏である。</p>
+<p>称える声に往生を定める力がある、という言い方は、帖内には見当たらなかった。</p>
+<p>いちばん多いのは、一つめである。</p>
+<blockquote>
+<p>さて他力の信心という体はいかなるこころぞというに、この南無阿弥陀仏の六字の名号の体は、阿弥陀仏のわれらをたすけたまえるいわれを、この南無阿弥陀仏の名号にあらわしましましたる御すがたぞと、くわしくこころえわけたるをもって、他力の信心をえたる人とはいうなり。
+（『御文章』三帖目第五通　<a href="/gobunsho/3#gobunsho-3-05">諸仏悲願章</a>）</p>
+</blockquote>
+<p>南無阿弥陀仏は、阿弥陀仏がわれらをたすけたまえるいわれを、あらわしたもうた御すがたである。そうこころえわけたのを、他力の信心と言う。</p>
+<blockquote>
+<p>されば信心をとるというも、この六字のうちにこもれりとしるべし。さらに別に信心とて、六字のほかにはあるべからざるものなり。
+（『御文章』五帖目第十三通　<a href="/gobunsho/5#gobunsho-5-13">無上甚深章</a>）</p>
+</blockquote>
+<p>信心は、六字のほかに別にあるものではない。</p>
+<p>親鸞聖人は信巻で、同じことを信心の側から言っておられる。</p>
+<blockquote>
+<p>この至心はすなはちこれ至徳の尊号をその体とせるなり。
+（信巻　<a href="/kyogyo-shin1#dan21">至心釈</a>）</p>
+</blockquote>
+<p>その六字がどこから来たのかを、蓮如上人はこうおっしゃる。</p>
+<blockquote>
+<p>かるがゆえに、阿弥陀仏のむかし法蔵比丘たりしとき、衆生仏にならずば、われも正覚ならじとちかいましますとき、その正覚すでに成じたまいしすがたこそ、いまの南無阿弥陀仏なりとこころうべし。
+（『御文章』四帖目第八通　<a href="/gobunsho/4#gobunsho-4-08">八ヶ条章</a>）</p>
+</blockquote>
+<p>衆生が仏にならなければ、私も正覚を成らない。そう誓われた。その正覚が、すでに成った。成ったすがたが、いまの南無阿弥陀仏である。五帖目第八通には「南無阿弥陀仏となりまします」とある。</p>
+<p>名号は、仏に付けられた呼び名ではない。仏が、南無阿弥陀仏になってくださった。</p>
+<p>だから、ほかのものを足さなくていい。</p>
+<blockquote>
+<p>すでに南無阿弥陀仏といえる名号は、万善万行の総体なれば、いよいよたのもしきなり。
+（『御文章』二帖目第九通　<a href="/gobunsho/2#gobunsho-2-09">忠臣貞女章</a>）</p>
+</blockquote>
+  </section>
+  <section>
+<h2 id="s4">二　聞く名号</h2>
+<p>その名号は、聞くものとして説かれる。</p>
+<blockquote>
+<p>また名号をもって、なにのこころえもなくして、ただとなえてはたすからざるなり。されば経には「聞其名号信心歓喜」ととけり。「その名号をきく」といえるは、南無阿弥陀仏の六字の名号を無名無実にきくにあらず。善知識にあいて、そのおしえをうけて、この南無阿弥陀仏の名号を、南無とたのめば、かならず阿弥陀仏のたすけたまうという道理なり。これを経に「信心歓喜」ととかれたり。これによりて、南無阿弥陀仏の体は、われらをたすけたまえるすがたぞとこころうべきなり。かようにこころえてのちは、行住座臥に口にとなうる称名をば、ただ弥陀如来のたすけまします御恩を報じたてまつる念仏ぞとこころうべし。
+（『御文章』一帖目第十五通　<a href="/gobunsho/1#gobunsho-1-15">宗名章</a>）</p>
+</blockquote>
+<p>ただ称えても、たすからない。経には「その名号を聞く」とある。聞くというのは、南無とたのめば阿弥陀仏がたすけたまう、その道理を聞くことで、それが南無阿弥陀仏の体である。そうこころえたあとの称名は、報謝である。さきの四つの言い方が、この一通にみな入っている。</p>
+<p>「無名無実にきくにあらず」とある。音だけを、中身なしに聞くのではない。</p>
+<p>三帖目第六通では、同じところを「ただおおようにきくにあらず」とおっしゃる。</p>
+<blockquote>
+<p>「その名号をきく」というは、ただおおようにきくにあらず。善知識にあいて、南無阿弥陀仏の六つの字のいわれをよくききひらきぬれば、報土に往生すべき他力信心の道理なりとこころえられたり。
+（『御文章』三帖目第六通　<a href="/gobunsho/3#gobunsho-3-06">唯能常称章</a>）</p>
+</blockquote>
+<p>もとは本願成就の文の「聞其名号」で、親鸞聖人はこの「聞」をこう釈された。</p>
+<blockquote>
+<p>しかるに『経』に「聞」といふは、衆生、仏願の生起本末を聞きて疑心あることなし、これを聞といふなり。
+（信巻　<a href="/kyogyo-shin2#dan65">聞の釈</a>）</p>
+</blockquote>
+<p>名号を聞くとは、仏願の生起本末を聞くことである。なぜ本願を起こされ、どう成就したのか。蓮如上人の「六つの字のいわれ」は、これを受けた言葉である。</p>
+<p>「いわれを聞く」と言うと、名号とは別に説明があって、その説明を聞くように聞こえる。けれども蓮如上人は、名号そのものを「いわれをあらわしましましたる御すがた」とおっしゃった。いわれは、名号の外にない。</p>
+<p>では、名号はどこから聞こえてくるのか。</p>
+<blockquote>
+<p>たとひわれ仏を得たらんに、十方世界の無量の諸仏、ことごとく咨嗟して、わが名を称せずは、正覚を取らじ。
+（『大経』巻上　<a href="/daikyo-jo#dan07">四十八願</a>）</p>
+<p>十方恒沙の諸仏如来、みなともに無量寿仏の威神功徳の不可思議なることを讃歎したまふ。あらゆる衆生、その名号を聞きて、信心歓喜せんこと、乃至一念せん。
+（『大経』巻下　<a href="/daikyo-ge#dan22">本願成就文</a>）</p>
+</blockquote>
+<p>諸仏が、わが名を称える。その讃歎のすぐあとに、「あらゆる衆生、その名号を聞きて」と続く。</p>
+<p>聞こえてくる名号は、称えられている名号である。</p>
+<p>六字の「南無」を、親鸞聖人はこう読まれた。</p>
+<blockquote>
+<p>ここをもつて帰命は本願招喚の勅命なり。発願回向といふは、如来すでに発願して、衆生の行を回施したまふの心なり。即是其行といふは、すなはち選択本願これなり。
+（行巻　<a href="/kyogyo-gyo#dan34">六字釈</a>）</p>
+</blockquote>
+<p>『尊号真像銘文』にも、同じ読みがある。</p>
+<blockquote>
+<p>「帰命尽十方無碍光如来」ともうすは、「帰命」は南無なり。帰命ともうすは、如来の勅命にしたがいたてまつるなり。
+（『尊号真像銘文』　<a href="/songoshinzomeimon#songoshinzomeimon-06">世尊我一心・帰命尽十方無碍光如来</a>）</p>
+</blockquote>
+<p>南無は、ふつうには衆生が仏に帰命することを言う。私の側の言葉である。それが、如来の勅命になっている。南無阿弥陀仏の六字は、頭から終わりまで、向こうから来た言葉として読まれている。</p>
+<p>阿弥陀仏の四字だけが名号なのではない。南無まで入れた六字の全体が、名号である。</p>
+  </section>
+  <section>
+<h2 id="s5">三　称える名号　一つめの受け取り違い</h2>
+<p>称えることについて、蓮如上人はまず、ただ称えるだけではたすからない、とおっしゃる。</p>
+<blockquote>
+<p>しかれば、世のなかにひとのあまねくこころえおきたるとおりは、ただこえにいだして南無阿弥陀仏とばかりとなうれば、極楽に往生すべきようにおもいはんべり。
+（『御文章』三帖目第四通　<a href="/gobunsho/3#gobunsho-3-04">大聖世尊の章</a>）</p>
+</blockquote>
+<p>そう思っていた人の声が、帖外に残っている。文明三年のお文で、ある俗人が大坊主に、門徒をどう勧化しているのかと尋ねる。</p>
+<blockquote>
+<p>我等が心得おき候分は、弥陀の願力に帰したてまつりて、朝夕念仏を申し、仏御たすけ候え、とだにも申し候えば、往生するぞ、と心得てこそ候え。そのほかは信心とやらんも安心とやらんも存ぜず候。
+（帖外御文章　<a href="/chogaigobunsho-nenki#chogaigobunsho-nenki-007">遺文7</a>）</p>
+</blockquote>
+<p>朝夕念仏を申して、仏御たすけ候えと申せば、往生する。信心も安心も知らない。</p>
+<p>これに答えて俗人が語るのが、のちに五帖目第十通、聖人一流章になる文である。</p>
+<blockquote>
+<p>まず聖人一流の御勧化のおもむきは、信心をもて本とせられ候。そのゆえは、もろもろの雑行をなげすてて、一心に弥陀に帰命すれば、不可思議の願力として仏のかたより往生を治定せしめ給うなり。このくらいを「一念発起すれば正定の聚に入る」とも釈したまえり。このうえには、行住座臥の称名念仏は、如来わが往生をさだめ給う御恩報尽の念仏、と心得べきなり。これを信心決定の人とは申すなり。
+（帖外御文章　<a href="/chogaigobunsho-nenki#chogaigobunsho-nenki-007">遺文7</a>）</p>
+</blockquote>
+<p>「仏のかたより往生を治定せしめ給うなり」。往生を定めるのは、仏のほうである。だから、そのうえの称名は「如来わが往生をさだめ給う御恩報尽の念仏」になる。称えて定めるのではない。定められたから、称える。</p>
+<p>聖人一流章だけを読むと、称名は報謝だと言い切っただけの文に見える。でも、もとのお文では、称えてたすけてもらおうとする念仏への返事だった。</p>
+<p>その十年前、寛正二年のお文には、こうある。</p>
+<blockquote>
+<p>さればこのうえには、たとい名号をとなうるとも、仏たすけたまえとはおもうべからず。ただ弥陀をたのむこころの一念の信心によりて、やすく御たすけあることの、かたじけなさのあまり、弥陀如来の（大悲）御たすけありたる御恩を報じたてまつる念仏なり、とこころうべきなり。
+（帖外御文章　<a href="/chogaigobunsho-nenki#chogaigobunsho-nenki-001">遺文1</a>）</p>
+</blockquote>
+<p>称えるな、とは言われない。称えながら、仏たすけたまえと思うな、と言われる。</p>
+<p>『御一代記聞書』には、もう一歩踏みこんだ言葉がある。</p>
+<blockquote>
+<p>「名号をただとなえて仏にまいらするこころにては、ゆめゆめなし。弥陀をしかと御たすけ候えとたのみまいらすれば、やがて仏の御たすけにあずかるを、南無阿弥陀仏ともうすなり。しかれば御たすけにあずかりたることのありがたさよありがたさよと、こころにおもいまいらするを、くちにいだして南無阿弥陀仏南無阿弥陀仏ともうすを、仏恩を報ずるとはもうすことなり」
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-034">浅井の後室への仰せ</a>）</p>
+</blockquote>
+<p>名号を称えて、仏にさしあげるのではない。その前の条には、こうある。</p>
+<blockquote>
+<p>一、南無阿弥陀仏の六字を、他宗には大善大功徳にてあるあいだ、となえてこの功徳を諸仏菩薩・諸天にまいらせて、その功徳をわがものがおにするなり。一流にはさなし。この六字の名号、わがものにてありてこそ、となえて仏菩薩にまいらすべけれ。
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-033">六字の名号はわがものにあらず</a>）</p>
+</blockquote>
+<p>「わがものがお」とおっしゃる。六字の名号がわがものであってこそ、称えてさしあげることもできよう。名号は、私の持ちものではない。</p>
+<p>一つめの受け取り違いは、ここで分かれる。私の口から出た声を、私の持ちものとして仏に差し出し、その声で往生を買おうとする。そのとき、向こうから来た名号が、こちらから差し出す品物に変わっている。</p>
+<p>称えた数を積むのも、同じである。本願の「乃至十念」を、親鸞聖人はこう釈しておられる。</p>
+<blockquote>
+<p>「乃至十念」ともうすは、如来のちかいの名号をとなえんことをすすめたまうに、遍数のさだまりなきほどをあらわし、時節をさだめざることを衆生にしらせんとおぼしめして、乃至のみことを十念のみなにそえてちかいたまえるなり。
+（『尊号真像銘文』　<a href="/songoshinzomeimon#songoshinzomeimon-01">大経　至心信楽の願</a>）</p>
+</blockquote>
+<p>称えることは、誓われている。けれど、何遍称えたか、いつ称えたかは、往生の条件にされていない。</p>
+  </section>
+  <section>
+<h2 id="s6">四　大行</h2>
+<p>では、称名は往生と関わりのない、ただのお礼なのか。</p>
+<p>親鸞聖人は、行巻のはじめにこう書いておられる。</p>
+<blockquote>
+<p>謹んで往相の回向を按ずるに、大行あり、大信あり。大行とはすなはち無碍光如来の名を称するなり。この行はすなはちこれもろもろの善法を摂し、もろもろの徳本を具せり。極速円満す、真如一実の功徳宝海なり。ゆゑに大行と名づく。しかるにこの行は大悲の願より出づ。すなはちこれ諸仏称揚の願と名づく。また諸仏称名の願と名づく。
+（行巻　<a href="/kyogyo-gyo#dan01">大行とは</a>）</p>
+</blockquote>
+<p>無碍光如来の名を称する。それが大行だ、と。称えることが、行と呼ばれている。</p>
+<p>浄土真宗は信心のご法義だから、行はいらない。そう聞こえることがある。けれど、この書の題は『顕浄土真実教行証文類』である。教と行と証で、題に信の字はない。信巻は、この行のあとに開かれる。総序でも、行が先に出る。</p>
+<blockquote>
+<p>もつぱらこの行に奉へ、ただこの信を崇めよ。
+（総序　<a href="/kyogyo-kyo#dan01">総序</a>）</p>
+</blockquote>
+<p>その行に「大」と付く。わけは、すぐあとに書いてある。「この行は大悲の願より出づ」。諸仏称名の願、第十七願である。</p>
+<p>私が思い立って始めた行ではない。諸仏がわが名を称える、と誓われた願から出てきた行である。十方の諸仏が称えておられる南無阿弥陀仏と、同じ南無阿弥陀仏が、私の口に出ている。</p>
+<blockquote>
+<p>明らかに知んぬ、これ凡聖自力の行にあらず。ゆゑに不回向の行と名づくるなり。
+（行巻　<a href="/kyogyo-gyo#dan69">不回向の行</a>）</p>
+</blockquote>
+<p>凡夫の行でも、聖者の行でもない。私の側から仏へ回し向ける行ではないから、不回向の行と名づける。蓮如上人の「仏にまいらするこころにては、ゆめゆめなし」は、ここから来ている。</p>
+<p>称えているのは私の口である。けれど、その行の主は私ではない。</p>
+<blockquote>
+<p>しかれば名を称するに、よく衆生の一切の無明を破す、よく衆生の一切の志願を満てたまふ。称名はすなはちこれ最勝真妙の正業なり。正業はすなはちこれ念仏なり。念仏はすなはちこれ南無阿弥陀仏なり。南無阿弥陀仏はすなはちこれ正念なりと、知るべし。
+（行巻　<a href="/kyogyo-gyo#dan12">称名破満</a>）</p>
+</blockquote>
+<p>名を称するに、無明を破し、志願を「満てたまふ」。敬語になっている。破るのも満たすのも、称える私ではない。そして称名は正業、正業は念仏、念仏は南無阿弥陀仏、と言葉が移っていって、名号に行き着く。</p>
+<p>その名号は、聞こえるものとして誓われている。親鸞聖人は、行を明かすこの巻に重誓偈を引いておられる。</p>
+<blockquote>
+<p>われ仏道を成るに至りて、名声十方に超えん。究竟して聞ゆるところなくは、誓ふ、正覚を成らじ
+（行巻　<a href="/kyogyo-gyo#dan03">重誓偈</a>）</p>
+</blockquote>
+<p>元照律師の言葉も引いておられる。</p>
+<blockquote>
+<p>いはんやわが弥陀は名をもつて物を摂したまふ。ここをもつて、耳に聞き口に誦するに、無辺の聖徳、識心に攬入す。
+（行巻　<a href="/kyogyo-gyo#dan51">元照律師　名をもって物を接す</a>）</p>
+</blockquote>
+<p>名をもって摂めたまう。耳に聞き、口に称える。</p>
+<p>大行は、口に称えられて、耳に聞こえる名号である。『一念多念文意』には、こういう一句がある。</p>
+<blockquote>
+<p>名号を称すること、とこえひとこえ、きくひと、うたがうこころ一念もなければ、実報土へうまるともうすこころなり。
+（『一念多念文意』　<a href="/ichinentanenmoni#ichinentanenmoni-32">及称名号</a>）</p>
+</blockquote>
+<p>称えることを言いながら、「きくひと」と書いておられる。称える人、ではない。</p>
+<p>私の口から出た南無阿弥陀仏は、私の耳に聞こえる。聞こえてくる名号は、称えられている名号だった。その称える口のうちに、私の口も入っている。</p>
+<p>正信偈では、こうなっている。</p>
+<blockquote>
+<p>本願の名号は正定の業なり。至心信楽の願を因とす。
+（行巻　<a href="/kyogyo-gyo#dan102">正信念仏偈</a>）</p>
+</blockquote>
+<p>往生を定める業は、本願の名号である。因は、至心信楽の願、信心である。称える私の声は、業にも因にも挙げられていない。</p>
+<p>『尊号真像銘文』では、法然聖人の言葉を釈して、こう書いておられる。</p>
+<blockquote>
+<p>「南無阿弥陀仏　往生之業　念仏為本」というは、安養浄刹の往生の正因は、念仏を本とすともうすみことなり。正因というは、浄土へうまるるたねともうすなり。
+（『尊号真像銘文』　<a href="/songoshinzomeimon#songoshinzomeimon-15">日本源空聖人・選択集の文</a>）</p>
+</blockquote>
+<p>因は信心ひとつとおっしゃる親鸞聖人が、往生の正因は念仏、とも書いておられる。言い直しもされない。念仏と信心が、別々の二つとして数えられていない。</p>
+<p>私の往生を定めてくださるのはお念仏だ、と言う。それは間違っていない。ただそのお念仏は、私の声のことではなかった。声になって出てくださっている名号のことだった。</p>
+<p>蓮如上人が報謝とおっしゃったときは、称えている私のこころのほうを言っておられた。</p>
+<blockquote>
+<p>されば南無阿弥陀仏ととなうるこころはいかんぞなれば、阿弥陀如来の御たすけありつるありがたさ、とうとさよとおもいて、それをよろこびもうすこころなりとおもうべきものなり。
+（『御文章』五帖目第二十二通　<a href="/gobunsho/5#gobunsho-5-22">当流勧化章</a>）</p>
+</blockquote>
+<p>「となうるこころはいかんぞなれば」と問うておられる。称える人のこころの話である。仏たすけたまえと思うな、たすけられたありがたさを申せ、と。</p>
+<p>親鸞聖人が大行とおっしゃるのは、称えられている名号のほうである。見ている所が違うから、「大行」と「御恩報尽の念仏」は食い違わない。</p>
+<p>ただ、「報謝」の一語だけを持って帰ると、この大行が見えなくなる。お礼なのだから、しなくてもよい。信心さえあれば、称えるかどうかは二の次だ、と。</p>
+<blockquote>
+<p>真実の信心はかならず名号を具す。名号はかならずしも願力の信心を具せざるなり。
+（信巻　<a href="/kyogyo-shin1#dan50">三心結釈</a>）</p>
+</blockquote>
+<p>信心の体は名号だった。称名を抜いた信心は、体のない信心になる。</p>
+<p>逆は言えない。称えているから信心がある、とは書かれていない。称える私が、称えることを願力から離して私のものにすれば、名号はあっても信心がない。一つめの受け取り違いは、こちらに当たる。</p>
+<p>称えなくてもよい、でもない。称えていればよい、でもない。</p>
+<p>お手紙では、こうである。</p>
+<blockquote>
+<p>弥陀の本願ともうすは、名号をとなえんものをば極楽へむかえんとちかわせたまいたるを、ふかく信じてとなうるがめでたきことにてそうろうなり。信心ありとも、名号をとなえざらんは詮なくそうろう。また一向名号をとなうとも、信心あさくは往生しがたくそうろう。されば念仏往生とふかく信じて、しかも名号をとなえんずるは、うたがいなき報土の往生にてあるべくそうろうなり。
+（『末灯鈔』　<a href="/mattosho#mattosho-15">段15</a>）</p>
+</blockquote>
+<p>信心があっても、名号を称えないのは詮がない。称えても、信心が浅ければ往生しがたい。念仏往生とふかく信じて、しかも称える。報謝なのだから称えなくてもよい、とは、どこにも書かれていない。</p>
+<p>称えることには、もう一つの言い方がある。</p>
+<blockquote>
+<p>「称仏六字」というは、南無阿弥陀仏の六字をとなうるとなり。「即嘆仏」というは、すなわち南無阿弥陀仏をとなうるは、ほめたてまつることばになるとなり。
+（『尊号真像銘文』　<a href="/songoshinzomeimon#songoshinzomeimon-08">智栄の讃</a>）</p>
+</blockquote>
+<p>称えるのは、ほめたてまつることばになる。第十七願は、諸仏がわが名をほめ称える、という願だった。私の口から出る南無阿弥陀仏は、たすけてくれと頼む言葉ではない。諸仏と同じ、ほめる言葉になっている。</p>
+<p>聞書には、こういう一言もある。</p>
+<blockquote>
+<p>「念声是一」ということしらずと、もうしそうろうとき、仰せに、「おもい内にあれば、いろ外にあらわるる」とあり。されば信をえたる体は、すなわち南無阿弥陀仏なりとこころうれば、口も心もひとつなり。
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-004">念声是一</a>）</p>
+</blockquote>
+<p>信をえた体は、南無阿弥陀仏である。口に出るのも、南無阿弥陀仏である。だから口も心もひとつだ、と。</p>
+<p>信心の体である南無阿弥陀仏と、口に出る南無阿弥陀仏が、ここでは一つに言われている。</p>
+  </section>
+  <section>
+<h2 id="s7">五　かたちと名</h2>
+<p>名号のことを、親鸞聖人は仏身のところでも書いておられる。</p>
+<blockquote>
+<p>この如来を方便法身とはもうすなり。方便ともうすは、かたちをあらわし、御なをしめして、衆生にしられしめたまうをもうすなり。すなわち阿弥陀仏なり。
+（『一念多念文意』　<a href="/ichinentanenmoni#ichinentanenmoni-27">方便法身</a>）</p>
+</blockquote>
+<p>かたちをあらわし、御なをしめして、衆生に知らせる。かたちも名も、知らせるために向こうから示されたものである。</p>
+<p>『安心決定鈔』は、蓮如上人が四十余年読んでも読みあかぬとおっしゃった書である（<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-131">聞書 末 段131</a>）。そこに、名号と形像が並べて書いてある。</p>
+<blockquote>
+<p>かるがゆえに念仏の行者、名号をきかば、「あわや、わが往生は成就しにけり。十方衆生往生成就せずは正覚とらじとちかいたまいし法蔵菩薩の正覚の果名なるがゆえに」とおもうべし。また弥陀仏の形像をおがみたてまつらば、「あわや、わが往生は成就しにけり。十方衆生往生成就せずは正覚とらじとちかいたまいし法蔵薩埵の成正覚の御すがたなるゆえに」とおもうべし。
+（『安心決定鈔』本　<a href="/anjinketsujosho-hon#anjinketsujosho-hon-06">名号・形像・極楽の名をきく</a>）</p>
+</blockquote>
+<p>名号を聞いても、形像を拝んでも、思うことは同じである。わが往生は成就しにけり。</p>
+<p>拝むことが、ここでは何かを差し出すこととして書かれていない。拝んだ先に、私の往生がもう成就していると知らされる。四帖目第八通の「その正覚すでに成じたまいしすがたこそ、いまの南無阿弥陀仏なり」と同じところである。</p>
+<p>ただ、読み違えやすい所でもある。往生は十劫の昔にもう成就しているのだから、それを知っていればよい。そう取ることを、蓮如上人ははっきり退けておられる。</p>
+<blockquote>
+<p>されば、いかに十劫正覚のはじめより、われらが往生をさだめたまえることをしりたりというとも、われらが往生すべき他力の信心のいわれをよくしらずば、極楽には往生すべからざるなり。
+（『御文章』二帖目第十一通　<a href="/gobunsho/2#gobunsho-2-11">五重の義章</a>）</p>
+</blockquote>
+<p>『安心決定鈔』も、「名号をきかば」「おがみたてまつらば」と書いている。聞いたところ、拝んだところで、成就しにけりと知らされる。聞くことを抜いた話ではない。</p>
+  </section>
+  <section>
+<h2 id="s8">六　絵像よりは名号</h2>
+<p>それなら、なぜ木像より絵像、絵像より名号なのか。聞書の一条には、わけが書いていない。</p>
+<p>近い所に、覚如上人の『改邪鈔』がある。絵系図をいましめた条である。</p>
+<blockquote>
+<p>いまの真宗においては、もはら自力をすてて他力に帰するをもて宗の極致とするうえに、三業のなかには口業をもて他力のむねをのぶるとき、意業の憶念帰命の一念おこれば、身業礼拝のために、渇仰のあまり瞻仰のために、絵像・木像の本尊をあるいは彫刻し、あるいは画図す。
+（『改邪鈔』　<a href="/gaijasho#gaijasho-03">絵系図のこと</a>）</p>
+<p>本尊なおもて『観経』所説の十三定善の第八の像観よりいでたる丈六八尺随機現の形像をば、祖師あながちに御庶幾御依用にあらず。天親論主の礼拝門の論文、すなわち「帰命尽十方無碍光如来」をもて真宗の御本尊とあがめましましき。
+（『改邪鈔』　<a href="/gaijasho#gaijasho-03">絵系図のこと</a>）</p>
+</blockquote>
+<p>形像は、『観経』の定善の第八、像観から出たものだ、と覚如上人は書いておられる。像観は、心を定めて仏の像を観る行である。親鸞聖人はそれを、とくに望んで用いられることはなかった。御本尊とされたのは、天親菩薩の礼拝門の文、「帰命尽十方無碍光如来」だった、と。</p>
+<p>親鸞聖人はこの「帰命」を、「如来の勅命にしたがいたてまつるなり」と釈しておられた。</p>
+<p>ここからは私の読みになる。</p>
+<p>像は、観ようと思えば、私が観るものになる。観ているのは私の目である。名号は、観るものではない。聞こえてくる。称えられる。十字の名号の頭には「帰命」と書いてあって、その帰命は勅命だと釈されている。本尊そのものが、こちらへ呼びかける言葉になっている。</p>
+<p>けれど、同じ『改邪鈔』の文は、帰命の一念がおこって、絵像・木像の本尊を彫り、描くことを、そのまま書いている。いましめられているのは絵系図、人の姿を描いて安置することで、仏の像ではない。『安心決定鈔』も、名号を聞いても形像を拝んでも、わが往生は成就しにけり、と思うことは同じだった。像もまた「成正覚の御すがた」である。</p>
+<p>だから「絵像よりは名号」は、掛けるものを名号に替えよ、という話ではない。木像の前でも、絵像の前でも、名号の前でも、観る私の目のほうではなく、喚んでくださる声のほうを聞く。その向きを、いちばん紛れなく示しているのが名号だ、ということなのかもしれない。</p>
+<p>もう一つ、聞書にはこういう言葉もある。</p>
+<blockquote>
+<p>一、蓮如上人仰せられ候う、「本尊は掛けやぶれ、聖教はよみやぶれ」と、対句に仰せられ候う。
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-005">本尊は掛けやぶれ</a>）</p>
+</blockquote>
+<p>本尊は、大事にしまっておく宝物ではない。破れるまで掛けて、その前に座るものだ、と。読みやぶる聖教と対にしてある。</p>
+  </section>
+  <section>
+<h2 id="s9">七　拝むこと　二つめの受け取り違い</h2>
+<p>さきの『改邪鈔』の文を、もう一度読む。</p>
+<p>口業をもて他力のむねをのぶるとき、意業の憶念帰命の一念おこれば、身業礼拝のために、渇仰のあまり瞻仰のために、本尊を彫り、描く。</p>
+<p>順がある。他力のむねが説かれ、それを聞いて帰命の一念がおこる。そのあとに、身で礼拝する。礼拝は「渇仰のあまり」から出ている。拝むから帰命がおこるのではない。帰命がおこったから、拝まずにいられない。本尊は、その礼拝のために掛けられる。</p>
+<p>曇鸞大師の『論註』を、親鸞聖人は行巻に引いておられる。『改邪鈔』が「礼拝門の論文」と呼んでいた、その一句の釈である。</p>
+<blockquote>
+<p>〈帰命尽十方無碍光如来〉とは、帰命はすなはちこれ礼拝門なり、尽十方無碍光如来はすなはちこれ讃嘆門なり。
+（行巻　<a href="/kyogyo-gyo#dan19">論註　帰命・讃嘆・回向</a>）</p>
+</blockquote>
+<p>讃嘆門とは「かの如来の名を称す」ことだと、同じ段に書いてある。親鸞聖人が本尊とされた十字の名号は、その一句のうちに、礼拝と称名を両方もっている。拝むことと称えることが、別々の二つの行いとして並んでいるのではない。帰命の一句が、身に出れば礼拝で、口に出れば称名になる。</p>
+<p>続けて、こうある。</p>
+<blockquote>
+<p>ゆゑに知んぬ、帰命はすなはちこれ礼拝なりと。しかるに礼拝はただこれ恭敬にして、かならずしも帰命ならず。帰命はかならずこれ礼拝なり。
+（行巻　<a href="/kyogyo-gyo#dan19">論註　帰命・讃嘆・回向</a>）</p>
+</blockquote>
+<p>帰命は、かならず礼拝になる。けれど礼拝は、ただうやまうだけで、かならずしも帰命ではない。</p>
+<p>手を合わせる形は、帰命がなくてもできる。拝んだから帰命になる、とは言えない。信巻の「名号はかならずしも願力の信心を具せざるなり」と、同じ形をしている。</p>
+<p>では、礼拝は報恩にならないのか。そういう話でもない。覚如上人はこう書いておられた。</p>
+<blockquote>
+<p>この機のうえは、他力の安心よりもよおされて仏恩報謝の起行・作業はせらるべきによりて、行住坐臥を論ぜず、長時不退に到彼岸の謂あり。
+（『改邪鈔』　<a href="/gaijasho#gaijasho-13">二季の彼岸を念仏の時節とすること</a>）</p>
+</blockquote>
+<p>報謝の起行・作業は、称名だけではない。身で拝むことも、そのうちに入るだろう。ただそれは「他力の安心よりもよおされて」「せらるべき」ものだった。私が拝むことで報恩を作り出すのではない。</p>
+<p>二つめの受け取り違いは、ここで分かれる。拝むという私の行いに、報恩の値打ちを積んでいく。今日もお参りした、手を合わせた、だから御恩に報いている。そう数えたとき、拝むことが、仏に差し出す品物になる。「名号をただとなえて仏にまいらするこころにては、ゆめゆめなし」の、称名を礼拝に置きかえただけの形である。</p>
+<p>聞書は、称名についてこう言っていた。</p>
+<blockquote>
+<p>一、信のうえは、仏恩の称名、退転あるまじき事なり。或いは、心よりとうとくありがたく存ずるをば仏恩と思い、ただ念仏の申され候うをば、それほどに思わざること、大なる誤りなり。おのずから念仏の申され候うこそ、仏智の御もよおし、仏恩の称名なれと、仰せごとに候う。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-060">仏智の御もよおし</a>）</p>
+</blockquote>
+<p>ありがたいと思って称えるのが報謝で、ただ口に出るのはそれほどでもない。そう考えるのは大きな誤りだ、と。次の条は、こうである。</p>
+<blockquote>
+<p>一、蓮如上人仰せられ候う。信のうえは、とうとく思いて申す念仏も、また、ふと申す念仏も、仏恩にそなわるなり。他宗には、親のため、またなにのためなんどとて念仏をつかうなり。聖人の御一流には、弥陀をたのむが念仏なり。そのうえの称名は、なにともあれ仏恩になるものなりと仰せられ候うと云々。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-061">他宗の念仏と当流の念仏</a>）</p>
+</blockquote>
+<p>「念仏をつかう」とおっしゃる。親のため、何かのために使う。差し出すのも、使うのも、念仏を私の手に持っている。</p>
+<p>とうとく思って申す念仏も、ふと申す念仏も、「なにともあれ仏恩になるものなり」。報謝は、こちらの気持ちの濃さで量るものではない。拝むのも同じだろう。心をこめて拝んだから報恩が深い、というものでもない。</p>
+<p>それなら、形だけ拝んでいればよいのかというと、それも違う。</p>
+<blockquote>
+<p>一、聖教を拝見もうすも、うかうかとおがみもうすは、その詮なし。
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-089">聖教は句面のごとく</a>）</p>
+</blockquote>
+<p>聖教をおしいただいて拝むだけでは、詮がない。読め、と続く。本尊は掛けやぶれ、聖教はよみやぶれ。拝む形のほうに値打ちは置かれていない。拝む心の濃さのほうにも置かれていない。</p>
+<p>蓮如上人ご自身が、どう拝んでおられたかを伝える条がある。</p>
+<blockquote>
+<p>一、前々住上人は、御門徒の進上物をば御衣の下にて御おがみ候う。また仏の物と思し召し候えば、御自身のめし物までも御足にあたり候えば、御いただき候う。御門徒の進上物、すなわち聖人よりの御あたえと思し召し候うと仰せられ候うと云々。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-179">進上物を拝むこと</a>）</p>
+</blockquote>
+<p>門徒からの進上物を、親鸞聖人からの御あたえと思って拝まれた。差し出すほうの礼ではない。受け取ったほうの拝み方である。</p>
+  </section>
+  <section>
+<h2 id="s10">八　お名号の前で</h2>
+<p>ここからは、私の受け取りである。</p>
+<p>私の往生を定めてくださるのはお念仏だ、と聞いてきた。聖人一流章には、こう書いてある。</p>
+<blockquote>
+<p>そのうえの称名念仏は、如来わが往生をさだめたまいし御恩報尽の念仏とこころうべきなり。
+（『御文章』五帖目第十通　<a href="/gobunsho/5#gobunsho-5-10">聖人一流の章</a>）</p>
+</blockquote>
+<p>定めるのは如来で、私の声ではなかった。けれど、声のないところで定まるのでもなかった。称えることが、そのまま大行と呼ばれている。</p>
+<p>念仏往生というのは、私が称えて往生するということではなく、南無阿弥陀仏が私の上で聞こえ、口に出て、そのまま往生が定まっている、ということなのかもしれない。</p>
+<p>お名号は、その定めが私に届いたかたちである。聞こえて、ご信心の体になる。口に出て、称名になる。木像や絵像のおすがたも、掛かっている六字も、同じ南無阿弥陀仏が前におられるのであって、どれも向こうから来ている。</p>
+<p>称えるのも、拝むのも、こちらから差し出すものではなかった。届いたものに、口が動き、手が合わさる。</p>
+<p>でも、称えているのは私の口で、合わせているのは私の手である。お内仏の前に座った私は、やっぱり何かをしている気でいる。称えた、拝んだ、と数えている。</p>
+<p>聞くほうも同じである。喚び声を聞いているのか、私の声を聞いているだけなのか。私には分けられない。</p>
+<p>「念仏は信心か報恩か」の第二部で、「報恩のお念仏です」と言えば正しいほうに立てた気がする、と書いた。拝むのも同じだ。差し出していません、いただいているだけです。そう言えたとき、私はそれをまた私の正しさにしている。</p>
+<p>木像よりは絵像、絵像よりは名号。観ようとする私の目を、聞くほうへ向け直す言葉だった。向け直されても、私はまた観ようとする。</p>
+<p>分けられないまま、分かったつもりになって、手を合わせてお念仏を申している。</p>
+  </section>
+  <section>
+<h2 id="s11">おわりに</h2>
+<p>まだ確かめていないことを書いておく。</p>
+<p>数えたのは、帖内の八十通だけである。帖外御文章と『御一代記聞書』は、目についた段を引いただけで、全部は拾っていない。</p>
+<p>「木像よりは絵像、絵像よりは名号」のわけは、聞書には書かれていない。六の読みは、『改邪鈔』の文からの私の推し量りである。</p>
+<p>『安心決定鈔』の同じ段は、「一声のところに往生を決定するなり」で結ばれている。一つめの受け取り違いと、字の上ではすぐ隣に見える。その前に「信心おこりぬれば、仏体すなわちわれらが往生の行なるがゆえに」と付いているので、同じことを言っているのではなさそうだ。ただ、まだよく読めていない。</p>
+<p>寛正二年のお文は「仏たすけたまえとはおもうべからず」と言われ、のちのお文は「たすけたまえとたのむ」を信心のすがたとして説かれる。同じ言葉が、退けられるほうから勧められるほうへ移っている。称名の向きの話と、同じ根の話なのだと思う。</p>
+<p>機法一体のこと。「名号」の語が出ない四通に、六字の中身がいちばん詳しく説かれている。『安心決定鈔』との関係もある。これは別のノートにしたい。</p>
+<p>学習ノート「五重の義」の終わりに、五つめの名号を称名と読むか、信心の体と読むか、という宿題を残していた。信心のあとに置かれているのだから、称名でいい。ただその称名は、四つめの信心の体と別のものではない。二つめの善知識から聞いた名号とも、別のものではない。聞こえたものが、口に出ている。五つめに名号が置いてあるのは、はじめに聞いたものへ戻ってきた、ということなのかもしれない。五重の義の文に当てて読み直すことは、まだしていない。</p>
+<p>なんまんだぶ</p>
+  </section>
+  <section>
+<h2 id="s12">凡例</h2>
+<ul>
+<li>聖教の文は、浄土真宗聖教ノート（arcnote.org）の本文から引いた。『教行信証』と『大経』は書き下し、和文の書は現代仮名の欄による。どれも校閲中の下書きである。</li>
+<li>引用の字句は、聖教ノートのデータから抜き出した。振り仮名は外した。長い段は、要る所だけを引いた。引用の中の（　）は聖教ノートの本文のまま。</li>
+<li>数は、帖内御文章の現代仮名の欄を機械で数えたもの。「名号」十三通二十か所、「南無阿弥陀仏」「六字」「六つの字」のどれかが出るのは三十二通。</li>
+<li>帖外御文章の番号は、稲葉昌丸編『蓮如上人遺文』の番号。</li>
+<li>引いた文のあとの地の文は編者の読みで、聖教の文そのものではない。六の後半と八は編者の考えである。</li>
+<li>安心論題（称名報恩・十念誓意ほか）で何が問われてきたかは、論点を知る手がかりにした。このノートの根拠は、どれも聖教の文に置いた。</li>
+</ul>
+  </section>
+  <section>
+<h2 id="s13">引いた文</h2>
+<ul>
+<li><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-069">『御一代記聞書』本　名号と絵像・木像</a></li>
+<li><a href="/gobunsho/3#gobunsho-3-05">『御文章』三帖目第五通　諸仏悲願章</a></li>
+<li><a href="/gobunsho/5#gobunsho-5-13">『御文章』五帖目第十三通　無上甚深章</a></li>
+<li><a href="/kyogyo-shin1#dan21">信巻　至心釈</a></li>
+<li><a href="/gobunsho/4#gobunsho-4-08">『御文章』四帖目第八通　八ヶ条章</a></li>
+<li><a href="/gobunsho/2#gobunsho-2-09">『御文章』二帖目第九通　忠臣貞女章</a></li>
+<li><a href="/gobunsho/1#gobunsho-1-15">『御文章』一帖目第十五通　宗名章</a></li>
+<li><a href="/gobunsho/3#gobunsho-3-06">『御文章』三帖目第六通　唯能常称章</a></li>
+<li><a href="/kyogyo-shin2#dan65">信巻　聞の釈</a></li>
+<li><a href="/daikyo-jo#dan07">『大経』巻上　四十八願</a></li>
+<li><a href="/daikyo-ge#dan22">『大経』巻下　本願成就文</a></li>
+<li><a href="/kyogyo-gyo#dan34">行巻　六字釈</a></li>
+<li><a href="/songoshinzomeimon#songoshinzomeimon-06">『尊号真像銘文』　世尊我一心・帰命尽十方無碍光如来</a></li>
+<li><a href="/gobunsho/3#gobunsho-3-04">『御文章』三帖目第四通　大聖世尊の章</a></li>
+<li><a href="/chogaigobunsho-nenki#chogaigobunsho-nenki-007">帖外御文章　遺文7</a></li>
+<li><a href="/chogaigobunsho-nenki#chogaigobunsho-nenki-001">帖外御文章　遺文1</a></li>
+<li><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-033">『御一代記聞書』本　六字の名号はわがものにあらず</a></li>
+<li><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-034">『御一代記聞書』本　浅井の後室への仰せ</a></li>
+<li><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-004">『御一代記聞書』本　念声是一</a></li>
+<li><a href="/songoshinzomeimon#songoshinzomeimon-01">『尊号真像銘文』　大経　至心信楽の願</a></li>
+<li><a href="/ichinentanenmoni#ichinentanenmoni-32">『一念多念文意』　及称名号</a></li>
+<li><a href="/songoshinzomeimon#songoshinzomeimon-15">『尊号真像銘文』　日本源空聖人・選択集の文</a></li>
+<li><a href="/gobunsho/5#gobunsho-5-22">『御文章』五帖目第二十二通　当流勧化章</a></li>
+<li><a href="/gobunsho/2#gobunsho-2-11">『御文章』二帖目第十一通　五重の義章</a></li>
+<li><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-061">『御一代記聞書』末　他宗の念仏と当流の念仏</a></li>
+<li><a href="/kyogyo-gyo#dan01">行巻　大行とは</a></li>
+<li><a href="/kyogyo-kyo#dan01">総序</a></li>
+<li><a href="/kyogyo-gyo#dan69">行巻　不回向の行</a></li>
+<li><a href="/kyogyo-gyo#dan12">行巻　称名破満</a></li>
+<li><a href="/kyogyo-gyo#dan03">行巻　重誓偈</a></li>
+<li><a href="/kyogyo-gyo#dan51">行巻　元照律師　名をもって物を接す</a></li>
+<li><a href="/kyogyo-shin1#dan50">信巻　三心結釈</a></li>
+<li><a href="/kyogyo-gyo#dan102">行巻　正信念仏偈</a></li>
+<li><a href="/songoshinzomeimon#songoshinzomeimon-08">『尊号真像銘文』　智栄の讃</a></li>
+<li><a href="/mattosho#mattosho-15">『末灯鈔』　段15</a></li>
+<li><a href="/ichinentanenmoni#ichinentanenmoni-27">『一念多念文意』　方便法身</a></li>
+<li><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-131">『御一代記聞書』末　安心決定鈔</a></li>
+<li><a href="/anjinketsujosho-hon#anjinketsujosho-hon-06">『安心決定鈔』本　名号・形像・極楽の名をきく</a></li>
+<li><a href="/gaijasho#gaijasho-03">『改邪鈔』　絵系図のこと</a></li>
+<li><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-005">『御一代記聞書』本　本尊は掛けやぶれ</a></li>
+<li><a href="/kyogyo-gyo#dan19">行巻　論註　帰命・讃嘆・回向</a></li>
+<li><a href="/gaijasho#gaijasho-13">『改邪鈔』　二季の彼岸を念仏の時節とすること</a></li>
+<li><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-060">『御一代記聞書』末　仏智の御もよおし</a></li>
+<li><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-089">『御一代記聞書』本　聖教は句面のごとく</a></li>
+<li><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-179">『御一代記聞書』末　進上物を拝むこと</a></li>
+<li><a href="/gobunsho/5#gobunsho-5-10">『御文章』五帖目第十通　聖人一流の章</a></li>
+</ul>
+  </section>
+  </article>
+  <p class="ai-made">このノートは AI（Claude）を使用してまとめました。</p>
+
+<!--NOTENAV--><a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>
+<script>(function(){var b=document.querySelector(".rbar");if(!b)return;var red=function(){return matchMedia("(prefers-reduced-motion: reduce)").matches};var top=function(e){if(e)e.preventDefault();scrollTo({top:0,behavior:red()?"auto":"smooth"})};b.querySelector(".t").addEventListener("click",function(){top()});var s=b.querySelector(".nsel");s.addEventListener("change",function(){if(s.value)location.href=s.value});var j=b.querySelector(".njump");j.addEventListener("change",function(){var v=j.value;j.value="";if(!v)return;var h=document.getElementById(v);if(h){h.scrollIntoView({behavior:red()?"auto":"smooth"});history.replaceState(null,"","#"+v)}});var t=document.getElementById("totop");t.addEventListener("click",top);var m=document.querySelector(".rsent");if(m&&"IntersectionObserver" in window){new IntersectionObserver(function(es){t.classList.toggle("on",!es[es.length-1].isIntersecting)}).observe(m)}else t.classList.add("on");var fit=function(){document.documentElement.style.setProperty("--nbar",Math.round(b.offsetHeight+12)+"px")};fit();if("ResizeObserver" in window)new ResizeObserver(fit).observe(b)})()</script>
+<!--/NOTENAV-->
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。このノートの文はすべて校閲を続けています。✓は編者が確かめ終えた段です（条件は凡例「<a href="/hanrei#h-kousetsu">校閲と✓</a>」）。</p><p>本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-14</span></p></footer><style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+</body>
+</html>
