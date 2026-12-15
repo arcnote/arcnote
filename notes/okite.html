@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://arcnote.org/notes/okite">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>蓮如上人の掟｜学習ノート｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+.body li[id]{scroll-margin-top:12px}
+.body li:target{background:var(--soft)}
+/* このノートについて：誰が・なぜ作っているか。作り方は凡例へ。入口ページと同じ白地のノート。実際にやっていることだけを、仕組みが整った分から書き足す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px;gap:12px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.top{padding-block:44px 28px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--f-text);font-size:clamp(26px,5.6vw,36px);font-weight:700;margin:0;letter-spacing:.1em;line-height:1.35}
+.lead{font-size:14px;margin:0;max-width:40em}
+section{padding-block:28px 24px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+h2{font-family:var(--f-text);font-size:18px;font-weight:700;letter-spacing:.06em;margin:0}
+.body{font-size:14px;display:grid;gap:8px;max-width:40em}
+p.body{display:block}/* 2026-10-22 段落の中のリンクで行が割れないように */
+.body p,.body ul{margin:0}
+.body ul{padding-left:1.2em;display:grid;gap:4px}
+code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:3px}
+footer{padding-top:24px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+footer p{margin:0}
+/* 体裁の調整（2026-10-18）：説明・注記も本文と同じ幅に。文字を少し大きく、注の行間は詰める */
+body{font-size:16px}
+.lead,.body,.phase,.entry .body,.lead p{max-width:none}
+.body{font-size:15px;line-height:1.8}
+.note{font-size:13.5px;line-height:1.7}
+.ai-note{max-width:none;font-size:13.5px;line-height:1.75}
+dl.layers dd{font-size:14.5px;line-height:1.75}
+.meta,.count,.go{font-size:13px}
+.entry .meta{font-size:13px;line-height:1.65}
+.refs{font-size:13.5px;line-height:1.7}
+ol.log p{font-size:14.5px;line-height:1.75}
+.body li{line-height:1.75}
+footer{font-size:13px;line-height:1.7}
+.body,.note,.ai-note,.meta,.refs,ol.log p,footer,.lead{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.body{font-size:14.5px}}
+.voice{font-family:var(--f-text);font-size:16px;line-height:2;display:grid;gap:10px;padding:16px 18px;background:var(--soft);border-radius:6px}
+.voice p{margin:0}
+.who{font-family:var(--f-text);font-size:17px;letter-spacing:.06em}
+.who small{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin-left:.8em;letter-spacing:.02em}
+</style>
+<meta name="description" content="蓮如上人は、条件を付けないお救いに条件を付けた人だと誤解されることがある。五重の義の「成就せずば」、「たのめば」、宿善、地獄という言葉、掟のお文を、『御文章』と『御一代記聞書』の本文から抜き出して読む学習ノート。掟は「仏法をあるじとし、世間を客人とせよ」から読み、往生の主語がどちらにあるかを確かめる。">
+<style>
+/* 学習ノートの記事（2026-12-07） */
+.crumb{font-size:14px;color:var(--muted);margin:18px 0 0}.crumb a{color:inherit;text-underline-offset:3px}
+header.top .sub{font-family:var(--f-text);font-size:17px;margin:6px 0 0;color:var(--muted)}
+header.top .meta{font-size:13px;color:var(--muted);margin:8px 0 0}
+.notice{border:1px solid var(--rule);border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.8;margin:20px 0;background:var(--soft)}
+.notice p{margin:0 0 4px}
+nav.ntoc{margin:24px 0}nav.ntoc h2{font-size:15px;margin:0 0 6px;font-family:var(--f-ui)}nav.ntoc ol{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9}
+article.note section{margin:36px 0}
+article.note h2{font-family:var(--f-text);font-size:21px;line-height:1.5;margin:0 0 14px;padding-top:6px;border-top:1px solid var(--rule)}
+article.note h3{font-family:var(--f-text);font-size:17px;margin:26px 0 8px}
+article.note p,article.note li{font-family:var(--f-text);font-size:16px;line-height:1.95}
+article.note blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--rule);background:var(--soft)}
+article.note blockquote p{margin:0 0 6px}
+article.note table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+article.note th,article.note td{border:1px solid var(--rule);padding:4px 8px;text-align:left;vertical-align:top}
+article.note a{color:var(--accent);text-underline-offset:3px}
+.ai-made{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+</style>
+<!--META--><meta property="og:type" content="website">
+<meta property="og:site_name" content="浄土真宗聖教ノート">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="蓮如上人の掟｜学習ノート">
+<meta property="og:description" content="蓮如上人は、条件を付けないお救いに条件を付けた人だと誤解されることがある。五重の義の「成就せずば」、「たのめば」、宿善、地獄という言葉、掟のお文を、『御文章』と『御一代記聞書』の本文から抜き出して読む学習ノート。掟は「仏法をあるじとし、世間を客人とせよ」から読み、往生の主語がどちらにあるかを確かめる。">
+<meta property="og:url" content="https://arcnote.org/notes/okite">
+<meta property="og:image" content="https://arcnote.org/og/notes/okite.png?v=fe7c5ca70a">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/META-->
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+  <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> › <a href="/notes/">学習ノート</a> › 蓮如上人の掟</nav>
+  <header class="top">
+    <h1>蓮如上人の掟</h1>
+    <p class="sub">往生に条件を付けられたのか</p>
+    <p class="meta">2026年12月15日</p>
+  </header>
+<!--NOTENAV--><style>.rbar{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--rule);margin:10px -16px 0;padding:0 16px}.rbar .in{padding:7px 0;display:flex;align-items:center;gap:6px 14px}.rbar .t{flex:1 1 auto;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);font-family:var(--f-text);font-size:14px;font-weight:700;letter-spacing:.06em;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rbar .t:hover{color:var(--accent)}.rbar select{flex:0 1 auto;min-width:0;width:13em;max-width:32%;font:inherit;font-family:var(--f-ui);font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line-ui,#767676);border-radius:4px;padding:6px 8px}@media (max-width:600px){.rbar .in{flex-wrap:wrap;padding:6px 0 8px}.rbar .t{flex:1 0 100%}.rbar select{flex:1 1 0;width:auto;max-width:none}}article.note h2[id]{scroll-margin-top:var(--nbar,64px)}.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--muted);display:grid;place-items:center;text-decoration:none;font-size:18px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:5;transform:translateY(calc(100% + 40px));will-change:transform}.totop.on{transform:translateY(0)}.totop:hover{color:var(--accent);border-color:var(--accent)}.totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}nav.volnext{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:8px 0 40px}nav.volnext a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid var(--line-ui,#767676);border-radius:8px;font-family:var(--f-text);font-size:17px;color:var(--ink);text-decoration:none}nav.volnext a.nx{margin-left:auto;font-weight:700}nav.volnext a small{font-family:var(--f-ui);font-size:13px;font-weight:400;color:var(--muted);margin-right:.7em}nav.volnext a:hover,nav.volnext a:focus-visible{color:var(--accent);border-color:var(--accent)}@media print{.rbar,.totop,nav.volnext{display:none}}</style>
+<div class="rsent" aria-hidden="true"></div><div class="rbar" role="navigation" aria-label="学習ノートの中の移動"><div class="in"><button type="button" class="t" aria-label="ページの頭へ（蓮如上人の掟）">蓮如上人の掟</button><select class="nsel" aria-label="学習ノートを選ぶ"><option value="" selected>学習ノート…</option><option value="/notes/">学習ノートの一覧</option><option value="/notes/okite" disabled>蓮如上人の掟（このノート）</option><option value="/notes/myogo">称えれば往生するのか</option><option value="/notes/nenbutsu-shinjin-hoon-3">念仏は信心か報恩か　第三部</option><option value="/notes/nenbutsu-shinjin-hoon-2">念仏は信心か報恩か　第二部</option><option value="/notes/nenbutsu-shinjin-hoon-1">念仏は信心か報恩か　第一部</option><option value="/notes/seikakuhoin">聖覚法印の言葉</option><option value="/notes/gojunogi">五重の義</option><option value="/notes/rinjugyogi">臨終行儀</option></select><select class="njump" aria-label="目次"><option value="">目次…</option><option value="s2">はじめに</option><option value="s3">一　五重の義を読み直す</option><option value="s4">二　なにのようもなく</option><option value="s5">三　「たのめば」</option><option value="s6">四　宿善</option><option value="s7">五　地獄</option><option value="s8">六　掟</option><option value="s9">七　主語</option><option value="s10">八　善にも、悪にも</option><option value="s11">おわりに</option><option value="s12">凡例</option><option value="s13">引いた文</option></select></div></div><!--/NOTENAV-->
+  <nav class="ntoc" aria-label="目次"><h2>目次</h2>
+    <ol>
+      <li><a href="#s2">はじめに</a></li>
+      <li><a href="#s3">一　五重の義を読み直す</a></li>
+      <li><a href="#s4">二　なにのようもなく</a></li>
+      <li><a href="#s5">三　「たのめば」</a></li>
+      <li><a href="#s6">四　宿善</a></li>
+      <li><a href="#s7">五　地獄</a></li>
+      <li><a href="#s8">六　掟</a></li>
+      <li><a href="#s9">七　主語</a></li>
+      <li><a href="#s10">八　善にも、悪にも</a></li>
+      <li><a href="#s11">おわりに</a></li>
+      <li><a href="#s12">凡例</a></li>
+      <li><a href="#s13">引いた文</a></li>
+    </ol>
+  </nav>
+  <article class="note">
+  <section>
+<h2 id="s2">はじめに</h2>
+<p>学習ノート「名号」の終わりに、宿題を一つ書いた。</p>
+<p>五重の義の五つめの名号は、信心のあとに置かれているのだから、称名でいい。ただその称名は、四つめの信心の体とも、二つめの善知識から聞いた名号とも、別のものではない。五つめに名号が置いてあるのは、はじめに聞いたものへ戻ってきた、ということなのかもしれない。そこまで書いて、五重の義の文に当てて読み直すことは、まだしていなかった。</p>
+<p>読み直そうとすると、先に目に入る言葉がある。</p>
+<blockquote>
+<p>この五重の義成就せずば、往生はかなうべからずとみえたり。
+（『御文章』二帖目第十一通　<a href="/gobunsho/2#gobunsho-2-11">五重の義章</a>）</p>
+</blockquote>
+<p>五つそろわなければ、往生はかなわない。字のとおりなら、条件である。</p>
+<p>蓮如上人には、こういう言葉が多い。信心を獲得せずば、無間地獄に堕在すべきものなり。この三ケ条を本としない人は、当山への出入を停止する。無宿善の機は信心をとりがたし。</p>
+<p>だから、蓮如上人は往生に条件を付けた、と言われる。掟をいくつも定めて、守らなければ往生できないことにした。地獄に堕ちると脅した、と。</p>
+<p>大きな誤解である。</p>
+<p>阿弥陀如来のお救いには、条件が付いていない。蓮如上人は、そこに条件を付けてはおられない。掟はある。地獄という言葉もある。あるけれど、その心は違う。</p>
+<p>誤解されやすいお文と『御一代記聞書』の条を、ここに並べておく。</p>
+  </section>
+  <section>
+<h2 id="s3">一　五重の義を読み直す</h2>
+<p>五重の義が出てくる所を、前後ごと引く。</p>
+<blockquote>
+<p>そもそも善知識の能というは、一心一向に弥陀に帰命したてまつるべしと、ひとをすすむべきばかりなり。これによりて五重の義をたてたり。一には宿善、二には善知識、三には光明、四には信心、五には名号。この五重の義成就せずば、往生はかなうべからずとみえたり。されば善知識というは、阿弥陀仏に帰命せよといえるつかいなり。宿善開発して善知識にあわずば、往生はかなうべからざるなり。しかれども、帰するところの弥陀をすてて、ただ善知識ばかりを本とすべきこと、おおきなるあやまりなりとこころうべきものなり。
+（『御文章』二帖目第十一通　<a href="/gobunsho/2#gobunsho-2-11">五重の義章</a>）</p>
+</blockquote>
+<p>五つを挙げる前に、「善知識の能」が言われている。善知識にできるのは、弥陀に帰命したてまつるべしと人にすすめることだけである。五つを挙げたあとにも、善知識は「阿弥陀仏に帰命せよといえるつかい」だと重ねてある。</p>
+<p>使いが運んでくるのは、「帰命せよ」の一言である。その帰命を、親鸞聖人はこう釈しておられる。</p>
+<blockquote>
+<p>ここをもつて帰命は本願招喚の勅命なり。
+（行巻　<a href="/kyogyo-gyo#dan34">六字釈</a>）</p>
+</blockquote>
+<p>帰命は、本願が喚んでおられる勅命である。南無阿弥陀仏の南無が帰命なのだから、善知識の口から聞こえる「帰命せよ」は、名号の喚び声である。二つめの善知識のところで、名号はもう聞こえている。</p>
+<p>五重の義のもとになった『浄土見聞集』は、そこをこう書いている。</p>
+<blockquote>
+<p>善知識にあいて、本願相応のことわりをきくとき、一念もうたがうこころのなきは、これすなわち摂取の心光、行者の心中を照護して、すてたまわざるゆえなり。光明は智慧なり。この光明智相より信心を開発したまうゆえに、信心は仏智なり。仏智よりすすめられたてまつりて、くちに名号はとなえらるるなり。これさらに行者の心よりおこりてもうす念仏にはあらず。
+（『浄土見聞集』　<a href="/jodokenmonshu#jodokenmonshu-06">段6「善知識・光明・信心・名号」</a>）</p>
+</blockquote>
+<p>「きくとき」の一句に、後ろの三つが入っている。聞いてうたがうこころがないのは、摂取の心光が照らしておられるからで、その光明から信心が開かれ、その仏智にすすめられて名号が口に出る。光明、信心、名号と名は分かれているけれど、順に別のことが起こるようには書かれていない。聞こえた、という一つのことが、三つの名で言われている。</p>
+<p>次の段は、もっと短い。</p>
+<blockquote>
+<p>されば善知識にあいたてまつり、法をききて領解するとき、往生はさだまるなり。
+（『浄土見聞集』　<a href="/jodokenmonshu#jodokenmonshu-07">段7「他力の信心と正定聚」</a>）</p>
+</blockquote>
+<p>五つ数えたものが、「法をききて領解するとき」の一つにたたまれている。</p>
+<p>五つめの名号は、やはり称名である。「くちに名号はとなえらるるなり」とある。そしてその名号は、善知識から聞いた「帰命せよ」と別のものではなかった。聞こえたものが、口に出ている。「名号」の終わりに書いたことは、もとの文の上でも、そうなっていた。</p>
+<p>「成就せずば、往生はかなうべからず」に戻る。</p>
+<p>五つのうち、私が用意するものは一つもない。これは学習ノート「五重の義」の八に書いた。宿善は光明のお育て、善知識は弥陀の使い、信心は仏智で、名号は仏智にすすめられて口に出る。</p>
+<p>二帖目第十一通で「かなうべからず」は二度言われている。二度めは「宿善開発して善知識にあわずば、往生はかなうべからざるなり」で、すぐに「しかれども」と続く。帰するところの弥陀をすてて、ただ善知識ばかりを本とするのは、おおきなるあやまりである、と。</p>
+<p>善知識がいなければ、聞こえない。けれど善知識は使いである。「かなうべからず」は、私の前に五つの関門を立てた言葉ではない。使いを本にしてしまった人と、十劫のむかしの話を知っていることを信心にしてしまった人に、まだ聞こえていないものがある、と知らせる言葉である。</p>
+  </section>
+  <section>
+<h2 id="s4">二　なにのようもなく</h2>
+<p>往生に何がいるのかは、蓮如上人ご自身が何度も書いておられる。</p>
+<blockquote>
+<p>そもそも、その信心をとらんずるには、さらに智慧もいらず、才学もいらず、富貴も貧窮もいらず、善人も悪人もいらず、男子も女人もいらず。ただもろもろの雑行をすてて正行に帰するをもって本意とす。その正行に帰すというは、なにのようもなく、弥陀如来を一心一向にたのみたてまつることわりばかりなり。かように信ずる衆生を、あまねく光明のなかに摂取してすてたまわずして、一期のいのちつきぬれば、かならず浄土におくりたまうなり。この一念の安心ひとつにて浄土に往生することの、あらようもいらぬとりやすの安心や。
+（『御文章』二帖目第七通　<a href="/gobunsho/2#gobunsho-2-07">易往而無人章</a>）</p>
+</blockquote>
+<p>智慧もいらない。才学もいらない。富貴も貧窮も、善人も悪人も、男子も女人もいらない。</p>
+<p>「なにのようもなく」「なにのわずらいもなく」。帖内の八十通のうち、二十四通にこの言葉がある。信心とはどういうことか、と問うて、答えのはじめに置かれることが多い。</p>
+<p>「往生せず」と書かれた三帖目第三通にも、ある。</p>
+<blockquote>
+<p>ただこえにいだして念仏ばかりをとなうるひとは、おおようなり。それは極楽には往生せず。この念仏のいわれをよくしりたるひとこそ、ほとけにはなるべけれ。なにのようもなく、弥陀をよく信ずるこころだにもひとつにさだまれば、やすく浄土へはまいるべきなり。
+（『御文章』三帖目第三通　<a href="/gobunsho/3#gobunsho-3-03">性光門徒章</a>）</p>
+</blockquote>
+<p>「往生せず」の二つあとの文が、「なにのようもなく」である。同じお文の、同じ所に並んでいる。</p>
+<p>『御一代記聞書』には、こうある。</p>
+<blockquote>
+<p>一、他宗には法にあいたるを宿縁という。当流には信をとることを宿善という。信心をうること肝要なり。されば、この御おしえには群機をもらさぬゆえに、弥陀の教をば弘教ともいうなり。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-116">宿善と信心</a>）</p>
+</blockquote>
+<p>群機をもらさぬ。どんな人ももらさない教えだ、とおっしゃる。強い言葉も掟も、この上に書かれている。</p>
+  </section>
+  <section>
+<h2 id="s5">三　「たのめば」</h2>
+<p>「なにのようもなく」のあとには、たいてい、弥陀をたのめ、と続く。たのめば、たすけたまう。たのむことが、条件に見える。「この信心を獲得せずば、極楽には往生せずして」も、同じ形をしている。</p>
+<blockquote>
+<p>このゆえに、阿弥陀如来のおおせられけるようは、「末代の凡夫、罪業のわれらたらんものは、つみはいかほどふかくとも、われを一心にたのまん衆生をば、かならずすくうべし」とおおせられたり。
+（『御文章』四帖目第九通　<a href="/gobunsho/4#gobunsho-4-09">疫癘章</a>）</p>
+</blockquote>
+<p>『御一代記聞書』は、この言い方を取り上げている。</p>
+<blockquote>
+<p>一、聖人の御一流は、阿弥陀如来の御掟なり。されば御文には、「阿弥陀如来の仰せられけるようは」と、あそばされ候う。
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-075">阿弥陀如来の御掟</a>）</p>
+</blockquote>
+<p>「われを一心にたのまん衆生をば、かならずすくうべし」は、蓮如上人が付けられた決まりではない。阿弥陀如来の仰せである。聞書では、上人の仰せを「御掟」と書く条がいくつもある。ここではその字が、如来の仰せに使われている。</p>
+<p>では、その「たのむ」こころは、どこから出るのか。</p>
+<blockquote>
+<p>一、「真実信心の称名は　弥陀回向の法なれば　不回向となづけて　自力の称念きらわるる」というは、弥陀のかたより、たのむこころも、とうとやありがたやと念仏もうすこころも、みなあたえたまうゆえに、とやせんかくやせんとはからうて念仏もうすは、自力なればきらうなりと、仰せそうろうなり。
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-036">不回向</a>）</p>
+</blockquote>
+<p>たのむこころも、念仏もうすこころも、みな弥陀のかたよりあたえたまう。お文にも、同じことが書いてある。</p>
+<blockquote>
+<p>しかるに、この光明の縁にもよおされて、宿善の機ありて、他力の信心ということをば、いますでにえたり。これしかしながら、弥陀如来の御かたよりさずけましましたる信心とは、やがてあらわにしられたり。
+（『御文章』二帖目第十三通　<a href="/gobunsho/2#gobunsho-2-13">我宗名望章</a>）</p>
+<p>おおよそ当家には、一念発起・平生業成と談じて、平生に弥陀如来の本願のわれらをたすけたまうことわりをききひらくことは、宿善の開発によるがゆえなりとこころえてのちは、わがちからにてはなかりけり、仏智他力のさずけによりて、本願の由来を存知するものなりとこころうるが、すなわち平生業成の義なり。
+（『御文章』一帖目第四通　<a href="/gobunsho/1#gobunsho-1-04">自問自答章</a>）</p>
+</blockquote>
+<p>条件というのは、こちらが先に満たして、向こうがそれに応じるものである。たのめば、たすける。字の形はそうなっている。けれど、たのむこころが向こうから与えられるのなら、こちらが先に満たすものが残らない。</p>
+<p>「たのめ」は、善知識の口から聞こえた「帰命せよ」と同じ、喚び声である。</p>
+<blockquote>
+<p>一、南殿にて、人々より合い、心中をなにかとあつかい申す所へ、前々住上人御出で候いて仰せられ候う。「何事をいうぞ。ただ何事のあつかいも思いすてて、一心に弥陀をうたがいなくたのむばかりにて、往生は仏のかたより定めましますぞ。その証は南無阿弥陀仏よ。このうえは何事をかあつかうべきぞ」と仰せられ候う。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-055">何事をいうぞ</a>）</p>
+</blockquote>
+<p>人々が寄り合って、心中をなにかと扱っている。そこへ「何事をいうぞ」とおっしゃる。往生は仏のかたより定めましますぞ。その証は南無阿弥陀仏よ。</p>
+  </section>
+  <section>
+<h2 id="s6">四　宿善</h2>
+<p>「無宿善の機は信心をとりがたし」。生まれる前から、救われる人と救われない人が分けてあるように聞こえる。</p>
+<p>学習ノート「五重の義」の三に、宿善は縁であって因ではないこと、三帖目第十二通は勧化する人に向けて書かれたお文であることを書いた。『御一代記聞書』の、宿善にも遅い早いがある、きのうあらわす人もあり、きょうあらわす人もある、という条も、そこに引いた。</p>
+<p>ここでは一つだけ足す。八ケ条のお文の前書きである。</p>
+<blockquote>
+<p>ただし無宿善の機にいたりては、ちからおよばず。しかりといえども、無二の懺悔をいたし、一心の正念におもむかば、いかでか聖人の御本意に達せざらんものをや。
+（『御文章』四帖目第八通　<a href="/gobunsho/4#gobunsho-4-08">八ヶ条章</a>）</p>
+</blockquote>
+<p>「ちからおよばず」のすぐあとが、「しかりといえども」である。無宿善と言い置いて、そこで話を閉じておられない。</p>
+<p>無宿善は、あの人は救われない、と決める言葉としては使われていない。まだひらいていない、という言葉である。だから聞書の条は「信・不信ともに、仏法を心に入れて聴聞申すべきなり」と結ばれていた。</p>
+  </section>
+  <section>
+<h2 id="s7">五　地獄</h2>
+<p>「往生せず」「地獄におちん」が誰に向けて言われているか、言っている人がどこに立っているかは、学習ノート「念仏は信心か報恩か」の第三部に書いた。ここでは、地獄という字がどこに出るかを数えておく。</p>
+<p>帖内の八十通で「地獄」の字が出るのは、八通である。三途・悪趣を足しても十通で、どれも一帖目と二帖目にある。文明三年から六年のお文である。三帖目から五帖目までの五十通には、一度も出ない。</p>
+<p>八通のうち、強い言葉は三通にある。坊主と門徒が「師・弟子ともに」地獄におちん、と歎かれた一帖目第十一通。信心を獲得せずば無間地獄に堕在すべきものなり、の二帖目第二通。秘事法門を信ずるものは無間地獄にしずむ、の二帖目第十四通。第三部に引いたのは、この三通である。</p>
+<p>あとの五通は、向きが違う。</p>
+<p>一帖目第十四通は、他人の法をそしれば、戒をたもつ人でも地獄の苦をまぬがれない、という『智論』の文で、他宗をそしるな、という誡めに引かれている。二帖目第三通は、神明は「信もなき衆生のむなしく地獄におちんことをかなしみおぼしめして」神とあらわれた、という話である。二帖目第九通は「地獄ならではおもむくべきかたもなき身」で、わが身のことを言う。二帖目第十二通は、人間の五十年は四王天の一日一夜、四王天の五十年は等活地獄の一日一夜、という無常の話。</p>
+<p>残る一つが、二帖目第四通である。</p>
+<blockquote>
+<p>かるがゆえに、如来の誓願を信じて一念の疑心なきときは、いかに地獄へおちんとおもうとも、弥陀如来の摂取の光明におさめとられまいらせたらん身は、わがはからいにて地獄へもおちずして、極楽にまいるべき身なるがゆえなり。
+（『御文章』二帖目第四通　<a href="/gobunsho/2#gobunsho-2-04">横截五悪趣章</a>）</p>
+</blockquote>
+<p>いかに地獄へおちんとおもうとも、おちられない。わがはからいでは、地獄へも行けない。人を脅すための地獄なら、こうは書かれない。</p>
+<p>『御一代記聞書』で地獄の字が出るのは、二条だけである。一つは慶聞坊の言葉で、蓮如上人の仰せは一条だけになる。</p>
+<blockquote>
+<p>一、天王寺の土塔会、前々住上人ご覧候いて仰せられ候う。「あれほどの多き人ども、地獄へおつべし」と、不便に思しめし候う由仰せられ候う。また「そのなかに御門徒の人は仏になるべし」と仰せられ候う。これまたありがたき仰せにて候う。
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-118">天王寺の土塔会</a>）</p>
+</blockquote>
+<p>「不便に思しめし候う」とある。かわいそうに、と思われたのである。</p>
+<p>「御門徒の人は仏になるべし」は、字のとおりなら、門徒かどうかで分かれる言い方である。けれど三帖目第十二通には「いかにむかしより当門徒にその名をかけたるひとなりとも、無宿善の機は信心をとりがたし」とある。名をかけているかどうかの話ではない。</p>
+<p>ご病中の仰せも残っている。</p>
+<blockquote>
+<p>一、蓮如上人、御病中の時仰せられ候う。御自身何事も思しめしのこさるることなしと。ただし御兄弟のうち、その外誰にも信のなきを、かなしく思しめし候う。世間には、よみじのさわりということあり。我においては、往生すとも、それなし。ただ信のなき事、これを歎かわしく思しめし候うと仰せられ候うと。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-093">よみじのさわり</a>）</p>
+</blockquote>
+<p>ご自身の往生に、さわりはない。ただ信のない人のあることが歎かわしい、と。</p>
+<p>脅しは、人を怖がらせて、こちらの思うように動かすための言葉である。蓮如上人の地獄は、不便に思しめし、歎かわしく思しめす所から出ている。言っておられるご本人が、「地獄ならではおもむくべきかたもなき身」に立っておられる。</p>
+<p>地獄に堕ちる、というお言葉はある。あるけれど、脅しではない。</p>
+  </section>
+  <section>
+<h2 id="s8">六　掟</h2>
+<p>掟のお文は、帖内にいくつもある。いちばん短いのが二帖目第六通で、全部引く。</p>
+<blockquote>
+<p>抑、当流の他力信心のおもむきをよく聴聞して決定せしむるひと、これあらば、その信心のとおりをもって心底におさめおきて、他宗他人に対して沙汰すべからず。また路次大道、われわれの在所なんどにても、あらわにひとをもはばからず、これを讃嘆すべからず。つぎには、守護・地頭方にむきても、われは信心をえたりといいて疎略の義なく、いよいよ公事をまったくすべし。また諸神・諸仏・菩薩をもおろそかにすべからず。これみな南無阿弥陀仏の六字のうちにこもれるがゆえなり。ことに、ほかには王法をもっておもてとし、内心には他力の信心をふかくたくわえて、世間の仁義をもって本とすべし。これすなわち当流にさだむるところのおきてのおもむきなりとこころうべきものなり。
+（『御文章』二帖目第六通　<a href="/gobunsho/2#gobunsho-2-06">掟章</a>）</p>
+</blockquote>
+<p>書き出しは「他力信心のおもむきをよく聴聞して決定せしむるひと、これあらば」である。掟は、信心が決定した人に向けて言われている。往生するために守る掟ではない。</p>
+<p>終わり近くに「ほかには王法をもっておもてとし、内心には他力の信心をふかくたくわえて」とある。外と内とに分けてある。この分け方を、『御一代記聞書』は別の言葉で伝えている。</p>
+<blockquote>
+<p>一、仏法をあるじとし、世間を客人とせよといえり。仏法のうえよりは、世間のことは、時にしたがい相はたらくべき事なりと云々。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-039">仏法をあるじとせよ</a>）</p>
+</blockquote>
+<p>仏法があるじで、世間は客人である。世間のことは「時にしたがい相はたらく」。客人は、その時その時にふさわしくもてなす。掟章に並んでいた、守護・地頭に疎略にするな、公事をまったくせよ、というのは、客人のもてなし方である。</p>
+<p>もてなし方をいくら守っても、客人があるじになるわけではない。掟は客人の側の話で、往生はあるじの側の話である。掟が往生の条件にならないのは、そこが違うからである。</p>
+<p>あるじと客人という言い方は、法然聖人にある。</p>
+<blockquote>
+<p>しかれどもいまだ煩悩具足の我等なれば、かくは心得たれども、常に煩悩は発るなり。発れども、煩悩をば心の客人とし、念仏をば心の主としつれば、あながちに往生をばさえぬなり。煩悩を心の主として、念仏を心の客人とする事は、雑毒虚仮の善にて、往生には嫌わるるなり。
+（『和語灯録』巻第二　七箇条起請文　<a href="/wagotoroku-2#wagotoroku-2-22">煩悩は客人、念仏は主</a>）</p>
+</blockquote>
+<p>煩悩は常に発る。発るな、とはおっしゃらない。追い出せ、ともおっしゃらない。客人は来る。ただ、あるじの座に据えるな、とおっしゃる。</p>
+<p>客人をなくせ、という話ではなかった。主と客が逆になることが、戒められている。</p>
+<p>蓮如上人の掟が戒めているのも、世間があるじになった姿である。報恩講のお文に、「開山聖人のさだめおかれし御掟」として引かれる言葉がある。</p>
+<blockquote>
+<p>「たとい牛盗人とはよばるとも、仏法者・後世者とみゆるようにふるまうべからず。また、ほかには仁義礼智信をまもりて王法をもってさきとし、内心にはふかく本願他力の信心を本とすべき」
+（『御文章』三帖目第十一通　<a href="/gobunsho/3#gobunsho-3-11">毎年不闕章</a>）</p>
+</blockquote>
+<p>牛盗人と呼ばれてもいいから、仏法者・後世者と見えるようにふるまうな。立派な念仏者に見えることを求める掟ではない。その逆である。お文は、この御掟に背いた姿をこう書いている。</p>
+<blockquote>
+<p>近代このごろのひとの仏法しりがおの体たらくをみおよぶに、外相には仏法を信ずるよしをひとにみえて、内心には、さらにもって当流安心の一途を決定せしめたる分なくして、あまさえ相伝もせざる聖教を、わが身の字ちからをもってこれをよみて、しらぬえせ法門をいいて、自他の門徒中を経回して虚言をかまえ、結句、本寺よりの成敗と号して人をたぶろかし、物をとりて当流の一義をけがす条、真実真実あさましき次第にあらずや。
+（『御文章』三帖目第十一通　<a href="/gobunsho/3#gobunsho-3-11">毎年不闕章</a>）</p>
+</blockquote>
+<p>外相には仏法を信ずるよしを人に見せて、内心には安心がない。聖教を読んでまわり、物をとる。仏法が、人に見せるものになり、物をとる手だてになっている。世間があるじで、仏法が客人である。</p>
+<p>掟章の「われは信心をえたりといいて」も、同じ姿である。信心をえたことを、世間で通す札にしている。他宗他人に対して沙汰する、路次大道であらわに讃嘆する、というのも、仏法を人の前で振りまわすことだ。</p>
+<p>八ケ条のお文の前書きには、こうある。</p>
+<blockquote>
+<p>これによりて、このごろ真宗の念仏者と号するなかに、まことに心底より当流の安心決定なきあいだ、あるいは名聞、あるいはひとなみに報謝をいたすよしの風情これあり。もってのほか、しかるべからざる次第なり。
+（『御文章』四帖目第八通　<a href="/gobunsho/4#gobunsho-4-08">八ヶ条章</a>）</p>
+</blockquote>
+<p>名聞と、ひとなみ。報謝までが、人の目のためになっている。</p>
+<p>人の目でなく、仏に向けていても、同じことが起こる。</p>
+<blockquote>
+<p>一、蓮如上人仰せられ候う。仏法にはまいらせ心わろし。これをして御心に叶わんと思う心なり。仏法のうえは、何事も報謝と存ずべきなりと云々。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-017">まいらせ心わろし</a>）</p>
+</blockquote>
+<p>「これをして御心に叶わんと思う心」。これだけのことをしたのだから、と差し出す心である。差し出す先が世間でなく仏であっても、私の差し出すものがあるじの座に坐っている。</p>
+<p>往生に条件を探す心は、この「まいらせ心」である。掟を守ったから往生できる、と思うなら、その掟は、掟が戒めている当のものになる。</p>
+<p>守らなければ、どうなるのか。三ケ条のお文には、こうある。</p>
+<blockquote>
+<p>右、斯三ケ条のむねをまもりて、ふかく心底にたくわえて、これをもって本とせざらんひとびとにおいては、この当山へ出入を停止すべきものなり。
+（『御文章』二帖目第三通　<a href="/gobunsho/2#gobunsho-2-03">神明三箇条の章</a>）</p>
+</blockquote>
+<p>吉崎の山への出入りを止める、とある。往生できない、とは書かれていない。</p>
+<p>その三ケ条は、諸法・諸宗を誹謗するな、諸神・諸仏・菩薩をかろしめるな、と来て、三つめが「信心をとらしめて報土往生をとぐべき事」である。掟の中身が、信心をとることになっている。同じお文の結びは、こうである。</p>
+<blockquote>
+<p>しかれば、祖師聖人御相伝一流の肝要は、ただこの信心ひとつにかぎれり。これをしらざるをもって他門とし、これをしれるをもって真宗のしるしとす。
+（『御文章』二帖目第三通　<a href="/gobunsho/2#gobunsho-2-03">神明三箇条の章</a>）</p>
+</blockquote>
+<p>「ただこの信心ひとつにかぎれり」と書かれたお文が、掟のお文である。</p>
+<p>ふるまいを細かく止めておられる所もある。八ケ条のお文の、酒の条。</p>
+<blockquote>
+<p>あながちに酒をのむ人を停止せよというにはあらず。仏法につけ門徒につけ、重杯なれば、かならずややもすれば酔狂のみ出来せしむるあいだ、しかるべからず。
+（『御文章』四帖目第八通　<a href="/gobunsho/4#gobunsho-4-08">八ヶ条章</a>）</p>
+</blockquote>
+<p>飲むな、というのではない。酔って、仏法と門徒のうえに障りが出るからだ、とわけが付いている。</p>
+<p>『御一代記聞書』に、こういう条がある。</p>
+<blockquote>
+<p>一、前々住上人には、何たるものをも、あわれみかわゆく思し召し候う。大罪人とて人を殺し候うこと、一段御悲しみ候う。存命もあらば心中をなおすべしと仰せられ候いて、御勘気候いても、心中をだにもなおり候えば、やがて御宥免候うと云々。
+（『御一代記聞書』末　<a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-121">大罪人をあわれむこと</a>）</p>
+</blockquote>
+<p>御勘気は、お咎めである。心中がなおれば、やがてお許しになった。人を閉め出すための掟ではなかった。</p>
+<p>門徒が口に出して述べる領解の文がある。蓮如上人のお文と決まったものではないが、掟の置かれる場所がよくわかる。</p>
+<blockquote>
+<p>もろもろの雑行雑修自力のこころをふりすてて、一心に阿弥陀如来、我らが今度の一大事の後生おたすけそうらえと、たのみもうしてそうろう。たのむ一念のとき、往生一定、おたすけ治定と存じ、このうえの称名は御恩報謝とよろこびもうしそうろう。このおんことわり聴聞もうしわけそうろうこと、御開山聖人御出世の御恩、次第相承の善知識の浅からざる御勧化の御恩と、ありがたく存じそうろう。このうえは、定めおかせらるる御おきて、一期をかぎりまもりもうすべくそうろう。
+（帖外御文章　真偽未定　<a href="/chogaigobunsho-gi#chogaigobunsho-gi-01s3">もろもろの雑行雑修自力のこころを</a>）</p>
+</blockquote>
+<p>たのむ一念に往生一定、そのうえの称名は御恩報謝、そして聴聞させてくださった御恩。そこまで述べて、「このうえは」と掟が来る。順が逆になることはない。</p>
+<p>では、仏法をあるじとするとき、私は何をするのか。</p>
+<blockquote>
+<p>一、時節到来ということ、用心をもして、その上に事の出来候うを、時節到来とはいうべし。無用心にて出来候うを、時節到来とはいわぬことなり。聴聞を心がけてのうえの、宿善・無宿善ともいうことなり。ただ信心は、きくにきわまることなる由、仰せの由候う。
+（『御一代記聞書』本　<a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-105">時節到来</a>）</p>
+</blockquote>
+<p>「聴聞を心がけてのうえの、宿善・無宿善」は、聴聞が条件のように聞こえる。けれど結びは「ただ信心は、きくにきわまる」である。</p>
+<p>聞くことは、私が何かを差し出すことではない。あるじの言葉が、耳に入ることである。仏法をあるじとするとき、私のすることは残っていない。ただ聞くのみである。</p>
+<p>掟は、世間をあるじにするな、と戒めている。往生に条件を付けているのではなかった。</p>
+  </section>
+  <section>
+<h2 id="s9">七　主語</h2>
+<p>ここからは、私の受け取りである。</p>
+<p>五重の義の五つに、私が用意するものは一つもなかった。たのむこころも、弥陀のかたよりあたえたまうものだった。掟は、主と客を逆にするな、という戒めだった。</p>
+<p>どれも、同じ一つのことを言っている。</p>
+<p>私が往生するのではない。私を往生させるのだ。</p>
+<blockquote>
+<p>そのゆえは、もろもろの雑行をなげすてて、一心に弥陀に帰命すれば、不可思議の願力として、仏のかたより往生は治定せしめたまう。
+（『御文章』五帖目第十通　<a href="/gobunsho/5#gobunsho-5-10">聖人一流の章</a>）</p>
+</blockquote>
+<p>「仏のかたより」。治定せしめたまうのは仏で、私は「せしめ」られるほうにいる。</p>
+<p>親鸞聖人の六字釈は、「帰命は本願招喚の勅命なり」のあと、こう続く。</p>
+<blockquote>
+<p>発願回向といふは、如来すでに発願して、衆生の行を回施したまふの心なり。
+（行巻　<a href="/kyogyo-gyo#dan34">六字釈</a>）</p>
+</blockquote>
+<p>願いを発すのも、回向するのも、如来である。帰命も、発願回向も、如来の側から釈されている。</p>
+<p>私が拝むのではなく、私が拝まれているのだ。</p>
+<p>私が信じるのではなく、私が信じられている。</p>
+<p>八ケ条のお文の終わりに、こうある。</p>
+<blockquote>
+<p>かるがゆえに、阿弥陀仏のむかし法蔵比丘たりしとき、衆生仏にならずば、われも正覚ならじとちかいましますとき、その正覚すでに成じたまいしすがたこそ、いまの南無阿弥陀仏なりとこころうべし。これすなわち、われらが往生のさだまりたる証拠なり。
+（『御文章』四帖目第八通　<a href="/gobunsho/4#gobunsho-4-08">八ヶ条章</a>）</p>
+</blockquote>
+<p>衆生仏にならずば、われも正覚ならじ。私が仏になることに、ご自身の正覚をかけておられる。先に信じておられたのは、向こうである。</p>
+<p>浄土真宗においては、全分他力。主語は百パーセント、常に如来の側である。</p>
+<p>それなのに、蓮如上人は条件を付けた人だと言われてきた。</p>
+<p>お文の字づらのせいだけではないのだと思う。「なにのようもなく」と二十四通に書いてあっても、目に残るのは「往生せず」「かなうべからず」のほうである。</p>
+<p>条件を探しているのは、読む私のほうだ。何をすればいいのか。何が足りないのか。そう尋ねるとき、主語は私になっている。私が往生する、そのために私は何をするか。だから「たのめ」が条件に見え、掟が関門に見える。</p>
+<p>「なにのようもなく」と聞けば、こんどはそれを条件にする。何もいらないと知っていること。主語は如来だと正しく言えること。それを私の往生の手形にしている。二帖目第十一通が退けていたのは、十劫のむかしに往生は定まっていると知っていることを、信心にしてしまう人だった。</p>
+<p>主語は如来である、と書いた。書いたのは私である。</p>
+<p>誤解を解きたい、と思って書いた。書きながら、誤解している誰かを思い浮かべている。</p>
+<p>「何事をいうぞ」と言われているのは、心中をあつかっていた南殿の人々で、このノートを書いている私である。</p>
+  </section>
+  <section>
+<h2 id="s10">八　善にも、悪にも</h2>
+<p>二帖目第四通に、もう一度戻る。</p>
+<p>「いかに地獄へおちんとおもうとも」「わがはからいにて地獄へもおちずして」。</p>
+<p>凡夫は、わが力で往生することができない。それだけではなかった。わが力では、地獄へも行けない。</p>
+<p>善にもなれないし、悪にもなれない。『歎異抄』に、親鸞聖人の仰せとして伝えられている。</p>
+<blockquote>
+<p>なにごとも、こころにまかせたることならば、往生のために千人ころせといわんに、すなわちころすべし。しかれども、一人にてもころすべき業縁なきによりて、害せざるなり。わがこころのよくて、ころさぬにはあらず。また害せじとおもうとも、百人千人をころすこともあるべし
+（『歎異抄』　<a href="/tannisho#tannisho-16">第十三条　宿業のもよおし</a>）</p>
+</blockquote>
+<p>わがこころのよくて、ころさぬにはあらず。殺さずにいるのは、私の心が善いからではない。害せじと思っていても、百人千人を殺すこともある。善いことも、悪いことも、私の思うとおりにはならない。</p>
+<p>覚如上人は、こう書いておられる。</p>
+<blockquote>
+<p>しかれば、機にうまれつきたる善悪のふたつ、報土往生の得ともならず、失ともならざる条勿論なり。されば、この善悪の機のうえにたもつところの弥陀の仏智をつのりとせんよりほかは、凡夫いかでか往生の得分あるべきや。さればこそ、悪もおそろしからずともいい、善もほしからずとはいえ。
+（『口伝鈔』上　<a href="/kudensho-jo#kudensho-jo-06">善悪二業</a>）</p>
+</blockquote>
+<p>善悪のふたつは、往生の得にもならず、失にもならない。善をあるじの座に据えることも、悪をあるじの座に据えることも、できない。つのりとするのは、弥陀の仏智だけである。</p>
+<p>「地獄ならではおもむくべきかたもなき身」は、悪いことをした私を責めている言葉ではなかった。わが力で出ていく道を、一つも持っていない、という言葉である。二帖目第九通では、すぐに「かたじけなくも弥陀如来ひとりたすけんという誓願をおこしたまえり」と続いている。</p>
+<p>掟に戻ると、引っかかる所が残る。</p>
+<p>『歎異抄』の同じ条は、こう続いている。</p>
+<blockquote>
+<p>当時は後世者ぶりして、よからんものばかり念仏もうすべきようにおもい、あるいは道場にはりぶみをして、なんなんのことしたらんものをば、道場へいるべからずなんどということ、ひとえに賢善精進の相をほかにしめして、うちには虚仮をいだけるものか。
+（『歎異抄』　<a href="/tannisho#tannisho-17">第十三条　くすりあればとて毒をこのむべからず</a>）</p>
+</blockquote>
+<p>道場にはりぶみをして、これこれのことをした者は入るな、と言う。それは賢善精進の相をほかにしめすことだ、と歎かれている。</p>
+<p>蓮如上人の三ケ条には「当山へ出入を停止すべきものなり」とあった。字の上では、はりぶみのすぐ隣にある。</p>
+<p>「仏法者・後世者とみゆるようにふるまうべからず」は、「後世者ぶり」を止める側の言葉である。三ケ条が止めているのも、他の法をそしること、神仏をかろしめることで、「よからんものばかり念仏もうすべき」という話にはなっていない。</p>
+<p>けれど、掟を掲げる私が「よからんもの」の顔をしはじめれば、その掟は、はりぶみになる。掟を守っている私と、守らないあの人。そう分けたとき、善悪があるじの座に坐っている。</p>
+<p>老少善悪のひとをえらばれず、という。善悪を問わないお救いと、「べからず」と言われることとは、どうつながっているのか。次のノートで読みたい。</p>
+  </section>
+  <section>
+<h2 id="s11">おわりに</h2>
+<p>ここで読みきれなかったことは、別のノートで続ける。</p>
+<p>善悪のこと。老少善悪のひとをえらばれず、というお救いと、掟の「べからず」。八の終わりに残した問いは、次のノートで読む。「仏法をあるじとし、世間を客人とせよ」は、聞書に「といえり」とあって、誰の言葉かは書かれていない。法然聖人の「煩悩をば心の客人とし、念仏をば心の主とし」とのつながりも、七箇条起請文を読むそのノートで確かめたい。</p>
+<p>主語のこと。「私が拝まれている」「私が信じられている」。七に八ケ条のお文を当てたのは、私の読みである。八ケ条の終わりには「機法一体の南無阿弥陀仏」とある。機法一体のノートで、この言葉を聖教の文の上に確かめる。</p>
+<p>女人のお文のこと。「五障三従」という言葉も、人を分ける言葉として読まれる。蓮如上人が誤解されるもう一つの所で、これは一つのノートにする。</p>
+<p>無常のこと。「後生の一大事」や白骨のお文は、脅しと受け取られることがある。ここでは二帖目第十二通を一行で通りすぎただけなので、無常のお文を読むノートに回す。</p>
+<p>改悔と懺悔のこと。「心中をなおす」「心中をのこさずかたりて」という言い方は、心を入れ替えることが条件に見える。聞くことと、ものを言うことのつながりと合わせて、別のノートで読む。</p>
+<p>帖外のお文のこと。数えたのは、帖内の八十通と『御一代記聞書』である。帖外御文章では、二百十通のうち九通に「地獄」の字がある。年紀に年のあるものは文明五年から九年で、あとは年のないものと真偽未定のものである。掟にかかわるお文が帖外にどれほどあるかも、まだ数えていない。吉崎や山科で掟がどう行われたかの手がかりも合わせて、帖外を読むノートで確かめる。</p>
+<p>なんまんだぶ</p>
+  </section>
+  <section>
+<h2 id="s12">凡例</h2>
+<ul>
+<li>聖教の文は、浄土真宗聖教ノート（arcnote.org）の本文から引いた。『教行信証』は書き下し、『和語灯録』と和文の書は現代仮名の欄による。どれも校閲中の下書きである。</li>
+<li>引用の字句は、聖教ノートのデータから抜き出した。振り仮名は外した。長い段は、要る所だけを引いた。</li>
+<li>数は、帖内御文章・帖外御文章・『御一代記聞書』の現代仮名の欄を機械で数えたもの。「なにのようもなく」「なにのようもいらず」「なにのわずらいもなく」「なにのわずらいもなし」「あらようもいらぬ」のどれかが出るのは、帖内の二十四通、二十九か所。「地獄」は帖内の八通、十か所。</li>
+<li>『御一代記聞書』の条の名は、聖教ノートで付けたもの。</li>
+<li>引いた文のあとの地の文は編者の読みで、聖教の文そのものではない。七と八は編者の考えである。</li>
+<li>帖外御文章の真偽未定の一通（領解の文）は、蓮如上人のお文と決まったものではない。</li>
+<li>安心論題（聞信義相・二種深信ほか）で何が問われてきたかは、論点を知る手がかりにした。このノートの根拠は、どれも聖教の文に置いた。</li>
+</ul>
+  </section>
+  <section>
+<h2 id="s13">引いた文</h2>
+<ul>
+<li><a href="/gobunsho/2#gobunsho-2-11">『御文章』二帖目第十一通　五重の義章</a></li>
+<li><a href="/kyogyo-gyo#dan34">行巻　六字釈</a></li>
+<li><a href="/jodokenmonshu#jodokenmonshu-06">『浄土見聞集』　段6「善知識・光明・信心・名号」</a></li>
+<li><a href="/jodokenmonshu#jodokenmonshu-07">『浄土見聞集』　段7「他力の信心と正定聚」</a></li>
+<li><a href="/gobunsho/2#gobunsho-2-07">『御文章』二帖目第七通　易往而無人章</a></li>
+<li><a href="/gobunsho/3#gobunsho-3-03">『御文章』三帖目第三通　性光門徒章</a></li>
+<li><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-116">『御一代記聞書』末　宿善と信心</a></li>
+<li><a href="/gobunsho/4#gobunsho-4-09">『御文章』四帖目第九通　疫癘章</a></li>
+<li><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-075">『御一代記聞書』本　阿弥陀如来の御掟</a></li>
+<li><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-036">『御一代記聞書』本　不回向</a></li>
+<li><a href="/gobunsho/2#gobunsho-2-13">『御文章』二帖目第十三通　我宗名望章</a></li>
+<li><a href="/gobunsho/1#gobunsho-1-04">『御文章』一帖目第四通　自問自答章</a></li>
+<li><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-055">『御一代記聞書』末　何事をいうぞ</a></li>
+<li><a href="/gobunsho/4#gobunsho-4-08">『御文章』四帖目第八通　八ヶ条章</a></li>
+<li><a href="/gobunsho/2#gobunsho-2-04">『御文章』二帖目第四通　横截五悪趣章</a></li>
+<li><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-118">『御一代記聞書』本　天王寺の土塔会</a></li>
+<li><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-093">『御一代記聞書』末　よみじのさわり</a></li>
+<li><a href="/gobunsho/2#gobunsho-2-06">『御文章』二帖目第六通　掟章</a></li>
+<li><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-039">『御一代記聞書』末　仏法をあるじとせよ</a></li>
+<li><a href="/wagotoroku-2#wagotoroku-2-22">『和語灯録』巻第二　七箇条起請文　煩悩は客人、念仏は主</a></li>
+<li><a href="/gobunsho/3#gobunsho-3-11">『御文章』三帖目第十一通　毎年不闕章</a></li>
+<li><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-017">『御一代記聞書』末　まいらせ心わろし</a></li>
+<li><a href="/gobunsho/2#gobunsho-2-03">『御文章』二帖目第三通　神明三箇条の章</a></li>
+<li><a href="/rennyogoichidaikikigaki-matsu#rennyogoichidaikikigaki-matsu-121">『御一代記聞書』末　大罪人をあわれむこと</a></li>
+<li><a href="/chogaigobunsho-gi#chogaigobunsho-gi-01s3">帖外御文章　真偽未定　もろもろの雑行雑修自力のこころを</a></li>
+<li><a href="/rennyogoichidaikikigaki-hon#rennyogoichidaikikigaki-hon-105">『御一代記聞書』本　時節到来</a></li>
+<li><a href="/gobunsho/5#gobunsho-5-10">『御文章』五帖目第十通　聖人一流の章</a></li>
+<li><a href="/tannisho#tannisho-16">『歎異抄』　第十三条　宿業のもよおし</a></li>
+<li><a href="/kudensho-jo#kudensho-jo-06">『口伝鈔』上　善悪二業</a></li>
+<li><a href="/tannisho#tannisho-17">『歎異抄』　第十三条　くすりあればとて毒をこのむべからず</a></li>
+</ul>
+  </section>
+  </article>
+  <p class="ai-made">このノートは AI（Claude）を使用してまとめました。</p>
+
+<!--NOTENAV--><a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>
+<script>(function(){var b=document.querySelector(".rbar");if(!b)return;var red=function(){return matchMedia("(prefers-reduced-motion: reduce)").matches};var top=function(e){if(e)e.preventDefault();scrollTo({top:0,behavior:red()?"auto":"smooth"})};b.querySelector(".t").addEventListener("click",function(){top()});var s=b.querySelector(".nsel");s.addEventListener("change",function(){if(s.value)location.href=s.value});var j=b.querySelector(".njump");j.addEventListener("change",function(){var v=j.value;j.value="";if(!v)return;var h=document.getElementById(v);if(h){h.scrollIntoView({behavior:red()?"auto":"smooth"});history.replaceState(null,"","#"+v)}});var t=document.getElementById("totop");t.addEventListener("click",top);var m=document.querySelector(".rsent");if(m&&"IntersectionObserver" in window){new IntersectionObserver(function(es){t.classList.toggle("on",!es[es.length-1].isIntersecting)}).observe(m)}else t.classList.add("on");var fit=function(){document.documentElement.style.setProperty("--nbar",Math.round(b.offsetHeight+12)+"px")};fit();if("ResizeObserver" in window)new ResizeObserver(fit).observe(b)})()</script>
+<!--/NOTENAV-->
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。このノートの文はすべて校閲を続けています。✓は編者が確かめ終えた段です（条件は凡例「<a href="/hanrei#h-kousetsu">校閲と✓</a>」）。</p><p>本文は CBETA 版『大正新脩大藏經』と、国立国会図書館デジタルコレクションの刊本によります（どの本によるかは各ページに記しています）。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-15</span></p></footer><style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+</body>
+</html>
