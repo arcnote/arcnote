@@ -1352,7 +1352,7 @@ def kensho_meta(page, path):
     if pid not in idx or pid not in rec:
         return page
     ok = {}
-    for a, fp, red, _ in idx[pid]['d']:
+    for a, fp, red, *_ in idx[pid]['d']:
         r = rec[pid].get(a) or {}
         if r.get('k') and r.get('kh') == fp and not red:
             ok[a] = r['k']
