@@ -1566,8 +1566,9 @@ def main():
     utext = json.dumps(dict(sorted(upd.items())), ensure_ascii=False, indent=2) + '\n'
     write('data/updated.json', utext, check, results)
     write('sitemap.xml', sitemap_xml(upd), check, results)
-    import search_index  # 検索用の索引 data/search.json（data/ から作る）
-    write('data/search.json', search_index.build(), check, results)
+    import search_index  # 検索用の索引 data/search.json・data/search-y.json（data/ から作る）
+    for name, t in search_index.build_files().items():
+        write('data/' + name, t, check, results)
     kensho_data()  # 2026-12-12 校閲の索引 data/kensho_index.json（編者モードの色と /edit の進み具合）
     import kensho_index
     write('data/kensho_index.json', json.dumps({'p': _KS['idx']}, ensure_ascii=False, separators=(',', ':')) + '\n', check, results)

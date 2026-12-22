@@ -26,7 +26,8 @@ An open, machine-readable edition of the Jodo Shinshu (Shin Buddhist) scriptures
 - `https://arcnote.org/data/<作品ID>/sutra.json`：作品の情報（書名・撰者・底本・段IDの並び `dan_ids`）。例 <https://arcnote.org/data/daikyo/sutra.json>
 - `https://arcnote.org/data/<作品ID>/<段>.json`：一段一ファイル。段IDから作品IDを除いた名前（例 段 `daikyo-jo-01` は <https://arcnote.org/data/daikyo/jo-01.json>）。おもな項目：`text`（本文）、`yomi`（書き下し・現代仮名。ルビは `漢字《よみ》`）、`variants`（本文の異同）、`readings`（書き下しの比較）、`taisho`・`pages`（底本の番地）、`verification`（検証段階）。
 - <https://arcnote.org/data/glossary.json>：用語集
-- <https://arcnote.org/data/search.json>：検索の索引
+- <https://arcnote.org/data/search.json>：検索の索引（段ごとの本文・メモ・書き下しの比較と、段へのリンク）
+- <https://arcnote.org/data/search-y.json>：検索の索引のうち書き下し・現代仮名（`y` の並びは search.json の `recs` と同じ順。`v` が同じものどうしを組にして使う）
 - 作品IDは、ページの名前と同じです（`https://arcnote.org/<作品ID>`）。段へのリンクは `https://arcnote.org/<ページ>#<段ID>`。段IDは一度公開したら変えません。
 - 更新の記録とすべてのファイル：<https://github.com/arcnote/arcnote>
 

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""検索用の索引 data/search.json を data/ の JSON から作る（build.py から呼ばれる。単独でも動く）。
-段ごとに 本文(h)・書き下し(y)・メモ(m)・書き下しの比較(r) の文字列を持つ。ルビ《》は外す。
+"""検索用の索引 data/search.json と data/search-y.json を data/ の JSON から作る（build.py から呼ばれる。単独でも動く）。
+search.json は段ごとに 本文(h)・メモ(m)・書き下しの比較(r) の文字列を持ち、search-y.json は書き下し(y)だけを
+同じ段の順の並びで持つ（2026-12-22 本文を先に読めるように分けた）。v は二つが同じ版であることの印。ルビ《》は外す。
 fold は旧字→新字の対応（検索のとき、検索語と本文の両方に当てて、字体の違いを吸収する）。"""
-import json, os, re
+import hashlib, json, os, re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vols  # 2026-11-02 巻ごとのページ
@@ -81,8 +82,18 @@ def build():
     return json.dumps({'fold': FOLD, 'works': works, 'recs': recs}, ensure_ascii=False, separators=(',', ':')) + '\n'
 
 
-if __name__ == '__main__':
+def build_files():
+    """公開する二つのファイル。build() は分ける前の形のまま（kensho_index・share_index・akaok_apply が使う）"""
     t = build()
-    with open(os.path.join(ROOT, 'data', 'search.json'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(t)
-    print('search.json', len(t), 'bytes')
+    d = json.loads(t)
+    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')) + '\n'
+    v = hashlib.md5(t.encode('utf-8')).hexdigest()[:12]
+    ys = [r.pop('y', '') for r in d['recs']]
+    return {'search.json': dump({'v': v, **d}), 'search-y.json': dump({'v': v, 'y': ys})}
+
+
+if __name__ == '__main__':
+    for name, t in build_files().items():
+        with open(os.path.join(ROOT, 'data', name), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(t)
+        print(name, len(t.encode('utf-8')), 'bytes')

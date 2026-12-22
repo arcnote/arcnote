@@ -20,14 +20,14 @@
 - 蓮如上人：帖内御文章 `gobunsho/`（八十通の一覧 `gobunsho/index.html`、一帖一ページ `gobunsho/1.html`〜`gobunsho/5.html`）、帖外御文章 `chogaigobunsho.html`、著述、聞書・言行録、蓮如上人が依用された書
 - 関係典籍（2026-12-11 に「史料」から改めた）：臨終行儀の関係資料、顕浄土真実教行証文類に引かれる書（引かれている所とその前後の抜き出し）、牛盗人の関係資料
 - 学習ノート：`notes/`（編者個人の理解を書いた文章）
-- 検索 `search.html`（索引は `data/search.json`）、用語集 `glossary.html`、凡例 `hanrei.html`、開発ログ `log.html`、このノートについて `about.html`、見つからないページ `404.html`
+- 検索 `search.html`（索引は `data/search.json` と `data/search-y.json`）、用語集 `glossary.html`、凡例 `hanrei.html`、開発ログ `log.html`、このノートについて `about.html`、見つからないページ `404.html`
 
 ## データと作り方
 - 正本は `data/` の JSON（一段一ファイル）。書物のページと用語集のページは、そこから `tools/build.py` で作ります。HTML を直接直しません。
   - `data/<作品ID>/sutra.json`：作品ごとの情報（書名・撰者・底本・段IDの並びなど）。`kind` は、三部経はなし（専用のひな形）、本文だけの書は `honbun`、本文に書き下しなどを足した書は `full`、刊本の版面から起こした書は `wabun`。
   - `data/<作品ID>/NN.json`（巻のある作品は `jo-001.json` など、段IDから作品IDを除いた名前）：段ID（例 `amida-03`、`ronchu-jo-001`、`tannisho-05`）・底本の番地（大正蔵の巻・頁・段・行、刊本の頁・コマ）・本文・書き下し（現代仮名）・本文の異同・書き下しの比較・注・メモ・検証段階・作成記録。
   - `data/kyogyo/`：顕浄土真実教行証文類（一段一ファイルと、巻の並び `kans.json`）。`data/gobunsho/`：帖内御文章（一通一ファイル）。
-  - `data/glossary.json`：用語集。`data/search.json`：検索の索引。`data/updated.json`：ページごとの最終更新日。
+  - `data/glossary.json`：用語集。`data/search.json`・`data/search-y.json`：検索の索引（本文などと、書き下し）。`data/updated.json`：ページごとの最終更新日。
 - 道具（`tools/`）：`build.py`（全体を作る。目次 `TOC`、共通のヘッダー・フッター、canonical、説明と共有の印、`sitemap.xml`、検索の索引も）、`wabun_page.py`（刊本から起こした書のページ）、`kyogyo_page.py`（顕浄土真実教行証文類のページ）、`vols.py`（巻ごとのページ）、`search_index.py`（検索の索引）、`kotoba_lint.py`（公開される文の言い方の点検）、`templates/`（ひな形）。
 - 書物のページの共通の見た目と動きは `reader.css`・`reader.js`。`build.py` が `?v=<中身のmd5の8桁>` 付きで各ページに差し込みます。
 - 段IDは一度公開したら変えません。なくなったページの住所は `_redirects` で新しいページへ移します。
