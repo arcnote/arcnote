@@ -76,20 +76,20 @@
     "date": "2026-12-22"
   },
   "chogaigobunsho-gi.html": {
-    "sha256": "0224f845c7ff09170b1204fc58fea4df98e2622d7ee6e20930b2ae3847320f3f",
-    "date": "2026-12-22"
+    "sha256": "aa97bbfec5e21365990672005d37edc448041948537e958a19bd142ef57b8166",
+    "date": "2026-12-23"
   },
   "chogaigobunsho-minen.html": {
-    "sha256": "ac92433abbb9f4b0cfa38f48fd9f800db6116fb74b64811468e1e1ca1eae26ae",
-    "date": "2026-12-22"
+    "sha256": "394e632146819d32be07ac4beff07e07e663ca9863702d849b5d4fa84b39f74e",
+    "date": "2026-12-23"
   },
   "chogaigobunsho-nenki.html": {
-    "sha256": "1bf6acf57e3f39bb9dbe014cf4e35397c95a86d9061f1c688f372bb53df3708f",
-    "date": "2026-12-22"
+    "sha256": "0204f48ab85bee42efde8a052d1efa192c2f60da7d5a24b5535ec4e271a3c8ba",
+    "date": "2026-12-23"
   },
   "chogaigobunsho-shosoku.html": {
-    "sha256": "b619487fb02239cba62ddc6b32b5cf81d56a37ad3a735adef3c7e0f31a10e9d0",
-    "date": "2026-12-12"
+    "sha256": "83503b5dd85571e2895dcd36ff768cc030a4d34f261466d3f96769d27aea4249",
+    "date": "2026-12-23"
   },
   "chogaigobunsho.html": {
     "sha256": "be683a510d30d93e092e7c987463d1ddee3fa3a354868d2f52bcdbe64ded364b",
@@ -800,7 +800,7 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "af8db5cc6ba01506514e4c693b1059091672712210d7b6277b5e5c670a414ddd",
+    "sha256": "9794cf05ce1709ec733667cdb9d30dbedd66d5fd2497f8121f4622e89381840a",
     "date": "2026-12-23"
   },
   "makashikan.html": {
