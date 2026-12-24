@@ -137,7 +137,7 @@ TOC = [
      'note': '国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。',
      'groups': [
          {'id': 'h-kakunyo', 'title': '覚如上人', 'sub': '本願寺第三代', 'aka': ['覚如上人'],
-          'kinds': [(None, ['shujisho', ('series', '口伝鈔', '巻上・巻中・巻下', ['kudensho-jo', 'kudensho-chu', 'kudensho-ge'], 'kudensho'), 'hongansho', 'gaijasho', 'gangansho', 'saiyosho', 'shussegani', 'kyogyoshinshotaii'])]},
+          'kinds': [(None, [('series', '御伝鈔', '巻上・巻下', ['godensho-jo', 'godensho-ge'], 'godensho'), 'shujisho', ('series', '口伝鈔', '巻上・巻中・巻下', ['kudensho-jo', 'kudensho-chu', 'kudensho-ge'], 'kudensho'), 'hongansho', 'gaijasho', 'gangansho', 'saiyosho', 'shussegani', 'kyogyoshinshotaii'])]},
          {'id': 'h-zonkaku', 'title': '存覚上人', 'aka': ['存覚上人'], 'kinds': [(None, ['jimyosho', 'nyoninojokikigaki', ('series', '浄土真要鈔', '本・末', ['jodoshinyosho-hon', 'jodoshinyosho-matsu'], 'jodoshinyosho'), 'shojinhongaishu', ('series', '破邪顕正鈔', '巻上・巻中・巻下', ['hajakenshosho-jo', 'hajakenshosho-chu', 'hajakenshosho-ge'], 'hajakenshosho'), 'jodokenmonshu'])]},
      ]},
     {'id': 'h-rennyo', 'title': '蓮如上人', 'sub': '本願寺第八代', 'aka': ['蓮如上人'],

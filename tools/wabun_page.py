@@ -317,7 +317,7 @@ def render(sut, recs):
                  + (('    <span id="' + e(r['old_id']) + '"></span>\n') if r.get('old_id') else '')  # 前の段ID へのリンクのため
                  + ''
                  '    <div class="dh"><span class="no">' + lab(r) + '</span><h2>' + e(r['title']) + '</h2>'
-                 '<span class="ref">' + e(src['short']) + ' p.' + e(r['page']) + '・<a href="' + koma_url(r['koma']) + '" target="_blank" rel="noopener">コマ' + str(r['koma']) + '</a></span></div>\n')
+                 '<span class="ref">' + e(src['short']) + ((' p.' + e(r['page'])) if r.get('page') else '') + '・<a href="' + koma_url(r['koma']) + '" target="_blank" rel="noopener">コマ' + str(r['koma']) + '</a></span></div>\n')
         o.append('    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan">' + (ku_lines(apply_ruby(kan, r.get('ruby'))) if is_ku(r) else paras(wn(apply_ruby(kan, r.get('ruby')) if WASAN else kan))) + '</div></div>\n')
         if notes:
             lis = []

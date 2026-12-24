@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://arcnote.org/godensho-ge">
+<title>御伝鈔　巻下｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4; --doubt:#c8102e; --doubt-bg:#fdecee;
+  --l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05);
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.sutra{padding-block:36px 20px;display:grid;gap:6px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px}
+h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);font-weight:700;margin:0;letter-spacing:.08em}
+.by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
+ul.notices{margin:14px 0 0;padding:12px 16px 12px 30px;border:1px solid var(--rule);border-radius:6px;font-size:13px;color:var(--muted);line-height:1.75;display:grid;gap:4px}
+.legend{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.legend .dq{color:var(--doubt);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-block:1px solid var(--rule);margin-top:18px;font-size:13px;position:sticky;top:0;background:var(--paper);z-index:2;font-feature-settings:"palt"}
+.chk{display:inline-flex;gap:5px;align-items:center;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--accent);margin:0}
+section.dan{padding-block:30px 26px;display:grid;gap:14px;border-bottom:1px solid var(--rule)}
+section.dan .layer{padding:14px 16px 16px;border-radius:6px;border:1px solid var(--l-line);display:grid;gap:8px}
+section.dan .Lk{background:none;border-color:var(--rule)}
+section.dan .Ly{background:var(--l-y)}
+section.dan .Ln{background:var(--l-v)}
+section.dan .Lc{background:var(--l-c)}
+.dh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dh .no{display:inline-block;font-size:12px;line-height:1.6;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 7px;letter-spacing:.04em;transform:translateY(-2px)}
+.dh h2{font-family:var(--f-text);font-size:20px;margin:0;font-weight:700}
+.dh .ref{font-size:12.5px;color:var(--muted)}
+.dh .ref a{color:inherit}
+.lab{font-size:12px;color:var(--muted);letter-spacing:.08em;border-left:3px solid var(--rule);padding-left:8px;line-height:1.4;font-feature-settings:"palt"}
+.kan{font-family:var(--f-text);font-size:17px;line-height:2.2;letter-spacing:.04em;overflow-wrap:anywhere}
+.yomi{font-family:var(--f-text);font-size:17.5px;line-height:2.4;margin:0}
+.kan p,.yomi p{margin:0 0 .5em}
+ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
+rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px;font-family:var(--f-ui);font-size:.5em;color:var(--muted);letter-spacing:0}
+[data-ruby="off"] rt{display:none}
+a.nref{font-family:var(--f-ui);font-size:10px;color:var(--accent);text-decoration:none;vertical-align:.9em;margin:0 1px;line-height:1;padding:0 1px}
+.dq{color:var(--doubt)}
+span.dq{background:var(--doubt-bg);border-radius:2px}
+a.nref.dq{font-weight:700}
+ol.notes{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.7}
+ol.notes li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px;padding-left:4px;border-left:1px solid rgba(0,0,0,.1)}
+ol.notes li.dq{border-left-color:var(--doubt)}
+ol.notes .back{font-size:12px;color:var(--muted);text-decoration:none;text-align:right;padding-right:6px}
+ol.notes li.dq .back{color:var(--doubt);font-weight:700}
+ol.notes li,a.nref{scroll-margin-top:35vh}
+.com{font-size:13.5px;color:var(--muted);margin:0}
+#root[data-hide-y] .Ly,#root[data-hide-k] .Lk,#root[data-hide-n] .Ln,#root[data-hide-c] .Lc{display:none}
+footer.src{padding-top:28px;font-size:13px;color:var(--muted);display:grid;gap:8px;line-height:1.7}
+footer.src h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
+footer.src p{margin:0}
+.foot{display:flex;justify-content:flex-end;font-size:12.5px}.foot .report{color:var(--muted)}
+@media (max-width:520px){.yomi{font-size:16.5px}.kan{font-size:16px}body{font-size:15.5px}section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
+@media print{section.dan .layer{background:none!important;border:0;padding:0}.controls{display:none}}
+/* 2026-11-01 三部経・七高僧と同じ仕様に：段ごと／通して読む・段の目次・段へ移動・その他 */
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;border:0;background:transparent;color:var(--muted);padding:4px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,.chk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls select{font:inherit;font-size:12.5px;color:var(--muted);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:2px 6px;max-width:16em}
+.controls .more{display:none;font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:2px 10px;cursor:pointer}
+details.tocd{border-bottom:1px solid var(--rule)}
+details.tocd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding-block:12px;font-size:13px;color:var(--muted);letter-spacing:.06em;user-select:none}
+details.tocd summary::-webkit-details-marker{display:none}
+details.tocd summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
+details.tocd[open] summary::before{transform:rotate(90deg)}
+details.tocd summary:hover{color:var(--accent)}
+nav.toc{font-size:13px;padding-block:0 18px}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+nav.toc li{break-inside:avoid}
+nav.toc li.tsec{font-weight:700;padding:8px 0 2px;break-after:avoid}
+.sec{font-family:var(--f-text);font-size:clamp(19px,4vw,22px);font-weight:700;letter-spacing:.06em;margin:34px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.all .sec{font-size:17px;margin:22px 0 6px;border-top:0;padding-top:0}
+nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
+nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.6em}
+.all{display:none;padding-block:28px;gap:28px}
+.all .layer{padding:16px 18px;border-radius:6px;border:1px solid var(--l-line);display:grid;gap:8px}
+.all .Lk{border-color:var(--rule)}
+.all .Ly{background:var(--l-y)}
+.all h3{font-size:12px;color:var(--muted);letter-spacing:.1em;font-weight:500;margin:0 0 4px}
+.all p{margin:0 0 1em}
+.all sup{font-family:var(--f-ui);font-size:10px;color:var(--accent);margin-right:4px;vertical-align:.6em}
+#root[data-mode="all"] .all{display:grid}
+#root[data-mode="all"] .dans,#root[data-mode="all"] details.tocd,#root[data-mode="all"] .only-dan{display:none}
+@media (max-width:520px){nav.toc ol{columns:1}.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
+</style>
+<link rel="stylesheet" href="/reader.css?v=fc0574f5">
+<!--META--><meta name="description" content="御伝鈔　巻下（覚如上人）の本文・現代仮名・注。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="浄土真宗聖教ノート">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="御伝鈔　巻下">
+<meta property="og:description" content="御伝鈔　巻下（覚如上人）の本文・現代仮名・注。">
+<meta property="og:url" content="https://arcnote.org/godensho-ge">
+<meta property="og:image" content="https://arcnote.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/META-->
+</head>
+<body>
+<a class="skip" href="#root">本文へ移動</a>
+<div class="wrap" id="root" data-ruby="on" data-mode="dan">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+  <header class="sutra">
+    <nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span class="sep">›</span><a href="/#h-sojo">本願寺の相承</a><span class="sep">›</span><a href="/#h-kakunyo">覚如上人</a><span class="sep">›</span><a href="/godensho">御伝鈔</a><span class="sep">›</span><span aria-current="page">巻下</span></nav>
+    <h1>御伝鈔<span class="sub">巻下</span></h1>
+    <p class="by">覚如上人</p>
+    <div class="about"><p class="lead">覚如上人が、親鸞聖人のご生涯を絵巻（本願寺聖人親鸞伝絵）にあらわされた、その詞書です。上巻八段・下巻七段からなり、出家学道から吉水入室、六角堂の夢告、選択集の付属、信行両座、信心諍論、越後への流罪、稲田での教化、箱根・熊野の霊告、洛陽での遷化、大谷の廟堂の創立までを記します。報恩講で拝読されます。</p><p class="lead-note">説明：AI（Claude）による生成</p></div>
+    <ul class="notices"><li>本文は、『御伝鈔』（永田長左衛門、明治19年／1886。上下2冊。国会図書館 pid 820667、保護期間満了）コマ1〜50 によります。首題は「本願寺聖人親鸞傳繪上」「同下」、題簽は「御傳鈔」です。奥付に「原版人 西村九郎右衛門」「翻刻人 永田長左衛門・澤田友五郎」とあります。</li><li>本文は底本どおりに写しました（カタカナ交じり、踊り字もそのまま）。底本には句読点も語の間の空きもないので、本文にも入れていません。小字の二行書き（割注）は〔 〕に入れました。底本はほとんどの漢字に振り仮名を付けていますが、振り仮名はまだ写していません。</li><li>漢字の字体は、見開きを縮めた画像で読んだため、細かな違い（教と敎、真と眞、弥と彌など）を一字ずつは確かめていません。これから版面と突き合わせます。</li><li>段は底本の標（「第一段」など）のとおりです。標は本文から外し、段の題にしました。段の名（出家学道など）は、古くからの呼び名を編者が添えたものです。</li><li>現代仮名の欄は、読みやすくするために AI（Claude）が下書きしたものです（2026-12-24）。現代仮名遣いのひらがなに改め、濁点・句読点・かぎ括弧を付け、踊り字は開き、漢字は新字にしました。漢文の引用と奥書は書き下しています。読みは底本の振り仮名を見て付けましたが、一つずつ照らし合わせてはいません。</li><li>本文は照合前です。要確認の字や読みは注に赤字で示しました。</li></ul>
+    <p class="legend"><span class="dq">赤字</span>は、まだ確かめが済んでいない所です（読み取りや読みに自信がない字・語と、ご報告をいただいて確認中の段）。このページでは 1 か所。<a href="/hanrei#h-aka">赤字について</a>　小さな数字は注。</p>
+  </header>
+  <div class="controls" role="group" aria-label="表示の切り替え"><span class="seg"><button type="button" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" data-mode="all" aria-pressed="false">通して読む</button></span><label class="chk"><input type="checkbox" data-k="ruby" checked>ルビ</label><label class="chk"><input type="checkbox" data-k="k" checked>本文</label><label class="chk only-dan opt"><input type="checkbox" data-k="n" checked>注</label><label class="chk"><input type="checkbox" data-k="y" checked>現代仮名</label><label class="chk only-dan opt"><input type="checkbox" data-k="c" checked>メモ</label><select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option><option value="godensho-ge-01">段1　御伝鈔　巻下　第一段（師資遷謫）</option><option value="godensho-ge-02">段2　御伝鈔　巻下　第二段（稲田興法）</option><option value="godensho-ge-03">段3　御伝鈔　巻下　第三段（山伏済度）</option><option value="godensho-ge-04">段4　御伝鈔　巻下　第四段（箱根霊告）</option><option value="godensho-ge-05">段5　御伝鈔　巻下　第五段（熊野霊告）</option><option value="godensho-ge-06">段6　御伝鈔　巻下　第六段（洛陽遷化）</option><option value="godensho-ge-07">段7　御伝鈔　巻下　第七段（廟堂創立）</option><option value="godensho-ge-08">段8　御伝鈔　巻下　奥書</option></select><button type="button" class="more" aria-expanded="false">その他</button></div>
+  <details class="tocd" id="tocd"><summary>段の目次</summary><nav class="toc" aria-label="段の目次"><ol><li><a href="#godensho-ge-01"><span>段1</span>御伝鈔　巻下　第一段（師資遷謫）</a></li><li><a href="#godensho-ge-02"><span>段2</span>御伝鈔　巻下　第二段（稲田興法）</a></li><li><a href="#godensho-ge-03"><span>段3</span>御伝鈔　巻下　第三段（山伏済度）</a></li><li><a href="#godensho-ge-04"><span>段4</span>御伝鈔　巻下　第四段（箱根霊告）</a></li><li><a href="#godensho-ge-05"><span>段5</span>御伝鈔　巻下　第五段（熊野霊告）</a></li><li><a href="#godensho-ge-06"><span>段6</span>御伝鈔　巻下　第六段（洛陽遷化）</a></li><li><a href="#godensho-ge-07"><span>段7</span>御伝鈔　巻下　第七段（廟堂創立）</a></li><li><a href="#godensho-ge-08"><span>段8</span>御伝鈔　巻下　奥書</a></li></ol></nav></details>
+  <div class="dans">
+  <section class="dan" id="godensho-ge-01">
+    <div class="dh"><span class="no">段1</span><h2>御伝鈔　巻下　第一段（師資遷謫）</h2><span class="ref">御伝鈔（明治19年刊）・<a href="https://dl.ndl.go.jp/pid/820667/1/29" target="_blank" rel="noopener">コマ29</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>淨土宗興行ニ<a class="nref" href="#n-godensho-ge-01-1" id="r-godensho-ge-01-1">1</a><a class="nref" href="#n-godensho-ge-01-2" id="r-godensho-ge-01-2">2</a>ヨリテ聖道門廢退スコレ空師ノ所爲ナリトテタチマチニ罪科セラルヘキヨシ南北ノ碩才憤申ケリ顯化身土文類六云竊以聖道ノ諸教ハ行證久廢淨土ノ眞宗ハ證道今盛然諸寺釋門昏教兮不知眞假門戸洛都儒林迷行兮无辨邪正道路斯以興福寺學徒奏達太上天皇<span class="wn">〔諱尊成号後鳥羽院〕</span>今上<span class="wn">〔諱爲仁号土御門院〕</span>聖暦承元<span class="wn">〔丁卯〕</span>歳仲春上旬之候主上臣下背法違義成忿結怨因玆眞宗興隆太祖源空法師并門徒數輩不考罪科猥坐死罪或改僧儀賜姓名處遠流予其一也尒者已非僧非俗是故以禿字爲姓空師并弟子等坐諸方邊州經五年之居緒<a class="nref" href="#n-godensho-ge-01-3" id="r-godensho-ge-01-3">3</a>云云空聖人罪名藤井元彦配所土佐國<span class="wn">〔幡多〕</span>鸞聖人罪名藤井善信配所越後國<span class="wn">〔國府〕</span>此外門徒死罪流罪皆略之皇帝<span class="wn">〔諱守成号佐渡院〕</span>聖代建暦<span class="wn">〔辛未〕</span>歳子月中旬第七日岡崎中納言範光卿ヲモテ勅免此時聖人右ノコトク禿字ヲ書テ奏聞シ給ニ陛下叡感ヲクタシ侍臣オホキニ褒美ス勅免アリトイヘトモカシコニ化ヲホトコサンカタメニナヲシハラク在國シタマヒケリ</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-godensho-ge-01-1"><a class="back" href="#r-godensho-ge-01-1">1</a><span>この前に首題「本願寺聖人親鸞傳繪下」がある（本文から外した）</span></li><li id="n-godensho-ge-01-2"><a class="back" href="#r-godensho-ge-01-2">2</a><span>底本はこの前に「第一段」と標を置く（本文から外した）</span></li><li id="n-godensho-ge-01-3"><a class="back" href="#r-godensho-ge-01-3">3</a><span>底本は「居緒」。「居諸」（月日）の意</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名</div><div class="yomi"><p>浄土宗興行によりて、聖道門廃退す。これ空師の所為なりとて、たちまちに罪科せらるべきよし、南北の碩才憤り申しけり。『顕化身土文類』の六にいわく、「ひそかにおもんみれば、聖道の諸教は行証久しく廃れ、浄土の真宗は証道いま盛んなり。しかるに諸寺の釈門、教に昏くして真仮の門戸を知らず、洛都の儒林、行に迷いて邪正の道路をわきまうることなし。ここをもって、興福寺の学徒、太上天皇<span class="wn">〔諱尊成、後鳥羽院と号す〕</span>、今上<span class="wn">〔諱為仁、土御門院と号す〕</span>聖暦、承元<span class="wn">〔丁卯〕</span>の歳、仲春上旬の候に奏達す。主上臣下、法に背き義に違し、<ruby>忿<rt>いかり</rt></ruby>を成し<ruby>怨<rt>うらみ</rt></ruby>を結ぶ。これによりて、真宗興隆の太祖源空法師、ならびに門徒数輩、罪科を考えず、みだりがわしく死罪に<ruby>坐<rt>つみ</rt></ruby>す。あるいは僧の儀を改めて姓名を賜うて<ruby>遠流<rt>おんる</rt></ruby>に処す。予はその一なり。しかればすでに僧にあらず俗にあらず。このゆえに禿の字をもって姓とす。空師ならびに弟子等、諸方の辺州に坐して五年の<ruby>居緒<rt>きょしょ</rt></ruby>を経たり」と云々。空聖人、<ruby>罪名藤井元彦<rt>もとひこ</rt></ruby>、配所土佐国<span class="wn">〔幡多〕</span>。鸞聖人、<ruby>罪名藤井善信<rt>よしざね</rt></ruby>、配所越後国<span class="wn">〔国府〕</span>。このほか門徒、死罪・流罪みなこれを略す。皇帝<span class="wn">〔諱守成、佐渡院と号す〕</span>聖代、建暦<span class="wn">〔辛未〕</span>の歳、<ruby>子月<rt>しげつ</rt></ruby>中旬第七日、<ruby>岡崎中納言範光卿<rt>のりみつのきょう</rt></ruby>をもって勅免。このとき聖人、右のごとく禿の字を書きて奏聞したまうに、陛下叡感をくだし、侍臣おおきに褒美す。勅免ありといえども、かしこに化をほどこさんがために、なおしばらく在国したまいけり。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="godensho-ge-02">
+    <div class="dh"><span class="no">段2</span><h2>御伝鈔　巻下　第二段（稲田興法）</h2><span class="ref">御伝鈔（明治19年刊）・<a href="https://dl.ndl.go.jp/pid/820667/1/32" target="_blank" rel="noopener">コマ32</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>聖人越後國ヨ<a class="nref" href="#n-godensho-ge-02-1" id="r-godensho-ge-02-1">1</a>リ常陸國ニ越テ笠間郡稻田郷トイフトコロニ隱居シタマフ幽栖ヲ占トイヘトモ道俗跡ヲタツネ蓬戸ヲ閇トイヘトモ貴賤衢ニ溢佛法弘通ノ本懷コヽニ成就シ衆生利益ノ宿念タチマチニ滿足スコノ時聖人オホセラレテノタマハク救世菩薩ノ告命ヲウケシイニシヘノユメステニイマト符合セリト</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-godensho-ge-02-1"><a class="back" href="#r-godensho-ge-02-1">1</a><span>底本はこの前に「第二段」と標を置く（本文から外した）</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名</div><div class="yomi"><p>聖人、越後国より常陸国にこえて、<ruby>笠間郡稲田郷<rt>かさまのこおりいなだのごう</rt></ruby>というところに隠居したまう。<ruby>幽栖<rt>ゆうせい</rt></ruby>を占むといえども道俗あとをたずね、<ruby>蓬戸<rt>ほうこ</rt></ruby>を閉ずといえども貴賤ちまたにあふる。仏法弘通の本懐ここに成就し、衆生利益の宿念たちまちに満足す。このとき聖人おおせられてのたまわく、「救世菩薩の告命をうけしいにしえの夢、すでにいまと符合せり」と。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="godensho-ge-03">
+    <div class="dh"><span class="no">段3</span><h2>御伝鈔　巻下　第三段（山伏済度）</h2><span class="ref">御伝鈔（明治19年刊）・<a href="https://dl.ndl.go.jp/pid/820667/1/33" target="_blank" rel="noopener">コマ33</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>聖人常陸國ニ<a class="nref" href="#n-godensho-ge-03-1" id="r-godensho-ge-03-1">1</a>シテ專修念佛ノ義ヲヒロメタマフニオホヨソ疑謗ノ輩ハスクナク信順ノ族ハオホシ而ニ一人ノ僧<span class="wn">〔山臥云々〕</span>アリテ動スレハ佛法ニ怨ヲナシツヽ結句害心ヲサシハサンテ聖人ヲ時々ウカヽヒタテマツル聖人板敷山トイフ深山ヲツネニ徃反シタマヒケルニ彼山ニシテ度々相待トイヘトモ更ニソノ節ヲトケスツラ〳〵縡ノ參差ヲ案スルニ頗ル奇特ノオモヒアリ仍聖人ニ謁セントオモフコヽロツキテ禪室ニ行テ尋申ニ上人左右ナクイテアヒタマヒケリスナハチ尊顔ニムカヒタテマツルニ害心タチマチニ消滅シテアマサヘ後悔ノ涙禁シカタシヤヽシハラクアリテ有ノマヽニ日來ノ宿欝ヲ述ストイヘトモ聖人又オトロケルイロナシタチトコロニ弓箭ヲキリ刀杖ヲステ頭巾ヲトリ柿衣ヲアラタメテ佛教ニ歸シツヽ終ニ素懷ヲトケキ不思議ナリシ事ナリスナハチ明法房コレナリ上人コレヲツケタマヒキ</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-godensho-ge-03-1"><a class="back" href="#r-godensho-ge-03-1">1</a><span>底本はこの前に「第三段」と標を置く（本文から外した）</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名</div><div class="yomi"><p>聖人、常陸国にして専修念仏の義をひろめたまうに、おおよそ疑謗の輩はすくなく、信順の族はおおし。しかるに一人の僧<span class="wn">〔山臥と云々〕</span>ありて、ややもすれば仏法に怨をなしつつ、結句害心をさしはさんで、聖人をよりよりうかがいたてまつる。聖人、<ruby>板敷山<rt>いたじきやま</rt></ruby>という深山をつねに往反したまいけるに、かの山にして度々あい待つといえども、さらにその節をとげず。つらつらことの<ruby>参差<rt>しんし</rt></ruby>を案ずるに、すこぶる奇特のおもいあり。よりて聖人に謁せんとおもうこころつきて、禅室にゆきてたずね申すに、上人左右なくいであいたまいけり。すなわち尊顔にむかいたてまつるに、害心たちまちに消滅して、あまっさえ後悔の涙禁じがたし。ややしばらくありて、ありのままに日ごろの宿鬱を述すといえども、聖人またおどろける色なし。たちどころに<ruby>弓箭<rt>きゅうせん</rt></ruby>をきり、刀杖をすて、<ruby>頭巾<rt>ときん</rt></ruby>をとり、柿の衣をあらためて、仏教に帰しつつ、ついに素懐をとげき。不思議なりしことなり。すなわち<ruby>明法房<rt>みょうほうぼう</rt></ruby>これなり。上人これをつけたまいき。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="godensho-ge-04">
+    <div class="dh"><span class="no">段4</span><h2>御伝鈔　巻下　第四段（箱根霊告）</h2><span class="ref">御伝鈔（明治19年刊）・<a href="https://dl.ndl.go.jp/pid/820667/1/36" target="_blank" rel="noopener">コマ36</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>聖人東關ノ堺<a class="nref" href="#n-godensho-ge-04-1" id="r-godensho-ge-04-1">1</a>ヲイテヽ花城ノ路ニヲモムキマシ〳〵ケリ或日晩陰ニヲヨヒテ箱根ノ險阻ニカヽリツヽハルカニ行客ノ蹤ヲヲクリテ漸人屋ノ樞ニチカツクニ夜モステニ曉更ニヲヨンテ月モハヤ孤嶺ニカタフキヌ于時聖人アユミヨリツヽ案内シタマフニマコトニ齡傾タル翁ノ正ク裝束タルカイトコトヽナクイテアヒタテマツリテ云ヤウ社廟チカキ所ノナラヒ巫トモノ終夜アソヒシ侍ニオキナモマシハリツルカイマナンイサヽカヨリヰハンヘルト思ホトニ夢ニモアラスウツヽニモアラテ權現被仰云タヽ今ワレ尊敬ヲイタスヘキ客人コノ路ヲスキタマフヘキ事アリカナラス慇懃ノ忠節ヲ抽テヽ殊ニ丁寧ノ饗應ヲ儲クヘシト云々示現イマタサメオハラサルニ貴僧忽尒トシテ影向シタマヘリ何ソタヽ人ニマシマサン神勅是炳焉ナリ感應モトモ恭敬スヘシト云テ尊重崛請シタテマツリテサマ〳〵ニ飯食ヲ粧イロ〳〵ニ珍味ヲ調ケリ</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-godensho-ge-04-1"><a class="back" href="#r-godensho-ge-04-1">1</a><span>底本はこの前に「第四段」と標を置く（本文から外した）</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名</div><div class="yomi"><p>聖人、東関の堺をいでて、花城の路におもむきましましけり。ある日、晩陰におよびて箱根の険阻にかかりつつ、はるかに<ruby>行客<rt>こうかく</rt></ruby>のあとをおくりて、ようやく<ruby>人屋<rt>じんおく</rt></ruby>の<ruby>枢<rt>とぼそ</rt></ruby>にちかづくに、夜もすでに暁更におよんで、月もはや孤嶺にかたぶきぬ。ときに聖人あゆみよりつつ案内したまうに、まことに<ruby>齢<rt>よわい</rt></ruby>かたぶきたる翁の、うるわしく装束したるが、いとこととなくいであいたてまつりていうよう、「社廟ちかき所のならい、<ruby>巫<rt>かんなぎ</rt></ruby>どもの<ruby>終夜<rt>よもすがら</rt></ruby>あそびしはんべるに、翁もまじわりつるが、いまなんいささか寄りいはんべるとおもうほどに、夢にもあらず、うつつにもあらで、権現おおせられていわく、『ただいまわれ尊敬をいたすべき<ruby>客人<rt>きゃくじん</rt></ruby>、この路をすぎたまうべきことあり。かならず<ruby>慇懃<rt>おんごん</rt></ruby>の忠節をぬきんでて、ことに丁寧の饗応をもうくべし』と云々。示現いまださめおわらざるに、<ruby>貴僧忽爾<rt>こつじ</rt></ruby>として<ruby>影向<rt>ようごう</rt></ruby>したまえり。なんぞただ人にましまさん。神勅これ<ruby>炳焉<rt>へいえん</rt></ruby>なり、感応もっとも恭敬すべし」といいて、<ruby>尊重崛請<rt>くっしょう</rt></ruby>したてまつりて、さまざまに<ruby>飯食<rt>ぼんじき</rt></ruby>をよそおい、いろいろに珍味を調えけり。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="godensho-ge-05">
+    <div class="dh"><span class="no">段5</span><h2>御伝鈔　巻下　第五段（熊野霊告）</h2><span class="ref">御伝鈔（明治19年刊）・<a href="https://dl.ndl.go.jp/pid/820667/1/38" target="_blank" rel="noopener">コマ38</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>聖人故郷ニ歸<a class="nref" href="#n-godensho-ge-05-1" id="r-godensho-ge-05-1">1</a>テ往事ヲオモフニ年々歳々夢ノコトシ幻ノコトシ長安洛陽ノ栖モアトヲトヽムルニ嬾トテ扶風馮翊トコロ〳〵ニ移住シタマヒキ五条西洞院ワタリコレ一ノ勝地ナリトテシハラク居ヲシメタマフ今比イニシヘロ決ヲツタヘ面受ヲトケシ門徒等ヲノ〳〵好ヲシタヒ路ヲタツネテ參集シタマヒケリソノコロ常陸國那荷西郡大部郷ニ平太郎ナニカシト云庶民アリ聖人ノ訓ヲ信シテ專貳ナカリキ而ニ或時件ノ平太郎所務ニ駈レテ熊野ニ詣スヘシトテ事ノヨシヲ尋申カタメニ聖人ヘマイリタルニ被仰云夫聖教万差ナリイツレモ機ニ相應スレハ巨益アリ但末法ノ今時聖道門ノ修行ニヲヒテハ成スヘカラス則我末法時中億々衆生起行修道未有一人得者トイヒ唯有淨土一門可通入路ト云々此皆經釋ノ明文如來ノ金言ナリ而今唯有淨土ノ眞説ニ就テ忝彼三國ノ祖師ヲノ〳〵コノ一宗ヲ興行ス所以愚禿勸ルトコロ更ニ私ナシシカルニ一向專念ノ義ハ徃生ノ肝腑自宗ノ骨目ナリスナハチ三經ニ隱顯アリトイヘトモ文トイヒ義トイヒヒトモニモテ明ナルヲヤ大經ノ三輩ニモ一向ト勸テ流通ニハコレヲ弥勒ニ付屬シ觀經ノ九品ニモシハラク三心ト説テコレマタ阿難ニ付属ス小經ノ一心ツヰニ諸佛コレヲ證誠スコレニヨリテ論主一心ト判シ和尚一向ト釋スシカレハスナハチ何ノ文ニヨルトモ一向專念ノ義ヲ立スヘカラサルソヤ證誠殿ノ本地スナハチイマノ教主ナリカルカユヘニトテモカクテモ衆生ニ結縁ノコヽロサシフカキニヨリテ和光ノ垂跡ヲ留タマフ垂迹ヲトヽムル本意タヽ結縁ノ群類ヲシテ願海ニ引入セントナリシカアレハ本地ノ誓願ヲ信シテ一向ニ念佛ヲコトヽセン輩公務ニモシタカヒ領主ニモ駈仕シテソノ靈地ヲフミソノ社廟ニ詣センコト更ニ自心ノ發起スルトコロニアラスシカレハ垂迹ニヲヒテ内懷虚假ノ身タリナカラアナカチニ賢善精進ノ威儀ヲ標スヘカラスタヽ本地ノ誓約ニマカスヘシ穴賢穴賢神威ヲカロシムルニアラス努力〳〵冥眦ヲメクラシタマフヘカラスト云々コレニヨリテ平太郎熊野ニ參詣ス道ノ作法トリワキ整儀ナシタヽ常没ノ凡情ニシタカヒテサラニ不淨ヲモ刷コトナシ行住坐臥ニ本願ヲアフキ造次顛沛ニ師教ヲマモルニハタシテ无爲ニ參着ノ夜クタンノ男夢告云證誠殿ノ扉ヲ排キテ衣冠タヽシキ俗人オホセラレテ云汝何ソワレヲ忽緒<a class="nref" href="#n-godensho-ge-05-2" id="r-godensho-ge-05-2">2</a>シテ<span class="dq">汗穢</span><a class="nref dq" href="#n-godensho-ge-05-3" id="r-godensho-ge-05-3">3</a>不淨ニシテ參詣スルヤトソノトキカノ俗人ニ對座シテ聖人忽尒トシテマミエタマフソノ詞ニノタマハク彼ハ善信カ訓ニヨリテ念佛スルモノナリト云々爰ニ俗人笏ヲタヽシクシテコトニ敬屈ノ礼ヲ著ツヽカサネテ述トコロナシトミルホトニユメサメヲハリヌオホヨソ奇異ノオモヒヲナスコトイフヘカラス下向ノ後貴坊ニマイリテクハシク此旨ヲ申ニ聖人ソノコトナリトノタマフコレマタ不思議ノ事ナリカシ</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-godensho-ge-05-1"><a class="back" href="#r-godensho-ge-05-1">1</a><span>底本はこの前に「第五段」と標を置く（本文から外した）</span></li><li id="n-godensho-ge-05-2"><a class="back" href="#r-godensho-ge-05-2">2</a><span>底本は「忽緒」。「忽諸」（ないがしろにする）の意</span></li><li id="n-godensho-ge-05-3" class="dq"><a class="back" href="#r-godensho-ge-05-3">3</a><span>底本の字は「汗」に見える（「汙穢」の意）</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名</div><div class="yomi"><p>聖人、故郷に帰りて往事をおもうに、年々歳々夢のごとし、幻のごとし。長安・洛陽の<ruby>栖<rt>すみか</rt></ruby>もあとをとどむるにものうしとて、<ruby>扶風<rt>ふふう</rt></ruby>・<ruby>馮翊<rt>ふよく</rt></ruby>ところどころに移住したまいき。<ruby>五条西洞院<rt>ごじょうにしのとういん</rt></ruby>わたり、これ一つの勝地なりとて、しばらく居をしめたまう。このごろ、いにしえ<ruby>口決<rt>くけつ</rt></ruby>をつたえ、面受をとげし門徒等、おのおの<ruby>好<rt>よしみ</rt></ruby>をしたい、路をたずねて参集したまいけり。そのころ、<ruby>常陸国那荷西郡大部郷<rt>なかのさいのこおりおおぶのごう</rt></ruby>に、平太郎なにがしという庶民あり。聖人の<ruby>訓<rt>おしえ</rt></ruby>を信じて、もっぱら<ruby>弐<rt>ふたごころ</rt></ruby>なかりき。しかるにあるとき、くだんの平太郎、所務にかられて熊野に詣すべしとて、ことのよしをたずね申さんがために、聖人へまいりたるに、おおせられていわく、「それ聖教万差なり、いずれも機に相応すれば<ruby>巨益<rt>こやく</rt></ruby>あり。ただし末法の今の時、聖道門の修行においては成ずべからず。すなわち『我が末法の時のなかの億々の衆生、行を起し道を修せんに、いまだ一人も得るものあらじ』といい、『ただ浄土の一門のみありて通入すべき路なり』と云々。これみな経釈の明文、如来の金言なり。しかるにいま唯有浄土の真説について、かたじけなくかの三国の祖師、おのおのこの一宗を興行す。このゆえに愚禿すすむるところ、さらにわたくしなし。しかるに一向専念の義は、往生の肝腑、自宗の骨目なり。すなわち三経に隠顕ありといえども、文といい義といい、ともにもってあきらかなるをや。『大経』の三輩にも一向とすすめて、流通にはこれを弥勒に付属し、『観経』の九品にもしばらく三心と説きて、これまた阿難に付属す。『小経』の一心、ついに諸仏これを証誠す。これによりて、論主一心と判じ、和尚一向と釈す。しかればすなわち、いずれの文によるとも、一向専念の義を立すべからざるぞや。証誠殿の本地、すなわちいまの教主なり。かるがゆえに、とてもかくても衆生に結縁のこころざしふかきによりて、和光の垂迹をとどめたまう。垂迹をとどむる本意、ただ結縁の群類をして願海に引入せんとなり。しかあれば、本地の誓願を信じて一向に念仏をこととせん輩、公務にもしたがい、領主にも<ruby>駈仕<rt>くし</rt></ruby>して、その霊地をふみ、その社廟に詣せんこと、さらに自心の発起するところにあらず。しかれば垂迹において、内懐虚仮の身たりながら、あながちに賢善精進の威儀を標すべからず。ただ本地の誓約にまかすべし。あなかしこ、あなかしこ。神威をかろしむるにあらず、ゆめゆめ<ruby>冥眦<rt>みょうし</rt></ruby>をめぐらしたまうべからず」と云々。これによりて平太郎、熊野に参詣す。道の作法、とりわき整うる儀なし。ただ常没の凡情にしたがいて、さらに不浄をもかいつくろうことなし。行住坐臥に本願をあおぎ、<ruby>造次顛沛<rt>ぞうじてんぱい</rt></ruby>に師教をまもるに、はたして無為に参着の夜、くだんの男、夢に告げていわく、証誠殿の扉をおしひらきて、衣冠ただしき俗人おおせられていわく、「なんじ、なんぞわれを<ruby>忽緒<rt>こっしょ</rt></ruby>して、汚穢不浄にして参詣するや」と。そのとき、かの俗人に対座して、聖人忽爾としてまみえたまう。そのことばにのたまわく、「かれは善信が訓によりて念仏するものなり」と云々。ここに俗人、<ruby>笏<rt>しゃく</rt></ruby>をただしくして、ことに敬屈の礼を<ruby>著<rt>あら</rt></ruby>わしつつ、かさねて述ぶるところなしとみるほどに、夢さめおわりぬ。おおよそ奇異のおもいをなすこと、いうべからず。下向ののち、貴坊にまいりて、くわしくこの旨を申すに、聖人「そのことなり」とのたまう。これまた不思議のことなりかし。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="godensho-ge-06">
+    <div class="dh"><span class="no">段6</span><h2>御伝鈔　巻下　第六段（洛陽遷化）</h2><span class="ref">御伝鈔（明治19年刊）・<a href="https://dl.ndl.go.jp/pid/820667/1/46" target="_blank" rel="noopener">コマ46</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>聖人弘長二歳<a class="nref" href="#n-godensho-ge-06-1" id="r-godensho-ge-06-1">1</a><span class="wn">〔壬戌〕</span>仲冬下旬ノ候ヨリイサヽカ不例ノ氣マシマス自尒以來口ニ世事ヲマシヘスタヽ佛恩ノフカキコトヲノフ聲ニ餘言ヲアラハサスモハラ稱名タユルコトナシシカウシテ同第八日<span class="wn">〔午時〕</span>頭北面西右脇ニ臥給テツヰニ念佛ノイキタエヲハリヌ于時頽齡九旬ニ滿タマフ禪房ハ長安馮翊ノ邊<span class="wn">〔押小路南萬里小路東〕</span>ナレハハルカニ河東ノ路ヲ歴テ洛陽東山ノ西麓鳥邊野ノ南ノホトリ延仁寺ニ葬シタテマツル遺骨ヲ拾テ同山ノ麓鳥邊野ノ北邊大谷ニコレヲオサメ畢ヌシカルニ終焉ニアフ門弟勸化ヲウケシ老若ヲノ〳〵在世ノイニシヘヲオモヒ滅後ノイマヲカナシミテ戀慕涕泣セストイフコトナシ</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-godensho-ge-06-1"><a class="back" href="#r-godensho-ge-06-1">1</a><span>底本はこの前に「第六段」と標を置く（本文から外した）</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名</div><div class="yomi"><p>聖人、弘長二歳<span class="wn">〔壬戌〕</span>仲冬下旬の候より、いささか不例の気まします。それよりこのかた、口に世事をまじえず、ただ仏恩のふかきことをのぶ。声に余言をあらわさず、もっぱら称名たゆることなし。しこうして同じき第八日<span class="wn">〔午の時〕</span>、頭北面西右脇に臥したまいて、ついに念仏の息たえおわりぬ。ときに<ruby>頽齢<rt>たいれい</rt></ruby>九旬にみちたまう。禅房は長安馮翊の辺<span class="wn">〔押小路の南、万里小路の東〕</span>なれば、はるかに河東の路をへて、洛陽東山の西の麓、<ruby>鳥辺野<rt>とりべの</rt></ruby>の南のほとり、延仁寺に葬したてまつる。遺骨をひろいて、同じき山の麓、鳥辺野の北の辺、大谷にこれをおさめおわりぬ。しかるに、終焉にあう門弟、勧化をうけし老若、おのおの在世のいにしえをおもい、滅後のいまをかなしみて、恋慕涕泣せずということなし。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="godensho-ge-07">
+    <div class="dh"><span class="no">段7</span><h2>御伝鈔　巻下　第七段（廟堂創立）</h2><span class="ref">御伝鈔（明治19年刊）・<a href="https://dl.ndl.go.jp/pid/820667/1/48" target="_blank" rel="noopener">コマ48</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>文永九年冬ノ<a class="nref" href="#n-godensho-ge-07-1" id="r-godensho-ge-07-1">1</a>コロ東山西麓鳥邊野ノ北大谷ノ墳墓ヲアラタメテ同麓ヨリナヲ西吉水ノ北ノ邊ニ遺骨ヲ堀渡テ佛閣ヲタテ影像ヲ安ス此時ニ當テ聖人相傳ノ宗義イヨ〳〵興シ遺訓マス〳〵盛ナルコト頗在世ノムカシニコエタリスヘテ門葉國郡ニ充滿シ末流處々ニ遍布シテ幾千萬トイフコトヲシラス其稟教ヲ重シテ彼報謝ヲ抽ルトモカラ緇素老少面々ニアユミヲ運テ年々廟堂ニ詣ス凡聖人在生ノ間奇特コレオホシトイヘトモ羅縷ニ遑アラスシカシナカラコレヲ略スルトコロナリ</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-godensho-ge-07-1"><a class="back" href="#r-godensho-ge-07-1">1</a><span>底本はこの前に「第七段」と標を置く（本文から外した）</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名</div><div class="yomi"><p>文永九年冬のころ、東山西の麓、鳥辺野の北、大谷の墳墓をあらためて、同じき麓よりなお西、吉水の北の辺に遺骨を掘りわたして、仏閣をたて、影像を安ず。この時にあたりて、聖人相伝の宗義いよいよ興じ、遺訓ますます盛んなること、すこぶる在世のむかしにこえたり。すべて門葉国郡に充満し、末流処々に遍布して、幾千万ということをしらず。その<ruby>稟教<rt>ほんきょう</rt></ruby>を重くして、かの報謝をぬきんずる輩、<ruby>緇素<rt>しそ</rt></ruby>老少、面々にあゆみをはこんで、年々廟堂に詣す。おおよそ聖人在生のあいだ、奇特これおおしといえども、<ruby>羅縷<rt>らる</rt></ruby>にいとまあらず。しかしながらこれを略するところなり。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="godensho-ge-08">
+    <div class="dh"><span class="no">段8</span><h2>御伝鈔　巻下　奥書</h2><span class="ref">御伝鈔（明治19年刊）・<a href="https://dl.ndl.go.jp/pid/820667/1/50" target="_blank" rel="noopener">コマ50</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>奥書云<a class="nref" href="#n-godensho-ge-08-1" id="r-godensho-ge-08-1">1</a>　右縁起畫圖之志偏爲知恩　報德不爲戯論狂言剰又染　紫毫拾翰林其躰尤拙其詞　是苟付冥付顯有痛有耻雖　然只憑後見賢者之取捨无　顧當時愚案之訛謬而已　于時永仁第三暦應鍾中旬第　二天至晡時終草書之篇畢　畫工法眼淨賀<span class="wn">〔号康樂寺〕</span><a class="nref" href="#n-godensho-ge-08-2" id="r-godensho-ge-08-2">2</a></p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-godensho-ge-08-1"><a class="back" href="#r-godensho-ge-08-1">1</a><span>底本の奥書はここまで（永仁三年の識語と画工の名）。ほかの本にある暦応二年・康永二年の識語は、この本にはない</span></li><li id="n-godensho-ge-08-2"><a class="back" href="#r-godensho-ge-08-2">2</a><span>この後は奥付（コマ51）：「原版人　西村九郎右衛門」「明治十八年十二月廿四日翻刻御届　仝十九年三月廿五日刻成」「翻刻人　永田長左衛門」「翻刻人　澤田友五郎」</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">現代仮名</div><div class="yomi"><p>奥書にいわく、</p><p>右、縁起画図の志、ひとえに知恩報徳のためにして、戯論狂言のためにせず。あまっさえまた、紫毫を染めて翰林を拾う。その体もっとも<ruby>拙<rt>つたな</rt></ruby>し、その詞これ<ruby>苟<rt>いや</rt></ruby>し。冥に付け顕に付け、痛みあり恥あり。しかりといえども、ただ後見賢者の取捨を<ruby>憑<rt>たの</rt></ruby>みて、当時愚案の<ruby>訛謬<rt>かびゅう</rt></ruby>を顧みることなきのみ。</p><p>時に永仁第三の暦、<ruby>応鐘<rt>おうしょう</rt></ruby>中旬第二天、<ruby>晡時<rt>ほじ</rt></ruby>に至りて草書の篇を終えおわんぬ。</p><p>画工　法眼浄賀<span class="wn">〔康楽寺と号す〕</span></p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  </div>
+  <div class="all">
+    <div class="layer Lk"><h3>本文（底本どおり）</h3><div class="kan"><p><sup>1</sup>淨土宗興行ニヨリテ聖道門廢退スコレ空師ノ所爲ナリトテタチマチニ罪科セラルヘキヨシ南北ノ碩才憤申ケリ顯化身土文類六云竊以聖道ノ諸教ハ行證久廢淨土ノ眞宗ハ證道今盛然諸寺釋門昏教兮不知眞假門戸洛都儒林迷行兮无辨邪正道路斯以興福寺學徒奏達太上天皇〔諱尊成号後鳥羽院〕今上〔諱爲仁号土御門院〕聖暦承元〔丁卯〕歳仲春上旬之候主上臣下背法違義成忿結怨因玆眞宗興隆太祖源空法師并門徒數輩不考罪科猥坐死罪或改僧儀賜姓名處遠流予其一也尒者已非僧非俗是故以禿字爲姓空師并弟子等坐諸方邊州經五年之居緒云云空聖人罪名藤井元彦配所土佐國〔幡多〕鸞聖人罪名藤井善信配所越後國〔國府〕此外門徒死罪流罪皆略之皇帝〔諱守成号佐渡院〕聖代建暦〔辛未〕歳子月中旬第七日岡崎中納言範光卿ヲモテ勅免此時聖人右ノコトク禿字ヲ書テ奏聞シ給ニ陛下叡感ヲクタシ侍臣オホキニ褒美ス勅免アリトイヘトモカシコニ化ヲホトコサンカタメニナヲシハラク在國シタマヒケリ</p><p><sup>2</sup>聖人越後國ヨリ常陸國ニ越テ笠間郡稻田郷トイフトコロニ隱居シタマフ幽栖ヲ占トイヘトモ道俗跡ヲタツネ蓬戸ヲ閇トイヘトモ貴賤衢ニ溢佛法弘通ノ本懷コヽニ成就シ衆生利益ノ宿念タチマチニ滿足スコノ時聖人オホセラレテノタマハク救世菩薩ノ告命ヲウケシイニシヘノユメステニイマト符合セリト</p><p><sup>3</sup>聖人常陸國ニシテ專修念佛ノ義ヲヒロメタマフニオホヨソ疑謗ノ輩ハスクナク信順ノ族ハオホシ而ニ一人ノ僧〔山臥云々〕アリテ動スレハ佛法ニ怨ヲナシツヽ結句害心ヲサシハサンテ聖人ヲ時々ウカヽヒタテマツル聖人板敷山トイフ深山ヲツネニ徃反シタマヒケルニ彼山ニシテ度々相待トイヘトモ更ニソノ節ヲトケスツラ〳〵縡ノ參差ヲ案スルニ頗ル奇特ノオモヒアリ仍聖人ニ謁セントオモフコヽロツキテ禪室ニ行テ尋申ニ上人左右ナクイテアヒタマヒケリスナハチ尊顔ニムカヒタテマツルニ害心タチマチニ消滅シテアマサヘ後悔ノ涙禁シカタシヤヽシハラクアリテ有ノマヽニ日來ノ宿欝ヲ述ストイヘトモ聖人又オトロケルイロナシタチトコロニ弓箭ヲキリ刀杖ヲステ頭巾ヲトリ柿衣ヲアラタメテ佛教ニ歸シツヽ終ニ素懷ヲトケキ不思議ナリシ事ナリスナハチ明法房コレナリ上人コレヲツケタマヒキ</p><p><sup>4</sup>聖人東關ノ堺ヲイテヽ花城ノ路ニヲモムキマシ〳〵ケリ或日晩陰ニヲヨヒテ箱根ノ險阻ニカヽリツヽハルカニ行客ノ蹤ヲヲクリテ漸人屋ノ樞ニチカツクニ夜モステニ曉更ニヲヨンテ月モハヤ孤嶺ニカタフキヌ于時聖人アユミヨリツヽ案内シタマフニマコトニ齡傾タル翁ノ正ク裝束タルカイトコトヽナクイテアヒタテマツリテ云ヤウ社廟チカキ所ノナラヒ巫トモノ終夜アソヒシ侍ニオキナモマシハリツルカイマナンイサヽカヨリヰハンヘルト思ホトニ夢ニモアラスウツヽニモアラテ權現被仰云タヽ今ワレ尊敬ヲイタスヘキ客人コノ路ヲスキタマフヘキ事アリカナラス慇懃ノ忠節ヲ抽テヽ殊ニ丁寧ノ饗應ヲ儲クヘシト云々示現イマタサメオハラサルニ貴僧忽尒トシテ影向シタマヘリ何ソタヽ人ニマシマサン神勅是炳焉ナリ感應モトモ恭敬スヘシト云テ尊重崛請シタテマツリテサマ〳〵ニ飯食ヲ粧イロ〳〵ニ珍味ヲ調ケリ</p><p><sup>5</sup>聖人故郷ニ歸テ往事ヲオモフニ年々歳々夢ノコトシ幻ノコトシ長安洛陽ノ栖モアトヲトヽムルニ嬾トテ扶風馮翊トコロ〳〵ニ移住シタマヒキ五条西洞院ワタリコレ一ノ勝地ナリトテシハラク居ヲシメタマフ今比イニシヘロ決ヲツタヘ面受ヲトケシ門徒等ヲノ〳〵好ヲシタヒ路ヲタツネテ參集シタマヒケリソノコロ常陸國那荷西郡大部郷ニ平太郎ナニカシト云庶民アリ聖人ノ訓ヲ信シテ專貳ナカリキ而ニ或時件ノ平太郎所務ニ駈レテ熊野ニ詣スヘシトテ事ノヨシヲ尋申カタメニ聖人ヘマイリタルニ被仰云夫聖教万差ナリイツレモ機ニ相應スレハ巨益アリ但末法ノ今時聖道門ノ修行ニヲヒテハ成スヘカラス則我末法時中億々衆生起行修道未有一人得者トイヒ唯有淨土一門可通入路ト云々此皆經釋ノ明文如來ノ金言ナリ而今唯有淨土ノ眞説ニ就テ忝彼三國ノ祖師ヲノ〳〵コノ一宗ヲ興行ス所以愚禿勸ルトコロ更ニ私ナシシカルニ一向專念ノ義ハ徃生ノ肝腑自宗ノ骨目ナリスナハチ三經ニ隱顯アリトイヘトモ文トイヒ義トイヒヒトモニモテ明ナルヲヤ大經ノ三輩ニモ一向ト勸テ流通ニハコレヲ弥勒ニ付屬シ觀經ノ九品ニモシハラク三心ト説テコレマタ阿難ニ付属ス小經ノ一心ツヰニ諸佛コレヲ證誠スコレニヨリテ論主一心ト判シ和尚一向ト釋スシカレハスナハチ何ノ文ニヨルトモ一向專念ノ義ヲ立スヘカラサルソヤ證誠殿ノ本地スナハチイマノ教主ナリカルカユヘニトテモカクテモ衆生ニ結縁ノコヽロサシフカキニヨリテ和光ノ垂跡ヲ留タマフ垂迹ヲトヽムル本意タヽ結縁ノ群類ヲシテ願海ニ引入セントナリシカアレハ本地ノ誓願ヲ信シテ一向ニ念佛ヲコトヽセン輩公務ニモシタカヒ領主ニモ駈仕シテソノ靈地ヲフミソノ社廟ニ詣センコト更ニ自心ノ發起スルトコロニアラスシカレハ垂迹ニヲヒテ内懷虚假ノ身タリナカラアナカチニ賢善精進ノ威儀ヲ標スヘカラスタヽ本地ノ誓約ニマカスヘシ穴賢穴賢神威ヲカロシムルニアラス努力〳〵冥眦ヲメクラシタマフヘカラスト云々コレニヨリテ平太郎熊野ニ參詣ス道ノ作法トリワキ整儀ナシタヽ常没ノ凡情ニシタカヒテサラニ不淨ヲモ刷コトナシ行住坐臥ニ本願ヲアフキ造次顛沛ニ師教ヲマモルニハタシテ无爲ニ參着ノ夜クタンノ男夢告云證誠殿ノ扉ヲ排キテ衣冠タヽシキ俗人オホセラレテ云汝何ソワレヲ忽緒シテ汗穢不淨ニシテ參詣スルヤトソノトキカノ俗人ニ對座シテ聖人忽尒トシテマミエタマフソノ詞ニノタマハク彼ハ善信カ訓ニヨリテ念佛スルモノナリト云々爰ニ俗人笏ヲタヽシクシテコトニ敬屈ノ礼ヲ著ツヽカサネテ述トコロナシトミルホトニユメサメヲハリヌオホヨソ奇異ノオモヒヲナスコトイフヘカラス下向ノ後貴坊ニマイリテクハシク此旨ヲ申ニ聖人ソノコトナリトノタマフコレマタ不思議ノ事ナリカシ</p><p><sup>6</sup>聖人弘長二歳〔壬戌〕仲冬下旬ノ候ヨリイサヽカ不例ノ氣マシマス自尒以來口ニ世事ヲマシヘスタヽ佛恩ノフカキコトヲノフ聲ニ餘言ヲアラハサスモハラ稱名タユルコトナシシカウシテ同第八日〔午時〕頭北面西右脇ニ臥給テツヰニ念佛ノイキタエヲハリヌ于時頽齡九旬ニ滿タマフ禪房ハ長安馮翊ノ邊〔押小路南萬里小路東〕ナレハハルカニ河東ノ路ヲ歴テ洛陽東山ノ西麓鳥邊野ノ南ノホトリ延仁寺ニ葬シタテマツル遺骨ヲ拾テ同山ノ麓鳥邊野ノ北邊大谷ニコレヲオサメ畢ヌシカルニ終焉ニアフ門弟勸化ヲウケシ老若ヲノ〳〵在世ノイニシヘヲオモヒ滅後ノイマヲカナシミテ戀慕涕泣セストイフコトナシ</p><p><sup>7</sup>文永九年冬ノコロ東山西麓鳥邊野ノ北大谷ノ墳墓ヲアラタメテ同麓ヨリナヲ西吉水ノ北ノ邊ニ遺骨ヲ堀渡テ佛閣ヲタテ影像ヲ安ス此時ニ當テ聖人相傳ノ宗義イヨ〳〵興シ遺訓マス〳〵盛ナルコト頗在世ノムカシニコエタリスヘテ門葉國郡ニ充滿シ末流處々ニ遍布シテ幾千萬トイフコトヲシラス其稟教ヲ重シテ彼報謝ヲ抽ルトモカラ緇素老少面々ニアユミヲ運テ年々廟堂ニ詣ス凡聖人在生ノ間奇特コレオホシトイヘトモ羅縷ニ遑アラスシカシナカラコレヲ略スルトコロナリ</p><p><sup>8</sup>奥書云　右縁起畫圖之志偏爲知恩　報德不爲戯論狂言剰又染　紫毫拾翰林其躰尤拙其詞　是苟付冥付顯有痛有耻雖　然只憑後見賢者之取捨无　顧當時愚案之訛謬而已　于時永仁第三暦應鍾中旬第　二天至晡時終草書之篇畢　畫工法眼淨賀〔号康樂寺〕</p></div></div>
+    <div class="layer Ly"><h3>現代仮名</h3><div class="yomi"><p><sup>1</sup>浄土宗興行によりて、聖道門廃退す。これ空師の所為なりとて、たちまちに罪科せらるべきよし、南北の碩才憤り申しけり。『顕化身土文類』の六にいわく、「ひそかにおもんみれば、聖道の諸教は行証久しく廃れ、浄土の真宗は証道いま盛んなり。しかるに諸寺の釈門、教に昏くして真仮の門戸を知らず、洛都の儒林、行に迷いて邪正の道路をわきまうることなし。ここをもって、興福寺の学徒、太上天皇〔諱尊成、後鳥羽院と号す〕、今上〔諱為仁、土御門院と号す〕聖暦、承元〔丁卯〕の歳、仲春上旬の候に奏達す。主上臣下、法に背き義に違し、<ruby>忿<rt>いかり</rt></ruby>を成し<ruby>怨<rt>うらみ</rt></ruby>を結ぶ。これによりて、真宗興隆の太祖源空法師、ならびに門徒数輩、罪科を考えず、みだりがわしく死罪に<ruby>坐<rt>つみ</rt></ruby>す。あるいは僧の儀を改めて姓名を賜うて<ruby>遠流<rt>おんる</rt></ruby>に処す。予はその一なり。しかればすでに僧にあらず俗にあらず。このゆえに禿の字をもって姓とす。空師ならびに弟子等、諸方の辺州に坐して五年の<ruby>居緒<rt>きょしょ</rt></ruby>を経たり」と云々。空聖人、<ruby>罪名藤井元彦<rt>もとひこ</rt></ruby>、配所土佐国〔幡多〕。鸞聖人、<ruby>罪名藤井善信<rt>よしざね</rt></ruby>、配所越後国〔国府〕。このほか門徒、死罪・流罪みなこれを略す。皇帝〔諱守成、佐渡院と号す〕聖代、建暦〔辛未〕の歳、<ruby>子月<rt>しげつ</rt></ruby>中旬第七日、<ruby>岡崎中納言範光卿<rt>のりみつのきょう</rt></ruby>をもって勅免。このとき聖人、右のごとく禿の字を書きて奏聞したまうに、陛下叡感をくだし、侍臣おおきに褒美す。勅免ありといえども、かしこに化をほどこさんがために、なおしばらく在国したまいけり。</p><p><sup>2</sup>聖人、越後国より常陸国にこえて、<ruby>笠間郡稲田郷<rt>かさまのこおりいなだのごう</rt></ruby>というところに隠居したまう。<ruby>幽栖<rt>ゆうせい</rt></ruby>を占むといえども道俗あとをたずね、<ruby>蓬戸<rt>ほうこ</rt></ruby>を閉ずといえども貴賤ちまたにあふる。仏法弘通の本懐ここに成就し、衆生利益の宿念たちまちに満足す。このとき聖人おおせられてのたまわく、「救世菩薩の告命をうけしいにしえの夢、すでにいまと符合せり」と。</p><p><sup>3</sup>聖人、常陸国にして専修念仏の義をひろめたまうに、おおよそ疑謗の輩はすくなく、信順の族はおおし。しかるに一人の僧〔山臥と云々〕ありて、ややもすれば仏法に怨をなしつつ、結句害心をさしはさんで、聖人をよりよりうかがいたてまつる。聖人、<ruby>板敷山<rt>いたじきやま</rt></ruby>という深山をつねに往反したまいけるに、かの山にして度々あい待つといえども、さらにその節をとげず。つらつらことの<ruby>参差<rt>しんし</rt></ruby>を案ずるに、すこぶる奇特のおもいあり。よりて聖人に謁せんとおもうこころつきて、禅室にゆきてたずね申すに、上人左右なくいであいたまいけり。すなわち尊顔にむかいたてまつるに、害心たちまちに消滅して、あまっさえ後悔の涙禁じがたし。ややしばらくありて、ありのままに日ごろの宿鬱を述すといえども、聖人またおどろける色なし。たちどころに<ruby>弓箭<rt>きゅうせん</rt></ruby>をきり、刀杖をすて、<ruby>頭巾<rt>ときん</rt></ruby>をとり、柿の衣をあらためて、仏教に帰しつつ、ついに素懐をとげき。不思議なりしことなり。すなわち<ruby>明法房<rt>みょうほうぼう</rt></ruby>これなり。上人これをつけたまいき。</p><p><sup>4</sup>聖人、東関の堺をいでて、花城の路におもむきましましけり。ある日、晩陰におよびて箱根の険阻にかかりつつ、はるかに<ruby>行客<rt>こうかく</rt></ruby>のあとをおくりて、ようやく<ruby>人屋<rt>じんおく</rt></ruby>の<ruby>枢<rt>とぼそ</rt></ruby>にちかづくに、夜もすでに暁更におよんで、月もはや孤嶺にかたぶきぬ。ときに聖人あゆみよりつつ案内したまうに、まことに<ruby>齢<rt>よわい</rt></ruby>かたぶきたる翁の、うるわしく装束したるが、いとこととなくいであいたてまつりていうよう、「社廟ちかき所のならい、<ruby>巫<rt>かんなぎ</rt></ruby>どもの<ruby>終夜<rt>よもすがら</rt></ruby>あそびしはんべるに、翁もまじわりつるが、いまなんいささか寄りいはんべるとおもうほどに、夢にもあらず、うつつにもあらで、権現おおせられていわく、『ただいまわれ尊敬をいたすべき<ruby>客人<rt>きゃくじん</rt></ruby>、この路をすぎたまうべきことあり。かならず<ruby>慇懃<rt>おんごん</rt></ruby>の忠節をぬきんでて、ことに丁寧の饗応をもうくべし』と云々。示現いまださめおわらざるに、<ruby>貴僧忽爾<rt>こつじ</rt></ruby>として<ruby>影向<rt>ようごう</rt></ruby>したまえり。なんぞただ人にましまさん。神勅これ<ruby>炳焉<rt>へいえん</rt></ruby>なり、感応もっとも恭敬すべし」といいて、<ruby>尊重崛請<rt>くっしょう</rt></ruby>したてまつりて、さまざまに<ruby>飯食<rt>ぼんじき</rt></ruby>をよそおい、いろいろに珍味を調えけり。</p><p><sup>5</sup>聖人、故郷に帰りて往事をおもうに、年々歳々夢のごとし、幻のごとし。長安・洛陽の<ruby>栖<rt>すみか</rt></ruby>もあとをとどむるにものうしとて、<ruby>扶風<rt>ふふう</rt></ruby>・<ruby>馮翊<rt>ふよく</rt></ruby>ところどころに移住したまいき。<ruby>五条西洞院<rt>ごじょうにしのとういん</rt></ruby>わたり、これ一つの勝地なりとて、しばらく居をしめたまう。このごろ、いにしえ<ruby>口決<rt>くけつ</rt></ruby>をつたえ、面受をとげし門徒等、おのおの<ruby>好<rt>よしみ</rt></ruby>をしたい、路をたずねて参集したまいけり。そのころ、<ruby>常陸国那荷西郡大部郷<rt>なかのさいのこおりおおぶのごう</rt></ruby>に、平太郎なにがしという庶民あり。聖人の<ruby>訓<rt>おしえ</rt></ruby>を信じて、もっぱら<ruby>弐<rt>ふたごころ</rt></ruby>なかりき。しかるにあるとき、くだんの平太郎、所務にかられて熊野に詣すべしとて、ことのよしをたずね申さんがために、聖人へまいりたるに、おおせられていわく、「それ聖教万差なり、いずれも機に相応すれば<ruby>巨益<rt>こやく</rt></ruby>あり。ただし末法の今の時、聖道門の修行においては成ずべからず。すなわち『我が末法の時のなかの億々の衆生、行を起し道を修せんに、いまだ一人も得るものあらじ』といい、『ただ浄土の一門のみありて通入すべき路なり』と云々。これみな経釈の明文、如来の金言なり。しかるにいま唯有浄土の真説について、かたじけなくかの三国の祖師、おのおのこの一宗を興行す。このゆえに愚禿すすむるところ、さらにわたくしなし。しかるに一向専念の義は、往生の肝腑、自宗の骨目なり。すなわち三経に隠顕ありといえども、文といい義といい、ともにもってあきらかなるをや。『大経』の三輩にも一向とすすめて、流通にはこれを弥勒に付属し、『観経』の九品にもしばらく三心と説きて、これまた阿難に付属す。『小経』の一心、ついに諸仏これを証誠す。これによりて、論主一心と判じ、和尚一向と釈す。しかればすなわち、いずれの文によるとも、一向専念の義を立すべからざるぞや。証誠殿の本地、すなわちいまの教主なり。かるがゆえに、とてもかくても衆生に結縁のこころざしふかきによりて、和光の垂迹をとどめたまう。垂迹をとどむる本意、ただ結縁の群類をして願海に引入せんとなり。しかあれば、本地の誓願を信じて一向に念仏をこととせん輩、公務にもしたがい、領主にも<ruby>駈仕<rt>くし</rt></ruby>して、その霊地をふみ、その社廟に詣せんこと、さらに自心の発起するところにあらず。しかれば垂迹において、内懐虚仮の身たりながら、あながちに賢善精進の威儀を標すべからず。ただ本地の誓約にまかすべし。あなかしこ、あなかしこ。神威をかろしむるにあらず、ゆめゆめ<ruby>冥眦<rt>みょうし</rt></ruby>をめぐらしたまうべからず」と云々。これによりて平太郎、熊野に参詣す。道の作法、とりわき整うる儀なし。ただ常没の凡情にしたがいて、さらに不浄をもかいつくろうことなし。行住坐臥に本願をあおぎ、<ruby>造次顛沛<rt>ぞうじてんぱい</rt></ruby>に師教をまもるに、はたして無為に参着の夜、くだんの男、夢に告げていわく、証誠殿の扉をおしひらきて、衣冠ただしき俗人おおせられていわく、「なんじ、なんぞわれを<ruby>忽緒<rt>こっしょ</rt></ruby>して、汚穢不浄にして参詣するや」と。そのとき、かの俗人に対座して、聖人忽爾としてまみえたまう。そのことばにのたまわく、「かれは善信が訓によりて念仏するものなり」と云々。ここに俗人、<ruby>笏<rt>しゃく</rt></ruby>をただしくして、ことに敬屈の礼を<ruby>著<rt>あら</rt></ruby>わしつつ、かさねて述ぶるところなしとみるほどに、夢さめおわりぬ。おおよそ奇異のおもいをなすこと、いうべからず。下向ののち、貴坊にまいりて、くわしくこの旨を申すに、聖人「そのことなり」とのたまう。これまた不思議のことなりかし。</p><p><sup>6</sup>聖人、弘長二歳〔壬戌〕仲冬下旬の候より、いささか不例の気まします。それよりこのかた、口に世事をまじえず、ただ仏恩のふかきことをのぶ。声に余言をあらわさず、もっぱら称名たゆることなし。しこうして同じき第八日〔午の時〕、頭北面西右脇に臥したまいて、ついに念仏の息たえおわりぬ。ときに<ruby>頽齢<rt>たいれい</rt></ruby>九旬にみちたまう。禅房は長安馮翊の辺〔押小路の南、万里小路の東〕なれば、はるかに河東の路をへて、洛陽東山の西の麓、<ruby>鳥辺野<rt>とりべの</rt></ruby>の南のほとり、延仁寺に葬したてまつる。遺骨をひろいて、同じき山の麓、鳥辺野の北の辺、大谷にこれをおさめおわりぬ。しかるに、終焉にあう門弟、勧化をうけし老若、おのおの在世のいにしえをおもい、滅後のいまをかなしみて、恋慕涕泣せずということなし。</p><p><sup>7</sup>文永九年冬のころ、東山西の麓、鳥辺野の北、大谷の墳墓をあらためて、同じき麓よりなお西、吉水の北の辺に遺骨を掘りわたして、仏閣をたて、影像を安ず。この時にあたりて、聖人相伝の宗義いよいよ興じ、遺訓ますます盛んなること、すこぶる在世のむかしにこえたり。すべて門葉国郡に充満し、末流処々に遍布して、幾千万ということをしらず。その<ruby>稟教<rt>ほんきょう</rt></ruby>を重くして、かの報謝をぬきんずる輩、<ruby>緇素<rt>しそ</rt></ruby>老少、面々にあゆみをはこんで、年々廟堂に詣す。おおよそ聖人在生のあいだ、奇特これおおしといえども、<ruby>羅縷<rt>らる</rt></ruby>にいとまあらず。しかしながらこれを略するところなり。</p><p><sup>8</sup>奥書にいわく、</p><p>右、縁起画図の志、ひとえに知恩報徳のためにして、戯論狂言のためにせず。あまっさえまた、紫毫を染めて翰林を拾う。その体もっとも<ruby>拙<rt>つたな</rt></ruby>し、その詞これ<ruby>苟<rt>いや</rt></ruby>し。冥に付け顕に付け、痛みあり恥あり。しかりといえども、ただ後見賢者の取捨を<ruby>憑<rt>たの</rt></ruby>みて、当時愚案の<ruby>訛謬<rt>かびゅう</rt></ruby>を顧みることなきのみ。</p><p>時に永仁第三の暦、<ruby>応鐘<rt>おうしょう</rt></ruby>中旬第二天、<ruby>晡時<rt>ほじ</rt></ruby>に至りて草書の篇を終えおわんぬ。</p><p>画工　法眼浄賀〔康楽寺と号す〕</p></div></div>
+  </div>
+  <nav class="volnext" aria-label="前の巻・次の巻"><a class="pv" href="/godensho-jo.html"><small>‹ 前</small>巻上</a></nav>
+<footer class="src">
+    <h3>出典と状態</h3>
+    <p>『御伝鈔』（永田長左衛門、明治19年／1886）上・下。　<a href="https://dl.ndl.go.jp/pid/820667/1/1" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>（DOI 10.11501/820667、コマ1）。</p>
+    <p>状態：本文は底本の版面から AI（Claude）が読み取った下書き、現代仮名も AI（Claude）による下書きです。照合前で、編者の確認はこれからです。</p>
+  </footer>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。このノートの文はすべて校閲を続けています。✓は編者が確かめ終えた段です（条件は凡例「<a href="/hanrei#h-kousetsu">校閲と✓</a>」）。</p><p>本文は『御伝鈔』（永田長左衛門、1886年、国立国会図書館デジタルコレクション）によります。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-24</span></p></footer><style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('root');
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      root.setAttribute('data-mode',b.getAttribute('data-mode'));
+      document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    });
+  });
+  var j=document.getElementById('jump');
+  if(j)j.addEventListener('change',function(){var t=document.getElementById(j.value);if(t){t.scrollIntoView();history.replaceState(null,'','#'+j.value);}j.value='';});
+  var m=document.querySelector('.controls .more');
+  if(m)m.addEventListener('click',function(){var c=m.closest('.controls');var o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他';});
+  
+  document.querySelectorAll('.controls input[data-k]').forEach(function(c){
+    c.addEventListener('change',function(){
+      var k=c.getAttribute('data-k');
+      if(k==='ruby'){root.setAttribute('data-ruby',c.checked?'on':'off');return;}
+      if(c.checked)root.removeAttribute('data-hide-'+k);else root.setAttribute('data-hide-'+k,'');
+    });
+  });
+})();
+</script>
+<select class="volsel" aria-label="巻を選ぶ" hidden><option value="/godensho-jo.html">巻上</option><option value="/godensho-ge.html" selected>巻下</option><option value="/godensho.html">書全体の一覧</option></select>
+<script src="/reader.js?v=f3dc1800"></script>
+</body>
+</html>
