@@ -800,7 +800,7 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "1cb3ab853aebfb4e88d83cb4c9a5a61bd082414d4238bba50c92b9d3a646d0b9",
+    "sha256": "1508761a94bb76d92a4f5ee83070c55aed5efef6b22906c8a8dea751978a9c05",
     "date": "2026-12-24"
   },
   "makashikan.html": {
@@ -808,8 +808,8 @@
     "date": "2026-12-12"
   },
   "mattosho.html": {
-    "sha256": "4ead1c1f29ed57d06a3975d74343aeef931cd4e2e87e20b72383a5f47443958c",
-    "date": "2026-12-23"
+    "sha256": "dbb47b202c107671630f05972a818808932bb2669bdf70c5e139b5a8244dbef8",
+    "date": "2026-12-24"
   },
   "monjiki.html": {
     "sha256": "99bf84f0848fbd5c90ac7ef633141f63296bb09976f4724874c148b96efa915a",
