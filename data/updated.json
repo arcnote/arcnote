@@ -780,8 +780,8 @@
     "date": "2026-12-22"
   },
   "kyogyo-shin1.html": {
-    "sha256": "3f28ac3845324d8f4d3666718bd58e81566281f25b540a9a735d04bcc115fee7",
-    "date": "2026-12-22"
+    "sha256": "8fbca1f93725ed0ef177ef81790ce207e8a879c84d02c2f8a0720945d7ced3b0",
+    "date": "2026-12-24"
   },
   "kyogyo-shin2.html": {
     "sha256": "e32020e725b717bc1ae1b9584310a9aa9ee02bfabe34f965e3e8d54d142a9655",
@@ -800,7 +800,7 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "15b771ac18d2cad4c04af9aad7b7dc6832e74bc6f31ea318f10d348adc2b330d",
+    "sha256": "6298a90f732094e3440e66721a780f8f86fd46dd9d03f8ae7b8073a71bc23d68",
     "date": "2026-12-24"
   },
   "makashikan.html": {
@@ -912,15 +912,15 @@
     "date": "2026-12-23"
   },
   "ojoyoshu-chu-matsu.html": {
-    "sha256": "aab9b69ec2ede2d2f155a47c162405a8d12ca4c570b530f8a628036275195a25",
-    "date": "2026-12-22"
+    "sha256": "a578b03826352ac0decaa058c6cb1a9d3117f96d16836866652acc12619c9628",
+    "date": "2026-12-24"
   },
   "ojoyoshu-chu.html": {
     "sha256": "45ae0ac82779f40a875f06213c50761e6ad75b5ec4d0cedefaa45df7d9dedee4",
     "date": "2026-11-02"
   },
   "ojoyoshu-ge-hon.html": {
-    "sha256": "a53b4b095c7290eae661d7d58c235e69e7f169af360209a6bd5b24d54e34a9ca",
+    "sha256": "37d19f692521b607eb0b653792e8b01f23b211df034e33eb04f437b17570a11f",
     "date": "2026-12-24"
   },
   "ojoyoshu-ge-matsu.html": {
@@ -932,12 +932,12 @@
     "date": "2026-11-02"
   },
   "ojoyoshu-jo-hon.html": {
-    "sha256": "49731c8472658b806c3391141d72a543965ae14c4a03468636a669b1a024ddff",
-    "date": "2026-12-23"
+    "sha256": "5d54deb5348ca6856b19422b8ceeed26ba21fea6c84c01691a27ac18747dc834",
+    "date": "2026-12-24"
   },
   "ojoyoshu-jo-matsu.html": {
-    "sha256": "666e2ab15571695b768465a63807059b6ccaca78563ab46ecd8487e467d9ed28",
-    "date": "2026-12-23"
+    "sha256": "12a2de8aed2e2932641700bbe4c4d857e4f4115fd4c87f89172c82f8b4e609c1",
+    "date": "2026-12-24"
   },
   "ojoyoshu-jo.html": {
     "sha256": "f79d7158006742f4d074c88485e545e3e2c9c16585d6c7f6beb781752b64a0bd",
