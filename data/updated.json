@@ -563,6 +563,10 @@
     "sha256": "94ae534a0b4c68f77d34b28517b7883290f142913aee7cf74eb19536f26a13d6",
     "date": "2026-12-12"
   },
+  "hogouragaki.html": {
+    "sha256": "5cf046930cb418edd96e1b57db49b332e0048fee2f18578e32405f7d2756ff7a",
+    "date": "2026-12-25"
+  },
   "hojisan-ge.html": {
     "sha256": "af59db2c9b0a39fbf34c4f2737b00f6fcf90091305ac00081972bee08aa75879",
     "date": "2026-12-23"
@@ -624,7 +628,7 @@
     "date": "2026-12-12"
   },
   "index.html": {
-    "sha256": "fb638cee368d846c3ca4be34c078aa3bbe7a9fab87dfd860ed6980832eae25d6",
+    "sha256": "b814b64aeebce87ee559c478177aa2bd288d1650203461c72ef4aba70598aa7d",
     "date": "2026-12-25"
   },
   "itokuki.html": {
@@ -836,7 +840,7 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "1d82bd4f35fa296778d726c7f89c6ff771efb13b7ae5817f327daaa41bdf39ac",
+    "sha256": "79f327cdc72cb1da938d13376c931a206a88fcb03b37a1244982f0623db13496",
     "date": "2026-12-25"
   },
   "makashikan.html": {
