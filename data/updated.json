@@ -51,6 +51,10 @@
     "sha256": "115b533624a717f5db3741a0f2e06fcc982da280ba98bb4293e4a116ce136e09",
     "date": "2026-12-12"
   },
+  "busensho.html": {
+    "sha256": "e662d721e17ba4928a3c42ce7b6aff9c49191b029fa7d2c4621bc2df22990746",
+    "date": "2026-12-25"
+  },
   "butsuhongyojikkyo.html": {
     "sha256": "e287f8bd47f43f32c0515717276260cbfa102919ed3946910f5271543b36a797",
     "date": "2026-12-12"
@@ -612,7 +616,7 @@
     "date": "2026-12-12"
   },
   "index.html": {
-    "sha256": "b111985c1960e7fe51e660a69e131c1430834a4ed4aeecf78ae26528da411f2b",
+    "sha256": "2c90b3b77e0ba0aba6f46374718a73faf39b985bb95e03d6525955b53b5f1ce7",
     "date": "2026-12-25"
   },
   "jimyosho.html": {
@@ -816,7 +820,7 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "615f292a7f568e328492a4ca80ece4d7e3e21bb4c48a0209b3c523ed94d3accd",
+    "sha256": "1ddfd711c0012af3fa6643817fd81eda775cfc49b03bcab61b1607af648286dc",
     "date": "2026-12-25"
   },
   "makashikan.html": {
