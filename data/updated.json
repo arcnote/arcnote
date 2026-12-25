@@ -624,7 +624,11 @@
     "date": "2026-12-12"
   },
   "index.html": {
-    "sha256": "300e694c97182391ac99ce620a85d496c20a6c3f740d71eebf9c80482adf40bc",
+    "sha256": "fb638cee368d846c3ca4be34c078aa3bbe7a9fab87dfd860ed6980832eae25d6",
+    "date": "2026-12-25"
+  },
+  "itokuki.html": {
+    "sha256": "a1d02aaffb4366b448a2a7cd65f7bde3bf6b6ca2b858265244bc3b8d6e882cff",
     "date": "2026-12-25"
   },
   "jimyosho.html": {
@@ -832,7 +836,7 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "f9ce2be38fd6583a81606942a98bc6b99650e456a02c583d47905b63021e9e7c",
+    "sha256": "1d82bd4f35fa296778d726c7f89c6ff771efb13b7ae5817f327daaa41bdf39ac",
     "date": "2026-12-25"
   },
   "makashikan.html": {
