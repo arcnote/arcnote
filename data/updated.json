@@ -579,6 +579,10 @@
     "sha256": "b764bead7efa82a75c984ab317cd2e364c3000002861071b17d85958784567b8",
     "date": "2026-12-12"
   },
+  "hokkemondo.html": {
+    "sha256": "a2d6cd3361d5a750c41aa31583685eb250d9743a28749a3987709283ea37eb4d",
+    "date": "2026-12-25"
+  },
   "honganjisahonoshidai.html": {
     "sha256": "144a070c16188cf5dff1d4c8cd26a328119a7fc1a32c71a5a6fe2aa0015133e4",
     "date": "2026-12-23"
@@ -620,7 +624,7 @@
     "date": "2026-12-12"
   },
   "index.html": {
-    "sha256": "16a833598149ca0ca7b2a05fb8b6a49c6b5ce110dc053a328b46233fb8cc35c7",
+    "sha256": "300e694c97182391ac99ce620a85d496c20a6c3f740d71eebf9c80482adf40bc",
     "date": "2026-12-25"
   },
   "jimyosho.html": {
@@ -828,7 +832,7 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "cadfc0185a8cc03d4a6e26f39b43092bf80b9fc73e4ef8ed97b65411097f6208",
+    "sha256": "f9ce2be38fd6583a81606942a98bc6b99650e456a02c583d47905b63021e9e7c",
     "date": "2026-12-25"
   },
   "makashikan.html": {
