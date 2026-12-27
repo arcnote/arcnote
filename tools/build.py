@@ -160,7 +160,7 @@ TOC = [
          {'id': 'h-hokekyo', 'title': 'お経', 'sub': '', 'kinds': [(None, [('series', '法華経', '方便品・如来寿量品', ['hokekyo-hoben', 'hokekyo-juryo'], 'hokekyo')])]},
          {'id': 'h-tendai', 'title': '天台宗', 'sub': '', 'kinds': [(None, ['mappotomyoki'])]},
          {'id': 'h-nichiren', 'title': '日蓮聖人', 'sub': '', 'kinds': [(None, ['risshoankokuron'])]},
-         {'id': 'h-dogen', 'title': '道元禅師', 'sub': '', 'kinds': [(None, ['bendowa'])]},
+         {'id': 'h-dogen', 'title': '道元禅師', 'sub': '', 'kinds': [(None, ['bendowa', 'shobogenzo'])]},
      ]},
 ]
 
