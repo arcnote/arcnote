@@ -628,8 +628,8 @@
     "date": "2026-12-12"
   },
   "index.html": {
-    "sha256": "b814b64aeebce87ee559c478177aa2bd288d1650203461c72ef4aba70598aa7d",
-    "date": "2026-12-25"
+    "sha256": "262d7ec99f7cf4ad2bd0f28128b0c0c02209faac48521a726d50682a2e671367",
+    "date": "2026-12-27"
   },
   "itokuki.html": {
     "sha256": "a1d02aaffb4366b448a2a7cd65f7bde3bf6b6ca2b858265244bc3b8d6e882cff",
@@ -748,8 +748,8 @@
     "date": "2026-12-25"
   },
   "kenri.html": {
-    "sha256": "4757db30e4dc19baa63ab5776d1ce5b4cc96b6f4b5c5749c8b6a35dbc68ec9aa",
-    "date": "2026-12-24"
+    "sha256": "a0608b0306858d6ccb16d9c4dd46932b8a18851e88acfe7ae63bbb8db80ec286",
+    "date": "2026-12-27"
   },
   "ketchisho.html": {
     "sha256": "2f883bd1098e3e43271f63c38155c4facb6339b66d910aa6a24cd8b61edcef2a",
@@ -840,8 +840,8 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "79f327cdc72cb1da938d13376c931a206a88fcb03b37a1244982f0623db13496",
-    "date": "2026-12-25"
+    "sha256": "a85d20a50c8cea28861e1d63f4ebacab17b5bacd722c90f82adf382a16f0c489",
+    "date": "2026-12-27"
   },
   "makashikan.html": {
     "sha256": "7ec7047187df0ce919fcdead7b2345909e954c49fe9ed04f1c367e580676b2a5",
@@ -1134,6 +1134,26 @@
   "shokanki.html": {
     "sha256": "431424d504e8ee48154b6fd4adba3431a69cbc3366734a5c05aee5875e3d2590",
     "date": "2026-12-12"
+  },
+  "shomyoden-1.html": {
+    "sha256": "c2d9ede7bdb0ebc66e2e5676768436985d836fe5db76390a398a07ad82f06697",
+    "date": "2026-12-27"
+  },
+  "shomyoden-2.html": {
+    "sha256": "e487a7dc6542db9056258bd87f8a3e7bd90bc137afe3f2ef6199c7b8cd27e247",
+    "date": "2026-12-27"
+  },
+  "shomyoden-3.html": {
+    "sha256": "6ede430c459775be376567bc423584c29ce5b4418db9fb8c143e51c674ad7862",
+    "date": "2026-12-27"
+  },
+  "shomyoden-4.html": {
+    "sha256": "061f2ad34624258dd5094515b2185f39db611cbbf6bb0f4ac4a42727a7554fc4",
+    "date": "2026-12-27"
+  },
+  "shomyoden.html": {
+    "sha256": "95c239994cc25d7857ca60d787259eba9745c19d22ba83d67da0707d7a9bab23",
+    "date": "2026-12-27"
   },
   "shosankyo.html": {
     "sha256": "61348870c6170d11fa0ca476c0f75e6d81e3819a81cea8ef17d38af09a3d3d19",

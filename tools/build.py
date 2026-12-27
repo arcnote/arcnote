@@ -148,10 +148,11 @@ TOC = [
          {'id': 'h-rennyo-kikigaki', 'title': '聞書・言行録', 'kinds': [(None, [('series', '蓮如上人御一代記聞書', '本・末', ['rennyogoichidaikikigaki-hon', 'rennyogoichidaikikigaki-matsu'], 'rennyogoichidaikikigaki'), ('series', '空善聞書', '本体・附', ['kuzenkikigaki-hon', 'kuzenkikigaki-fu'], 'kuzenkikigaki'), 'renjunki', 'jitsugokyuki', 'jitsugoki', 'honganjisahonoshidai', 'mukashimonogatariki', 'eigenkikigaki', 'itokuki', 'hogouragaki'])]},  # 2026-11-14 蓮如上人行実
          {'id': 'h-rennyo-eyo', 'title': '蓮如上人が依用された書', 'kinds': [(None, [('series', '安心決定鈔', '本・末', ['anjinketsujosho-hon', 'anjinketsujosho-matsu'], 'anjinketsujosho')])]},
      ]},
-    {'id': 'h-kankei', 'title': '関係典籍', 'legacy': ['h-shiryo'], 'fold': True, 'note': '聖教と並べて読むための典籍を載せています。顕浄土真実教行証文類に引かれている書の該当の箇所と、改邪鈔・御文章の「牛盗人」と並べて読む経の縁は、CBETA 版の本文から必要な所と前後だけを抜き出したものです（牛盗人の関係資料には AI（Claude）の書き下しの下書きを添えています）。臨終の作法（臨終行儀）の関係資料は、国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。聖典全書の史料（法然聖人の伝記と念仏の停止、大谷廟堂と門侶、本福寺の記録、葬送の記録、系図・目録など）は、別に「史料」の棚を作って載せる予定です。',
+    {'id': 'h-kankei', 'title': '関係典籍', 'legacy': ['h-shiryo'], 'fold': True, 'note': '聖教と並べて読むための典籍を載せています。顕浄土真実教行証文類に引かれている書の該当の箇所と、改邪鈔・御文章の「牛盗人」と並べて読む経の縁は、CBETA 版の本文から必要な所と前後だけを抜き出したものです（牛盗人の関係資料には AI（Claude）の書き下しの下書きを添えています）。臨終の作法（臨終行儀）の関係資料と、親鸞聖人の伝記は、国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。聖典全書の史料（法然聖人の伝記と念仏の停止、大谷廟堂と門侶、本福寺の記録、葬送の記録、系図・目録など）は、別に「史料」の棚を作って載せる予定です。',
      'groups': [
          {'id': 'h-inmon-genten', 'title': '顕浄土真実教行証文類に引かれる書', 'sub': '引かれている所と前後だけ', 'kinds': [('経', ['higekyo', 'nehangyo', 'kegongyo-rokujukan', 'kegongyo-hachijukan', 'fukukenjakukyo', 'hanjuzanmaikyo', 'daijikkyo', 'shuryogongyo', 'kanjokyo', 'jirinkyo', 'shuissaifukutokuzanmaikyo', 'yakushikyo', 'bonmokyo', 'butsuhongyojikkyo']), ('論', ['jujubibasharon', 'daichidoron', 'kishinron']), ('釈', ['jutsumonsan', 'goehojisan', 'rakuhomonrui', 'kangyogisho-ganjo', 'amidakyogisho-ganjo', 'shokanki', 'kangyogisho-kajo', 'nenbutsuzanmaihooron', 'shushokyoraisangi', 'monjiki', 'makashikan', 'ryujojodobun', 'amidakyosho-kozan', 'benshoron', 'hokkaishidaishomon', 'tendaishikyogi', 'shikyogishuge'])]},  # 2026-12-10 CBETA 版から抜き出し
          {'id': 'h-rinju', 'title': '臨終行儀の関係資料', 'sub': '真宗の聖教ではない書も含む', 'kinds': [(None, ['nijugozanmaikisho', 'rinjugyogi', 'ichigotaiyohimitsushu'])]},  # 2026-12-07
+         {'id': 'h-shuso-denki', 'title': '親鸞聖人の伝記', 'sub': '参考。作者も内容も確かでない書を含む', 'kinds': [(None, [('series', '親鸞聖人正明伝', '巻一〜巻四', ['shomyoden-1', 'shomyoden-2', 'shomyoden-3', 'shomyoden-4'], 'shomyoden')])]},  # 2026-12-27 親鸞伝叢書
          {'id': 'h-ushinusubito', 'title': '牛盗人の関係資料', 'sub': '改邪鈔・御文章の「牛盗人」と並べて読む', 'kinds': [(None, ['zohozokyo', 'hoonjurin'])]},  # 2026-12-11 CBETA 版から抜き出し、書き下しを添えた
      ]},
 ]
@@ -1030,7 +1031,7 @@ def inject_reader(page, path=''):
         vs = re.findall(r'<details class="vol"><summary><span class="vt">(.*?)</span><span class="vc">(.*?)</span>.*?<p class="vgo"><a href="([^"]+)"', page, re.S)
         if len(vs) > 1:
             nav = '<nav class="vjump" aria-label="巻を読む">' + ''.join('<a href="' + h + '"><span>' + l + '</span><small>' + n + '</small></a>' for l, n, h in vs) + '</nav>\n'
-            m = re.search(r'<p class="by">.*?</p>\n?', page, re.S) or re.search(r'</h1>\n?', page)
+            m = re.search(r'<p class="by">.*?</p>\n?(?:<!--CAUTION-->.*?<!--/CAUTION-->\n?)?', page, re.S) or re.search(r'</h1>\n?', page)
             page = page[:m.end()] + nav + page[m.end():]
             unit = '通' if vs[0][1].endswith('通') else '段'
             i = page.find('<div class="vtools">')
@@ -1101,6 +1102,7 @@ ICON_TAGS = ('<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon
              '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
 OG_IMAGE = SITE_URL + 'og.png'
 DESC_STATIC = {
+    'shomyoden.html': '親鸞聖人の伝記『親鸞聖人正明伝』（伝 存覚上人）の巻の一覧と、段の一覧。作者も内容も確かでない、参考の書。',
     '404.html': '',
     'search.html': 'このノートに載せているすべての聖教の本文・書き下し（和文の書は現代仮名）・メモ・書き下しの比較を、まとめて探せます。',
     'gobunsho/index.html': '帖内御文章（蓮如上人）の帖の一覧と、五帖八十通の一覧。',
@@ -1454,6 +1456,9 @@ def series_page(slug, name, sub, ids, ps):
     lead = ('この書は ' + str(len(ids)) + ' ページに分けて載せています（全' + str(total) + '段）。巻の名を押すと、その巻のページが開きます。段の題から探すときは、下の「段から探す」を開いてください。'
             + ('本文は国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。段の題に小さく添えた内容の見出しは、編者側で付けたものです。' if kind == 'wabun'
                else '本文は CBETA 版『大正新脩大藏經』によります。段の題は AI（Claude）が付けたものです。'))
+    import wabun_page
+    csut = dan_records(ids[0])[0] if ids else {}
+    about = ('<!--CAUTION-->' + wabun_page.caution(csut) + '<!--/CAUTION-->\n<p>' + e(csut['about']) + '</p>\n') if csut.get('caution') else ''  # 2026-12-27 内容の確かでない書は、一覧にも説明と断り書きを出す
     badge = st_badge(state)
     page = ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">\n'
             '<title>' + e(name) + '</title>\n'
@@ -1461,6 +1466,7 @@ def series_page(slug, name, sub, ids, ps):
             '<style>\n' + SERIES_STYLE + '</style>\n</head><body><div class="wrap">\n'
             '<div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n'
             '<h1>' + e(name) + badge + '</h1><p class="by">' + e('　／　'.join(x for x in (author, sub) if x)) + '</p>\n'
+            + about +
             '<p class="lead">' + e(lead) + '</p>\n' + VOL_TOOLS + secs + '\n'
             '<footer>' + e(('底本：' + cite) if cite else '') + '</footer>\n'
             '<!--SITEFOOT--><!--/SITEFOOT--></div>\n' + VOL_JS +

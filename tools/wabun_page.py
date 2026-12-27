@@ -29,6 +29,15 @@ def e(s):
     return html.escape(s or '', quote=False)
 
 
+def caution(sut):
+    """内容の確かでない書の断り書き（sutra.json の caution。2026-12-27 編者）。各巻のページと書全体の一覧に、枠で囲んで出す"""
+    c = sut.get('caution')
+    if not c:
+        return ''
+    return ('<div class="caution" role="note" style="border:2px solid #b3261e;border-radius:6px;padding:12px 16px;margin:14px 0">'
+            '<p style="margin:0 0 4px;font-weight:700;font-size:1.05em">' + e(c['head']) + '</p><p style="margin:0">' + e(c['text']) + '</p></div>')
+
+
 def yomi_lab(sut):
     # 2026-12-12 「校閲中」の札・見出しをやめた（検証段階.md）。data の（下書き）・（校閲中）は読み替える
     return re.sub(r'（(?:下書き|試作|校閲中)）', '', sut.get('yomi_label_long') or '現代仮名')
@@ -280,7 +289,7 @@ def render(sut, recs):
              '    <h1>' + title_html(sut['title']) + '</h1>\n'
              '    <p class="by">' + e(sut['author']) + '</p>\n')
     if sut.get('about'):
-        o.append('    <div class="about"><p class="lead">' + e(sut['about']) + '</p><p class="lead-note">説明：AI（Claude）による生成</p></div>\n')
+        o.append('    <div class="about"><p class="lead">' + e(sut['about']) + '</p>' + caution(sut) + '<p class="lead-note">説明：AI（Claude）による生成</p></div>\n')
     if sut.get('notices'):
         o.append('    <ul class="notices">' + ''.join('<li>' + e(x) + '</li>' for x in sut['notices']) + '</ul>\n')
     _rel = sut.get('related') or []
