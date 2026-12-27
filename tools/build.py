@@ -161,6 +161,7 @@ TOC = [
          {'id': 'h-tendai', 'title': '天台宗', 'sub': '', 'kinds': [(None, ['mappotomyoki'])]},
          {'id': 'h-nichiren', 'title': '日蓮聖人', 'sub': '', 'kinds': [(None, ['risshoankokuron'])]},
          {'id': 'h-dogen', 'title': '道元禅師', 'sub': '', 'kinds': [(None, ['bendowa', 'shobogenzo'])]},
+         {'id': 'h-ippen', 'title': '一遍上人', 'sub': '', 'kinds': [(None, ['ippengoroku'])]},
      ]},
 ]
 
