@@ -159,6 +159,7 @@ TOC = [
      'groups': [
          {'id': 'h-hokekyo', 'title': 'お経', 'sub': '', 'kinds': [(None, [('series', '法華経', '方便品・如来寿量品', ['hokekyo-hoben', 'hokekyo-juryo'], 'hokekyo')])]},
          {'id': 'h-tendai', 'title': '天台宗', 'sub': '', 'kinds': [(None, ['mappotomyoki'])]},
+         {'id': 'h-nichiren', 'title': '日蓮聖人', 'sub': '', 'kinds': [(None, ['risshoankokuron'])]},
      ]},
 ]
 
@@ -1290,6 +1291,7 @@ def note_nav(page, path):
 # 2026-12-11 段の関連資料へのリンク（ページの作り方にかかわらず、段の見出しのすぐ後ろに差し込む。毎回外してから置き直す）
 RELATED = {
     'gaijasho.html': {'gaijasho-05': [('『雑宝蔵経』離越被謗縁', '/zohozokyo#zohozokyo-04'), ('『法苑珠林』の引用', '/hoonjurin#hoonjurin-02')]},
+    'risshoankokuron.html': {'risshoankokuron-10': 'ここで引かれている書：<a href="/senchakushu">選択本願念仏集</a>'},
     'mappotomyoki.html': {'mappotomyoki-01': 'この書が引かれている所：<a href="/kyogyo-kesin1#dan80">顕浄土真実教行証文類 化身土巻「末法灯明記」</a>'},
     'gobunsho/3.html': {'gobunsho-3-11': [('『雑宝蔵経』離越被謗縁', '/zohozokyo#zohozokyo-04'), ('『法苑珠林』の引用', '/hoonjurin#hoonjurin-02')]},
 }

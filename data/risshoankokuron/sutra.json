@@ -1,0 +1,63 @@
+{
+ "id": "risshoankokuron",
+ "kind": "wabun",
+ "page": "risshoankokuron.html",
+ "dan_count": 25,
+ "dan_ids": [
+  "risshoankokuron-01",
+  "risshoankokuron-02",
+  "risshoankokuron-03",
+  "risshoankokuron-04",
+  "risshoankokuron-05",
+  "risshoankokuron-06",
+  "risshoankokuron-07",
+  "risshoankokuron-08",
+  "risshoankokuron-09",
+  "risshoankokuron-10",
+  "risshoankokuron-11",
+  "risshoankokuron-12",
+  "risshoankokuron-13",
+  "risshoankokuron-14",
+  "risshoankokuron-15",
+  "risshoankokuron-16",
+  "risshoankokuron-17",
+  "risshoankokuron-18",
+  "risshoankokuron-19",
+  "risshoankokuron-20",
+  "risshoankokuron-21",
+  "risshoankokuron-22",
+  "risshoankokuron-23",
+  "risshoankokuron-24",
+  "risshoankokuron-25"
+ ],
+ "yomi_label": "書き下し",
+ "yomi_label_long": "書き下し（校閲中）",
+ "state": "校閲中",
+ "crumb_group": "諸宗の典籍",
+ "crumb_hid": "h-shoshu",
+ "made": {
+  "by": "AI（Claude）が版面から読み取り、tools/wabun_page.py でページを作成",
+  "date": "2026-12-27"
+ },
+ "title": "立正安国論",
+ "short": "立正安国論",
+ "author": "日蓮聖人",
+ "crumb": "日蓮聖人",
+ "about": "日蓮聖人が文応元年（1260年）、最明寺入道（北条時頼）に差し出された書です。旅の客と主人の問答の形をとり、つづく災難は人びとが正しい教えに背いたために起ると説いて、『法華経』への帰依を求めます。その中で、法然聖人と『選択集』を、災いのもととしてきびしく批判しています。",
+ "notices": [
+  "浄土真宗の聖教ではありません。日蓮宗などで大切にされている書を、参考に読むために載せています。",
+  "念仏の教えと法然聖人・『選択集』への、きびしい批判の書です。書かれているのは日蓮聖人のお立場からの言葉で、浄土真宗の教えの説明ではありません。武器をとって正法を護ることや、謗法のものへの罰を説く経文も引かれています。そのころの念仏への批判を知るために、手を加えずに載せました。",
+  "本文は、日明 編・小川孝栄 訂『日蓮上人御遺文』（祖書普及期成会、明治37年／1904。国会図書館 pid 823848、保護期間満了）p.373〜392（コマ202〜212）によります。末尾に、中山法華経寺の真蹟と照らしたという校訂者の記があります。後に書き加えられた「広本」（同書 p.347〜）は載せていません。",
+  "本文は底本どおりに写しました（句点は底本の「。」）。返り点・送り仮名は写していません。割注は〔 〕で示しました。段落は AI（Claude）が付けました。",
+  "書き下しは、底本の返り点・送り仮名によって AI（Claude）が下書きしたものです（2026-12-27）。ほかの訓読との突き合わせはしていません。段の分け方と題も AI が付けました。",
+  "本文は照合前です（検証段階0）。要確認の字や読みは注に赤字で示しました。"
+ ],
+ "source": {
+  "short": "日蓮上人御遺文",
+  "citation": "日明 編・小川孝栄 訂『日蓮上人御遺文』（祖書普及期成会、1904年）p.373〜392。",
+  "pid": "823848",
+  "doi": "10.11501/823848",
+  "koma": 202
+ },
+ "source_foot": "本文は日明 編・小川孝栄 訂『日蓮上人御遺文』（祖書普及期成会、1904年、国立国会図書館デジタルコレクション）によります。"
+}
