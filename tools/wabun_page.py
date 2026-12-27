@@ -298,7 +298,7 @@ def render(sut, recs):
     global WASAN
     WASAN = sut.get('form') == 'wasan'
     src = sut['source']
-    koma_url = lambda k: 'https://dl.ndl.go.jp/pid/' + src['pid'] + '/1/' + str(k)
+    koma_url = lambda k, pid=None: 'https://dl.ndl.go.jp/pid/' + (pid or src['pid']) + '/1/' + str(k)  # 段の pid：底本が二冊にわたる書（2026-12-27）
     ndq = sum(1 for r in recs for n in r.get('notes', []) if n.get('dq'))
     o = []
     o.append('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
@@ -351,7 +351,7 @@ def render(sut, recs):
                  + (('    <span id="' + e(r['old_id']) + '"></span>\n') if r.get('old_id') else '')  # 前の段ID へのリンクのため
                  + ''
                  '    <div class="dh"><span class="no">' + lab(r) + '</span><h2>' + e(r['title']) + '</h2>'
-                 '<span class="ref">' + e(src['short']) + ((' p.' + e(r['page'])) if r.get('page') else '') + '・<a href="' + koma_url(r['koma']) + '" target="_blank" rel="noopener">コマ' + str(r['koma']) + '</a></span></div>\n')
+                 '<span class="ref">' + e(src['short']) + ((' p.' + e(r['page'])) if r.get('page') else '') + '・<a href="' + koma_url(r['koma'], r.get('pid')) + '" target="_blank" rel="noopener">コマ' + str(r['koma']) + '</a></span></div>\n')
         o.append('    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan">' + (ku_lines(apply_ruby(kan, r.get('ruby'))) if is_ku(r) else paras(wn(apply_ruby(kan, r.get('ruby')) if WASAN else kan))) + '</div></div>\n')
         if notes:
             lis = []
