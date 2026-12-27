@@ -158,6 +158,7 @@ TOC = [
     {'id': 'h-shoshu', 'title': '諸宗の典籍', 'note': '浄土真宗の聖教ではありません。ほかの宗派で大切にされている経と祖師方の書を、参考に読むために載せています。本文の出どころは書ごとに記しました。書き下しは AI（Claude）の下書きです。',  # 2026-12-27 編者
      'groups': [
          {'id': 'h-hokekyo', 'title': 'お経', 'sub': '', 'kinds': [(None, [('series', '法華経', '方便品・如来寿量品', ['hokekyo-hoben', 'hokekyo-juryo'], 'hokekyo')])]},
+         {'id': 'h-tendai', 'title': '天台宗', 'sub': '', 'kinds': [(None, ['mappotomyoki'])]},
      ]},
 ]
 
@@ -1289,6 +1290,7 @@ def note_nav(page, path):
 # 2026-12-11 段の関連資料へのリンク（ページの作り方にかかわらず、段の見出しのすぐ後ろに差し込む。毎回外してから置き直す）
 RELATED = {
     'gaijasho.html': {'gaijasho-05': [('『雑宝蔵経』離越被謗縁', '/zohozokyo#zohozokyo-04'), ('『法苑珠林』の引用', '/hoonjurin#hoonjurin-02')]},
+    'mappotomyoki.html': {'mappotomyoki-01': 'この書が引かれている所：<a href="/kyogyo-kesin1#dan80">顕浄土真実教行証文類 化身土巻「末法灯明記」</a>'},
     'gobunsho/3.html': {'gobunsho-3-11': [('『雑宝蔵経』離越被謗縁', '/zohozokyo#zohozokyo-04'), ('『法苑珠林』の引用', '/hoonjurin#hoonjurin-02')]},
 }
 REL_RE = re.compile(r'<!--DANREL-->.*?<!--/DANREL-->', re.S)
@@ -1299,8 +1301,9 @@ def related(page, path):
     for sid, links in RELATED.get(path, {}).items():
         m = re.search(r'<section class="[^"]+" id="' + re.escape(sid) + r'">\s*(?:<span id="[^"]*"></span>\s*)?<div class="dh">.*?</div>', page, re.S)
         assert m, (path, sid)
-        rel = ('<!--DANREL--><p class="relnote" style="margin:2px 0 10px;font-size:13px;color:var(--muted)">「牛盗人」と並べて読む資料：'
-               + '・'.join('<a href="' + u + '">' + html.escape(t) + '</a>' for t, u in links) + '（関係典籍「牛盗人の関係資料」）</p><!--/DANREL-->')
+        rel = ('<!--DANREL--><p class="relnote" style="margin:2px 0 10px;font-size:13px;color:var(--muted)">'
+               + (links if isinstance(links, str) else '「牛盗人」と並べて読む資料：'
+                  + '・'.join('<a href="' + u + '">' + html.escape(t) + '</a>' for t, u in links) + '（関係典籍「牛盗人の関係資料」）') + '</p><!--/DANREL-->')
         page = page[:m.end()] + rel + page[m.end():]
     return page
 

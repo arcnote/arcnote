@@ -72,7 +72,28 @@ def paras(s):
     return ''.join('<p>' + line + '</p>' for line in s.split('\n') if line.strip())
 
 
-def mark_notes(text_esc, notes, did):
+def ryaku_ins(s, spans):
+    """段の ryaku／ryaku_y（化身土巻の引文で省かれている所。[始め, 終わり]。2026-12-27 末法灯明記）を、行ごとの差し込みの列にする"""
+    out = []
+    for a, b in spans or []:
+        p = a
+        for ln in s[a:b].split('\n'):
+            if ln:
+                out.append((p, 3, '<span class="ryaku">'))
+                out.append((p + len(ln), -1, '</span>'))
+            p += len(ln) + 1
+    return out
+
+
+def ryaku(s, spans):
+    """エスケープ済みの文に、省かれた所の囲みを付ける（ルビに変える前に使う）"""
+    out, last = [], 0
+    for pos, _, h in sorted(ryaku_ins(s, spans), key=lambda x: (x[0], x[1])):
+        out.append(s[last:pos]); out.append(h); last = pos
+    return ''.join(out) + s[last:]
+
+
+def mark_notes(text_esc, notes, did, rspans=None):
     """本文（エスケープ済み）に注の印を付ける。
     2026-12-07：注の語の位置を先にすべて決めてから、一度に差し込む（それまでは一つずつ差し込んだため、
     前の注の印や赤字の囲みに重なる語の注が見つからず、本文に番号が出ないことがあった）。赤字の囲みは、ほかの囲みと交わらないものだけ"""
@@ -92,6 +113,7 @@ def mark_notes(text_esc, notes, did):
         ins.append((b, 0, '</span>'))
     for a, b, k, dq in hits:
         ins.append((b, 1 + k / 1e5, '<a class="' + ('nref dq' if dq else 'nref') + '" href="#n-' + did + '-' + str(k) + '" id="r-' + did + '-' + str(k) + '">' + str(k) + '</a>'))
+    ins += ryaku_ins(text_esc, rspans)
     ins.sort(key=lambda x: (x[0], x[1]))
     out, last = [], 0
     for pos, _, h in ins:
@@ -228,6 +250,9 @@ WASAN = False
 WASAN_CSS = "\n#root[data-hide-s] .Ls{display:none}\nsection.dan .Ls{background:var(--soft)}\n.ku4 p.ku{margin:0}\n.ku4 p.ku+p.ku{padding-left:1em}\nul.sakun{list-style:none;margin:0;padding:0;font-family:var(--f-text);font-size:15px;line-height:1.9}\nul.sakun .sw{font-weight:700;margin-right:.6em}\nul.sakun .sw::after{content:'：';font-weight:400}"
 
 
+RYAKU_CSS = '\nsection.dan .Li{background:var(--l-v)}\n.ryaku{text-decoration:underline dotted var(--muted) 1.5px;text-underline-offset:.35em}\ndetails.ihon summary{cursor:pointer}\ndetails.ihon ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px;line-height:1.7}\ndetails.ihon b{margin-right:.8em}'
+
+
 def is_ku(r):
     return WASAN and r.get('kind') != 'prose'
 
@@ -282,7 +307,7 @@ def render(sut, recs):
              '<title>' + e(sut['title']) + '</title>\n'
              '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
              '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">\n'
-             '<style>' + CSS + (WASAN_CSS if WASAN else '') + '</style>\n</head>\n<body>\n<div class="wrap" id="root" data-ruby="on" data-mode="dan">\n')
+             '<style>' + CSS + (WASAN_CSS if WASAN else '') + (RYAKU_CSS if any(r.get('ihon') or r.get('ryaku') for r in recs) else '') + '</style>\n</head>\n<body>\n<div class="wrap" id="root" data-ruby="on" data-mode="dan">\n')
     o.append('  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>\n')
     o.append('  <header class="sutra">\n'
              '    <nav class="crumb"><a href="/" style="color:inherit">トップ</a><span>›</span><a href="/#' + sut.get('crumb_hid','h-nihon') + '" style="color:inherit">' + e(sut.get('crumb_group','七高僧のうち日本の二祖')) + '</a><span>›</span><span>' + e(sut['crumb']) + '</span></nav>\n'
@@ -319,7 +344,7 @@ def render(sut, recs):
     for r in recs:
         did = r['id']
         notes = r.get('notes', [])
-        kan = mark_notes(e(r['text']), notes, did)
+        kan = mark_notes(e(r['text']), notes, did, r.get('ryaku'))
         if isinstance(r.get('heading'), str) and r['heading']:  # 2026-11-02 巻の中の見出し（往生要集の大文など）
             o.append('  <h2 class="sec">' + e(r['heading']) + '</h2>\n')
         o.append('  <section class="dan" id="' + did + '">\n'
@@ -334,10 +359,13 @@ def render(sut, recs):
                 cls = ' class="dq"' if nt.get('dq') else ''
                 lis.append('<li id="n-' + did + '-' + str(k) + '"' + cls + '><a class="back" href="#r-' + did + '-' + str(k) + '">' + str(k) + '</a><span>' + e(nt['t']) + '</span></li>')
             o.append('    <div class="layer Ln"><div class="lab">注</div><ol class="notes">' + ''.join(lis) + '</ol></div>\n')
+        if r.get('ihon'):  # 2026-12-27 底本の校異の割注（末法灯明記）
+            o.append('    <div class="layer Li"><details class="ihon"><summary class="lab">本文の異同（底本の割注のまま）　' + str(len(r['ihon'])) + '件</summary><ul>'
+                     + ''.join('<li><b>' + e(x['w']) + '</b>' + e(x['t']) + '</li>' for x in r['ihon']) + '</ul></details></div>\n')
         if r.get('sakun'):
             o.append('    <div class="layer Ls"><div class="lab">左訓（語の左の小さな仮名）</div><ul class="sakun">' + ''.join('<li><span class="sw">' + e(x['w']) + '</span>' + wn(e(x['t'])) + '</li>' for x in r['sakun']) + '</ul></div>\n')
         if r.get('yomi'):
-            o.append('    <div class="layer Ly"><div class="lab">' + e(yomi_lab(sut)) + '</div><div class="yomi">' + (ku_lines(ruby(e(r['yomi']))) if is_ku(r) else paras(wn(ruby(e(r['yomi']))))) + '</div></div>\n')
+            o.append('    <div class="layer Ly"><div class="lab">' + e(yomi_lab(sut)) + '</div><div class="yomi">' + (ku_lines(ruby(e(r['yomi']))) if is_ku(r) else paras(wn(ruby(ryaku(e(r['yomi']), r.get('ryaku_y')))))) + '</div></div>\n')
         memo = r.get('memo') or ''
         o.append('    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div>'
                  + ('<div class="yomi">' + paras(e(memo)) + '</div>' if memo else '<p class="com">まだありません。</p>') + '</div>\n')
@@ -345,9 +373,9 @@ def render(sut, recs):
                  '  </section>\n')
     o.append('  </div>\n  <div class="all">\n'
              '    <div class="layer Lk"><h3>本文（底本どおり）</h3><div class="kan">'
-             + ''.join((('<p class="sec">' + e(r['heading']) + '</p>') if isinstance(r.get('heading'), str) and r['heading'] else '') + ''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ln + '</p>' for i, ln in enumerate(x for x in e(tx(r)).split('\n') if x.strip())) for r in recs) + '</div></div>\n'
+             + ''.join((('<p class="sec">' + e(r['heading']) + '</p>') if isinstance(r.get('heading'), str) and r['heading'] else '') + ''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ln + '</p>' for i, ln in enumerate(x for x in ryaku(e(tx(r)), r.get('ryaku')).split('\n') if x.strip())) for r in recs) + '</div></div>\n'
              '    <div class="layer Ly"><h3>' + e(yomi_lab(sut)) + '</h3><div class="yomi">'
-             + ''.join((('<p class="sec">' + e(r['heading']) + '</p>') if isinstance(r.get('heading'), str) and r['heading'] else '') + ''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ruby(ln) + '</p>' for i, ln in enumerate(x for x in e(ty(r)).split('\n') if x.strip())) for r in recs) + '</div></div>\n'
+             + ''.join((('<p class="sec">' + e(r['heading']) + '</p>') if isinstance(r.get('heading'), str) and r['heading'] else '') + ''.join('<p>' + ('<sup>' + str(r['no']) + '</sup>' if i == 0 else '') + ruby(ln) + '</p>' for i, ln in enumerate(x for x in ryaku(e(ty(r)), r.get('ryaku_y')).split('\n') if x.strip())) for r in recs) + '</div></div>\n'
              '  </div>\n')
     o.append('  <footer class="src">\n    <h3>出典と状態</h3>\n'
              '    <p>' + e(src['citation']) + '　<a href="' + koma_url(src['koma']) + '" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>（DOI ' + e(src['doi']) + '、コマ' + str(src['koma']) + '）。</p>\n'
