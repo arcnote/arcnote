@@ -563,6 +563,10 @@
     "sha256": "956649ae58eca94375e2e18d7d4f68565ccd42ae69d7aa291acde92242d8732f",
     "date": "2026-12-12"
   },
+  "hekiganroku.html": {
+    "sha256": "b73130b3d99acdc73d46920c061b3485aa1c122c4c201b7eee76da9b9e298489",
+    "date": "2026-12-27"
+  },
   "higekyo.html": {
     "sha256": "94ae534a0b4c68f77d34b28517b7883290f142913aee7cf74eb19536f26a13d6",
     "date": "2026-12-12"
@@ -644,7 +648,7 @@
     "date": "2026-12-12"
   },
   "index.html": {
-    "sha256": "aaf6be240535a6a7d1c7254249008960c31ebba188735abc49e038a366f45c05",
+    "sha256": "5a46d275d85159631ec14efdf75f9889e8c7dc1693133f581f02beaaf82c8093",
     "date": "2026-12-27"
   },
   "ippengoroku.html": {
@@ -768,7 +772,7 @@
     "date": "2026-12-25"
   },
   "kenri.html": {
-    "sha256": "1225e9606a7eee203cb2471d25407effbb91e9ad69830dde3f50567a359e5064",
+    "sha256": "7d6c9de05f24b7404a0166f343500c0e946a1afe4ba5a9e7ba7162fb226f7ef6",
     "date": "2026-12-27"
   },
   "ketchisho.html": {
@@ -860,7 +864,7 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "cc922c44543abd239956ab3789eadf6a9706da183eb1b583f29eefed1f8d562e",
+    "sha256": "44c09df8b6f43f52fbabe23e76c94d285e17fb82d870e1efd22e0f19d969f576",
     "date": "2026-12-27"
   },
   "makashikan.html": {
