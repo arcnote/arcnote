@@ -1,0 +1,73 @@
+{
+ "id": "hokekyo",
+ "kind": "full",
+ "title": "法華経",
+ "short": "法華経",
+ "full_title": "妙法蓮華經",
+ "translator": "姚秦 鳩摩羅什 訳",
+ "taisho": {
+  "vol": "09",
+  "no": "0262"
+ },
+ "page": "hokekyo.html",
+ "dan_count": 30,
+ "juans": {
+  "1": {
+   "first": 1,
+   "title": "方便品第二"
+  },
+  "5": {
+   "first": 21,
+   "title": "如来寿量品第十六"
+  }
+ },
+ "dan_ids": [
+  "hokekyo-hoben-01",
+  "hokekyo-hoben-02",
+  "hokekyo-hoben-03",
+  "hokekyo-hoben-04",
+  "hokekyo-hoben-05",
+  "hokekyo-hoben-06",
+  "hokekyo-hoben-07",
+  "hokekyo-hoben-08",
+  "hokekyo-hoben-09",
+  "hokekyo-hoben-10",
+  "hokekyo-hoben-11",
+  "hokekyo-hoben-12",
+  "hokekyo-hoben-13",
+  "hokekyo-hoben-14",
+  "hokekyo-hoben-15",
+  "hokekyo-hoben-16",
+  "hokekyo-hoben-17",
+  "hokekyo-hoben-18",
+  "hokekyo-hoben-19",
+  "hokekyo-hoben-20",
+  "hokekyo-juryo-01",
+  "hokekyo-juryo-02",
+  "hokekyo-juryo-03",
+  "hokekyo-juryo-04",
+  "hokekyo-juryo-05",
+  "hokekyo-juryo-06",
+  "hokekyo-juryo-07",
+  "hokekyo-juryo-08",
+  "hokekyo-juryo-09",
+  "hokekyo-juryo-10"
+ ],
+ "about": "『妙法蓮華経』（法華経）は、鳩摩羅什の訳で、全二十八品からなります。天台宗や日蓮宗をはじめ、多くの宗派で大切にされてきた経です。ここには、方便品第二と如来寿量品第十六の二品だけを載せています（全文ではありません）。方便品は、三乗の教えは方便であって、諸仏の教えはただ一仏乗であることを説きます。如来寿量品は、釈迦牟尼仏が久遠の昔に成仏されていて、つねにこの世にあって法を説いておられることを説き、終わりの偈は「自我偈」と呼ばれます。",
+ "notices": [
+  "浄土真宗の聖教（正依の経典）ではありません。ほかの宗派で大切にされている経を、参考に読むために載せています。",
+  "方便品第二と如来寿量品第十六だけを抜き出したものです。",
+  "本文は CBETA 版『大正新脩大藏經』のままです。句読点も CBETA 版によりますが、書き下しを添えるので、新式の記号は除き、句点・読点に改めました。",
+  "書き下しは AI（Claude）による下書きです（2026-12-27）。天台宗・日蓮宗などで読み慣わされている訓読を含め、他の書き下しとの突き合わせはしていません。「書き下しの比較」の層はありません。",
+  "「本文の異同」は大正蔵（CBETA 版）の校勘記を載せたものです（宮＝宮内省図書寮本、博＝東京帝室博物館本、敦＝敦煌本）。方便品 第17段の「雕」と如来寿量品 第2段の「汝」は、CBETA が大正蔵の字を校訂した所です。",
+  "段は CBETA の段落をもとに AI（Claude）がまとめ、長い偈は内容で分けました。段の題も AI が付けたものです。"
+ ],
+ "colophon": [],
+ "made": {
+  "by": "AI（Claude）が CBETA の XML から切り出した",
+  "date": "2026-12-27",
+  "source": "CBETA XML P5（github.com/cbeta-org/xml-p5）"
+ },
+ "state": "校閲中",
+ "src": "本文：『大正新脩大藏經』第9巻 No.262 妙法蓮華經 巻第一 方便品第二・巻第五 如來壽量品第十六（CBETA 版、CC BY-NC-SA 4.0）。この二品だけを抜き出した。句読点は CBETA 版により、新式の記号は除いて句点・読点に改めた。"
+}

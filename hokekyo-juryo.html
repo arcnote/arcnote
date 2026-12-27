@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://arcnote.org/hokekyo-juryo">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>法華経　如来寿量品第十六｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+/* Layout: 白地のノート。一段組・本文幅およそ40字。段は細い罫で区切り、層は小さな見出しで示す */
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4;
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.8;padding-inline:16px;padding-block:0 72px}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.sutra{padding-block:36px 20px;display:grid;gap:6px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline}.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--accent);text-decoration:underline}.crumb .sep{opacity:.6}
+h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);font-weight:700;margin:0;letter-spacing:.08em}
+.by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
+.lead{font-size:13.5px;color:var(--muted);margin:10px 0 0;max-width:40em}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-block:1px solid var(--rule);margin-top:18px;font-size:13px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);z-index:2}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;border:0;background:transparent;color:var(--muted);padding:4px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,.chk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chk{display:inline-flex;gap:5px;align-items:center;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--accent);margin:0}
+nav.toc{font-size:13px;padding-block:18px;border-bottom:1px solid var(--rule)}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+nav.toc li{break-inside:avoid}
+nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
+nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2em}
+nav.toc .bun{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;margin-top:6px}
+section.dan{padding-block:30px 26px;border-bottom:1px solid var(--rule);scroll-margin-top:140px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.dh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dh .no{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.dh h2{font-family:var(--f-text);font-size:19px;margin:0;font-weight:700}
+.dh .kamon{width:100%;font-size:12px;color:var(--muted)}.dh .kamon a{color:inherit;text-underline-offset:2px}.dh .kamon a:hover{color:var(--accent)}
+.layer{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.lab{font-size:11.5px;color:var(--muted);letter-spacing:.08em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:10.5px;border:1px solid var(--rule);border-radius:3px;padding:0 6px;letter-spacing:0}
+.kan{font-family:var(--f-text);font-size:18px;line-height:2.1;letter-spacing:.08em;margin:0;overflow-wrap:anywhere}
+.kan mark{background:none;color:var(--mark);border-bottom:1px solid var(--mark)}
+.yomi{font-family:var(--f-text);font-size:17px;line-height:2.4;margin:0}
+.yomi p{margin:0 0 .6em}
+rt{font-family:var(--f-ui);font-size:.5em;color:var(--muted);letter-spacing:0}
+[data-ruby="off"] rt{display:none}
+ul.list{margin:0;padding-left:1.1em;font-size:14px;display:grid;gap:6px}
+ul.list .note{display:block;color:var(--muted);font-size:13px}
+.w{font-size:14px;display:grid;gap:12px}
+.w .item{display:grid;gap:2px}
+.w .h{font-family:var(--f-text)}
+.w dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;margin:0;font-family:var(--f-text)}
+.w dt{font-family:var(--f-ui);font-size:11.5px;color:var(--muted);padding-top:2px;white-space:nowrap}
+.w dd{margin:0}
+.w .src{font-family:var(--f-ui);color:var(--muted);font-size:12px}
+.w .note{color:var(--muted);font-size:13px}
+.com{font-family:var(--f-text);font-size:15px;margin:0;padding:10px 14px;background:var(--soft);border-radius:4px}
+.com.empty{background:none;padding:0;color:var(--muted);font-family:var(--f-ui);font-size:13px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;font-size:12.5px}.pnw{display:flex;gap:16px}.pn{text-decoration:none}.foot .r{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.cp{font:inherit;font-size:12px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.cp:focus-visible,#jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#jump{font:inherit;font-size:13px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:3px 6px;max-width:12em}.rel{padding-top:28px;display:grid;gap:8px}.rel h3{font-size:12px;letter-spacing:.1em;margin:0;color:var(--muted);font-weight:500}.rel ul{margin:0;padding-left:1.1em;font-size:14px;display:grid;gap:4px}.rel .k{color:var(--muted);font-size:12px;margin-left:.6em}
+.report{font-size:12px;color:var(--muted)}a.report{text-decoration:underline;text-underline-offset:3px}
+[data-hide-k] .Lk,[data-hide-y] .Ly,[data-hide-v] .Lv,[data-hide-w] .Lw,[data-hide-c] .Lc{display:none}
+.all{display:none;padding-block:28px;gap:28px}
+[data-mode="all"] .all{display:grid}
+[data-mode="all"] .dans,[data-mode="all"] nav.toc,[data-mode="all"] .only-dan{display:none}
+.all .kan p,.all .yomi p{margin:0 0 1em}
+.all sup{font-family:var(--f-ui);font-size:10px;color:var(--accent);margin-right:4px;vertical-align:.6em}
+.all h3{font-size:12px;color:var(--muted);letter-spacing:.1em;font-weight:500;margin:0 0 8px}
+footer{padding-top:32px;font-size:12.5px;color:var(--muted);display:grid;gap:8px}
+footer h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
+footer p{margin:0}
+@media (max-width:520px){nav.toc ol{columns:1}.kan{font-size:17px}.yomi{font-size:16px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* 用語：本文・書き下しの中の語。タップで語意カード */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;border-bottom:1px dotted var(--accent);line-height:inherit;letter-spacing:inherit}
+.term:hover{color:var(--accent)}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#root[data-terms="off"] .term{border-bottom:0;cursor:text;pointer-events:none}
+.tcard{position:absolute;z-index:20;width:min(22rem,calc(100vw - 32px));background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:14px 16px 12px;display:grid;gap:6px;font-family:var(--f-ui);font-size:14px;line-height:1.75}
+.tcard[hidden]{display:none}
+.tcard .tw{font-family:var(--f-text);font-size:18px;font-weight:700;letter-spacing:.06em;padding-right:28px}
+.tcard .tw small{font-family:var(--f-ui);font-size:12.5px;font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:0}
+.tcard .tb{margin:0}
+.tcard .ts{margin:0;font-size:12px;color:var(--muted)}
+.tcard .tl{font-size:13px}
+.tcard .x{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.tcard .x:hover{color:var(--ink)}
+.lead-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+/* 体裁の調整（2026-10-18）：注も本文と同じ幅に。文字を少し大きく、注の行間は詰める。装飾は細い罫だけ */
+body{font-size:16px}
+.lead{max-width:none}
+section.dan{padding-block:36px 30px;gap:20px}
+.dh .no{font-size:12.5px}
+.dh h2{font-size:20px}
+.dh .kamon{font-size:12.5px;line-height:1.7}
+.layer{gap:8px}
+.lab{font-size:12px;border-left:3px solid var(--rule);padding-left:8px;line-height:1.4}
+ul.list{font-size:14.5px;line-height:1.7;gap:4px}
+ul.list .note{font-size:13.5px}
+.w{font-size:14.5px;line-height:1.7;gap:14px}
+.w .item{padding-left:12px;border-left:1px solid var(--rule);gap:3px}
+.w .h{font-weight:700;letter-spacing:.04em}
+.w dl{gap:2px 12px}
+.w dt{font-size:12px}
+.w .note{font-size:13.5px;line-height:1.65;margin-top:2px}
+.com{font-size:15.5px;line-height:1.85}
+.com.empty{font-size:13.5px}
+footer{font-size:13px;line-height:1.7}
+.lab,.w dt,.w .note,ul.list,.dh .kamon,.controls,.foot,footer,details.about,.crumb{font-feature-settings:"palt"}
+@media (max-width:520px){body{font-size:15.5px}.w,ul.list{font-size:14px}.w .note,ul.list .note{font-size:13px}}
+/* 提案の反映（2026-10-18）：目次をたためる・段番号を札に・「この書き下し」の行に薄い下地・印刷用 */
+details.tocd{border-bottom:1px solid var(--rule)}
+details.tocd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding-block:12px;font-size:13px;color:var(--muted);letter-spacing:.06em;user-select:none}
+details.tocd summary::-webkit-details-marker{display:none}
+details.tocd summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
+details.tocd[open] summary::before{transform:rotate(90deg)}
+details.tocd summary:hover{color:var(--accent)}
+details.tocd summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.tocd nav.toc{border-bottom:0;padding-top:0}
+[data-mode="all"] details.tocd{display:none}
+.dh .no{display:inline-block;font-size:12px;line-height:1.6;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 7px;letter-spacing:.04em;transform:translateY(-2px)}
+.w dl dt:first-of-type,.w dl dd:first-of-type{background:var(--soft);padding-block:2px}
+.w dl dt:first-of-type{padding-left:6px;border-radius:3px 0 0 3px}
+.w dl dd:first-of-type{padding-right:6px;border-radius:0 3px 3px 0}
+@media print{
+  body{font-size:11pt;padding:0;background:#fff;color:#000}
+  .site,.crumb,.controls,details.tocd,nav.toc,.foot,.rel,.totop,.tcard,details.about,.lab .tag{display:none!important}
+  .wrap{max-width:none}
+  header.sutra{padding-block:0 8pt}
+  section.dan{padding-block:12pt;border-bottom:.5pt solid #999}
+  .dh{break-after:avoid}
+  .layer{break-inside:avoid-page}
+  .term{border-bottom:0}
+  a{color:inherit;text-decoration:none}
+  .kan{font-size:12.5pt;line-height:1.9}
+  .yomi{font-size:12pt;line-height:2.2}
+  .w,ul.list{font-size:9.5pt}
+  footer{font-size:9pt}
+}
+/* 層の下地（2026-10-18）：本文・書き下し・異同・書き下しの比較・メモを、それぞれごく薄い色の上に載せて区切りを見やすく */
+:root{--l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-w:#f3f6f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}}
+:root[data-theme="dark"]{--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-w:#1b1e1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06)}
+section.dan .layer{padding:14px 16px 16px;border-radius:6px;border:1px solid var(--l-line)}
+section.dan .Lk{background:var(--l-k)}
+section.dan .Ly{background:var(--l-y)}
+section.dan .Lv{background:var(--l-v)}
+section.dan .Lw{background:var(--l-w)}
+section.dan .Lc{background:var(--l-c)}
+section.dan{gap:14px}
+.lab{border-left-color:rgba(0,0,0,.12);margin-bottom:2px}
+.com{background:none;padding:0;border-radius:0}
+.w dl dt:first-of-type,.w dl dd:first-of-type{background:var(--paper)}
+.w .item{border-left-color:rgba(0,0,0,.1)}
+.all .Lk,.all .Ly{padding:16px 18px;border-radius:6px;border:1px solid var(--l-line)}
+.all .Lk{background:var(--l-k)}
+.all .Ly{background:var(--l-y)}
+@media (max-width:520px){section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
+@media print{section.dan .layer,.all .Lk,.all .Ly{background:none!important;border:0;padding:0}}
+/* 層の下地の調整（2026-10-18）：本文は枠だけ（段の区別をつけやすく）、メモは生成り（ノートらしく） */
+:root{--l-c:#f9f7f1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--l-c:#1e1d1a}}
+:root[data-theme="dark"]{--l-c:#1e1d1a}
+section.dan .Lk,.all .Lk{background:none;border-color:var(--rule)}
+/* 本文の段落頭の括弧（2026-10-18 試し）：段落の頭で繰り返す開き括弧を薄くし、左の余白にぶら下げて字の頭をそろえる */
+.kan .kl{display:block}
+section.dan .Lk .kan{padding-left:2.3em}
+.kan .q{color:var(--muted);opacity:.55}
+.kan .hq1{text-indent:-1.08em}
+.kan .hq2{text-indent:-2.16em}
+.kan .hq3{text-indent:-3.24em}
+.all .kan p{padding-left:2.3em}
+.all .kan p.hq1{text-indent:-1.08em}.all .kan p.hq2{text-indent:-2.16em}
+@media (max-width:520px){section.dan .Lk .kan,.all .kan p{padding-left:1.7em}}
+/* コピーのボタン（2026-10-18）：本文は「そのまま」「白文」、書き下しはルビなし */
+.lab .cpy,.all h3 .cpy{margin-left:auto;display:inline-flex;gap:12px;letter-spacing:0}
+.cb{font:inherit;font-size:11.5px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cb:hover{color:var(--accent)}
+.cb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.all h3{display:flex;align-items:baseline;gap:8px}
+@media print{.cpy{display:none!important}}
+/* コピーのボタンをアイコンに（2026-10-18） */
+.cb{display:inline-flex;align-items:center;gap:3px;text-decoration:none;padding:2px 4px;margin:-2px -4px;border-radius:4px;line-height:1}
+.cb:hover{background:var(--soft)}
+.cb svg{display:block}
+.cb span{font-size:11px}
+.cb.ok{color:var(--accent)}
+.lab .cpy,.all h3 .cpy{gap:14px}
+/* 大正蔵の脚注の梵語・明本の註（2026-10-18）：異同とは分けて小さく */
+.fnl{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px;line-height:1.7;display:grid;gap:2px;color:var(--muted);font-feature-settings:"palt"}
+.fnl b{font-weight:500;margin-right:.5em}
+.fnl i{font-style:normal;font-family:"Times New Roman",serif;font-size:1.05em;color:var(--ink);letter-spacing:.01em}
+.tcard .tw .sk{font-family:"Times New Roman",serif;font-size:13px;font-weight:400;color:var(--muted);margin-left:.6em;letter-spacing:.01em}
+.only{margin:14px 0 0;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:4px;font-size:13.5px;display:grid;gap:4px}.only b{font-weight:500;color:var(--accent)}.only p{margin:0}.only ul{margin:0;padding-left:1.2em}
+.dnote{margin:0;font-size:12.5px;color:var(--muted);border-left:2px solid var(--rule);padding-left:10px}
+.jh{font-family:var(--f-text);font-size:15px;color:var(--muted);letter-spacing:.1em;margin:28px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.colo{margin-top:28px;font-size:13px;color:var(--muted)}.colo h3{font-size:12px;color:var(--ink);letter-spacing:.1em;margin:0 0 6px}.colo p{margin:0 0 6px;font-family:var(--f-text);overflow-wrap:anywhere}
+.full{font-family:var(--f-text);margin:0;letter-spacing:.04em}
+</style>
+<meta name="description" content="法華経　如来寿量品第十六の本文・書き下し・本文の異同・書き下しの比較。">
+<style>/* 2026-10-22 */
+ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
+rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px}
+a.nref{font-family:var(--f-ui);font-size:10px;color:var(--accent);text-decoration:none;vertical-align:.9em;margin:0 1px;line-height:1;padding:0 1px;letter-spacing:0}
+ul.list.vn{list-style:none;padding-left:0}
+ul.list.vn li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:2px}
+ul.list.vn .back,ul.list.vn .nn{font-family:var(--f-ui);font-size:12px;color:var(--muted);text-decoration:none;font-variant-numeric:tabular-nums;text-align:right;padding-right:8px;line-height:inherit}
+ul.list.vn a.back{color:var(--accent)}
+ul.list.vn li.kcn{color:#b3261e}
+ul.list.vn li.kcn .back{color:#b3261e;font-weight:700}
+.qk{color:#b3261e;background:rgba(179,38,30,.07);border-radius:2px}
+a.nref.qkn{color:#b3261e;font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) ul.list.vn li.kcn,:root:not([data-theme="light"]) ul.list.vn li.kcn .back,:root:not([data-theme="light"]) .qk,:root:not([data-theme="light"]) a.nref.qkn{color:#ff8a80}}
+:root[data-theme="dark"] ul.list.vn li.kcn,:root[data-theme="dark"] ul.list.vn li.kcn .back,:root[data-theme="dark"] .qk,:root[data-theme="dark"] a.nref.qkn{color:#ff8a80}
+ul.list.vn li,a.nref{scroll-margin-top:35vh}
+ul.list.vn li.hit{background:var(--paper);outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;animation:hl 2.4s ease-out}
+a.nref.hit{background:var(--accent);color:var(--paper);border-radius:3px;outline:3px solid var(--accent);animation:hl 2.4s ease-out}
+@keyframes hl{0%,30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){ul.list.vn li.hit,a.nref.hit{animation:none}}
+.controls .more{display:none;font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:2px 10px;cursor:pointer}
+@media (max-width:520px){.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
+</style>
+<link rel="stylesheet" href="/reader.css?v=fc0574f5">
+<!--META--><meta property="og:type" content="website">
+<meta property="og:site_name" content="浄土真宗聖教ノート">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="法華経　如来寿量品第十六">
+<meta property="og:description" content="法華経　如来寿量品第十六の本文・書き下し・本文の異同・書き下しの比較。">
+<meta property="og:url" content="https://arcnote.org/hokekyo-juryo">
+<meta property="og:image" content="https://arcnote.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/META-->
+</head>
+<body>
+<a class="skip" href="#root">本文へ移動</a>
+<div class="wrap" id="root" data-mode="dan">
+  <div class="site"><b><a href="index.html" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+  <header class="sutra">
+    <nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span class="sep">›</span><a href="/#h-shoshu">諸宗の典籍</a><span class="sep">›</span><a href="/#h-hokekyo">お経</a><span class="sep">›</span><a href="/hokekyo">法華経</a><span class="sep">›</span><span aria-current="page">如来寿量品第十六</span></nav>
+    <h1>法華経<span class="sub">如来寿量品第十六</span></h1>
+    <p class="full">妙法蓮華經</p>
+    <p class="by">姚秦 鳩摩羅什 訳</p>
+    <div class="about">
+      <p class="lead">『妙法蓮華経』（法華経）は、鳩摩羅什の訳で、全二十八品からなります。天台宗や日蓮宗をはじめ、多くの宗派で大切にされてきた経です。ここには、方便品第二と如来寿量品第十六の二品だけを載せています（全文ではありません）。方便品は、三乗の教えは方便であって、諸仏の教えはただ一仏乗であることを説きます。如来寿量品は、釈迦牟尼仏が久遠の昔に成仏されていて、つねにこの世にあって法を説いておられることを説き、終わりの偈は「自我偈」と呼ばれます。</p>
+      <p class="lead-note">説明：AI（Claude）による生成　／　本文・書き下し・段の分け方などは<a href="hanrei.html#h-honbun">凡例</a>へ</p>
+    </div>
+    <div class="only" role="note"><ul><li>浄土真宗の聖教（正依の経典）ではありません。ほかの宗派で大切にされている経を、参考に読むために載せています。</li><li>方便品第二と如来寿量品第十六だけを抜き出したものです。</li><li>本文は CBETA 版『大正新脩大藏經』のままです。句読点も CBETA 版によりますが、書き下しを添えるので、新式の記号は除き、句点・読点に改めました。</li><li>書き下しは AI（Claude）による下書きです（2026-12-27）。天台宗・日蓮宗などで読み慣わされている訓読を含め、他の書き下しとの突き合わせはしていません。「書き下しの比較」の層はありません。</li><li>「本文の異同」は大正蔵（CBETA 版）の校勘記を載せたものです（宮＝宮内省図書寮本、博＝東京帝室博物館本、敦＝敦煌本）。方便品 第17段の「雕」と如来寿量品 第2段の「汝」は、CBETA が大正蔵の字を校訂した所です。</li><li>段は CBETA の段落をもとに AI（Claude）がまとめ、長い偈は内容で分けました。段の題も AI が付けたものです。</li></ul></div>
+  </header>
+  <div class="controls" role="group" aria-label="表示の切り替え">
+    <span class="seg"><button type="button" id="b-dan" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" id="b-all" data-mode="all" aria-pressed="false">通して読む</button></span>
+    <label class="chk"><input type="checkbox" id="c-ruby" checked>ルビ</label>
+    <label class="chk"><input type="checkbox" id="c-k" data-l="k" checked>本文</label>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-v" data-l="v" checked>異同</label>
+    <label class="chk"><input type="checkbox" id="c-y" data-l="y" checked>書き下し</label>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-w" data-l="w" checked>書き下しの比較</label>
+    <label class="chk only-dan opt"><input type="checkbox" id="c-c" data-l="c" checked>メモ</label>
+    <label class="chk opt"><input type="checkbox" id="c-g" checked>用語</label>
+    <select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option></select>
+    <button type="button" class="more" aria-expanded="false">その他</button>
+  </div>
+  <details class="tocd" id="tocd"><summary>段の目次</summary>
+  <nav class="toc" aria-label="段の目次"><ol id="toc"></ol></nav>
+  </details>
+<script>(()=>{const d=document.getElementById('tocd');})();</script>
+  <main class="dans" id="dans"></main>
+  <div class="all" id="all">
+    <div class="Lk"><h3>本文<span class="cpy"><button type="button" class="cb" data-t="k" data-n="all" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="all" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></h3><div class="kan" id="all-k"></div></div>
+    <div class="Ly"><h3>書き下し<span class="cpy"><button type="button" class="cb" data-t="y" data-n="all" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></h3><div class="yomi" id="all-y"></div></div>
+  </div>
+
+  <nav class="volnext" aria-label="前の巻・次の巻"><a class="pv" href="/hokekyo-hoben.html"><small>‹ 前</small>方便品第二</a></nav>
+<footer>
+    <h3>出典と状態</h3>
+    <p>本文：『大正新脩大藏經』第9巻 No.262 妙法蓮華經 巻第一 方便品第二・巻第五 如來壽量品第十六（CBETA 版、CC BY-NC-SA 4.0）。この二品だけを抜き出した。句読点は CBETA 版により、新式の記号は除いて句点・読点に改めた。</p>
+    <p>書き下し：AI（Claude）による下書き。他の書き下しとの突き合わせはしていない。</p>
+    <p>本文の異同：大正蔵の校勘記（宋・元・明本など。CBETA 版）による違い。</p>
+    <p>ご指摘があれば速やかに対応します。各段の「この段の誤りを報告」からお知らせください。</p>
+  </footer>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。このノートの文はすべて校閲を続けています。✓は編者が確かめ終えた段です（条件は凡例「<a href="/hanrei#h-kousetsu">校閲と✓</a>」）。</p><p>本文は CBETA 版『大正新脩大藏經』によります。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-27</span></p></footer><style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+<script>
+const S = {"id": "hokekyo-juryo", "title": "法華経　如来寿量品第十六", "taisho": {"vol": "09", "no": "0262"}, "bun": {"hokekyo-juryo-01": "如来寿量品第十六（巻第五）"}, "k_tag": "CBETA版", "v_empty": "大正蔵の校勘記に異同なし。", "v_tag": "校勘記・各派の本文", "y_tag": "", "w_empty": "目立った分かれ目なし。", "hk_book": "註釈版七祖篇"};
+const TNO=S.taisho.no,TVOL=S.taisho.vol;const tl=r=>{const m=r.match(/^(\d+)([abc]\d\d)/);return m[1].padStart(4,'0')+m[2]};const sat=r=>'https://21dzk.l.u-tokyo.ac.jp/SAT2018/T'+TNO+'_.'+TVOL+'.'+tl(r)+'.html';const cb=r=>'https://cbetaonline.dila.edu.tw/zh/T'+TVOL+'n'+TNO+'_p'+tl(r);
+const REPORT='https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform?usp=pp_url&entry.798515969=';
+const D = [{"n": 21, "t": "如来の誠諦の語", "kamon": "如来寿量品第十六（巻第五）", "tref": "42b01–42b07", "hp": "", "op": "", "k": "爾時、佛告諸菩薩及一切大眾、「諸善男子。汝等當信解如來誠諦之語。」復告大眾、「汝等當信解如來誠諦之語。」又復告諸大眾、「汝等當信解如來誠諦之語。」\n是時菩薩大眾、彌勒為首、合掌白佛言、「世尊。唯願說之、我等當信受佛語。」如是三白已、復言、「唯願說之、我等當信受佛語。」", "y": "その時、仏、もろもろの菩薩および一切の大衆に告げたまはく、「もろもろの善男子。なんぢらまさに如来の誠諦《じやうたい》の語を信解すべし」と。また大衆に告げたまはく、「なんぢらまさに如来の誠諦の語を信解すべし」と。またまたもろもろの大衆に告げたまはく、「なんぢらまさに如来の誠諦の語を信解すべし」と。\nこの時、菩薩大衆、弥勒を首《はじめ》となして、合掌して仏に白《まう》してまうさく、「世尊。ただ願はくはこれを説きたまへ。われらまさに仏語を信受したてまつるべし」と。かくのごとく三たび白しをはりて、またまうさく、「ただ願はくはこれを説きたまへ。われらまさに仏語を信受したてまつるべし」と。", "v": ["尊。「唯」願說（大正蔵）／「惟」（宋・元・明本）", "、「「唯」願說（大正蔵）／「惟」（宋・元・明本）"], "w": [], "c": "", "kt": "爾時、佛告諸菩薩及一切大眾、「諸善男子。汝等當信解如來誠諦之語。」復告大眾、「汝等當信解如來誠諦之語。」又復告諸大眾、「汝等當信解如來誠諦之語。」\n是時菩薩大眾、miroku彌勒為首、合掌白佛言、「seson世尊。唯願說之、我等當信受佛語。」如是三白已、復言、「唯願說之、我等當信受佛語。」", "yt": "その時、仏、もろもろの菩薩および一切の大衆に告げたまはく、「もろもろの善男子。なんぢらまさに如来の誠諦《じやうたい》の語を信解すべし」と。また大衆に告げたまはく、「なんぢらまさに如来の誠諦の語を信解すべし」と。またまたもろもろの大衆に告げたまはく、「なんぢらまさに如来の誠諦の語を信解すべし」と。\nこの時、菩薩大衆、miroku弥勒を首《はじめ》となして、合掌して仏に白《まう》してまうさく、「seson世尊。ただ願はくはこれを説きたまへ。われらまさに仏語を信受したてまつるべし」と。かくのごとく三たび白しをはりて、またまうさく、「ただ願はくはこれを説きたまへ。われらまさに仏語を信受したてまつるべし」と。", "kd": "爾時、佛告諸菩薩及一切大眾、「諸善男子。汝等當信解如來誠諦之語。」復告大眾、「汝等當信解如來誠諦之語。」又復告諸大眾、「汝等當信解如來誠諦之語。」\n是時菩薩大眾、miroku彌勒為首、合掌白佛言、「seson世尊。唯1願說之、我等當信受佛語。」如是三白已、復言、「唯2願說之、我等當信受佛語。」", "vr": [1, 2], "id": "hokekyo-juryo-01", "no": 1}, {"n": 22, "t": "久遠の成仏。五百塵点劫の喩え", "kamon": "如来寿量品第十六（巻第五）", "tref": "42b07–42b22", "hp": "", "op": "", "k": "爾時世尊知諸菩薩三請不止、而告之言、「汝等諦聽、如來祕密神通之力。一切世間天、人及阿修羅、皆謂、『今釋迦牟尼佛、出釋氏宮、去伽耶城不遠、坐於道場、得阿耨多羅三藐三菩提。』然、善男子。我實成佛已來無量無邊百千萬億那由他劫。譬如五百千萬億那由他阿僧祇三千大千世界、假使有人末為微塵、過於東方五百千萬億那由他阿僧祇國乃下一塵、如是東行、盡是微塵。諸善男子。於意云何。是諸世界、可得思惟校計知其數不。」\n彌勒菩薩等俱白佛言、「世尊。是諸世界、無量無邊、非算數所知、亦非心力所及、一切聲聞、辟支佛、以無漏智、不能思惟知其限數、我等住阿惟越致地、於是事中亦所不達。世尊。如是諸世界、無量無邊。」", "y": "その時、世尊、もろもろの菩薩の三たび請じて止まざるを知ろしめして、これに告げてのたまはく、「なんぢらあきらかに聴け、如来の秘密神通の力を。一切世間の天・人および阿修羅、みな謂《おも》へらく、『いまの釈迦牟尼仏は、釈氏の宮を出でて、伽耶城《がやじやう》を去ること遠からず、道場に坐して、阿耨多羅三藐三菩提《あのくたらさんみやくさんぼだい》を得たまへり』と。しかるに、善男子。われ実に成仏してよりこのかた、無量無辺百千万億那由他劫《なゆたこふ》なり。たとへば、五百千万億那由他阿僧祇《あそうぎ》の三千大千世界を、たとひ人ありて末《まつ》して微塵となして、東方五百千万億那由他阿僧祇の国を過ぎてすなはち一塵を下し、かくのごとく東に行きて、この微塵を尽さんがごとき、もろもろの善男子。意においていかん。このもろもろの世界は、思惟し校計《けうけ》してその数を知ることを得べしやいなや」と。\n弥勒菩薩等、ともに仏に白してまうさく、「世尊。このもろもろの世界は、無量無辺にして、算数《さんじゆ》の知るところにあらず、また心力の及ぶところにあらず。一切の声聞・辟支仏、無漏智をもつて、思惟してその限数を知ることあたはじ。われら阿惟越致地《あゆゐをつちぢ》に住すれども、この事のなかにおいてはまた達せざるところなり。世尊。かくのごときもろもろの世界は、無量無辺なり」と。", "v": ["、「「汝」等諦（CBETA の校訂）／「如」（大正蔵）", "、皆「謂」、『（大正蔵）／「為」（博本）", "有人「末」為微（大正蔵）／「抹」（宋・元・明・宮本）", "僧祇「國」乃下（大正蔵）／「國土」（博本）"], "w": [], "c": "", "kt": "爾時seson世尊知諸菩薩三請不止、而告之言、「汝等諦聽、如來祕密神通之力。一切世間天、人及阿修羅、皆謂、『今釋迦牟尼佛、出釋氏宮、去伽耶城不遠、坐於道場、得阿耨多羅三藐三菩提。』然、善男子。我實成佛已來無量無邊百千萬億那由他劫。譬如五百千萬億那由他阿僧祇三千大千世界、假使有人末為微塵、過於東方五百千萬億那由他阿僧祇國乃下一塵、如是東行、盡是微塵。諸善男子。於意云何。是諸世界、可得思惟校計知其數不。」\nmiroku彌勒菩薩等俱白佛言、「世尊。是諸世界、無量無邊、非算數所知、亦非心力所及、一切聲聞、辟支佛、以無漏智、不能思惟知其限數、我等住阿惟越致地、於是事中亦所不達。世尊。如是諸世界、無量無邊。」", "yt": "その時、seson世尊、もろもろの菩薩の三たび請じて止まざるを知ろしめして、これに告げてのたまはく、「なんぢらあきらかに聴け、如来の秘密神通の力を。一切世間の天・人および阿修羅、みな謂《おも》へらく、『いまの釈迦牟尼仏は、釈氏の宮を出でて、伽耶城《がやじやう》を去ること遠からず、道場に坐して、阿耨多羅三藐三菩提《あのくたらさんみやくさんぼだい》を得たまへり』と。しかるに、善男子。われ実に成仏してよりこのかた、無量無辺百千万億那由他劫《なゆたこふ》なり。たとへば、五百千万億那由他阿僧祇《あそうぎ》の三千大千世界を、たとひ人ありて末《まつ》して微塵となして、東方五百千万億那由他阿僧祇の国を過ぎてすなはち一塵を下し、かくのごとく東に行きて、この微塵を尽さんがごとき、もろもろの善男子。意においていかん。このもろもろの世界は、思惟し校計《けうけ》してその数を知ることを得べしやいなや」と。\nmiroku弥勒菩薩等、ともに仏に白してまうさく、「世尊。このもろもろの世界は、無量無辺にして、算数《さんじゆ》の知るところにあらず、また心力の及ぶところにあらず。一切の声聞・辟支仏、無漏智をもつて、思惟してその限数を知ることあたはじ。われら阿惟越致地《あゆゐをつちぢ》に住すれども、この事のなかにおいてはまた達せざるところなり。世尊。かくのごときもろもろの世界は、無量無辺なり」と。", "kd": "爾時seson世尊知諸菩薩三請不止、而告之言、「汝1等諦聽、如來祕密神通之力。一切世間天、人及阿修羅、皆謂2、『今釋迦牟尼佛、出釋氏宮、去伽耶城不遠、坐於道場、得阿耨多羅三藐三菩提。』然、善男子。我實成佛已來無量無邊百千萬億那由他劫。譬如五百千萬億那由他阿僧祇三千大千世界、假使有人末3為微塵、過於東方五百千萬億那由他阿僧祇國4乃下一塵、如是東行、盡是微塵。諸善男子。於意云何。是諸世界、可得思惟校計知其數不。」\nmiroku彌勒菩薩等俱白佛言、「世尊。是諸世界、無量無邊、非算數所知、亦非心力所及、一切聲聞、辟支佛、以無漏智、不能思惟知其限數、我等住阿惟越致地、於是事中亦所不達。世尊。如是諸世界、無量無邊。」", "vr": [1, 2, 3, 4], "id": "hokekyo-juryo-02", "no": 2, "dn": "「久遠実成」の語は、浄土和讃 第88首「久遠実成阿弥陀仏」や、帖内御文章 二帖目第八通などに、阿弥陀仏について用いられている。この品の経文では、釈迦牟尼仏の成仏について説かれている。並べて読むための注で、和讃・御文章がこの品を引いておられるというわけではない。"}, {"n": 23, "t": "若くして出家したと説くのは方便", "kamon": "如来寿量品第十六（巻第五）", "tref": "42b22–42c09", "hp": "", "op": "", "k": "爾時佛告大菩薩眾、「諸善男子。今當分明宣語汝等。是諸世界、若著微塵及不著者盡以為塵、一塵一劫、我成佛已來、復過於此百千萬億那由他阿僧祇劫。自從是來、我常在此娑婆世界說法教化、亦於餘處百千萬億那由他阿僧祇國導利眾生。\n「諸善男子。於是中間、我說燃燈佛等、又復言其入於涅槃、如是皆以方便分別。\n「諸善男子。若有眾生來至我所、我以佛眼、觀其信等諸根利鈍、隨所應度、處處自說、名字不同、年紀大小、亦復現言當入涅槃、又以種種方便說微妙法、能令眾生發歡喜心。\n「諸善男子。如來見諸眾生樂於小法、德薄垢重者、為是人說、『我少出家、得阿耨多羅三藐三菩提。』然我實成佛已來久遠若斯、但以方便、教化眾生、令入佛道、作如是說。", "y": "その時、仏、大菩薩衆に告げたまはく、「もろもろの善男子。いままさに分明になんぢらに宣語すべし。このもろもろの世界の、もしは微塵を著《お》き、および著かざる者を、ことごとくもつて塵となして、一塵を一劫とせん。われ成仏してよりこのかた、またこれに過ぎたること百千万億那由他阿僧祇劫なり。これよりこのかた、われつねにこの娑婆世界にありて説法教化し、また余処の百千万億那由他阿僧祇の国においても、衆生を導利す。\n「もろもろの善男子。この中間において、われ燃灯仏等と説き、またその涅槃に入ると言ひき。かくのごときは、みな方便をもつて分別せしなり。\n「もろもろの善男子。もし衆生ありて、わが所に来至するには、われ仏眼をもつて、その信等の諸根の利鈍を観じて、度すべきところに随ひて、処処にみづから名字の不同、年紀の大小を説き、またまた現じてまさに涅槃に入るべしと言ひ、また種種の方便をもつて微妙の法を説きて、よく衆生をして歓喜の心を発さしむ。\n「もろもろの善男子。如来、もろもろの衆生の小法を楽《ねが》へる徳薄垢重《とくはくくぢゆう》の者を見ては、この人のために説く、『われ少《わか》くして出家し、阿耨多羅三藐三菩提を得たり』と。しかるに、われ実に成仏してよりこのかた、久遠なることかくのごとし。ただ方便をもつて、衆生を教化して仏道に入らしめんとして、かくのごときの説をなす。", "v": ["於餘「處」百千（大正蔵）／「威」（宮本）", "我說「燃」燈佛（大正蔵）／「然」（敦丙本）", "是皆「以」方便（大正蔵）／「已」（博本）"], "w": [], "c": "", "kt": "爾時佛告大菩薩眾、「諸善男子。今當分明宣語汝等。是諸世界、若著微塵及不著者盡以為塵、一塵一劫、我成佛已來、復過於此百千萬億那由他阿僧祇劫。自從是來、我常在此娑婆世界說法教化、亦於餘處百千萬億那由他阿僧祇國導利shujo眾生。\n「諸善男子。於是中間、我說燃燈佛等、又復言其入於涅槃、如是皆以方便分別。\n「諸善男子。若有眾生來至我所、我以佛眼、觀其信等諸根利鈍、隨所應度、處處自說、名字不同、年紀大小、亦復現言當入涅槃、又以種種方便說微妙法、能令眾生發歡喜心。\n「諸善男子。如來見諸眾生樂於小法、德薄垢重者、為是人說、『我少出家、得阿耨多羅三藐三菩提。』然我實成佛已來久遠若斯、但以方便、教化眾生、令入佛道、作如是說。", "yt": "その時、仏、大菩薩衆に告げたまはく、「もろもろの善男子。いままさに分明になんぢらに宣語すべし。このもろもろの世界の、もしは微塵を著《お》き、および著かざる者を、ことごとくもつて塵となして、一塵を一劫とせん。われ成仏してよりこのかた、またこれに過ぎたること百千万億那由他阿僧祇劫なり。これよりこのかた、われつねにこの娑婆世界にありて説法教化し、また余処の百千万億那由他阿僧祇の国においても、shujo衆生を導利す。\n「もろもろの善男子。この中間において、われ燃灯仏等と説き、またその涅槃に入ると言ひき。かくのごときは、みな方便をもつて分別せしなり。\n「もろもろの善男子。もし衆生ありて、わが所に来至するには、われ仏眼をもつて、その信等の諸根の利鈍を観じて、度すべきところに随ひて、処処にみづから名字の不同、年紀の大小を説き、またまた現じてまさに涅槃に入るべしと言ひ、また種種の方便をもつて微妙の法を説きて、よく衆生をして歓喜の心を発さしむ。\n「もろもろの善男子。如来、もろもろの衆生の小法を楽《ねが》へる徳薄垢重《とくはくくぢゆう》の者を見ては、この人のために説く、『われ少《わか》くして出家し、阿耨多羅三藐三菩提を得たり』と。しかるに、われ実に成仏してよりこのかた、久遠なることかくのごとし。ただ方便をもつて、衆生を教化して仏道に入らしめんとして、かくのごときの説をなす。", "kd": "爾時佛告大菩薩眾、「諸善男子。今當分明宣語汝等。是諸世界、若著微塵及不著者盡以為塵、一塵一劫、我成佛已來、復過於此百千萬億那由他阿僧祇劫。自從是來、我常在此娑婆世界說法教化、亦於餘處1百千萬億那由他阿僧祇國導利shujo眾生。\n「諸善男子。於是中間、我說燃2燈佛等、又復言其入於涅槃、如是皆以3方便分別。\n「諸善男子。若有眾生來至我所、我以佛眼、觀其信等諸根利鈍、隨所應度、處處自說、名字不同、年紀大小、亦復現言當入涅槃、又以種種方便說微妙法、能令眾生發歡喜心。\n「諸善男子。如來見諸眾生樂於小法、德薄垢重者、為是人說、『我少出家、得阿耨多羅三藐三菩提。』然我實成佛已來久遠若斯、但以方便、教化眾生、令入佛道、作如是說。", "vr": [1, 2, 3], "id": "hokekyo-juryo-03", "no": 3}, {"n": 24, "t": "如実の知見。常住にして滅せず", "kamon": "如来寿量品第十六（巻第五）", "tref": "42c09–42c21", "hp": "", "op": "", "k": "「諸善男子。如來所演經典、皆為度脫眾生、或說己身、或說他身、或示己身、或示他身、或示己事、或示他事、諸所言說、皆實不虛。所以者何。如來如實知見三界之相、無有生死、若退若出、亦無在世及滅度者、非實非虛、非如非異、不如三界見於三界、如斯之事、如來明見、無有錯謬。以諸眾生有種種性、種種欲、種種行、種種憶想分別故、欲令生諸善根、以若干因緣、譬喻、言辭種種說法、所作佛事、未曾暫廢。如是、我成佛已來、甚大久遠、壽命無量阿僧祇劫、常住不滅。", "y": "「もろもろの善男子。如来の演ぶるところの経典は、みな衆生を度脱せんがためなり。あるいは己身を説き、あるいは他身を説き、あるいは己身を示し、あるいは他身を示し、あるいは己事を示し、あるいは他事を示す。もろもろの言説するところは、みな実にして虚《むな》しからず。ゆゑはいかん。如来は如実に三界の相を知見す。生死の、もしは退もしは出あることなく、また在世および滅度の者もなし。実にあらず虚にあらず、如にあらず異にあらず。三界の、三界を見るがごとくならず。かくのごときの事、如来あきらかに見て、錯謬《しやくみう》あることなし。もろもろの衆生に、種種の性、種種の欲、種種の行、種種の憶想分別あるをもつてのゆゑに、もろもろの善根を生ぜしめんと欲して、若干《そこばく》の因縁、譬喩、言辞をもつて種種に法を説く。所作の仏事、いまだかつて暫くも廃せず。かくのごとく、われ成仏してよりこのかた、はなはだ大きに久遠なり。寿命無量阿僧祇劫にして、常住にして滅せず。", "v": ["或說「他身」、或（大正蔵）／「他身」なし（博本）", "、或「示」己身（大正蔵）／「是」（博本）", "、或「示」他身（大正蔵）／「是」（博本）", "、或「示」他事（大正蔵）／「是」（博本）", "異、「不」如三（大正蔵）／「不」なし（敦方本）", "以諸「眾生」有種（大正蔵）／「眾生」なし（博本）", "喻、「言辭」種種（大正蔵）／「言詞」（宮本）", "來、「甚」大久（大正蔵）／「其」（博本）"], "w": [], "c": "", "kt": "「諸善男子。如來所演經典、皆為度脫shujo眾生、或說己身、或說他身、或示己身、或示他身、或示己事、或示他事、諸所言說、皆實不虛。所以者何。如來如實知見三界之相、無有生死、若退若出、亦無在世及滅度者、非實非虛、非如非異、不如三界見於三界、如斯之事、如來明見、無有錯謬。以諸眾生有種種性、種種欲、種種行、種種憶想分別故、欲令生諸善根、以若干因緣、譬喻、言辭種種說法、所作佛事、未曾暫廢。如是、我成佛已來、甚大久遠、壽命無量阿僧祇劫、常住不滅。", "yt": "「もろもろの善男子。如来の演ぶるところの経典は、みなshujo衆生を度脱せんがためなり。あるいは己身を説き、あるいは他身を説き、あるいは己身を示し、あるいは他身を示し、あるいは己事を示し、あるいは他事を示す。もろもろの言説するところは、みな実にして虚《むな》しからず。ゆゑはいかん。如来は如実に三界の相を知見す。生死の、もしは退もしは出あることなく、また在世および滅度の者もなし。実にあらず虚にあらず、如にあらず異にあらず。三界の、三界を見るがごとくならず。かくのごときの事、如来あきらかに見て、錯謬《しやくみう》あることなし。もろもろの衆生に、種種の性、種種の欲、種種の行、種種の憶想分別あるをもつてのゆゑに、もろもろの善根を生ぜしめんと欲して、若干《そこばく》の因縁、譬喩、言辞をもつて種種に法を説く。所作の仏事、いまだかつて暫くも廃せず。かくのごとく、われ成仏してよりこのかた、はなはだ大きに久遠なり。寿命無量阿僧祇劫にして、常住にして滅せず。", "kd": "「諸善男子。如來所演經典、皆為度脫shujo眾生、或說己身、或說他身1、或示2己身、或示3他身、或示己事、或示4他事、諸所言說、皆實不虛。所以者何。如來如實知見三界之相、無有生死、若退若出、亦無在世及滅度者、非實非虛、非如非異、不5如三界見於三界、如斯之事、如來明見、無有錯謬。以諸眾生6有種種性、種種欲、種種行、種種憶想分別故、欲令生諸善根、以若干因緣、譬喻、言辭7種種說法、所作佛事、未曾暫廢。如是、我成佛已來、甚8大久遠、壽命無量阿僧祇劫、常住不滅。", "vr": [1, 2, 3, 4, 5, 6, 7, 8], "id": "hokekyo-juryo-04", "no": 4}, {"n": 25, "t": "値いがたき想い", "kamon": "如来寿量品第十六（巻第五）", "tref": "42c22–43a06", "hp": "", "op": "", "k": "「諸善男子。我本行菩薩道所成壽命、今猶未盡、復倍上數。然今非實滅度、而便唱言、『當取滅度。』如來以是方便、教化眾生。所以者何。若佛久住於世、薄德之人、不種善根、貧窮下賤、貪著五欲、入於憶想妄見網中。若見如來常在不滅、便起憍恣而懷厭怠、不能生難遭之想、恭敬之心。是故如來以方便說、『比丘當知。諸佛出世、難可值遇。』所以者何。諸薄德人、過無量百千萬億劫、或有見佛、或不見者、以此事故、我作是言、『諸比丘。如來難可得見。』斯眾生等聞如是語、必當生於難遭之想、心懷戀慕、渴仰於佛、便種善根。是故如來雖不實滅、而言滅度。", "y": "「もろもろの善男子。われもと菩薩の道を行じて成ぜしところの寿命、いまなほいまだ尽きず、また上の数に倍せり。しかるに、いま実の滅度にあらざれども、しかもすなはち唱へて、『まさに滅度を取るべし』と言ふ。如来、この方便をもつて衆生を教化す。ゆゑはいかん。もし仏久しく世に住せば、薄徳の人は善根を種ゑず、貧窮下賤《びんぐげせん》にして五欲に貪著し、憶想妄見の網のなかに入りなん。もし如来つねにありて滅せずと見ば、すなはち憍恣《けうし》を起して厭怠《えんだい》を懐き、難遭《なんざう》の想、恭敬の心を生ずることあたはじ。このゆゑに如来、方便をもつて説く、『比丘まさに知るべし。諸仏の出世には値遇すべきこと難し』と。ゆゑはいかん。もろもろの薄徳の人は、無量百千万億劫を過ぎて、あるいは仏を見ることあり、あるいは見ざる者あり。この事をもつてのゆゑに、われこの言をなす、『もろもろの比丘。如来は見ることを得べきこと難し』と。これらの衆生、かくのごとき語を聞きて、かならずまさに難遭の想を生じ、心に恋慕を懐き、仏を渇仰《かつがう》して、すなはち善根を種うべし。このゆゑに如来、実に滅せずといへども、しかも滅度すと言ふ。", "v": ["、薄「德」之人（大正蔵）／「福」（博本）", "憶想「妄」見網（大正蔵）／「忘」（敦方本）", "難遭「之」想、（大正蔵）／「之」なし（博本）", "或有「見」佛、（大正蔵）／「值」（敦・敦丙本）"], "w": [], "c": "", "kt": "「諸善男子。我本行菩薩道所成壽命、今猶未盡、復倍上數。然今非實滅度、而便唱言、『當取滅度。』如來以是方便、教化shujo眾生。所以者何。若佛久住於世、薄德之人、不種善根、貧窮下賤、貪著五欲、入於憶想妄見網中。若見如來常在不滅、便起憍恣而懷厭怠、不能生難遭之想、恭敬之心。是故如來以方便說、『比丘當知。諸佛出世、難可值遇。』所以者何。諸薄德人、過無量百千萬億劫、或有見佛、或不見者、以此事故、我作是言、『諸比丘。如來難可得見。』斯眾生等聞如是語、必當生於難遭之想、心懷戀慕、渴仰於佛、便種善根。是故如來雖不實滅、而言滅度。", "yt": "「もろもろの善男子。われもと菩薩の道を行じて成ぜしところの寿命、いまなほいまだ尽きず、また上の数に倍せり。しかるに、いま実の滅度にあらざれども、しかもすなはち唱へて、『まさに滅度を取るべし』と言ふ。如来、この方便をもつてshujo衆生を教化す。ゆゑはいかん。もし仏久しく世に住せば、薄徳の人は善根を種ゑず、貧窮下賤《びんぐげせん》にして五欲に貪著し、憶想妄見の網のなかに入りなん。もし如来つねにありて滅せずと見ば、すなはち憍恣《けうし》を起して厭怠《えんだい》を懐き、難遭《なんざう》の想、恭敬の心を生ずることあたはじ。このゆゑに如来、方便をもつて説く、『比丘まさに知るべし。諸仏の出世には値遇すべきこと難し』と。ゆゑはいかん。もろもろの薄徳の人は、無量百千万億劫を過ぎて、あるいは仏を見ることあり、あるいは見ざる者あり。この事をもつてのゆゑに、われこの言をなす、『もろもろの比丘。如来は見ることを得べきこと難し』と。これらの衆生、かくのごとき語を聞きて、かならずまさに難遭の想を生じ、心に恋慕を懐き、仏を渇仰《かつがう》して、すなはち善根を種うべし。このゆゑに如来、実に滅せずといへども、しかも滅度すと言ふ。", "kd": "「諸善男子。我本行菩薩道所成壽命、今猶未盡、復倍上數。然今非實滅度、而便唱言、『當取滅度。』如來以是方便、教化shujo眾生。所以者何。若佛久住於世、薄德1之人、不種善根、貧窮下賤、貪著五欲、入於憶想妄2見網中。若見如來常在不滅、便起憍恣而懷厭怠、不能生難遭之3想、恭敬之心。是故如來以方便說、『比丘當知。諸佛出世、難可值遇。』所以者何。諸薄德人、過無量百千萬億劫、或有見4佛、或不見者、以此事故、我作是言、『諸比丘。如來難可得見。』斯眾生等聞如是語、必當生於難遭之想、心懷戀慕、渴仰於佛、便種善根。是故如來雖不實滅、而言滅度。", "vr": [1, 2, 3, 4], "id": "hokekyo-juryo-05", "no": 5}, {"n": 26, "t": "良医の喩え", "kamon": "如来寿量品第十六（巻第五）", "tref": "43a07–43b05", "hp": "", "op": "", "k": "「又、善男子。諸佛如來、法皆如是、為度眾生、皆實不虛。譬如良醫、智慧聰達、明練方藥、善治眾病。其人多諸子息、若十、二十乃至百數、以有事緣、遠至餘國。諸子於後、飲他毒藥、藥發悶亂、宛轉于地。是時其父還來歸家、諸子飲毒、或失本心、或不失者、遙見其父、皆大歡喜、拜跪問訊、『善安隱歸。我等愚癡、誤服毒藥、願見救療、更賜壽命。』父見子等苦惱如是、依諸經方、求好藥草、色香美味皆悉具足、擣篩和合與子令服、而作是言、『此大良藥、色香美味皆悉具足、汝等可服、速除苦惱、無復眾患。』其諸子中不失心者、見此良藥、色香俱好、即便服之、病盡除愈。餘失心者、見其父來、雖亦歡喜問訊、求索治病、然與其藥而不肯服。所以者何。毒氣深入、失本心故、於此好色香藥而謂不美。父作是念、『此子可愍、為毒所中、心皆顛倒。雖見我喜、求索救療、如是好藥而不肯服。我今當設方便、令服此藥。』即作是言、『汝等當知。我今衰老、死時已至、是好良藥、今留在此、汝可取服、勿憂不差。』作是教已、復至他國、遣使還告、『汝父已死。』是時諸子聞父背喪、心大憂惱而作是念、『若父在者、慈愍我等、能見救護、今者捨我遠喪他國。』自惟孤露、無復恃怙、常懷悲感、心遂醒悟、乃知此藥色味香美、即取服之、毒病皆愈。其父聞子悉已得差、尋便來歸、咸使見之。", "y": "「また、善男子。諸仏如来は、法みなかくのごとし。衆生を度せんがためなれば、みな実にして虚しからず。たとへば良医の、智慧聡達にして、あきらかに方薬に練《れん》し、よく衆病を治するがごとし。その人、もろもろの子息多し。もしは十、二十、乃至百数なり。事の縁あるをもつて、遠く余国に至りぬ。諸子、後に他の毒薬を飲む。薬発《おこ》りて悶乱し、地に宛転す。この時、その父還り来りて家に帰る。諸子毒を飲みて、あるいは本心を失へる、あるいは失はざる者あり。はるかにその父を見て、みな大きに歓喜し、拝跪《はいき》して問訊すらく、『善く安隠に帰りたまへり。われら愚痴にして、誤りて毒薬を服せり。願はくは救療《くれう》せられて、さらに寿命を賜へ』と。父、子等の苦悩することかくのごとくなるを見て、もろもろの経方《きやうはう》によりて、好き薬草の、色香美味みなことごとく具足せるを求めて、擣《つ》き篩《ふる》ひ和合して、子に与へて服せしめ、この言をなさく、『この大良薬は、色香美味みなことごとく具足せり。なんぢら服すべし。すみやかに苦悩を除きて、また衆の患《うれへ》なけん』と。その諸子のなかに、心を失はざる者は、この良薬の色香ともに好きを見て、すなはちこれを服するに、病ことごとく除こり愈えぬ。余の心を失へる者は、その父の来れるを見て、また歓喜し問訊して、病を治せんことを求索《ぐしやく》すといへども、しかもその薬を与ふるに、あへて服せず。ゆゑはいかん。毒気深く入りて、本心を失へるがゆゑに、この好き色香ある薬において、美《うま》からずと謂へり。父この念をなさく、『この子愍《あはれ》むべし。毒に中《あ》てられて、心みな顛倒せり。われを見て喜びて救療を求索すといへども、かくのごとき好き薬をしかもあへて服せず。われいままさに方便を設けて、この薬を服せしむべし』と。すなはちこの言をなさく、『なんぢらまさに知るべし。われいま衰老して、死の時すでに至りぬ。この好き良薬を、いま留めてここに在《お》く。なんぢ取りて服すべし。差《い》えじと憂ふることなかれ』と。この教をなしをはりて、また他国に至り、使を遣はして還りて告げしむ、『なんぢが父すでに死せり』と。この時、諸子、父背喪《はいさう》せりと聞きて、心大きに憂悩してこの念をなさく、『もし父ましまさば、われらを慈愍して、よく救護せられまし。いまわれを捨てて、遠く他国に喪したまひぬ』と。みづから惟《おもんみ》れば孤露《ころ》にして、また恃怙《じこ》なし。つねに悲感を懐きて、心つひに醒悟《しやうご》しぬ。すなはちこの薬の色味香美《しきみかうみ》なるを知りて、すなはち取りてこれを服するに、毒の病みな愈えぬ。その父、子ことごとくすでに差ゆることを得つと聞きて、すなはち来り帰りて、ことごとくこれに見えしむ。", "v": ["癡、「誤」服毒（大正蔵）／「悞」（宮本）", "、擣「篩」和合（大正蔵）／「簁」（宮・博・敦・敦丙本）", "、病「盡」除愈（大正蔵）／「即」（博本）", "憂不「差」。』（大正蔵）／「美」（宋・敦本）／「瘥」（宮本）", "藥色「味香美」、即（大正蔵）／「香美味」（元・明・敦本）", "尋便「來歸」、咸（大正蔵）／「歸來」（博本）"], "w": [], "c": "", "kt": "「又、善男子。諸佛如來、法皆如是、為度shujo眾生、皆實不虛。譬如良醫、智慧聰達、明練方藥、善治眾病。其人多諸子息、若十、二十乃至百數、以有事緣、遠至餘國。諸子於後、飲他毒藥、藥發悶亂、宛轉于地。是時其父還來歸家、諸子飲毒、或失本心、或不失者、遙見其父、皆大歡喜、拜跪問訊、『善安隱歸。我等愚癡、誤服毒藥、願見救療、更賜壽命。』父見子等苦惱如是、依諸經方、求好藥草、色香美味皆悉具足、擣篩和合與子令服、而作是言、『此大良藥、色香美味皆悉具足、汝等可服、速除苦惱、無復眾患。』其諸子中不失心者、見此良藥、色香俱好、即便服之、病盡除愈。餘失心者、見其父來、雖亦歡喜問訊、求索治病、然與其藥而不肯服。所以者何。毒氣深入、失本心故、於此好色香藥而謂不美。父作是念、『此子可愍、為毒所中、心皆顛倒。雖見我喜、求索救療、如是好藥而不肯服。我今當設方便、令服此藥。』即作是言、『汝等當知。我今衰老、死時已至、是好良藥、今留在此、汝可取服、勿憂不差。』作是教已、復至他國、遣使還告、『汝父已死。』是時諸子聞父背喪、心大憂惱而作是念、『若父在者、慈愍我等、能見救護、今者捨我遠喪他國。』自惟孤露、無復恃怙、常懷悲感、心遂醒悟、乃知此藥色味香美、即取服之、毒病皆愈。其父聞子悉已得差、尋便來歸、咸使見之。", "yt": "「また、善男子。諸仏如来は、法みなかくのごとし。shujo衆生を度せんがためなれば、みな実にして虚しからず。たとへば良医の、智慧聡達にして、あきらかに方薬に練《れん》し、よく衆病を治するがごとし。その人、もろもろの子息多し。もしは十、二十、乃至百数なり。事の縁あるをもつて、遠く余国に至りぬ。諸子、後に他の毒薬を飲む。薬発《おこ》りて悶乱し、地に宛転す。この時、その父還り来りて家に帰る。諸子毒を飲みて、あるいは本心を失へる、あるいは失はざる者あり。はるかにその父を見て、みな大きに歓喜し、拝跪《はいき》して問訊すらく、『善く安隠に帰りたまへり。われら愚痴にして、誤りて毒薬を服せり。願はくは救療《くれう》せられて、さらに寿命を賜へ』と。父、子等の苦悩することかくのごとくなるを見て、もろもろの経方《きやうはう》によりて、好き薬草の、色香美味みなことごとく具足せるを求めて、擣《つ》き篩《ふる》ひ和合して、子に与へて服せしめ、この言をなさく、『この大良薬は、色香美味みなことごとく具足せり。なんぢら服すべし。すみやかに苦悩を除きて、また衆の患《うれへ》なけん』と。その諸子のなかに、心を失はざる者は、この良薬の色香ともに好きを見て、すなはちこれを服するに、病ことごとく除こり愈えぬ。余の心を失へる者は、その父の来れるを見て、また歓喜し問訊して、病を治せんことを求索《ぐしやく》すといへども、しかもその薬を与ふるに、あへて服せず。ゆゑはいかん。毒気深く入りて、本心を失へるがゆゑに、この好き色香ある薬において、美《うま》からずと謂へり。父この念をなさく、『この子愍《あはれ》むべし。毒に中《あ》てられて、心みな顛倒せり。われを見て喜びて救療を求索すといへども、かくのごとき好き薬をしかもあへて服せず。われいままさに方便を設けて、この薬を服せしむべし』と。すなはちこの言をなさく、『なんぢらまさに知るべし。われいま衰老して、死の時すでに至りぬ。この好き良薬を、いま留めてここに在《お》く。なんぢ取りて服すべし。差《い》えじと憂ふることなかれ』と。この教をなしをはりて、また他国に至り、使を遣はして還りて告げしむ、『なんぢが父すでに死せり』と。この時、諸子、父背喪《はいさう》せりと聞きて、心大きに憂悩してこの念をなさく、『もし父ましまさば、われらを慈愍して、よく救護せられまし。いまわれを捨てて、遠く他国に喪したまひぬ』と。みづから惟《おもんみ》れば孤露《ころ》にして、また恃怙《じこ》なし。つねに悲感を懐きて、心つひに醒悟《しやうご》しぬ。すなはちこの薬の色味香美《しきみかうみ》なるを知りて、すなはち取りてこれを服するに、毒の病みな愈えぬ。その父、子ことごとくすでに差ゆることを得つと聞きて、すなはち来り帰りて、ことごとくこれに見えしむ。", "kd": "「又、善男子。諸佛如來、法皆如是、為度shujo眾生、皆實不虛。譬如良醫、智慧聰達、明練方藥、善治眾病。其人多諸子息、若十、二十乃至百數、以有事緣、遠至餘國。諸子於後、飲他毒藥、藥發悶亂、宛轉于地。是時其父還來歸家、諸子飲毒、或失本心、或不失者、遙見其父、皆大歡喜、拜跪問訊、『善安隱歸。我等愚癡、誤1服毒藥、願見救療、更賜壽命。』父見子等苦惱如是、依諸經方、求好藥草、色香美味皆悉具足、擣篩2和合與子令服、而作是言、『此大良藥、色香美味皆悉具足、汝等可服、速除苦惱、無復眾患。』其諸子中不失心者、見此良藥、色香俱好、即便服之、病盡3除愈。餘失心者、見其父來、雖亦歡喜問訊、求索治病、然與其藥而不肯服。所以者何。毒氣深入、失本心故、於此好色香藥而謂不美。父作是念、『此子可愍、為毒所中、心皆顛倒。雖見我喜、求索救療、如是好藥而不肯服。我今當設方便、令服此藥。』即作是言、『汝等當知。我今衰老、死時已至、是好良藥、今留在此、汝可取服、勿憂不差4。』作是教已、復至他國、遣使還告、『汝父已死。』是時諸子聞父背喪、心大憂惱而作是念、『若父在者、慈愍我等、能見救護、今者捨我遠喪他國。』自惟孤露、無復恃怙、常懷悲感、心遂醒悟、乃知此藥色味香美5、即取服之、毒病皆愈。其父聞子悉已得差、尋便來歸6、咸使見之。", "vr": [1, 2, 3, 4, 5, 6], "id": "hokekyo-juryo-06", "no": 6}, {"n": 27, "t": "虚妄の過ではない", "kamon": "如来寿量品第十六（巻第五）", "tref": "43b06–43b10", "hp": "", "op": "", "k": "「諸善男子。於意云何。頗有人能說此良醫虛妄罪不。」\n「不也、世尊。」\n佛言、「我亦如是、成佛已來、無量無邊百千萬億那由他阿僧祇劫、為眾生故、以方便力、言當滅度、亦無有能如法說我虛妄過者。」", "y": "「もろもろの善男子。意においていかん。頗《も》し人の、よくこの良医の虚妄の罪を説くことありやいなや」と。\n「いななり、世尊」と。\n仏ののたまはく、「われもまたかくのごとし。成仏してよりこのかた、無量無辺百千万億那由他阿僧祇劫なり。衆生のためのゆゑに、方便力をもつて、まさに滅度すべしと言ふ。またよく法のごとくわが虚妄の過《とが》を説く者あることなけん」と。", "v": [], "w": [], "c": "", "kt": "「諸善男子。於意云何。頗有人能說此良醫虛妄罪不。」\n「不也、seson世尊。」\n佛言、「我亦如是、成佛已來、無量無邊百千萬億那由他阿僧祇劫、為shujo眾生故、以方便力、言當滅度、亦無有能如法說我虛妄過者。」", "yt": "「もろもろの善男子。意においていかん。頗《も》し人の、よくこの良医の虚妄の罪を説くことありやいなや」と。\n「いななり、seson世尊」と。\n仏ののたまはく、「われもまたかくのごとし。成仏してよりこのかた、無量無辺百千万億那由他阿僧祇劫なり。shujo衆生のためのゆゑに、方便力をもつて、まさに滅度すべしと言ふ。またよく法のごとくわが虚妄の過《とが》を説く者あることなけん」と。", "id": "hokekyo-juryo-07", "no": 7}, {"n": 28, "t": "われ仏を得てよりこのかた（自我偈）", "kamon": "如来寿量品第十六（巻第五）", "tref": "43b10–43c03", "hp": "", "op": "", "k": "爾時世尊欲重宣此義、而說偈言、\n「自我得佛來、所經諸劫數、\n無量百千萬、億載阿僧祇、\n常說法教化、無數億眾生、\n令入於佛道。爾來無量劫、\n為度眾生故、方便現涅槃、\n而實不滅度、常住此說法。\n我常住於此、以諸神通力、\n令顛倒眾生、雖近而不見。\n眾見我滅度、廣供養舍利、\n咸皆懷戀慕、而生渴仰心。\n眾生既信伏、質直意柔軟、\n一心欲見佛、不自惜身命。\n時我及眾僧、俱出靈鷲山、\n我時語眾生、『常在此不滅、\n以方便力故、現有滅不滅。』\n餘國有眾生、恭敬信樂者、\n我復於彼中、為說無上法。\n汝等不聞此、但謂我滅度。\n我見諸眾生、沒在於苦惱、\n故不為現身、令其生渴仰、\n因其心戀慕、乃出為說法。", "y": "その時、世尊、かさねてこの義を宣べんと欲して、偈を説きてのたまはく、\n「われ仏を得てよりこのかた、経たるところのもろもろの劫数、\n無量百千万、億載《おくさい》阿僧祇なり、\nつねに法を説きて、無数億の衆生を教化して、\n仏道に入らしむ。それよりこのかた無量劫なり、\n衆生を度せんがためのゆゑに、方便して涅槃を現ず、\nしかも実には滅度せず、つねにここに住して法を説く。\nわれつねにここに住すれども、もろもろの神通力をもつて、\n顛倒の衆生をして、近しといへども見えざらしむ。\n衆わが滅度を見て、広く舎利を供養し、\nことごとくみな恋慕を懐きて、渇仰の心を生ず。\n衆生すでに信伏し、質直《しちぢき》にして意柔軟《にうなん》に、\n一心に仏を見たてまつらんと欲して、みづから身命を惜しまず。\n時にわれおよび衆僧、ともに霊鷲山《りやうじゆせん》に出づ、\nわれ時に衆生に語る、『つねにここにありて滅せず、\n方便力をもつてのゆゑに、滅・不滅ありと現ず』と。\n余国に衆生の、恭敬し信楽《しんげう》する者あれば、\nわれまたかのなかにおいて、ために無上の法を説く。\nなんぢらこれを聞かずして、ただわれ滅度すと謂《おも》へり。\nわれもろもろの衆生を見るに、苦悩に没在せり、\nゆゑにために身を現ぜずして、それをして渇仰を生ぜしむ、\nその心恋慕するによりて、すなはち出でてために法を説く。", "v": [], "w": [], "c": "", "kt": "爾時seson世尊欲重宣此義、而說偈言、\n「自我得佛來、所經諸劫數、\n無量百千萬、億載阿僧祇、\n常說法教化、無數億shujo眾生、\n令入於佛道。爾來無量劫、\n為度眾生故、方便現涅槃、\n而實不滅度、常住此說法。\n我常住於此、以諸神通力、\n令顛倒眾生、雖近而不見。\n眾見我滅度、廣供養舍利、\n咸皆懷戀慕、而生渴仰心。\n眾生既信伏、質直意柔軟、\n一心欲見佛、不自惜身命。\n時我及眾僧、俱出靈鷲山、\n我時語眾生、『常在此不滅、\n以方便力故、現有滅不滅。』\n餘國有眾生、恭敬信樂者、\n我復於彼中、為說無上法。\n汝等不聞此、但謂我滅度。\n我見諸眾生、沒在於苦惱、\n故不為現身、令其生渴仰、\n因其心戀慕、乃出為說法。", "yt": "その時、seson世尊、かさねてこの義を宣べんと欲して、偈を説きてのたまはく、\n「われ仏を得てよりこのかた、経たるところのもろもろの劫数、\n無量百千万、億載《おくさい》阿僧祇なり、\nつねに法を説きて、無数億のshujo衆生を教化して、\n仏道に入らしむ。それよりこのかた無量劫なり、\n衆生を度せんがためのゆゑに、方便して涅槃を現ず、\nしかも実には滅度せず、つねにここに住して法を説く。\nわれつねにここに住すれども、もろもろの神通力をもつて、\n顛倒の衆生をして、近しといへども見えざらしむ。\n衆わが滅度を見て、広く舎利を供養し、\nことごとくみな恋慕を懐きて、渇仰の心を生ず。\n衆生すでに信伏し、質直《しちぢき》にして意柔軟《にうなん》に、\n一心に仏を見たてまつらんと欲して、みづから身命を惜しまず。\n時にわれおよび衆僧、ともに霊鷲山《りやうじゆせん》に出づ、\nわれ時に衆生に語る、『つねにここにありて滅せず、\n方便力をもつてのゆゑに、滅・不滅ありと現ず』と。\n余国に衆生の、恭敬し信楽《しんげう》する者あれば、\nわれまたかのなかにおいて、ために無上の法を説く。\nなんぢらこれを聞かずして、ただわれ滅度すと謂《おも》へり。\nわれもろもろの衆生を見るに、苦悩に没在せり、\nゆゑにために身を現ぜずして、それをして渇仰を生ぜしむ、\nその心恋慕するによりて、すなはち出でてために法を説く。", "id": "hokekyo-juryo-08", "no": 8}, {"n": 29, "t": "わが浄土は毀れず（自我偈）", "kamon": "如来寿量品第十六（巻第五）", "tref": "43c04–43c23", "hp": "", "op": "", "k": "神通力如是、於阿僧祇劫、\n常在靈鷲山、及餘諸住處。\n眾生見劫盡、大火所燒時、\n我此土安隱、天人常充滿。\n園林諸堂閣、種種寶莊嚴、\n寶樹多花菓、眾生所遊樂。\n諸天擊天鼓、常作眾伎樂、\n雨曼陀羅花、散佛及大眾。\n我淨土不毀、而眾見燒盡、\n憂怖諸苦惱、如是悉充滿。\n是諸罪眾生、以惡業因緣、\n過阿僧祇劫、不聞三寶名。\n諸有修功德、柔和質直者、\n則皆見我身、在此而說法。\n或時為此眾、說佛壽無量、\n久乃見佛者、為說佛難值。\n我智力如是、慧光照無量、\n壽命無數劫、久修業所得。\n汝等有智者、勿於此生疑、\n當斷令永盡、佛語實不虛。", "y": "神通力かくのごとし、阿僧祇劫において、\nつねに霊鷲山、および余のもろもろの住処にあり。\n衆生、劫尽きて、大火に焼かるると見る時も、\nわがこの土は安隠《あんのん》にして、天・人つねに充満せり。\n園林もろもろの堂閣、種種の宝をもつて荘厳し、\n宝樹華菓《けくわ》多くして、衆生の遊楽するところなり。\n諸天、天の鼓《く》を撃ちて、つねに衆の伎楽を作し、\n曼陀羅華《まんだらけ》を雨らして、仏および大衆に散ず。\nわが浄土は毀《やぶ》れざるに、しかも衆は焼け尽きて、\n憂怖《うふ》もろもろの苦悩、かくのごときことごとく充満せりと見る。\nこのもろもろの罪の衆生は、悪業の因縁をもつて、\n阿僧祇劫を過ぐれども、三宝の名《みな》を聞かず。\nもろもろのあらゆる功徳を修し、柔和質直なる者は、\nすなはちみなわが身、ここにありて法を説くと見る。\nある時はこの衆のために、仏寿無量なりと説く、\n久しくしていまし仏を見たてまつる者には、ために仏には値《まうあ》ひがたしと説く。\nわが智力かくのごとし、慧光照らすこと無量に、\n寿命無数劫なり、久しく業を修して得るところなり。\nなんぢら智あらん者、ここにおいて疑を生ずることなかれ、\nまさに断じて永く尽さしむべし、仏語は実にして虚しからず。", "v": ["多花「菓」、眾（大正蔵）／「果」（宋・元・明・宮・敦・敦丙本）"], "w": [], "c": "", "kt": "神通力如是、於阿僧祇劫、\n常在靈鷲山、及餘諸住處。\nshujo眾生見劫盡、大火所燒時、\n我此土安隱、天人常充滿。\n園林諸堂閣、種種寶莊嚴、\n寶樹多花菓、眾生所遊樂。\n諸天擊天鼓、常作眾伎樂、\n雨曼陀羅花、散佛及大眾。\n我jodo淨土不毀、而眾見燒盡、\n憂怖諸苦惱、如是悉充滿。\n是諸罪眾生、以惡業因緣、\n過阿僧祇劫、不聞三寶名。\n諸有修kudoku功德、柔和質直者、\n則皆見我身、在此而說法。\n或時為此眾、說佛壽無量、\n久乃見佛者、為說佛難值。\n我智力如是、慧光照無量、\n壽命無數劫、久修業所得。\n汝等有智者、勿於此生疑、\n當斷令永盡、佛語實不虛。", "yt": "神通力かくのごとし、阿僧祇劫において、\nつねに霊鷲山、および余のもろもろの住処にあり。\nshujo衆生、劫尽きて、大火に焼かるると見る時も、\nわがこの土は安隠《あんのん》にして、天・人つねに充満せり。\n園林もろもろの堂閣、種種の宝をもつて荘厳し、\n宝樹華菓《けくわ》多くして、衆生の遊楽するところなり。\n諸天、天の鼓《く》を撃ちて、つねに衆の伎楽を作し、\n曼陀羅華《まんだらけ》を雨らして、仏および大衆に散ず。\nわがjodo浄土は毀《やぶ》れざるに、しかも衆は焼け尽きて、\n憂怖《うふ》もろもろの苦悩、かくのごときことごとく充満せりと見る。\nこのもろもろの罪の衆生は、悪業の因縁をもつて、\n阿僧祇劫を過ぐれども、三宝の名《みな》を聞かず。\nもろもろのあらゆるkudoku功徳を修し、柔和質直なる者は、\nすなはちみなわが身、ここにありて法を説くと見る。\nある時はこの衆のために、仏寿無量なりと説く、\n久しくしていまし仏を見たてまつる者には、ために仏には値《まうあ》ひがたしと説く。\nわが智力かくのごとし、慧光照らすこと無量に、\n寿命無数劫なり、久しく業を修して得るところなり。\nなんぢら智あらん者、ここにおいて疑を生ずることなかれ、\nまさに断じて永く尽さしむべし、仏語は実にして虚しからず。", "kd": "神通力如是、於阿僧祇劫、\n常在靈鷲山、及餘諸住處。\nshujo眾生見劫盡、大火所燒時、\n我此土安隱、天人常充滿。\n園林諸堂閣、種種寶莊嚴、\n寶樹多花菓1、眾生所遊樂。\n諸天擊天鼓、常作眾伎樂、\n雨曼陀羅花、散佛及大眾。\n我jodo淨土不毀、而眾見燒盡、\n憂怖諸苦惱、如是悉充滿。\n是諸罪眾生、以惡業因緣、\n過阿僧祇劫、不聞三寶名。\n諸有修kudoku功德、柔和質直者、\n則皆見我身、在此而說法。\n或時為此眾、說佛壽無量、\n久乃見佛者、為說佛難值。\n我智力如是、慧光照無量、\n壽命無數劫、久修業所得。\n汝等有智者、勿於此生疑、\n當斷令永盡、佛語實不虛。", "vr": [1], "id": "hokekyo-juryo-09", "no": 9}, {"n": 30, "t": "われはこれ世の父（自我偈）", "kamon": "如来寿量品第十六（巻第五）", "tref": "43c24–44a04", "hp": "", "op": "", "k": "如醫善方便、為治狂子故、\n實在而言死、無能說虛妄。\n我亦為世父、救諸苦患者、\n為凡夫顛倒、實在而言滅。\n以常見我故、而生憍恣心、\n放逸著五欲、墮於惡道中。\n我常知眾生、行道不行道、\n隨所應可度、為說種種法。\n每自作是意、以何令眾生、\n得入無上慧、速成就佛身。」", "y": "医の善き方便をもつて、狂子を治せんがためのゆゑに、\n実にはあれども死すと言ふに、よく虚妄を説くものなきがごとく、\nわれもまたこれ世の父、もろもろの苦患《くげん》を救ふ者なり、\n凡夫の顛倒せるがために、実にはあれども滅すと言ふ。\nつねにわれを見るをもつてのゆゑに、しかも憍恣の心を生じ、\n放逸にして五欲に著し、悪道のなかに堕つ。\nわれつねに衆生の、道を行じ道を行ぜざるを知りて、\n度すべきところに随ひて、ために種種の法を説く。\nつねにみづからこの意《こころ》をなさく、なにをもつてか衆生をして、\n無上慧に入り、すみやかに仏身を成就することを得しめんと」と。", "v": ["而言「死」、無（大正蔵）／「化」（敦・敦方本）", "而言「滅」。（大正蔵）／「死」（敦・敦丙本）", "隨「所應」可度（大正蔵）／「應所」（敦・敦丙本）", "無上「慧」、速（大正蔵）／「道」（敦丙本）"], "w": [], "c": "", "kt": "如醫善方便、為治狂子故、\n實在而言死、無能說虛妄。\n我亦為世父、救諸苦患者、\n為凡夫顛倒、實在而言滅。\n以常見我故、而生憍恣心、\n放逸著五欲、墮於惡道中。\n我常知shujo眾生、行道不行道、\n隨所應可度、為說種種法。\n每自作是意、以何令眾生、\n得入無上慧、速成就佛身。」", "yt": "医の善き方便をもつて、狂子を治せんがためのゆゑに、\n実にはあれども死すと言ふに、よく虚妄を説くものなきがごとく、\nわれもまたこれ世の父、もろもろの苦患《くげん》を救ふ者なり、\n凡夫の顛倒せるがために、実にはあれども滅すと言ふ。\nつねにわれを見るをもつてのゆゑに、しかも憍恣の心を生じ、\n放逸にして五欲に著し、悪道のなかに堕つ。\nわれつねにshujo衆生の、道を行じ道を行ぜざるを知りて、\n度すべきところに随ひて、ために種種の法を説く。\nつねにみづからこの意《こころ》をなさく、なにをもつてか衆生をして、\n無上慧に入り、すみやかに仏身を成就することを得しめんと」と。", "kd": "如醫善方便、為治狂子故、\n實在而言死1、無能說虛妄。\n我亦為世父、救諸苦患者、\n為凡夫顛倒、實在而言滅2。\n以常見我故、而生憍恣心、\n放逸著五欲、墮於惡道中。\n我常知shujo眾生、行道不行道、\n隨所應3可度、為說種種法。\n每自作是意、以何令眾生、\n得入無上慧4、速成就佛身。」", "vr": [1, 2, 3, 4], "id": "hokekyo-juryo-10", "no": 10}];
+const G = {"amida": {"term": "阿弥陀仏", "reading": "あみだぶつ", "body": "西方の極楽浄土の仏。『無量寿経』では、法蔵菩薩が四十八の願をおこし、長い修行の末にその願を成就して仏となったと説かれる。名は梵語の「無量の光」「無量の寿」に由来し、経典では無量寿仏とも呼ばれる。", "sanskrit": "", "status": "下書き"}, "gokuraku": {"term": "極楽", "reading": "ごくらく", "body": "阿弥陀仏の国土。『阿弥陀経』では、そこに生まれる者にはもろもろの苦がなく、ただもろもろの楽を受けるので極楽と名づける、と説かれる。『無量寿経』では安楽などとも呼ばれる。", "sanskrit": "", "status": "下書き"}, "jodo": {"term": "浄土", "reading": "じょうど", "body": "仏が住し、煩悩のけがれを離れた清らかな国土。浄土真宗では、とくに阿弥陀仏の極楽浄土をいう。", "sanskrit": "", "status": "下書き"}, "sharihotsu": {"term": "舎利弗", "reading": "しゃりほつ", "body": "釈尊の十大弟子の一人で、智慧第一と称された。『阿弥陀経』は、誰に問われることもなく釈尊がみずから説き始め、舎利弗に呼びかける形で進む。", "sanskrit": "", "status": "下書き"}, "hongan": {"term": "本願", "reading": "ほんがん", "body": "仏・菩薩が仏になる前におこした誓願。浄土真宗では、とくに阿弥陀仏（法蔵菩薩）の四十八願、なかでも第十八願を指していうことが多い。", "sanskrit": "", "status": "下書き"}, "hozo": {"term": "法蔵菩薩", "reading": "ほうぞうぼさつ", "body": "阿弥陀仏が仏になる前の名。『無量寿経』では、ある国王が世自在王仏の説法を聞いて国を捨てて出家し、法蔵比丘と名のって四十八願をおこしたと説かれる。", "sanskrit": "Dharmākara", "status": "下書き"}, "sejizaio": {"term": "世自在王仏", "reading": "せじざいおうぶつ", "body": "『無量寿経』に説かれる過去の仏。法蔵比丘はこの仏のもとで諸仏の国土のありさまを見せられ、五劫のあいだ思惟して四十八願をおこした。", "sanskrit": "Lokeśvararāja", "status": "下書き"}, "nenbutsu": {"term": "念仏", "reading": "ねんぶつ", "body": "仏を念ずること。経典では仏の姿や功徳を心に思い浮かべることも含むが、浄土真宗では、阿弥陀仏の名号「南無阿弥陀仏」を称えることをいう。", "sanskrit": "", "status": "下書き"}, "ojo": {"term": "往生", "reading": "おうじょう", "body": "この世の命を終えて、阿弥陀仏の浄土に生まれること。浄土真宗では、浄土に生まれることが、そのまま仏のさとりを開くことであると受けとめる。", "sanskrit": "", "status": "下書き"}, "sokutokuojo": {"term": "即得往生", "reading": "そくとくおうじょう", "body": "本願成就文の句。親鸞聖人は、信心を得たそのとき、時を経ず日をへだてずに正定聚の位に定まることと釈される（『一念多念文意』『唯信鈔文意』）。命を終えて浄土に生まれることとは分けて読まれる。", "sanskrit": "", "status": "下書き"}, "shujo": {"term": "衆生", "reading": "しゅじょう", "body": "生きとし生けるもの。迷いの世界に生まれかわり死にかわりしている、命あるもののすべて。", "sanskrit": "", "status": "下書き"}, "seson": {"term": "世尊", "reading": "せそん", "body": "仏の尊称の一つで、世に尊ばれる方の意。経典ではおもに釈尊を指す。", "sanskrit": "", "status": "下書き"}, "idaike": {"term": "韋提希", "reading": "いだいけ", "body": "『観無量寿経』に登場する、マガダ国の頻婆娑羅王の妃。子の阿闍世によって幽閉され、釈尊に憂いや悩みのない世界を求めたことから、この経が説かれる。", "sanskrit": "", "status": "下書き"}, "myogo": {"term": "名号", "reading": "みょうごう", "body": "仏・菩薩の名。浄土真宗では、阿弥陀仏の名である「南無阿弥陀仏」（六字の名号）をいう。", "sanskrit": "", "status": "下書き"}, "kudoku": {"term": "功徳", "reading": "くどく", "body": "善い行いによってそなわるすぐれた徳。また、仏や浄土にそなわるすぐれたはたらき。", "sanskrit": "", "status": "下書き"}, "shogaku": {"term": "正覚", "reading": "しょうがく", "body": "仏のさとり。『無量寿経』の四十八願の多くは「……ならば、正覚を取らじ」と結ばれ、願が成就しないかぎり仏にはならないと誓われている。", "sanskrit": "", "status": "下書き"}, "anan": {"term": "阿難", "reading": "あなん", "body": "釈尊の十大弟子の一人で、多聞第一と称された。長く釈尊に侍者として仕えた。『無量寿経』では、釈尊の輝くお姿に気づいて問いを起こし、説法の聞き手となる。", "sanskrit": "", "status": "下書き"}, "miroku": {"term": "弥勒", "reading": "みろく", "body": "釈尊の次に仏となると説かれる菩薩。『無量寿経』の終わり近くでは、釈尊は弥勒菩薩に向かって説き、この教えをのちの世に伝えるよう託される。", "sanskrit": "", "status": "下書き"}};
+const wn=s=>s.replace(/〔([^〔〕\n]*)〕/g,'<span class="wn">〔$1〕</span>');
+const tm=s=>s.replace(/\ue000([^\ue001]+)\ue001([\s\S]*?)\ue002/g,(m,i,t)=>G[i]?'<button type="button" class="term" data-t="'+i+'" aria-expanded="false">'+t+'</button>':t);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ruby=s=>esc(s).replace(/(?:｜([^《｜]+)|([一-鿿㐀-䶿\u{20000}-\u{2a6df}々]+))《([^》]+)》/gu,(m,a,b,r)=>'<ruby>'+(a||b)+'<rt>'+r+'</rt></ruby>').replace(/｜/g,'');
+const nr=(s,id)=>{const seen=new Set();return s.replace(/(\d+)(q?)/g,(m,n,q)=>{const f=!seen.has(n);seen.add(n);return '<a class="nref'+(q?' qkn':'')+'"'+(f?' id="'+id+'-r'+n+'"':'')+' href="#'+id+'-n'+n+'" title="本文の異同 '+n+'へ">'+n+'</a>'}).replace(//g,'<span class="qk">').replace(//g,'</span>')};
+const vli=(x,i,id,d)=>{const n=i+1,has=(d.vr||[]).includes(n),kc=d.vk===n;return '<li id="'+id+'-n'+n+'"'+(kc?' class="kcn"':'')+'>'+(has?'<a class="back" href="#'+id+'-r'+n+'" title="本文の該当箇所へ">'+n+'</a>':'<span class="nn">'+n+'</span>')+'<span>'+esc(x)+'</span></li>'};
+const paras=s=>s.split('\n').map(p=>'<p>'+tm(wn(ruby(p)))+'</p>').join('');
+const BUN=S.bun||{};
+const qh=l=>{const m=l.match(/^([「『]+)/);return m?[' hq hq'+m[1].length,'<span class="q">'+m[1]+'</span>'+l.slice(m[1].length)]:['',l]};
+const kl=s=>s.split('\n').map(l=>{const [c,h]=qh(l);return '<span class="kl'+c+'">'+h+'</span>'}).join('');
+const toc=document.getElementById('toc'), dans=document.getElementById('dans');
+const N=D.map(x=>x.id),IX={};D.forEach((x,i)=>IX[x.id]=x);
+const pn=id=>{const i=N.indexOf(id);return '<span class="pnw">'+(i>0?'<a class="pn" href="#'+N[i-1]+'">‹ 段'+IX[N[i-1]].no+'</a>':'')+(i<N.length-1?'<a class="pn" href="#'+N[i+1]+'">段'+IX[N[i+1]].no+' ›</a>':'')+'</span>'};
+D.forEach(d=>{
+  const id=d.id;
+  toc.insertAdjacentHTML('beforeend',(BUN[d.id]?'<li><span class="bun">'+BUN[d.id]+'</span></li>':'')+'<li><a href="#'+id+'"><span>'+d.no+'</span>'+esc(d.t)+'</a></li>');
+  const v=d.v.length?'<ul class="list vn">'+d.v.map((x,i)=>vli(x,i,id,d)).join('')+'</ul>':'<p class="com empty">'+S.v_empty+'</p>';
+  const w=d.w.length?'<div class="w">'+d.w.map(x=>'<div class="item"><div class="h">'+esc(x.h)+'</div><dl><dt>この書き下し</dt><dd>「'+esc(x.ai)+'」</dd>'+(x.hk?'<dt>本願寺派</dt><dd>「'+esc(x.hk)+'」<span class="src">　'+S.hk_book+' '+x.hp+'頁</span></dd>':'')+(x.ot?'<dt>大谷派</dt><dd>「'+esc(x.ot)+'」<span class="src">　真宗聖典 '+x.op+'頁</span></dd>':'')+'</dl>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'</div>').join('')+'</div>':'<p class="com empty">'+(S.w_empty||'目立った分かれ目なし。')+'</p>';
+  dans.insertAdjacentHTML('beforeend',
+   '<section class="dan" id="'+id+'"><div class="dh"><span class="no">段 '+d.no+'</span><h2>'+esc(d.t)+'</h2><span class="kamon">'+(d.kamon?esc(d.kamon)+'　／　':'')+(d.tref?'大正蔵 <a href="'+sat(d.tref)+'" target="_blank" rel="noopener" title="SAT大蔵経テキストデータベースで開く">'+d.tref+'</a>（<a href="'+cb(d.tref)+'" target="_blank" rel="noopener" title="CBETAで開く">CBETA</a>）':'大正蔵になし')+(d.hp?'　／　'+S.hk_book+' '+d.hp+'頁':'')+(d.op?'・真宗聖典 <a href="https://shinshuseiten.higashihonganji.or.jp/contents.html?id=2&amp;page='+parseInt(d.op)+'" target="_blank" rel="noopener" title="真宗聖典検索（東本願寺）で開く">'+d.op+'頁</a>':'')+'</span></div>'+(d.dn?'<p class="dnote">'+esc(d.dn)+'</p>':'')+
+   '<div class="layer Lk"><div class="lab">本文<span class="tag">'+S.k_tag+'</span><span class="cpy"><button type="button" class="cb" data-t="k" data-n="'+d.id+'" title="そのままコピー（句読点・括弧つき）" aria-label="そのままコピー（句読点・括弧つき）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="cb" data-t="h" data-n="'+d.id+'" title="白文でコピー（句読点・括弧なし）" aria-label="白文でコピー（句読点・括弧なし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>白文</span></button></span></div>'+(d.k?'<div class="kan">'+nr(kl(wn(tm(esc(d.kd||d.kt||d.k)))),id)+'</div>':'<p class="com empty">（大正蔵の本文にこの段に当たる文はありません）</p>')+'</div>'+
+   '<div class="layer Lv"><div class="lab">本文の異同<span class="tag">'+S.v_tag+'</span></div>'+v+(d.fn?'<ul class="fnl">'+d.fn.map(x=>'<li><b>'+esc(x[0])+'</b>'+(x[0]==='梵語'?'<i>'+esc(x[1])+'</i>'+(x[2]?'（'+esc(x[2])+'）':''):esc(x[1]))+'</li>').join('')+'</ul>':'')+'</div>'+
+   '<div class="layer Ly"><div class="lab">書き下し'+(S.y_tag?'<span class="tag">'+S.y_tag+'</span>':'')+'<span class="cpy"><button type="button" class="cb" data-t="y" data-n="'+d.id+'" title="コピー（ルビなし）" aria-label="コピー（ルビなし）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></span></div>'+(d.y?'<div class="yomi">'+paras(d.yt||d.y)+'</div>':'<p class="com empty">—</p>')+'</div>'+
+   '<div class="layer Lw"><div class="lab">書き下しの比較</div>'+w+'</div>'+
+   '<div class="layer Lc"><div class="lab">メモ</div>'+(d.c?'<p class="com">'+esc(d.c)+'<br><span class="src">— 編者</span></p>':'<p class="com empty">まだありません。</p>')+'</div>'+
+   '<div class="foot">'+pn(d.id)+'<span class="r"><button type="button" class="cp" data-id="'+id+'">この段へのリンクをコピー</button><a class="report" target="_blank" rel="noopener" href="'+REPORT+encodeURIComponent(S.title+' 段'+d.no+'（'+d.t+'）')+'">この段の誤りを報告</a></span></div></section>');
+  document.getElementById('jump').insertAdjacentHTML('beforeend','<option value="'+id+'">段'+d.no+'　'+esc(d.t)+'</option>');
+});
+const num=(n,s)=>s.split('\n').map((p,j)=>{const [c,h]=qh(p);return '<p class="'+c.trim()+'">'+(j===0?'<sup>'+n+'</sup>':'')+h+'</p>'}).join('');
+document.getElementById('all-k').innerHTML=D.map(d=>(BUN[d.id]?'<h4 class="jh">'+BUN[d.id]+'</h4>':'')+num(d.no,wn(tm(esc(d.kt||d.k))))).join('');
+document.getElementById('all-y').innerHTML=D.map(d=>(BUN[d.id]?'<h4 class="jh">'+BUN[d.id]+'</h4>':'')+(d.yt||d.y).split('\n').map((p,j)=>'<p>'+(j===0?'<sup>'+d.no+'</sup>':'')+tm(ruby(p))+'</p>').join('')).join('');
+const root=document.getElementById('root');
+const st={};try{Object.assign(st,JSON.parse(localStorage.getItem('arc-'+S.id)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('arc-'+S.id,JSON.stringify(st))}catch(e){}};
+function mode(m){root.dataset.mode=m;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));st.m=m;save();}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>mode(b.dataset.mode)));
+const rb=document.getElementById('c-ruby');rb.addEventListener('change',()=>{root.dataset.ruby=rb.checked?'on':'off';st.r=rb.checked;save();});
+document.querySelectorAll('input[data-l]').forEach(i=>{const l=i.dataset.l;if(st['h'+l]){i.checked=false;root.setAttribute('data-hide-'+l,'');}
+  i.addEventListener('change',()=>{i.checked?root.removeAttribute('data-hide-'+l):root.setAttribute('data-hide-'+l,'');st['h'+l]=!i.checked;save();});});
+if(st.r===false){rb.checked=false;root.dataset.ruby='off';}
+mode(st.m==='all'?'all':'dan');
+</script>
+
+<style>
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--muted);display:grid;place-items:center;text-decoration:none;font-size:18px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:5}
+.totop.on{opacity:1;visibility:visible}
+.totop:hover{color:var(--accent);border-color:var(--accent)}
+.totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.totop{display:none}}
+</style>
+<a href="#" class="totop" id="totop" aria-label="ページの先頭へ戻る" title="ページの先頭へ">↑</a>
+<script>
+(()=>{const t=document.getElementById('totop');/* 出し入れは reader.js（IntersectionObserver）。scroll の見張りは置かない（2026-11-01 夜） */
+t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});})();
+</script>
+<script>
+(()=>{const j=document.getElementById('jump');j.addEventListener('change',()=>{const t=document.getElementById(j.value);if(t){t.scrollIntoView();history.replaceState(null,'','#'+j.value)}j.value='';});
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const u=location.origin+'/s/'+location.pathname.replace(/^\/|\.html$|\/$/g,'').replace(/\//g,'-')+'/'+b.dataset.id;const o=b.textContent;
+try{await navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(_){history.replaceState(null,'','#'+b.dataset.id);b.textContent='アドレス欄のURLをお使いください'}setTimeout(()=>b.textContent=o,2000);});})();
+</script>
+
+<div class="tcard" id="tcard" role="dialog" aria-label="語の説明" hidden><button type="button" class="x" aria-label="閉じる">×</button><div class="tw"></div><p class="tb"></p><p class="ts"></p><a class="tl" href="glossary.html">用語集で見る</a></div>
+<script>
+(()=>{const c=document.getElementById('tcard');let cur=null;
+const hide=()=>{c.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur=null}};
+const show=b=>{const g=G[b.dataset.t];if(!g)return;if(cur===b){hide();return}if(cur)cur.setAttribute('aria-expanded','false');cur=b;b.setAttribute('aria-expanded','true');
+ c.querySelector('.tw').innerHTML=esc(g.term)+(g.reading?'<small>'+esc(g.reading)+'</small>':'')+(g.sanskrit?'<span class="sk">'+esc(g.sanskrit)+'</span>':'');
+ c.querySelector('.tb').textContent=g.body;
+ c.querySelector('.ts').textContent=g.status==='確認済み'?'説明：AI（Claude）による生成・編者確認済み':'説明：AI（Claude）による生成';
+ c.querySelector('.tl').href='glossary.html#'+b.dataset.t;
+ c.hidden=false;const r=b.getBoundingClientRect(),w=c.offsetWidth,h=c.offsetHeight;
+ let x=r.left+scrollX;x=Math.max(scrollX+16,Math.min(x,scrollX+document.documentElement.clientWidth-16-w));
+ let y=r.bottom+scrollY+6;if(r.bottom+6+h>innerHeight&&r.top-6-h>0)y=r.top+scrollY-6-h;
+ c.style.left=x+'px';c.style.top=y+'px';};
+document.addEventListener('click',e=>{const b=e.target.closest('.term');if(b){e.preventDefault();show(b);return}if(!e.target.closest('#tcard'))hide();});
+c.querySelector('.x').addEventListener('click',hide);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!c.hidden){const b=cur;hide();if(b)b.focus()}});
+const gb=document.getElementById('c-g'),root=document.getElementById('root');let s={};try{s=JSON.parse(localStorage.getItem('arc-terms')||'{}')}catch(_){}
+if(s.off){gb.checked=false;root.dataset.terms='off'}
+gb.addEventListener('change',()=>{root.dataset.terms=gb.checked?'on':'off';if(!gb.checked)hide();try{localStorage.setItem('arc-terms',JSON.stringify({off:!gb.checked}))}catch(_){}});})();
+</script>
+<script>
+(()=>{const plainY=s=>s.replace(/《[^》]*》/g,'').replace(/｜/g,'');
+const haku=s=>s.replace(/[、。，．・：；！？「」『』（）〈〉\s]/g,'');
+const txt=(t,n)=>{const ds=n==='all'?D:D.filter(x=>x.id===n);if(t==='y')return ds.map(d=>plainY(d.y)).join('\n\n');const k=ds.map(d=>d.k).join('\n');return t==='h'?haku(k):k};
+document.addEventListener('click',async e=>{const b=e.target.closest('.cb');if(!b)return;const o=b.innerHTML,ti=b.title;
+try{await navigator.clipboard.writeText(txt(b.dataset.t,b.dataset.n));b.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(b.querySelector('span')?'<span>コピーしました</span>':'');b.classList.add('ok');b.title='コピーしました'}catch(_){b.title='コピーできませんでした'}setTimeout(()=>{b.innerHTML=o;b.classList.remove('ok');b.title=ti},1600);});})();
+</script>
+<script>/* 2026-10-22 注のリンクの印・切り替え欄の「その他」 */(()=>{let ht;const hc=()=>{clearTimeout(ht);document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'))};
+document.addEventListener('click',e=>{hc();const a=e.target.closest('a.nref,a.back');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t){t.classList.add('hit');ht=setTimeout(hc,2500)}});
+const m=document.querySelector('.controls .more');if(m)m.addEventListener('click',()=>{const c=m.closest('.controls');const o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他'});})();</script>
+<select class="volsel" aria-label="巻を選ぶ" hidden><option value="/hokekyo-hoben.html">方便品第二</option><option value="/hokekyo-juryo.html" selected>如来寿量品第十六</option><option value="/hokekyo.html">書全体の一覧</option></select>
+<script src="/reader.js?v=f3dc1800"></script>
+</body>
+</html>

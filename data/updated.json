@@ -579,6 +579,18 @@
     "sha256": "eb1c148bc0e5820d3ab32fbb2be0382aa36c9c9515f13cbf186e22b46c6595b0",
     "date": "2026-12-23"
   },
+  "hokekyo-hoben.html": {
+    "sha256": "67bf88dd6b76c229df74075d25cd057241cc6afe5747e0da2f8f09e2bdc34d6c",
+    "date": "2026-12-27"
+  },
+  "hokekyo-juryo.html": {
+    "sha256": "1993f16354a1e0ffd07133db1c178ab85b6ee863a578d33bcd6cfec3648ae829",
+    "date": "2026-12-27"
+  },
+  "hokekyo.html": {
+    "sha256": "4306ae1a544db52eff3dff185984cf2d3762851a91556a4618effadcbb98a040",
+    "date": "2026-12-27"
+  },
   "hokkaishidaishomon.html": {
     "sha256": "b764bead7efa82a75c984ab317cd2e364c3000002861071b17d85958784567b8",
     "date": "2026-12-12"
@@ -628,7 +640,7 @@
     "date": "2026-12-12"
   },
   "index.html": {
-    "sha256": "262d7ec99f7cf4ad2bd0f28128b0c0c02209faac48521a726d50682a2e671367",
+    "sha256": "18ea2a6cfdacf96364719ee140724b115fcabb25b5dd9ae23fb58ca6024f1c15",
     "date": "2026-12-27"
   },
   "itokuki.html": {
@@ -748,7 +760,7 @@
     "date": "2026-12-25"
   },
   "kenri.html": {
-    "sha256": "a0608b0306858d6ccb16d9c4dd46932b8a18851e88acfe7ae63bbb8db80ec286",
+    "sha256": "e1af466822d38515f9161aa9e8050ef4b4bceeb83c7e6bd757b19bdb67c4655b",
     "date": "2026-12-27"
   },
   "ketchisho.html": {
@@ -840,7 +852,7 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "a85d20a50c8cea28861e1d63f4ebacab17b5bacd722c90f82adf382a16f0c489",
+    "sha256": "a44d1b9bda01848b2940188b82b927911fd727851d3b219a27d8e9f5d4cbef18",
     "date": "2026-12-27"
   },
   "makashikan.html": {

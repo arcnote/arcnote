@@ -155,6 +155,10 @@ TOC = [
          {'id': 'h-shuso-denki', 'title': '親鸞聖人の伝記', 'sub': '参考。作者も内容も確かでない書を含む', 'kinds': [(None, [('series', '親鸞聖人正明伝', '巻一〜巻四', ['shomyoden-1', 'shomyoden-2', 'shomyoden-3', 'shomyoden-4'], 'shomyoden')])]},  # 2026-12-27 親鸞伝叢書
          {'id': 'h-ushinusubito', 'title': '牛盗人の関係資料', 'sub': '改邪鈔・御文章の「牛盗人」と並べて読む', 'kinds': [(None, ['zohozokyo', 'hoonjurin'])]},  # 2026-12-11 CBETA 版から抜き出し、書き下しを添えた
      ]},
+    {'id': 'h-shoshu', 'title': '諸宗の典籍', 'note': '浄土真宗の聖教ではありません。ほかの宗派で大切にされている経と祖師方の書を、参考に読むために載せています。本文の出どころは書ごとに記しました。書き下しは AI（Claude）の下書きです。',  # 2026-12-27 編者
+     'groups': [
+         {'id': 'h-hokekyo', 'title': 'お経', 'sub': '', 'kinds': [(None, [('series', '法華経', '方便品・如来寿量品', ['hokekyo-hoben', 'hokekyo-juryo'], 'hokekyo')])]},
+     ]},
 ]
 
 
@@ -252,6 +256,8 @@ def _series_html(name, sub, ids, slug=None, aka=()):
 
 def _vols_label(ids):
     """巻の数。巻の本・末を分けた書（往生要集）は「3巻（6ページ）」"""
+    if ids[0].startswith('hokekyo-'):  # 法華経は巻でなく品ごとのページ
+        return str(len(ids)) + '品'
     n = len({re.sub(r'-(hon|matsu)$', '', i) for i in ids})
     if n == 1:
         n = len(ids)
@@ -1452,10 +1458,12 @@ def series_page(slug, name, sub, ids, ps):
                     '<span class="ts">' + e(main) + '</span>' + (('<span class="nk">' + e(paren) + '</span>') if paren else '') + '</span>'
                     + (('<span class="f">' + e(first) + '</span>') if first and first != main else '') + '</a></li>')
         secs += ('<details class="vol"><summary><span class="vt">' + e(vol) + '</span><span class="vc">全' + str(len(recs)) + '段</span></summary>'
-                 '<p class="vgo"><a href="' + sut['page'] + '">この巻を読む ›</a></p><ol>' + lis + '</ol></details>')
+                 '<p class="vgo"><a href="' + sut['page'] + '">この' + ('品' if sut['page'].startswith('hokekyo') else '巻') + 'を読む ›</a></p><ol>' + lis + '</ol></details>')
     lead = ('この書は ' + str(len(ids)) + ' ページに分けて載せています（全' + str(total) + '段）。巻の名を押すと、その巻のページが開きます。段の題から探すときは、下の「段から探す」を開いてください。'
             + ('本文は国会図書館で公開されている刊本（保護期間満了）の版面から AI（Claude）が起こした下書きで、照合前です。段の題に小さく添えた内容の見出しは、編者側で付けたものです。' if kind == 'wabun'
                else '本文は CBETA 版『大正新脩大藏經』によります。段の題は AI（Claude）が付けたものです。'))
+    if ids[0].startswith('hokekyo-'):  # 法華経は二品だけ
+        lead = lead.replace('この書は ', 'この経は、二十八品のうち方便品と如来寿量品だけを ', 1).replace('巻の名を押すと、その巻の', '品の名を押すと、その品の') + '浄土真宗の聖教ではありません。'
     import wabun_page
     csut = dan_records(ids[0])[0] if ids else {}
     about = ('<!--CAUTION-->' + wabun_page.caution(csut) + '<!--/CAUTION-->\n<p>' + e(csut['about']) + '</p>\n') if csut.get('caution') else ''  # 2026-12-27 内容の確かでない書は、一覧にも説明と断り書きを出す
