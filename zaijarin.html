@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://arcnote.org/zaijarin">
+<title>摧邪輪（抜き出し）｜浄土真宗聖教ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#1c1c1c; --muted:#6f6f6f; --rule:#e7e7e7; --accent:#284a8a; --mark:#9c3d27; --soft:#f6f6f4; --doubt:#c8102e; --doubt-bg:#fdecee;
+  --l-k:#f9f7f1;--l-y:#f4f6f9;--l-v:#f5f5f3;--l-c:#f9f5f1;--l-line:rgba(0,0,0,.05);
+  --f-text:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161616;--ink:#e9e9e6;--muted:#a3a39f;--rule:#2e2e2c;--accent:#9db4ea;--mark:#e3907a;--soft:#1f1f1e;--doubt:#ff6b7d;--doubt-bg:#3a1a1f;--l-k:#1e1d1a;--l-y:#1b1d21;--l-v:#1d1d1c;--l-c:#201d1b;--l-line:rgba(255,255,255,.06);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.8;padding-inline:16px;padding-block:0 72px;margin:0}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent)}
+.site{display:flex;justify-content:space-between;align-items:baseline;padding-block:20px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.site b{font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.06em}
+.site span{color:var(--muted)}
+header.sutra{padding-block:36px 20px;display:grid;gap:6px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:2px 6px}
+h1{font-family:var(--f-text);font-size:clamp(30px,6vw,40px);font-weight:700;margin:0;letter-spacing:.08em}
+.by{font-family:var(--f-text);color:var(--muted);margin:0;letter-spacing:.06em}
+ul.notices{margin:14px 0 0;padding:12px 16px 12px 30px;border:1px solid var(--rule);border-radius:6px;font-size:13px;color:var(--muted);line-height:1.75;display:grid;gap:4px}
+.legend{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.legend .dq{color:var(--doubt);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-block:1px solid var(--rule);margin-top:18px;font-size:13px;position:sticky;top:0;background:var(--paper);z-index:2;font-feature-settings:"palt"}
+.chk{display:inline-flex;gap:5px;align-items:center;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--accent);margin:0}
+section.dan{padding-block:30px 26px;display:grid;gap:14px;border-bottom:1px solid var(--rule)}
+section.dan .layer{padding:14px 16px 16px;border-radius:6px;border:1px solid var(--l-line);display:grid;gap:8px}
+section.dan .Lk{background:none;border-color:var(--rule)}
+section.dan .Ly{background:var(--l-y)}
+section.dan .Ln{background:var(--l-v)}
+section.dan .Lc{background:var(--l-c)}
+.dh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dh .no{display:inline-block;font-size:12px;line-height:1.6;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 7px;letter-spacing:.04em;transform:translateY(-2px)}
+.dh h2{font-family:var(--f-text);font-size:20px;margin:0;font-weight:700}
+.dh .ref{font-size:12.5px;color:var(--muted)}
+.dh .ref a{color:inherit}
+.lab{font-size:12px;color:var(--muted);letter-spacing:.08em;border-left:3px solid var(--rule);padding-left:8px;line-height:1.4;font-feature-settings:"palt"}
+.kan{font-family:var(--f-text);font-size:17px;line-height:2.2;letter-spacing:.04em;overflow-wrap:anywhere}
+.yomi{font-family:var(--f-text);font-size:17.5px;line-height:2.4;margin:0}
+.kan p,.yomi p{margin:0 0 .5em}
+ruby{position:relative;display:inline-block;line-height:1;text-indent:0}
+rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.25;padding-bottom:1px;font-family:var(--f-ui);font-size:.5em;color:var(--muted);letter-spacing:0}
+[data-ruby="off"] rt{display:none}
+a.nref{font-family:var(--f-ui);font-size:10px;color:var(--accent);text-decoration:none;vertical-align:.9em;margin:0 1px;line-height:1;padding:0 1px}
+.dq{color:var(--doubt)}
+span.dq{background:var(--doubt-bg);border-radius:2px}
+a.nref.dq{font-weight:700}
+ol.notes{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.7}
+ol.notes li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px;padding-left:4px;border-left:1px solid rgba(0,0,0,.1)}
+ol.notes li.dq{border-left-color:var(--doubt)}
+ol.notes .back{font-size:12px;color:var(--muted);text-decoration:none;text-align:right;padding-right:6px}
+ol.notes li.dq .back{color:var(--doubt);font-weight:700}
+ol.notes li,a.nref{scroll-margin-top:35vh}
+.com{font-size:13.5px;color:var(--muted);margin:0}
+#root[data-hide-y] .Ly,#root[data-hide-k] .Lk,#root[data-hide-n] .Ln,#root[data-hide-c] .Lc{display:none}
+footer.src{padding-top:28px;font-size:13px;color:var(--muted);display:grid;gap:8px;line-height:1.7}
+footer.src h3{font-size:12px;color:var(--ink);margin:0;letter-spacing:.1em}
+footer.src p{margin:0}
+.foot{display:flex;justify-content:flex-end;font-size:12.5px}.foot .report{color:var(--muted)}
+@media (max-width:520px){.yomi{font-size:16.5px}.kan{font-size:16px}body{font-size:15.5px}section.dan .layer{padding:12px 12px 14px;margin-inline:-4px}}
+@media print{section.dan .layer{background:none!important;border:0;padding:0}.controls{display:none}}
+/* 2026-11-01 三部経・七高僧と同じ仕様に：段ごと／通して読む・段の目次・段へ移動・その他 */
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;border:0;background:transparent;color:var(--muted);padding:4px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,.chk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls select{font:inherit;font-size:12.5px;color:var(--muted);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:2px 6px;max-width:16em}
+.controls .more{display:none;font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:2px 10px;cursor:pointer}
+details.tocd{border-bottom:1px solid var(--rule)}
+details.tocd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding-block:12px;font-size:13px;color:var(--muted);letter-spacing:.06em;user-select:none}
+details.tocd summary::-webkit-details-marker{display:none}
+details.tocd summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-block:4px solid transparent;transition:transform .15s}
+details.tocd[open] summary::before{transform:rotate(90deg)}
+details.tocd summary:hover{color:var(--accent)}
+nav.toc{font-size:13px;padding-block:0 18px}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+nav.toc li{break-inside:avoid}
+nav.toc li.tsec{font-weight:700;padding:8px 0 2px;break-after:avoid}
+.sec{font-family:var(--f-text);font-size:clamp(19px,4vw,22px);font-weight:700;letter-spacing:.06em;margin:34px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.all .sec{font-size:17px;margin:22px 0 6px;border-top:0;padding-top:0}
+nav.toc a{text-decoration:none;color:var(--ink);display:flex;gap:8px;padding:2px 0}
+nav.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.6em}
+.all{display:none;padding-block:28px;gap:28px}
+.all .layer{padding:16px 18px;border-radius:6px;border:1px solid var(--l-line);display:grid;gap:8px}
+.all .Lk{border-color:var(--rule)}
+.all .Ly{background:var(--l-y)}
+.all h3{font-size:12px;color:var(--muted);letter-spacing:.1em;font-weight:500;margin:0 0 4px}
+.all p{margin:0 0 1em}
+.all sup{font-family:var(--f-ui);font-size:10px;color:var(--accent);margin-right:4px;vertical-align:.6em}
+#root[data-mode="all"] .all{display:grid}
+#root[data-mode="all"] .dans,#root[data-mode="all"] details.tocd,#root[data-mode="all"] .only-dan{display:none}
+@media (max-width:520px){nav.toc ol{columns:1}.controls{gap:8px 14px}.controls .opt{display:none}.controls.open .opt{display:inline-flex}.controls.open select.opt{display:inline-block}#root[data-mode="all"] .controls.open .opt.only-dan{display:none}.controls .more{display:inline-block}}
+</style>
+<link rel="stylesheet" href="/reader.css?v=fc0574f5">
+<!--META--><meta name="description" content="摧邪輪（抜き出し）（明恵上人高弁）の本文・書き下し・注。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="浄土真宗聖教ノート">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="摧邪輪（抜き出し）">
+<meta property="og:description" content="摧邪輪（抜き出し）（明恵上人高弁）の本文・書き下し・注。">
+<meta property="og:url" content="https://arcnote.org/zaijarin">
+<meta property="og:image" content="https://arcnote.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/META-->
+</head>
+<body>
+<a class="skip" href="#root">本文へ移動</a>
+<div class="wrap" id="root" data-ruby="on" data-mode="dan">
+  <div class="site"><b><a href="/" style="color:inherit;text-decoration:none">浄土真宗聖教ノート</a></b></div>
+  <header class="sutra">
+    <nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span class="sep">›</span><a href="/#h-shoshu">諸宗の典籍</a><span class="sep">›</span><a href="/#h-myoe">明恵上人</a><span class="sep">›</span><span aria-current="page">摧邪輪（抜き出し）</span></nav>
+    <h1>摧邪輪（抜き出し）</h1>
+    <p class="by">明恵上人高弁</p>
+    <div class="about"><p class="lead">法然聖人が亡くなられた建暦二年（1212年）に、華厳宗の明恵上人が『選択集』を批判して書いた書です。三巻あり、菩提心をしりぞけたこと、聖道門を群賊にたとえたことの二つを、とくに過失としてあげます。ここには巻上の初め（序にあたる所）だけを載せています。</p><p class="lead-note">説明：AI（Claude）による生成</p></div>
+    <ul class="notices"><li>浄土真宗の聖教ではありません。法然聖人の『選択集』を強く批判する書で、浄土真宗の教えの説明ではありません。当時どのような批判があったかを知る参考に載せています。書かれていることは、明恵上人のお立場からの言葉です。</li><li>三巻のうち、巻上の初めの二頁だけの抜き出しです。二つの過失をくわしく論じる本論は載せていません。</li><li>本文は、浄土宗典刊行会 編『浄土宗全書』第8巻 再版（国会図書館 pid 1226236、保護期間満了）p.675〜676（コマ342〜343）によります。</li><li>本文は漢文で、底本の返り点は外しました。句読点は AI（Claude）が付けました。底本で小さい字で組まれている割注は〔　〕に入れました。</li><li>書き下しは AI（Claude）が底本の返り点によって下書きしたものです（2026-12-27）。他の書き下しとの突き合わせはしていません。段の分け方と題も AI が付けました。</li><li>本文は照合前です。要確認の所は注に赤字で示しました。</li></ul>
+    <p class="legend"><span class="dq">赤字</span>は、まだ確かめが済んでいない所です（読み取りや読みに自信がない字・語と、ご報告をいただいて確認中の段）。このページでは 4 か所。<a href="/hanrei#h-aka">赤字について</a>　小さな数字は注。</p>
+  </header>
+  <div class="controls" role="group" aria-label="表示の切り替え"><span class="seg"><button type="button" data-mode="dan" aria-pressed="true">段ごと</button><button type="button" data-mode="all" aria-pressed="false">通して読む</button></span><label class="chk"><input type="checkbox" data-k="ruby" checked>ルビ</label><label class="chk"><input type="checkbox" data-k="k" checked>本文</label><label class="chk only-dan opt"><input type="checkbox" data-k="n" checked>注</label><label class="chk"><input type="checkbox" data-k="y" checked>書き下し</label><label class="chk only-dan opt"><input type="checkbox" data-k="c" checked>メモ</label><select id="jump" class="only-dan opt" aria-label="段へ移動"><option value="">段へ移動…</option><option value="zaijarin-01">段1　摧邪輪（抜き出し）　仏法に遇うよろこび</option><option value="zaijarin-02">段2　摧邪輪（抜き出し）　はじめは法然聖人を仰いでいた</option><option value="zaijarin-03">段3　摧邪輪（抜き出し）　選択集を読んで</option><option value="zaijarin-04">段4　摧邪輪（抜き出し）　二つの過失をあげる</option><option value="zaijarin-05">段5　摧邪輪（抜き出し）　この書を書いたわけ</option><option value="zaijarin-06">段6　摧邪輪（抜き出し）　仏法を損なう賊のたとえ</option><option value="zaijarin-07">段7　摧邪輪（抜き出し）　称名の行そのものは非としない</option><option value="zaijarin-08">段8　摧邪輪（抜き出し）　選択集を捨てよという</option></select><button type="button" class="more" aria-expanded="false">その他</button></div>
+  <details class="tocd" id="tocd"><summary>段の目次</summary><nav class="toc" aria-label="段の目次"><ol><li><a href="#zaijarin-01"><span>段1</span>摧邪輪（抜き出し）　仏法に遇うよろこび</a></li><li><a href="#zaijarin-02"><span>段2</span>摧邪輪（抜き出し）　はじめは法然聖人を仰いでいた</a></li><li><a href="#zaijarin-03"><span>段3</span>摧邪輪（抜き出し）　選択集を読んで</a></li><li><a href="#zaijarin-04"><span>段4</span>摧邪輪（抜き出し）　二つの過失をあげる</a></li><li><a href="#zaijarin-05"><span>段5</span>摧邪輪（抜き出し）　この書を書いたわけ</a></li><li><a href="#zaijarin-06"><span>段6</span>摧邪輪（抜き出し）　仏法を損なう賊のたとえ</a></li><li><a href="#zaijarin-07"><span>段7</span>摧邪輪（抜き出し）　称名の行そのものは非としない</a></li><li><a href="#zaijarin-08"><span>段8</span>摧邪輪（抜き出し）　選択集を捨てよという</a></li></ol></nav></details>
+  <div class="dans">
+  <section class="dan" id="zaijarin-01">
+    <div class="dh"><span class="no">段1</span><h2>摧邪輪（抜き出し）　仏法に遇うよろこび</h2><span class="ref">浄土宗全書 p.675・<a href="https://dl.ndl.go.jp/pid/1226236/1/342" target="_blank" rel="noopener">コマ342</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>夫佛日雖沒<a class="nref" href="#n-zaijarin-01-1" id="r-zaijarin-01-1">1</a>、餘暉未隱、法水雖乾、遺潤尙存。三印分邪正、五分別內外。我等依之、嘗甘露醒毒醉。良如聞梵音、似對金容。以之爲種智圓因、以之萠無上覺芽。豈非幸耶、非喜耶。</p><p>雖然、跉跰愚子、適値慈父、而悶絕失心狂子、希受良藥以不嘗。何其咄耶。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-zaijarin-01-1"><a class="back" href="#r-zaijarin-01-1">1</a><span>この前に題「於一向專修宗撰擇集中摧邪輪卷上」と「盡第三門決」の割注がある（本文から外した）</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">書き下し</div><div class="yomi"><p>それ仏日没すといへども、余暉いまだ隠れず、法水乾けりといへども、遺潤なほ存す。三印は邪正を分かち、五分は内外を別つ。われらこれによりて、甘露を<ruby>嘗<rt>な</rt></ruby>めて毒酔を醒ます。まことに梵音を聞くがごとく、金容に対するに似たり。これをもつて種智の円因とし、これをもつて無上の覚芽を<ruby>萌<rt>きざ</rt></ruby>す。あに幸ひにあらずや、喜びにあらずや。</p><p>しかりといへども、<ruby>跉跰<rt>りやうびやう</rt></ruby>の愚子、たまたま慈父に<ruby>値<rt>あ</rt></ruby>へども、悶絶失心の狂子、まれに良薬を受けて、もつて嘗めず。なんぞそれ<ruby>咄<rt>つたな</rt></ruby>きや。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="zaijarin-02">
+    <div class="dh"><span class="no">段2</span><h2>摧邪輪（抜き出し）　はじめは法然聖人を仰いでいた</h2><span class="ref">浄土宗全書 p.675・<a href="https://dl.ndl.go.jp/pid/1226236/1/342" target="_blank" rel="noopener">コマ342</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>爰近代有上人<a class="nref" href="#n-zaijarin-02-1" id="r-zaijarin-02-1">1</a>、作一卷書、名曰選擇本願念佛集、迷惑於經論、欺誑乎諸人。雖以往生行爲宗、反妨礙往生行矣。</p><p>高辨<a class="nref" href="#n-zaijarin-02-2" id="r-zaijarin-02-2">2</a>年來於聖人深懷仰信、以爲、所聞種種邪見、在家男女等、假上人高名所妄說、未出一言誹謗上人、設雖聞他人之談說、未必信用之。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-zaijarin-02-1"><a class="back" href="#r-zaijarin-02-1">1</a><span>法然聖人のこと</span></li><li id="n-zaijarin-02-2"><a class="back" href="#r-zaijarin-02-2">2</a><span>明恵上人の名</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">書き下し</div><div class="yomi"><p>ここに近代、上人ありて、一巻の書を作り、名づけて『選択本願念仏集』といふ。経論に迷惑し、諸人を<ruby>欺誑<rt>ごわう</rt></ruby>す。往生の行をもつて宗とすといへども、かへりて往生の行を妨礙せり。</p><p><ruby>高辨<rt>かうべん</rt></ruby>、年来、聖人において深く仰信を懐く。おもへらく、聞くところの種々の邪見は、在家の男女等、上人の高名を仮りて妄説するところなりと。いまだ一言を出だして上人を誹謗せず、たとひ他人の談説を聞くといへども、いまだかならずしもこれを信用せず。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="zaijarin-03">
+    <div class="dh"><span class="no">段3</span><h2>摧邪輪（抜き出し）　選択集を読んで</h2><span class="ref">浄土宗全書 p.675・<a href="https://dl.ndl.go.jp/pid/1226236/1/342" target="_blank" rel="noopener">コマ342</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>然近日披閱此選擇集、悲嘆甚深。聞名之始、喜禮乎上人妙釋。披卷之今、恨黷乎念佛眞宗。今詳知、在家出家千萬門流所起種種邪見、皆起自此書。</p><p>至上人入滅之頃、興行倍盛、專鏤于板印、以爲後代重寶、永流於一門、而敬重如佛經、總以爲往生宗之肝要念佛者之祕府。</p><p>依之適有難者、負過於難乎念佛、希値信人、擬德於信乎往生。遂使一味法雨、分甘醎之味、和合衆僧、成不同之失。何其悲乎。</p></div></div>
+    <div class="layer Ly"><div class="lab">書き下し</div><div class="yomi"><p>しかるに近日、この『選択集』を披閲するに、悲嘆はなはだ深し。名を聞きし始めには、上人の妙釈を礼せんことを喜び、巻を<ruby>披<rt>ひら</rt></ruby>く今は、念仏の真宗を<ruby>黷<rt>けが</rt></ruby>せることを恨む。いまつまびらかに知りぬ、在家出家千万の門流、起すところの種々の邪見は、みなこの書より起れりといふことを。</p><p>上人入滅の頃に至りて、興行ますます盛りにして、もつぱら板印に<ruby>鏤<rt>ちりば</rt></ruby>めて、もつて後代の重宝とし、永く一門に<ruby>流<rt>つた</rt></ruby>へて、敬重すること仏経のごとく、すべてもつて往生宗の肝要、念仏者の秘府とす。</p><p>これによりて、たまたま難ずる者あれば、<ruby>過<rt>とが</rt></ruby>を念仏を難ずるに負はせ、まれに信ずる人に値へば、徳を往生を信ずるに擬す。つひに一味の法雨をして<ruby>甘醎<rt>かんげん</rt></ruby>の味を分かち、和合の衆僧をして不同の<ruby>失<rt>とが</rt></ruby>を成ぜしむ。なんぞそれ悲しきや。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="zaijarin-04">
+    <div class="dh"><span class="no">段4</span><h2>摧邪輪（抜き出し）　二つの過失をあげる</h2><span class="ref">浄土宗全書 p.675・<a href="https://dl.ndl.go.jp/pid/1226236/1/342" target="_blank" rel="noopener">コマ342</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>仍於或處講經說法次、出二難破彼書。</p><p><span class="wn">〔就文義有多種訛謬、且置之。唯出大邪見過。邪說亦多種、且出二種也。〕</span></p><p><span class="wn">〔但有人云、此書更非上人製作、是門弟所選也云云。然者彼集奧文云、而今不圖蒙仰<a class="nref" href="#n-zaijarin-04-1" id="r-zaijarin-04-1">1</a>、辭謝無地、仍今憖集念佛要義。唯顧命旨、不顧不敏。是卽無慙無愧之甚也。庶幾一經高覽之後、埋于壁底、莫遺窓前。恐爲不令破法之人墮於惡道也、已上。旣有此文、須對請人問作者名字也。〕</span></p><p><span class="wn">〔有人云、上人雖有深智、不善文章、仍無自製之書記云云。設上人自雖不執筆、若印可之者、更不免其過。若上人不印可者、何故迄滅後鏤于板印、以爲龜鏡乎。若又雖非上人幷門弟所選、彼一門有受學此書、尙不免其過也。若上人都無知者、唯破此邪書也。更不可簡別其作者也。〕</span></p><p>一、撥去菩提心過失<a class="nref" href="#n-zaijarin-04-2" id="r-zaijarin-04-2">2</a>。<span class="wn">〔此過者處處吐言、敎義俱分明也。〕</span></p><p>二、以聖道門譬群賊過失。<span class="wn">〔<span class="dq">此過者勘一言陳</span><a class="nref dq" href="#n-zaijarin-04-3" id="r-zaijarin-04-3">3</a>、下意許出之。〕</span></p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-zaijarin-04-1"><a class="back" href="#r-zaijarin-04-1">1</a><span>『選択集』の終わりの文を引く</span></li><li id="n-zaijarin-04-2"><a class="back" href="#r-zaijarin-04-2">2</a><span>底本は「一撥去…」「二以聖道門…」と、二つの条を行を分けて示す</span></li><li id="n-zaijarin-04-3" class="dq"><a class="back" href="#r-zaijarin-04-3">3</a><span>意味の取りにくい所。書き下しは仮のもの</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">書き下し</div><div class="yomi"><p>よりて<ruby>或<rt>あ</rt></ruby>る処において、講経説法の<ruby>次<rt>ついで</rt></ruby>に、二難を出だしてかの書を破す。</p><p><span class="wn">〔文義につきて多種の<ruby>訛謬<rt>くわびう</rt></ruby>あり、しばらくこれを置く。ただ大邪見の過を出だす。邪説また多種なり、しばらく二種を出だすなり。〕</span></p><p><span class="wn">〔ただし、ある人のいはく、「この書はさらに上人の製作にあらず、これ門弟の選するところなり」と云々。しからば、かの集の奥の文にいはく、「しかるにいま<ruby>図<rt>はか</rt></ruby>らざるに仰せを蒙る。辞謝するに地なし。よりていま<ruby>憖<rt>なまじひ</rt></ruby>に念仏の要義を集む。ただ命旨を顧みて、不敏を顧みず。これすなはち無慚無愧のはなはだしきなり。<ruby>庶幾<rt>こひねが</rt></ruby>はくは、一たび高覧を経て後に、壁の底に埋みて、窓の前に遺すことなかれ。おそらくは破法の人をして悪道に堕せしめざらんがためなり」と、已上。すでにこの文あり、すべからく請ぜし人に対して、作者の名字を問ふべし。〕</span></p><p><span class="wn">〔ある人のいはく、「上人は深智ありといへども、文章に善からず、よりて自製の書記なし」と云々。たとひ上人みづから筆を執らずといへども、もしこれを印可せば、さらにその過を免れず。もし上人印可せずは、何がゆゑぞ滅後に<ruby>迄<rt>いた</rt></ruby>りて板印に鏤めて、もつて亀鏡とするや。もしまた上人ならびに門弟の選するところにあらずといへども、かの一門この書を受学することあらば、なほその過を免れず。もし上人すべて知ることなくは、ただこの邪書を破すなり。さらにその作者を簡別すべからず。〕</span></p><p>一には、菩提心を<ruby>撥去<rt>はつこ</rt></ruby>する過失。<span class="wn">〔この過は処々に言を吐く。教義ともに分明なり。〕</span></p><p>二には、聖道門をもつて群賊に譬ふる過失。<span class="wn">〔この過は、一言の陳を<ruby>勘<rt>かんが</rt></ruby>へ、下の意許にこれを出だす。〕</span></p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="zaijarin-05">
+    <div class="dh"><span class="no">段5</span><h2>摧邪輪（抜き出し）　この書を書いたわけ</h2><span class="ref">浄土宗全書 p.675・<a href="https://dl.ndl.go.jp/pid/1226236/1/342" target="_blank" rel="noopener">コマ342</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>後日傳聞、彼座席有專修門人、大起忿諍曰、選擇集中全無此義、此出自僻見也云云。余因聞此事、爲糺邪正、粗記一二。</p><p>夫虵飮水成毒、牛飮水成乳。邪人聞法成煩惱、正人聞法成菩提。其邪正易迷、善惡難分。若得分別者、二利道是滿。是故於諸行皆有誑僞、學者宜准簡、<span class="dq">勿令自心墜中</span><a class="nref dq" href="#n-zaijarin-05-1" id="r-zaijarin-05-1">1</a>。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-zaijarin-05-1" class="dq"><a class="back" href="#r-zaijarin-05-1">1</a><span>底本の返り点では「中に墜ちる」と読む。諸行の誑偽の中に、の意か</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">書き下し</div><div class="yomi"><p>後日に伝へ聞く、かの座席に専修の門人ありて、大きに忿諍を起していはく、「『選択集』の中にまつたくこの義なし、これ自らの僻見より出づるなり」と云々。余、この事を聞くによりて、邪正を<ruby>糺<rt>ただ</rt></ruby>さんがために、ほぼ一二を記す。</p><p>それ蛇は水を飲みて毒と成し、牛は水を飲みて乳と成す。邪人は法を聞きて煩悩を成し、正人は法を聞きて菩提を成す。その邪正迷ひやすく、善悪分かちがたし。もし分別することを得ば、二利の道これ満ず。このゆゑに諸行においてみな誑偽あり。学者よろしく<ruby>准簡<rt>じゆんけん</rt></ruby>すべし、自心をして中に<ruby>墜<rt>お</rt></ruby>ちしむることなかれ。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="zaijarin-06">
+    <div class="dh"><span class="no">段6</span><h2>摧邪輪（抜き出し）　仏法を損なう賊のたとえ</h2><span class="ref">浄土宗全書 p.675〜676・<a href="https://dl.ndl.go.jp/pid/1226236/1/342" target="_blank" rel="noopener">コマ342</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>香象大師<a class="nref" href="#n-zaijarin-06-1" id="r-zaijarin-06-1">1</a>梵網經疏、約三學及雜行、各別引經論文、出其咎、立大賊名。然戒定慧三學各有別相。第四出雜行過云、</p><p>四雜行者、亦有二類。一約福行者、謂性非質直、<span class="dq">苟奸計</span><a class="nref dq" href="#n-zaijarin-06-2" id="r-zaijarin-06-2">2</a>、共崇奇福、眩耀世人、招引重儭、意在以少呼多、用此活命。旣遂其所求、卽恃此起慢、淩蔑餘人無利養者、悉以苟非利養。旣爾、名聞亦然。此是賣佛法賊、出迦葉經。</p><p>二約餘行者、謂性非慧悟、隨學一法、卽便封著、眩此所學、以招名利、撥餘所修皆非究竟。此亦愚人、蠹害佛法賊也<span class="wn">〔文〕</span>。</p><p>此中於雜行中、亦有二類、今稱名行當第二類。然其心不與正理相應者、亦可有蠹害佛法過。若有此過者、如服良藥起病、以何療之。似入水中出火、以何滅之。佛藏十輪等諸經、大誡此大罪、自他宗章疏盛所引釋也。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-zaijarin-06-1"><a class="back" href="#r-zaijarin-06-1">1</a><span>華厳宗の法蔵</span></li><li id="n-zaijarin-06-2" class="dq"><a class="back" href="#r-zaijarin-06-2">2</a><span>書き下しは仮のもの</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">書き下し</div><div class="yomi"><p>香象大師の『梵網経の疏』に、三学および雑行に約して、おのおの別して経論の文を引き、その<ruby>咎<rt>とが</rt></ruby>を出だして、大賊の名を立つ。しかるに戒・定・慧の三学に、おのおの別相あり。第四に雑行の過を出だしていはく、</p><p>「四に雑行とは、また二類あり。一には福行に約すとは、いはく、<ruby>性<rt>しやう</rt></ruby>質直にあらず、いやしくも<ruby>奸計<rt>かんけい</rt></ruby>をもつて、ともに奇福を<ruby>崇<rt>たふと</rt></ruby>び、世人を<ruby>眩耀<rt>げんえう</rt></ruby>して、<ruby>重儭<rt>ぢゆうしん</rt></ruby>を招引す。<ruby>意<rt>こころ</rt></ruby>は少をもつて多を呼ぶにありて、これを用ゐて活命す。すでにその求むるところを遂ぐれば、すなはちこれを<ruby>恃<rt>たの</rt></ruby>みて慢を起し、余人の利養なき者を<ruby>凌蔑<rt>りようべつ</rt></ruby>して、ことごとくもつて利養にあらずとす。すでにしかなり、名聞もまたしかり。これはこれ仏法を売る賊なり、『迦葉経』に出でたり。</p><p>二には余行に約すとは、いはく、性慧悟にあらず、随ひて一法を学びて、すなはち<ruby>封著<rt>ふうぢやく</rt></ruby>し、この所学を<ruby>眩<rt>かかや</rt></ruby>かして、もつて名利を招き、余の所修を<ruby>撥<rt>はら</rt></ruby>ひて、みな究竟にあらずとす。これまた愚人、仏法を<ruby>蠹害<rt>とがい</rt></ruby>する賊なり」と<span class="wn">〔文〕</span>。</p><p>このなか雑行のなかにおいて、また二類あり、いまの称名の行は第二類に当れり。しかるにその心、正理と相応せざる者は、また仏法を蠹害する過あるべし。もしこの過ある者は、良薬を服して病を起すがごとし、何をもつてかこれを療せん。水中に入りて火を出だすに似たり、何をもつてかこれを滅せん。『仏蔵』『十輪』等の諸経に、大きにこの大罪を誡む。自他宗の章疏に、さかりに引釈するところなり。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="zaijarin-07">
+    <div class="dh"><span class="no">段7</span><h2>摧邪輪（抜き出し）　称名の行そのものは非としない</h2><span class="ref">浄土宗全書 p.676・<a href="https://dl.ndl.go.jp/pid/1226236/1/343" target="_blank" rel="noopener">コマ343</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>懸思乎此文、用心莫間斷。正理唯一門、行者是千萬。入者尠、迷人多。今依聖敎檢察此集宗要、大違背法印、相順邪道、將令歸信人荷重罪。依之、愚僧天性雖倦於執筆、試撰一章、聊決邪正。</p><p>哀哉悲哉、日月如矢走、奪我短命。應救頭燃求解脫。何遑作自他偏執乎。是故不非稱名行、不背善導釋<a class="nref" href="#n-zaijarin-07-1" id="r-zaijarin-07-1">1</a>。於正念正見念佛者、悉奉歸命頂禮、必可蒙來世引導。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-zaijarin-07-1"><a class="back" href="#r-zaijarin-07-1">1</a><span>ここでは、称名の行や善導大師の釈そのものを退けるのではない、という</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">書き下し</div><div class="yomi"><p>はるかにこの文を思ひて、用心間断することなかれ。正理はただ一門、行者はこれ千万なり。入る者は<ruby>尠<rt>すくな</rt></ruby>く、迷ふ人は多し。いま聖教によりてこの集の宗要を検察するに、大きに法印に違背し、邪道に相順す。まさに帰信の人をして重罪を<ruby>荷<rt>にな</rt></ruby>はしめんとす。これによりて、愚僧、天性、執筆に<ruby>倦<rt>う</rt></ruby>しといへども、試みに一章を撰して、いささか邪正を決す。</p><p>哀しきかな悲しきかな、日月は矢の走るがごとく、わが短命を奪ふ。まさに頭燃を救ひて解脱を求むべし。なんぞ自他の偏執をなすに<ruby>遑<rt>いとま</rt></ruby>あらんや。このゆゑに称名の行を非とせず、善導の釈に背かず。正念正見の念仏者においては、ことごとく帰命頂礼したてまつり、かならず来世の引導を蒙るべし。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  <section class="dan" id="zaijarin-08">
+    <div class="dh"><span class="no">段8</span><h2>摧邪輪（抜き出し）　選択集を捨てよという</h2><span class="ref">浄土宗全書 p.676・<a href="https://dl.ndl.go.jp/pid/1226236/1/343" target="_blank" rel="noopener">コマ343</a></span></div>
+    <div class="layer Lk"><div class="lab">本文（底本どおり）</div><div class="kan"><p>然若邪正雜亂、一切有緣佛法不相當根機、<span class="dq">盡一切根器不相當有緣佛法竭</span><a class="nref dq" href="#n-zaijarin-08-1" id="r-zaijarin-08-1">1</a>。依之滅三寶、損國土、善神捨國、惡鬼入國、興三災、廢十善、基無不由之<span class="wn">〔抄至相五十要問答意也〕</span>。</p><p>況大邪見過、損害自他善根、師及弟子俱墮大地獄。是大聖金說、勿生疑滯。</p><p>是故若欲速生淨土者、須好正見。邪正雜亂往生難期、決斷分明解脫自到。大望唯爲一事也。謂可棄捨此撰擇集<a class="nref" href="#n-zaijarin-08-2" id="r-zaijarin-08-2">2</a>也。</p></div></div>
+    <div class="layer Ln"><div class="lab">注</div><ol class="notes"><li id="n-zaijarin-08-1" class="dq"><a class="back" href="#r-zaijarin-08-1">1</a><span>意味の取りにくい所。書き下しは仮のもの</span></li><li id="n-zaijarin-08-2"><a class="back" href="#r-zaijarin-08-2">2</a><span>底本のまま。ほかの所は「選擇集」</span></li></ol></div>
+    <div class="layer Ly"><div class="lab">書き下し</div><div class="yomi"><p>しかるに、もし邪正雑乱せば、一切有縁の仏法、根機に相当せず、一切の根器を尽くして、相当せざれば有縁の<ruby>仏法竭<rt>つ</rt></ruby>く。これによりて三宝を滅し、国土を損ず。善神は国を捨て、悪鬼は国に入りて、三災を興し、十善を廃す。<ruby>基<rt>もと</rt></ruby>これによらずといふことなし<span class="wn">〔至相の『五十要問答』の意を抄するなり〕</span>。</p><p>いはんや大邪見の過は、自他の善根を損害し、師および弟子、ともに大地獄に堕す。これ大聖の金説なり、疑滞を生ずることなかれ。</p><p>このゆゑに、もしすみやかに浄土に生ぜんと欲せば、すべからく正見を好むべし。邪正雑乱すれば往生期しがたく、決断分明なれば解脱おのづから到る。大望ただ一事のためなり。いはく、この『撰択集』を棄捨すべしとなり。</p></div></div>
+    <div class="layer Lc"><div class="lab">メモ（編者個人の理解）</div><p class="com">まだありません。</p></div>
+    <div class="foot"><a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">この段の誤りを報告</a></div>
+  </section>
+  </div>
+  <div class="all">
+    <div class="layer Lk"><h3>本文（底本どおり）</h3><div class="kan"><p><sup>1</sup>夫佛日雖沒、餘暉未隱、法水雖乾、遺潤尙存。三印分邪正、五分別內外。我等依之、嘗甘露醒毒醉。良如聞梵音、似對金容。以之爲種智圓因、以之萠無上覺芽。豈非幸耶、非喜耶。</p><p>雖然、跉跰愚子、適値慈父、而悶絕失心狂子、希受良藥以不嘗。何其咄耶。</p><p><sup>2</sup>爰近代有上人、作一卷書、名曰選擇本願念佛集、迷惑於經論、欺誑乎諸人。雖以往生行爲宗、反妨礙往生行矣。</p><p>高辨年來於聖人深懷仰信、以爲、所聞種種邪見、在家男女等、假上人高名所妄說、未出一言誹謗上人、設雖聞他人之談說、未必信用之。</p><p><sup>3</sup>然近日披閱此選擇集、悲嘆甚深。聞名之始、喜禮乎上人妙釋。披卷之今、恨黷乎念佛眞宗。今詳知、在家出家千萬門流所起種種邪見、皆起自此書。</p><p>至上人入滅之頃、興行倍盛、專鏤于板印、以爲後代重寶、永流於一門、而敬重如佛經、總以爲往生宗之肝要念佛者之祕府。</p><p>依之適有難者、負過於難乎念佛、希値信人、擬德於信乎往生。遂使一味法雨、分甘醎之味、和合衆僧、成不同之失。何其悲乎。</p><p><sup>4</sup>仍於或處講經說法次、出二難破彼書。</p><p>〔就文義有多種訛謬、且置之。唯出大邪見過。邪說亦多種、且出二種也。〕</p><p>〔但有人云、此書更非上人製作、是門弟所選也云云。然者彼集奧文云、而今不圖蒙仰、辭謝無地、仍今憖集念佛要義。唯顧命旨、不顧不敏。是卽無慙無愧之甚也。庶幾一經高覽之後、埋于壁底、莫遺窓前。恐爲不令破法之人墮於惡道也、已上。旣有此文、須對請人問作者名字也。〕</p><p>〔有人云、上人雖有深智、不善文章、仍無自製之書記云云。設上人自雖不執筆、若印可之者、更不免其過。若上人不印可者、何故迄滅後鏤于板印、以爲龜鏡乎。若又雖非上人幷門弟所選、彼一門有受學此書、尙不免其過也。若上人都無知者、唯破此邪書也。更不可簡別其作者也。〕</p><p>一、撥去菩提心過失。〔此過者處處吐言、敎義俱分明也。〕</p><p>二、以聖道門譬群賊過失。〔此過者勘一言陳、下意許出之。〕</p><p><sup>5</sup>後日傳聞、彼座席有專修門人、大起忿諍曰、選擇集中全無此義、此出自僻見也云云。余因聞此事、爲糺邪正、粗記一二。</p><p>夫虵飮水成毒、牛飮水成乳。邪人聞法成煩惱、正人聞法成菩提。其邪正易迷、善惡難分。若得分別者、二利道是滿。是故於諸行皆有誑僞、學者宜准簡、勿令自心墜中。</p><p><sup>6</sup>香象大師梵網經疏、約三學及雜行、各別引經論文、出其咎、立大賊名。然戒定慧三學各有別相。第四出雜行過云、</p><p>四雜行者、亦有二類。一約福行者、謂性非質直、苟奸計、共崇奇福、眩耀世人、招引重儭、意在以少呼多、用此活命。旣遂其所求、卽恃此起慢、淩蔑餘人無利養者、悉以苟非利養。旣爾、名聞亦然。此是賣佛法賊、出迦葉經。</p><p>二約餘行者、謂性非慧悟、隨學一法、卽便封著、眩此所學、以招名利、撥餘所修皆非究竟。此亦愚人、蠹害佛法賊也〔文〕。</p><p>此中於雜行中、亦有二類、今稱名行當第二類。然其心不與正理相應者、亦可有蠹害佛法過。若有此過者、如服良藥起病、以何療之。似入水中出火、以何滅之。佛藏十輪等諸經、大誡此大罪、自他宗章疏盛所引釋也。</p><p><sup>7</sup>懸思乎此文、用心莫間斷。正理唯一門、行者是千萬。入者尠、迷人多。今依聖敎檢察此集宗要、大違背法印、相順邪道、將令歸信人荷重罪。依之、愚僧天性雖倦於執筆、試撰一章、聊決邪正。</p><p>哀哉悲哉、日月如矢走、奪我短命。應救頭燃求解脫。何遑作自他偏執乎。是故不非稱名行、不背善導釋。於正念正見念佛者、悉奉歸命頂禮、必可蒙來世引導。</p><p><sup>8</sup>然若邪正雜亂、一切有緣佛法不相當根機、盡一切根器不相當有緣佛法竭。依之滅三寶、損國土、善神捨國、惡鬼入國、興三災、廢十善、基無不由之〔抄至相五十要問答意也〕。</p><p>況大邪見過、損害自他善根、師及弟子俱墮大地獄。是大聖金說、勿生疑滯。</p><p>是故若欲速生淨土者、須好正見。邪正雜亂往生難期、決斷分明解脫自到。大望唯爲一事也。謂可棄捨此撰擇集也。</p></div></div>
+    <div class="layer Ly"><h3>書き下し</h3><div class="yomi"><p><sup>1</sup>それ仏日没すといへども、余暉いまだ隠れず、法水乾けりといへども、遺潤なほ存す。三印は邪正を分かち、五分は内外を別つ。われらこれによりて、甘露を<ruby>嘗<rt>な</rt></ruby>めて毒酔を醒ます。まことに梵音を聞くがごとく、金容に対するに似たり。これをもつて種智の円因とし、これをもつて無上の覚芽を<ruby>萌<rt>きざ</rt></ruby>す。あに幸ひにあらずや、喜びにあらずや。</p><p>しかりといへども、<ruby>跉跰<rt>りやうびやう</rt></ruby>の愚子、たまたま慈父に<ruby>値<rt>あ</rt></ruby>へども、悶絶失心の狂子、まれに良薬を受けて、もつて嘗めず。なんぞそれ<ruby>咄<rt>つたな</rt></ruby>きや。</p><p><sup>2</sup>ここに近代、上人ありて、一巻の書を作り、名づけて『選択本願念仏集』といふ。経論に迷惑し、諸人を<ruby>欺誑<rt>ごわう</rt></ruby>す。往生の行をもつて宗とすといへども、かへりて往生の行を妨礙せり。</p><p><ruby>高辨<rt>かうべん</rt></ruby>、年来、聖人において深く仰信を懐く。おもへらく、聞くところの種々の邪見は、在家の男女等、上人の高名を仮りて妄説するところなりと。いまだ一言を出だして上人を誹謗せず、たとひ他人の談説を聞くといへども、いまだかならずしもこれを信用せず。</p><p><sup>3</sup>しかるに近日、この『選択集』を披閲するに、悲嘆はなはだ深し。名を聞きし始めには、上人の妙釈を礼せんことを喜び、巻を<ruby>披<rt>ひら</rt></ruby>く今は、念仏の真宗を<ruby>黷<rt>けが</rt></ruby>せることを恨む。いまつまびらかに知りぬ、在家出家千万の門流、起すところの種々の邪見は、みなこの書より起れりといふことを。</p><p>上人入滅の頃に至りて、興行ますます盛りにして、もつぱら板印に<ruby>鏤<rt>ちりば</rt></ruby>めて、もつて後代の重宝とし、永く一門に<ruby>流<rt>つた</rt></ruby>へて、敬重すること仏経のごとく、すべてもつて往生宗の肝要、念仏者の秘府とす。</p><p>これによりて、たまたま難ずる者あれば、<ruby>過<rt>とが</rt></ruby>を念仏を難ずるに負はせ、まれに信ずる人に値へば、徳を往生を信ずるに擬す。つひに一味の法雨をして<ruby>甘醎<rt>かんげん</rt></ruby>の味を分かち、和合の衆僧をして不同の<ruby>失<rt>とが</rt></ruby>を成ぜしむ。なんぞそれ悲しきや。</p><p><sup>4</sup>よりて<ruby>或<rt>あ</rt></ruby>る処において、講経説法の<ruby>次<rt>ついで</rt></ruby>に、二難を出だしてかの書を破す。</p><p>〔文義につきて多種の<ruby>訛謬<rt>くわびう</rt></ruby>あり、しばらくこれを置く。ただ大邪見の過を出だす。邪説また多種なり、しばらく二種を出だすなり。〕</p><p>〔ただし、ある人のいはく、「この書はさらに上人の製作にあらず、これ門弟の選するところなり」と云々。しからば、かの集の奥の文にいはく、「しかるにいま<ruby>図<rt>はか</rt></ruby>らざるに仰せを蒙る。辞謝するに地なし。よりていま<ruby>憖<rt>なまじひ</rt></ruby>に念仏の要義を集む。ただ命旨を顧みて、不敏を顧みず。これすなはち無慚無愧のはなはだしきなり。<ruby>庶幾<rt>こひねが</rt></ruby>はくは、一たび高覧を経て後に、壁の底に埋みて、窓の前に遺すことなかれ。おそらくは破法の人をして悪道に堕せしめざらんがためなり」と、已上。すでにこの文あり、すべからく請ぜし人に対して、作者の名字を問ふべし。〕</p><p>〔ある人のいはく、「上人は深智ありといへども、文章に善からず、よりて自製の書記なし」と云々。たとひ上人みづから筆を執らずといへども、もしこれを印可せば、さらにその過を免れず。もし上人印可せずは、何がゆゑぞ滅後に<ruby>迄<rt>いた</rt></ruby>りて板印に鏤めて、もつて亀鏡とするや。もしまた上人ならびに門弟の選するところにあらずといへども、かの一門この書を受学することあらば、なほその過を免れず。もし上人すべて知ることなくは、ただこの邪書を破すなり。さらにその作者を簡別すべからず。〕</p><p>一には、菩提心を<ruby>撥去<rt>はつこ</rt></ruby>する過失。〔この過は処々に言を吐く。教義ともに分明なり。〕</p><p>二には、聖道門をもつて群賊に譬ふる過失。〔この過は、一言の陳を<ruby>勘<rt>かんが</rt></ruby>へ、下の意許にこれを出だす。〕</p><p><sup>5</sup>後日に伝へ聞く、かの座席に専修の門人ありて、大きに忿諍を起していはく、「『選択集』の中にまつたくこの義なし、これ自らの僻見より出づるなり」と云々。余、この事を聞くによりて、邪正を<ruby>糺<rt>ただ</rt></ruby>さんがために、ほぼ一二を記す。</p><p>それ蛇は水を飲みて毒と成し、牛は水を飲みて乳と成す。邪人は法を聞きて煩悩を成し、正人は法を聞きて菩提を成す。その邪正迷ひやすく、善悪分かちがたし。もし分別することを得ば、二利の道これ満ず。このゆゑに諸行においてみな誑偽あり。学者よろしく<ruby>准簡<rt>じゆんけん</rt></ruby>すべし、自心をして中に<ruby>墜<rt>お</rt></ruby>ちしむることなかれ。</p><p><sup>6</sup>香象大師の『梵網経の疏』に、三学および雑行に約して、おのおの別して経論の文を引き、その<ruby>咎<rt>とが</rt></ruby>を出だして、大賊の名を立つ。しかるに戒・定・慧の三学に、おのおの別相あり。第四に雑行の過を出だしていはく、</p><p>「四に雑行とは、また二類あり。一には福行に約すとは、いはく、<ruby>性<rt>しやう</rt></ruby>質直にあらず、いやしくも<ruby>奸計<rt>かんけい</rt></ruby>をもつて、ともに奇福を<ruby>崇<rt>たふと</rt></ruby>び、世人を<ruby>眩耀<rt>げんえう</rt></ruby>して、<ruby>重儭<rt>ぢゆうしん</rt></ruby>を招引す。<ruby>意<rt>こころ</rt></ruby>は少をもつて多を呼ぶにありて、これを用ゐて活命す。すでにその求むるところを遂ぐれば、すなはちこれを<ruby>恃<rt>たの</rt></ruby>みて慢を起し、余人の利養なき者を<ruby>凌蔑<rt>りようべつ</rt></ruby>して、ことごとくもつて利養にあらずとす。すでにしかなり、名聞もまたしかり。これはこれ仏法を売る賊なり、『迦葉経』に出でたり。</p><p>二には余行に約すとは、いはく、性慧悟にあらず、随ひて一法を学びて、すなはち<ruby>封著<rt>ふうぢやく</rt></ruby>し、この所学を<ruby>眩<rt>かかや</rt></ruby>かして、もつて名利を招き、余の所修を<ruby>撥<rt>はら</rt></ruby>ひて、みな究竟にあらずとす。これまた愚人、仏法を<ruby>蠹害<rt>とがい</rt></ruby>する賊なり」と〔文〕。</p><p>このなか雑行のなかにおいて、また二類あり、いまの称名の行は第二類に当れり。しかるにその心、正理と相応せざる者は、また仏法を蠹害する過あるべし。もしこの過ある者は、良薬を服して病を起すがごとし、何をもつてかこれを療せん。水中に入りて火を出だすに似たり、何をもつてかこれを滅せん。『仏蔵』『十輪』等の諸経に、大きにこの大罪を誡む。自他宗の章疏に、さかりに引釈するところなり。</p><p><sup>7</sup>はるかにこの文を思ひて、用心間断することなかれ。正理はただ一門、行者はこれ千万なり。入る者は<ruby>尠<rt>すくな</rt></ruby>く、迷ふ人は多し。いま聖教によりてこの集の宗要を検察するに、大きに法印に違背し、邪道に相順す。まさに帰信の人をして重罪を<ruby>荷<rt>にな</rt></ruby>はしめんとす。これによりて、愚僧、天性、執筆に<ruby>倦<rt>う</rt></ruby>しといへども、試みに一章を撰して、いささか邪正を決す。</p><p>哀しきかな悲しきかな、日月は矢の走るがごとく、わが短命を奪ふ。まさに頭燃を救ひて解脱を求むべし。なんぞ自他の偏執をなすに<ruby>遑<rt>いとま</rt></ruby>あらんや。このゆゑに称名の行を非とせず、善導の釈に背かず。正念正見の念仏者においては、ことごとく帰命頂礼したてまつり、かならず来世の引導を蒙るべし。</p><p><sup>8</sup>しかるに、もし邪正雑乱せば、一切有縁の仏法、根機に相当せず、一切の根器を尽くして、相当せざれば有縁の<ruby>仏法竭<rt>つ</rt></ruby>く。これによりて三宝を滅し、国土を損ず。善神は国を捨て、悪鬼は国に入りて、三災を興し、十善を廃す。<ruby>基<rt>もと</rt></ruby>これによらずといふことなし〔至相の『五十要問答』の意を抄するなり〕。</p><p>いはんや大邪見の過は、自他の善根を損害し、師および弟子、ともに大地獄に堕す。これ大聖の金説なり、疑滞を生ずることなかれ。</p><p>このゆゑに、もしすみやかに浄土に生ぜんと欲せば、すべからく正見を好むべし。邪正雑乱すれば往生期しがたく、決断分明なれば解脱おのづから到る。大望ただ一事のためなり。いはく、この『撰択集』を棄捨すべしとなり。</p></div></div>
+  </div>
+  <footer class="src">
+    <h3>出典と状態</h3>
+    <p>浄土宗典刊行会 編『浄土宗全書』第8巻 再版（浄土宗典刊行会）p.675〜676。　<a href="https://dl.ndl.go.jp/pid/1226236/1/342" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>（DOI 10.11501/1226236、コマ342）。</p>
+    <p>状態：本文は底本の版面から AI（Claude）が読み取った下書き、書き下しも AI（Claude）による下書きです。照合前で、編者の確認はこれからです。</p>
+  </footer>
+<!--SITEFOOT--><style>.sitefoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule,#e7e7e7);font-family:var(--f-ui,system-ui,sans-serif);font-size:12.5px;line-height:1.75;color:var(--muted,#6f6f6f);display:grid;gap:6px;font-feature-settings:"palt"}.sitefoot p{margin:0}.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;margin-bottom:10px}.sitefoot a{color:inherit;text-underline-offset:3px}.sitefoot nav a{text-decoration:none;color:var(--ink,#1c1c1c);border:1px solid var(--rule,#e7e7e7);border-radius:999px;padding:4px 14px;line-height:1.5;background:var(--paper,#fff);transition:border-color .15s,color .15s}.sitefoot nav a:hover,.sitefoot nav a:focus-visible{color:var(--accent,#284a8a);border-color:var(--accent,#284a8a)}.sitefoot nav a:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:2px}.sitefoot .fbox{border:1px solid var(--rule,#e7e7e7);border-radius:6px;padding:12px 16px;display:grid;gap:4px}.sitefoot .copy{text-align:center;margin-top:8px}.sitefoot .copy span{display:inline-block;white-space:nowrap}.sitefoot .copy .sep{margin:0 .9em;opacity:.6}@media (max-width:520px){.sitefoot nav{gap:6px}.sitefoot nav a{padding:4px 12px}.sitefoot .copy .sep{display:none}.sitefoot .copy span{display:block}}@media print{.sitefoot nav{display:none}}:root{--line-ui:#767676;--visited:#5b3a8c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-ui:#8f8f8b;--visited:#c3a6ee}}:root[data-theme="dark"]{--line-ui:#8f8f8b;--visited:#c3a6ee}input[type="search"],select{border-color:var(--line-ui)!important}.tocq input{font-size:16px!important}.toc ol.sutras a:visited .name,.toc a.sname:visited .name{color:var(--visited)}.toc ol.sutras a .count::after{content:" ›"}.sitefoot,.sitefoot nav{font-size:14px!important}</style><footer class="sitefoot"><nav aria-label="サイトの案内"><a href="/">トップ</a><a href="/search">検索</a><a href="/hanrei">凡例</a><a href="/glossary">用語集</a><a href="/notes/">学習ノート</a><a href="/log">開発ログ</a><a href="/about">このノートについて</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5RfL1Fe6LmxCJ-X9FJDtBvTU20oiEQHAJYy-350Z-IsOZQQ/viewform" target="_blank" rel="noopener">ご指摘・ご意見</a></nav><div class="fbox"><p>書き下し・現代仮名・用語の説明と、刊本から読み取った本文は、AI（Claude）を用いて作っています。このノートの文はすべて校閲を続けています。✓は編者が確かめ終えた段です（条件は凡例「<a href="/hanrei#h-kousetsu">校閲と✓</a>」）。</p><p>本文は浄土宗典刊行会 編『浄土宗全書』第8巻 再版（浄土宗典刊行会、国立国会図書館デジタルコレクション）によります。このノートの内容は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> で公開しています。　<a href="/hanrei#h-data" style="white-space:nowrap">データ（JSON）</a></p></div><p class="copy"><span>© 2026 浄土真宗聖教ノート</span><span class="sep">／</span><span>このページの最終更新 2026-12-27</span></p></footer><style>.site{gap:12px}.site b a::before{content:"";display:inline-block;width:46px;height:28px;margin-right:9px;vertical-align:-7px;background:url(/logo-mark.png) center/contain no-repeat}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site b a::before{background-image:url(/logo-mark-dark.png)}}:root[data-theme="dark"] .site b a::before{background-image:url(/logo-mark-dark.png)}@media print{.site b a::before{display:none}}.site .hsf{margin:0 0 0 auto;flex:0 1 11em;min-width:0;transition:flex-basis .2s}.site .hsf:focus-within{flex-basis:16em}.site .hsf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:3px 12px;border:1px solid var(--line-ui,#767676);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1c1c1c)}.site .hsf input:focus-visible{outline:2px solid var(--accent,#284a8a);outline-offset:1px}@media (max-width:520px){.site .hsf{flex-basis:7.5em}.site .hsf:focus-within{flex-basis:11em}}</style><script>(function(){var s=document.querySelector(".site");if(!s||/\/search(\.html)?$/.test(location.pathname))return;var f=document.createElement("form");f.className="hsf";f.action="/search";f.setAttribute("role","search");f.innerHTML='<input type="search" name="q" placeholder="検索" aria-label="このノートを検索" autocomplete="off">';s.insertBefore(f,s.children[1]||null)})()</script><!--/SITEFOOT-->
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('root');
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      root.setAttribute('data-mode',b.getAttribute('data-mode'));
+      document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    });
+  });
+  var j=document.getElementById('jump');
+  if(j)j.addEventListener('change',function(){var t=document.getElementById(j.value);if(t){t.scrollIntoView();history.replaceState(null,'','#'+j.value);}j.value='';});
+  var m=document.querySelector('.controls .more');
+  if(m)m.addEventListener('click',function(){var c=m.closest('.controls');var o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'閉じる':'その他';});
+  
+  document.querySelectorAll('.controls input[data-k]').forEach(function(c){
+    c.addEventListener('change',function(){
+      var k=c.getAttribute('data-k');
+      if(k==='ruby'){root.setAttribute('data-ruby',c.checked?'on':'off');return;}
+      if(c.checked)root.removeAttribute('data-hide-'+k);else root.setAttribute('data-hide-'+k,'');
+    });
+  });
+})();
+</script>
+<script src="/reader.js?v=f3dc1800"></script>
+</body>
+</html>

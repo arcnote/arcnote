@@ -163,6 +163,7 @@ TOC = [
          {'id': 'h-dogen', 'title': '道元禅師', 'sub': '', 'kinds': [(None, ['bendowa', 'shobogenzo'])]},
          {'id': 'h-ippen', 'title': '一遍上人', 'sub': '', 'kinds': [(None, ['ippengoroku'])]},
          {'id': 'h-hekigan', 'title': '禅の語録', 'sub': '', 'kinds': [(None, ['hekiganroku'])]},
+         {'id': 'h-myoe', 'title': '明恵上人', 'sub': '', 'kinds': [(None, ['zaijarin'])]},
      ]},
 ]
 
