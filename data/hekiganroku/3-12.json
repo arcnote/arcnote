@@ -1,0 +1,37 @@
+{
+ "id": "hekiganroku-3-12",
+ "sutra": "hekiganroku",
+ "n": 97,
+ "no": 12,
+ "juan": "3",
+ "title": "第二十三則　頌の評唱",
+ "heading": false,
+ "verse": false,
+ "taisho": {
+  "vol": "48",
+  "no": "2003",
+  "ref": "164c24–164c28"
+ },
+ "text": "「妙峯孤頂草離離」、草裏輥有什麼了期。「拈得分明付與誰」、什麼處是分明處。頌保福道、「只這裏便是妙峯頂。」「不是孫公辨端的」、孫公見什麼道理、便云、「是則是、可惜許。」只如「髑髏著地幾人知」、汝等諸人還知麼。瞎。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。割注（著語など）は〔 〕に入れた。",
+  "yomi": "まだない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）"
+ },
+ "kamon": "第二十三則　保福長慶遊山次",
+ "yomi": "",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
+}

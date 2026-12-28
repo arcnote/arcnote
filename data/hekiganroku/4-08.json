@@ -1,0 +1,37 @@
+{
+ "id": "hekiganroku-4-08",
+ "sutra": "hekiganroku",
+ "n": 133,
+ "no": 8,
+ "juan": "4",
+ "title": "第三十二則　頌の評唱",
+ "heading": false,
+ "verse": false,
+ "taisho": {
+  "vol": "48",
+  "no": "2003",
+  "ref": "172a03–172a10"
+ },
+ "text": "雪竇頌、「斷際全機繼後蹤、持來何必在從容。」黃檗大機大用、唯臨濟獨繼其蹤。拈得將來不容擬議、或若躊躇便落陰界。楞嚴經云、「如我按指、海印發光、汝暫舉心、塵勞先起。」「巨靈擡手無多子、分破華山千萬重。」巨靈神有大神力、以手擘開太華、放水流入黃河。定上座疑情如山堆岳積、被臨濟一掌、直得瓦解氷消。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。割注（著語など）は〔 〕に入れた。",
+  "yomi": "まだない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）"
+ },
+ "kamon": "第三十二則　定上座問臨済",
+ "yomi": "",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
+}

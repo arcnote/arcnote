@@ -1,0 +1,37 @@
+{
+ "id": "hekiganroku-1-02",
+ "sutra": "hekiganroku",
+ "n": 2,
+ "no": 2,
+ "juan": "1",
+ "title": "方回の序",
+ "heading": false,
+ "verse": false,
+ "taisho": {
+  "vol": "48",
+  "no": "2003",
+  "ref": "139a19–139a27"
+ },
+ "text": "自四十二章經入中國始知有佛、自達磨至六祖傳衣始有言句。曰、「本來無一物」為南宗、曰、「時時勤拂拭」為北宗。於是有禪宗頌古行世。其徒有翻案法、呵佛罵祖無所不為、間有深得吾詩家活法者。然所謂「第一義」焉用言句。雪竇、圜悟老婆心切、大慧已一炬丙之矣。嵎中張煒明遠燃死灰、復板行、亦所謂老婆心切者歟。大德四年庚子四月初八日癸丑、紫陽山方回萬里序。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。割注（著語など）は〔 〕に入れた。",
+  "yomi": "まだない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）"
+ },
+ "kamon": "序",
+ "yomi": "",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
+}

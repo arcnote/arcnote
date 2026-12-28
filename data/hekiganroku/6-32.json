@@ -1,0 +1,37 @@
+{
+ "id": "hekiganroku-6-32",
+ "sutra": "hekiganroku",
+ "n": 237,
+ "no": 32,
+ "juan": "6",
+ "title": "第五十八則　頌の評唱",
+ "heading": false,
+ "verse": false,
+ "taisho": {
+  "vol": "48",
+  "no": "2003",
+  "ref": "191c09–191c13"
+ },
+ "text": "趙州道、「曾有人問我、直得五年分疎不下。」似「象王嚬呻、獅子哮吼、無味之談、塞斷人口。南北東西、烏飛兔走。」雪竇若無末後句、何處更有雪竇來。既是「烏飛兔走」、且道趙州、雪竇、山僧畢竟落在什麼處。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。割注（著語など）は〔 〕に入れた。",
+  "yomi": "まだない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）"
+ },
+ "kamon": "第五十八則　趙州分疎不下",
+ "yomi": "",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
+}

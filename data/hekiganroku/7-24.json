@@ -1,0 +1,37 @@
+{
+ "id": "hekiganroku-7-24",
+ "sutra": "hekiganroku",
+ "n": 269,
+ "no": 24,
+ "juan": "7",
+ "title": "第六十六則　頌の評唱",
+ "heading": false,
+ "verse": false,
+ "taisho": {
+  "vol": "48",
+  "no": "2003",
+  "ref": "197a16–197a23"
+ },
+ "text": "「黃巢過後曾收劍、大笑還應作者知。」雪竇便頌這僧與巖頭大笑處。這箇些子、天下人摸索不著。且道他笑箇什麼。須是作家方知。這笑中有權有實、有照有用、有殺有活。\n「三十山藤且輕恕」、頌這僧後到雪峯面前、這僧依舊莽鹵、峯便據令而行打三十棒趕出。且道為什麼却如此。爾要盡情會這話麼。「得便宜是落便宜」。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。割注（著語など）は〔 〕に入れた。",
+  "yomi": "まだない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）"
+ },
+ "kamon": "第六十六則　巌頭什麼処来",
+ "yomi": "",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
+}

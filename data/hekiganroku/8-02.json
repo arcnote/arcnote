@@ -1,0 +1,37 @@
+{
+ "id": "hekiganroku-8-02",
+ "sutra": "hekiganroku",
+ "n": 287,
+ "no": 2,
+ "juan": "8",
+ "title": "第七十一則　評唱",
+ "heading": false,
+ "verse": false,
+ "taisho": {
+  "vol": "48",
+  "no": "2003",
+  "ref": "200a20–200a27"
+ },
+ "text": "溈山把定封疆、五峯截斷眾流。這些子、要是箇漢當面提掇、如馬前相撲不容擬議、直下便用、緊迅危峭、不似溈山盤礴滔滔地。\n如今禪和子只向架下行、不能出他一頭地、所以道、「欲得親切、莫將問來問。」五峯答處當頭坐斷、不妨快俊。百丈云、「無人處斫額望汝。」且道是肯他。是不肯他。是殺是活。見他阿轆轆地只與他一點。雪竇頌云、",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。割注（著語など）は〔 〕に入れた。",
+  "yomi": "まだない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）"
+ },
+ "kamon": "第七十一則　五峰和尚併却",
+ "yomi": "",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
+}

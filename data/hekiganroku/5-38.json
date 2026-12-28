@@ -1,0 +1,37 @@
+{
+ "id": "hekiganroku-5-38",
+ "sutra": "hekiganroku",
+ "n": 203,
+ "no": 38,
+ "juan": "5",
+ "title": "第五十則　評唱",
+ "heading": false,
+ "verse": false,
+ "taisho": {
+  "vol": "48",
+  "no": "2003",
+  "ref": "185b10–185b14"
+ },
+ "text": "還定當得麼。若定當得、雲門鼻孔在諸人手裏、若定當不得、諸人鼻孔在雲門手裏。\n雲門有斬釘截鐵句、此一句中具三句。有底問著便道、「鉢裏飯粒粒皆圓、桶裏水滴滴皆顯。」若恁麼會、且不見雲門端的為人處。頌云、",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。割注（著語など）は〔 〕に入れた。",
+  "yomi": "まだない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）"
+ },
+ "kamon": "第五十則　雲門塵塵三昧",
+ "yomi": "",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
+}

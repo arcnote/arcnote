@@ -1,0 +1,37 @@
+{
+ "id": "hekiganroku-10-47",
+ "sutra": "hekiganroku",
+ "n": 412,
+ "no": 47,
+ "juan": "10",
+ "title": "比丘浄日の序",
+ "heading": false,
+ "verse": false,
+ "taisho": {
+  "vol": "48",
+  "no": "2003",
+  "ref": "224c10–224c15"
+ },
+ "text": "圓悟老祖居夾山時集成此書、欲天下後世知有佛祖玄奧、豈小補哉。老妙喜深患學者不根於道、溺于知解、由是毀之、謂其父子之間矛盾、可乎。今嵎中張居士重為板行、果何謂哉。覽者宜自擇焉。大德壬寅中秋、住天童第七世法孫比丘淨日、拜手謹書。",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。割注（著語など）は〔 〕に入れた。",
+  "yomi": "まだない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）"
+ },
+ "kamon": "後序・重刊の序",
+ "yomi": "",
+ "variants": [],
+ "variant_pos": [],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ }
+}

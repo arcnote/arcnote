@@ -163,7 +163,7 @@ TOC = [
          {'id': 'h-nichiren', 'title': '日蓮聖人', 'sub': '', 'kinds': [(None, ['risshoankokuron'])]},
          {'id': 'h-dogen', 'title': '道元禅師', 'sub': '', 'kinds': [(None, ['bendowa', 'shobogenzo'])]},
          {'id': 'h-ippen', 'title': '一遍上人', 'sub': '', 'kinds': [(None, ['ippengoroku'])]},
-         {'id': 'h-hekigan', 'title': '禅の語録', 'sub': '', 'kinds': [(None, ['hekiganroku'])]},
+         {'id': 'h-hekigan', 'title': '禅の語録', 'sub': '', 'kinds': [(None, [('series', '碧巌録', '巻第一〜巻第十', ['hekiganroku-%d' % i for i in range(1, 11)], 'hekiganroku')])]},
          {'id': 'h-myoe', 'title': '明恵上人', 'sub': '', 'kinds': [(None, ['zaijarin'])]},
      ]},
 ]
@@ -387,6 +387,10 @@ def full_page(sid, gl, tpl):
     for a, z in (_FULL_REL if any(r.get('rel') for r in recs) else []) + (_FULL_Q if any('〔？〕' in (r.get('yomi') or '') for r in recs) else []):
         assert tpl.count(a) == 1, a
         tpl = tpl.replace(a, z)
+    if sut.get('y_empty') and not all(r.get('yomi') for r in recs):  # 2026-12-29 書き下しがまだない段のある書（碧巌録）
+        for a, z in [('<p class="com empty">—</p>', '<p class="com empty">' + html.escape(sut['y_empty']) + '</p>'), ("getElementById('all-y').innerHTML=D.map(", "getElementById('all-y').innerHTML=D.filter(d=>d.y).map(")]:
+            assert tpl.count(a) == 1, a
+            tpl = tpl.replace(a, z)
     meta = {'id': sid, 'title': sut['title'], 'taisho': sut['taisho'], 'bun': bun, 'k_tag': 'CBETA版',
             'v_empty': '大正蔵の校勘記に異同なし。', 'v_tag': '校勘記・各派の本文', 'y_tag': st_name(sut.get('state', '')), 'w_empty': '目立った分かれ目なし。', 'hk_book': '註釈版七祖篇'}
     e = html.escape
