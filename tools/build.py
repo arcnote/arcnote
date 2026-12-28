@@ -155,9 +155,10 @@ TOC = [
          {'id': 'h-shuso-denki', 'title': '親鸞聖人の伝記', 'sub': '参考。作者も内容も確かでない書を含む', 'kinds': [(None, [('series', '親鸞聖人正明伝', '巻一〜巻四', ['shomyoden-1', 'shomyoden-2', 'shomyoden-3', 'shomyoden-4'], 'shomyoden')])]},  # 2026-12-27 親鸞伝叢書
          {'id': 'h-ushinusubito', 'title': '牛盗人の関係資料', 'sub': '改邪鈔・御文章の「牛盗人」と並べて読む', 'kinds': [(None, ['zohozokyo', 'hoonjurin'])]},  # 2026-12-11 CBETA 版から抜き出し、書き下しを添えた
      ]},
-    {'id': 'h-shoshu', 'title': '諸宗の典籍', 'note': '浄土真宗の聖教ではありません。ほかの宗派で大切にされている経と祖師方の書を、参考に読むために載せています。本文の出どころは書ごとに記しました。書き下しは AI（Claude）の下書きです。',  # 2026-12-27 編者
+    {'id': 'h-shoshu', 'title': '諸宗の典籍', 'note': '浄土真宗の聖教ではありません。ほかの宗派で大切にされている経と祖師方の書、阿含経と律の抜き出しを、参考に読むために載せています。本文の出どころは書ごとに記しました。書き下しは AI（Claude）の下書きです。',  # 2026-12-27 編者
      'groups': [
-         {'id': 'h-hokekyo', 'title': 'お経', 'sub': '', 'kinds': [(None, [('series', '法華経', '方便品・如来寿量品', ['hokekyo-hoben', 'hokekyo-juryo'], 'hokekyo')])]},
+         {'id': 'h-hokekyo', 'title': 'お経', 'sub': '', 'kinds': [(None, [('series', '法華経', '方便品・如来寿量品', ['hokekyo-hoben', 'hokekyo-juryo'], 'hokekyo'), 'kongokyo', 'ryogakyo-shikan', 'ryogakyo-jikkan', 'zoagongyo', 'zoitsuagongyo'])]},
+         {'id': 'h-ritsu', 'title': '律', 'sub': '', 'kinds': [(None, ['shibunritsu'])]},  # 2026-12-29 編者
          {'id': 'h-tendai', 'title': '天台宗', 'sub': '', 'kinds': [(None, ['mappotomyoki'])]},
          {'id': 'h-nichiren', 'title': '日蓮聖人', 'sub': '', 'kinds': [(None, ['risshoankokuron'])]},
          {'id': 'h-dogen', 'title': '道元禅師', 'sub': '', 'kinds': [(None, ['bendowa', 'shobogenzo'])]},
@@ -354,6 +355,15 @@ def toc_html():
             '    <p class="note toc-none" id="toc-none" hidden>当てはまる書はありません。</p>\n' + TOC_JS + SUG_JS + '    ')
 
 
+# 2026-12-29 段の rel（並べて読む段へのリンク）と、書き下しの〔？〕（読みの確かでない所。赤字）。
+# ある書のページにだけ差し込む（ひな形を変えると、中身の変わらないページの更新日まで動くため）
+_FULL_REL = [("(d.dn?'<p class=\"dnote\">'+esc(d.dn)+'</p>':'')+",
+              "(d.dn?'<p class=\"dnote\">'+esc(d.dn)+'</p>':'')+(d.rel?'<p class=\"dnote drel\">並べて読む：'+d.rel.map(x=>'<a href=\"'+esc(x[1])+'\">'+esc(x[0])+'</a>').join('・')+'</p>':'')+")]
+_FULL_Q = [("const wn=s=>s.replace(/〔([^〔〕\\n]*)〕/g,'<span class=\"wn\">〔$1〕</span>');",
+            "const wq=s=>s.replace(/〔？〕/g,'<span class=\"wn q\" title=\"読みが確かでない\">〔？〕</span>');\nconst wn=s=>s.replace(/〔([^〔〕\\n]*)〕/g,(m,t)=>t==='？'?wq(m):'<span class=\"wn\">〔'+t+'〕</span>');"),
+           ("'</sup>':'')+tm(ruby(p))+'</p>').join('')).join('');", "'</sup>':'')+tm(wq(ruby(p)))+'</p>').join('')).join('');")]
+
+
 def full_page(sid, gl, tpl):
     """本文先行の作品に書き下しなどを足したもの（kind: full）のページ（2026-10-27）"""
     sut, recs = dan_records3(sid)
@@ -362,6 +372,7 @@ def full_page(sid, gl, tpl):
         d = to_page_data(r, gl)
         d['id'] = r['id']; d['no'] = r['no']
         if r.get('dn'): d['dn'] = r['dn']
+        if r.get('rel'): d['rel'] = r['rel']  # 2026-12-29 並べて読む段へのリンク [[文字, 住所], …]
         D.append(d)
     bun, last = {}, None
     for r in recs:
@@ -373,6 +384,9 @@ def full_page(sid, gl, tpl):
         if r.get('kamon') != k:
             bun[r['id']] = ((bun.get(r['id']) + '・') if r['id'] in bun else '') + r['kamon']
             k = r.get('kamon')
+    for a, z in (_FULL_REL if any(r.get('rel') for r in recs) else []) + (_FULL_Q if any('〔？〕' in (r.get('yomi') or '') for r in recs) else []):
+        assert tpl.count(a) == 1, a
+        tpl = tpl.replace(a, z)
     meta = {'id': sid, 'title': sut['title'], 'taisho': sut['taisho'], 'bun': bun, 'k_tag': 'CBETA版',
             'v_empty': '大正蔵の校勘記に異同なし。', 'v_tag': '校勘記・各派の本文', 'y_tag': st_name(sut.get('state', '')), 'w_empty': '目立った分かれ目なし。', 'hk_book': '註釈版七祖篇'}
     e = html.escape
@@ -1293,7 +1307,15 @@ def note_nav(page, path):
 
 
 # 2026-12-11 段の関連資料へのリンク（ページの作り方にかかわらず、段の見出しのすぐ後ろに差し込む。毎回外してから置き直す）
+# 2026-12-29 諸宗の典籍の経・律と並べて読む段（典拠として示すものではない）
+_NARABE = '並べて読む（諸宗の典籍）：<a href="/kongokyo#kongokyo-32">金剛般若波羅蜜経 段32</a>・<a href="/ryogakyo-shikan#ryogakyo-shikan-02">楞伽経（四巻本）段2</a>・<a href="/ryogakyo-jikkan#ryogakyo-jikkan-02">楞伽経（十巻本）段2</a>・<a href="/zoagongyo#zoagongyo-05">雑阿含経 段5</a>・<a href="/shibunritsu#shibunritsu-05">四分律 段5</a>・<a href="/zoitsuagongyo#zoitsuagongyo-03">増一阿含経 段3</a>'
+_RYUJU = '龍樹菩薩の出世を予言する偈：<a href="/ryogakyo-jikkan#ryogakyo-jikkan-04">楞伽経（十巻本）段4</a>'
 RELATED = {
+    'tannisho.html': {'tannisho-27': _NARABE},
+    'mattosho.html': {'mattosho-08': _NARABE},
+    'gobunsho/5.html': {'gobunsho-5-16': _NARABE},
+    'kosowasan.html': {'kosowasan-002': _RYUJU, 'kosowasan-003': _RYUJU, 'kosowasan-013': _NARABE},
+    'shoshingetaii.html': {'shoshingetaii-22': _RYUJU},
     'gaijasho.html': {'gaijasho-05': [('『雑宝蔵経』離越被謗縁', '/zohozokyo#zohozokyo-04'), ('『法苑珠林』の引用', '/hoonjurin#hoonjurin-02')]},
     'risshoankokuron.html': {'risshoankokuron-10': 'ここで引かれている書：<a href="/senchakushu">選択本願念仏集</a>'},
     'mappotomyoki.html': {'mappotomyoki-01': 'この書が引かれている所：<a href="/kyogyo-kesin1#dan80">顕浄土真実教行証文類 化身土巻「末法灯明記」</a>'},

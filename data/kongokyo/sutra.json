@@ -1,0 +1,78 @@
+{
+ "id": "kongokyo",
+ "kind": "full",
+ "title": "金剛般若波羅蜜経",
+ "short": "金剛般若経",
+ "full_title": "金剛般若波羅蜜經",
+ "translator": "姚秦 鳩摩羅什 訳",
+ "taisho": {
+  "vol": "08",
+  "no": "0235"
+ },
+ "page": "kongokyo.html",
+ "dan_count": 32,
+ "juans": {
+  "1": {
+   "first": 1,
+   "title": "全一巻"
+  }
+ },
+ "dan_ids": [
+  "kongokyo-01",
+  "kongokyo-02",
+  "kongokyo-03",
+  "kongokyo-04",
+  "kongokyo-05",
+  "kongokyo-06",
+  "kongokyo-07",
+  "kongokyo-08",
+  "kongokyo-09",
+  "kongokyo-10",
+  "kongokyo-11",
+  "kongokyo-12",
+  "kongokyo-13",
+  "kongokyo-14",
+  "kongokyo-15",
+  "kongokyo-16",
+  "kongokyo-17",
+  "kongokyo-18",
+  "kongokyo-19",
+  "kongokyo-20",
+  "kongokyo-21",
+  "kongokyo-22",
+  "kongokyo-23",
+  "kongokyo-24",
+  "kongokyo-25",
+  "kongokyo-26",
+  "kongokyo-27",
+  "kongokyo-28",
+  "kongokyo-29",
+  "kongokyo-30",
+  "kongokyo-31",
+  "kongokyo-32"
+ ],
+ "about": "『金剛般若波羅蜜経』（金剛般若経・金剛経）は、鳩摩羅什の訳で、全一巻の短い経です。釈尊が須菩提の問いに答えて、あらゆる相にとらわれず、とらわれのない心で布施などの行をすることを説きます。禅宗をはじめ、多くの宗派で大切にされてきました。ここには全文を載せています。",
+ "notices": [
+  "浄土真宗の聖教（正依の経典）ではありません。参考に読むために載せています。",
+  "全文を載せています。首題・尾題は本文に入れていません。",
+  "本文は CBETA 版『大正新脩大藏經』のままです。句読点も CBETA 版によりますが、書き下しを添えるので、新式の記号は除き、句点・読点に改めました。",
+  "書き下しは AI（Claude）による下書きです（2026-12-29）。他の書き下しとの突き合わせはしていません。「書き下しの比較」の層はありません。",
+  "「本文の異同」は大正蔵（CBETA 版）の校勘記を載せたものです。段8・段11・段27には、CBETA が大正蔵の字を校訂した所があります。",
+  "段は、梁の昭明太子の作と伝える三十二分の分け方によりました。分の名（法会因由分など）は大正蔵の本文にはないものです。段の題は AI（Claude）が付けました。",
+  "歎異抄・末灯鈔・御文章・高僧和讃の段へのリンクは、並べて読むためのものです。それらの聖教がこの経を引いておられるというわけではありません。"
+ ],
+ "colophon": [
+  {
+   "note": "経の終わりにある真言。尾題のあとに置かれている",
+   "ref": "752c04–752c07",
+   "text": "那謨婆伽跋帝鉢喇壤波羅弭多曳唵伊利底伊室利輸盧馱毘舍耶毘舍耶莎婆訶"
+  }
+ ],
+ "made": {
+  "by": "AI（Claude）が CBETA の XML から切り出した",
+  "date": "2026-12-29",
+  "source": "CBETA XML P5（github.com/cbeta-org/xml-p5）"
+ },
+ "state": "校閲中",
+ "src": "本文：『大正新脩大藏經』第8巻 No.235 金剛般若波羅蜜經（CBETA 版、CC BY-NC-SA 4.0）。全文。句読点は CBETA 版により、新式の記号は除いて句点・読点に改めた。"
+}

@@ -332,6 +332,7 @@ def build(b, gl, upd, check, results):
             d['lab'] = r['lab']; d['kn'] = r['kunten']
             place_notes(b, d, r)
             if r['id'] in ib_by: d['ib'] = ib_by[r['id']]
+            if r['id'] == 'kyogyo-gyo-102': d['rel'] = ['龍樹菩薩の出世を予言する偈：', '楞伽経（十巻本）段4', '/ryogakyo-jikkan#ryogakyo-jikkan-04']  # 2026-12-29
             if r['id'] in cm_by: d['cm'] = cm_by[r['id']]
             D.append(d)
         recs_of[k['id']] = R
@@ -348,6 +349,10 @@ def build(b, gl, upd, check, results):
                    .replace('__KLEAD__', html.escape(k['lead'])).replace('__KID__', k['id'])
                    .replace('__BUN__', json.dumps(bun, ensure_ascii=False)).replace('__REL__', rel)
                    .replace('__LDJSON__', page_ld(k)))
+        if any(d.get('rel') for d in D):  # 2026-12-29 関係する典籍へのリンク。ある巻のページにだけ差し込む
+            a = "'（確かさ：'+x.s+'）':'')).join('　／　')+'</span>':'')"
+            assert page.count(a) == 1
+            page = page.replace(a, a + "+(d.rel?'<span class=\"kamon ib\">'+esc(d.rel[0])+'<a href=\"'+d.rel[2]+'\">'+esc(d.rel[1])+'</a></span>':'')")
         p = page_of(k)
         b.write(p, b.apply_footer(p, page, upd, foot), check, results)
     page = index_page(b, kans, recs_of, bool(ib_rows))

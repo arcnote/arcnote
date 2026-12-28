@@ -47,5 +47,27 @@
  "pages": {
   "chushakuban": "",
   "shinshu_seiten": ""
- }
+ },
+ "rel": [
+  [
+   "金剛般若波羅蜜経 段21",
+   "/kongokyo#kongokyo-21"
+  ],
+  [
+   "楞伽経（四巻本）段1",
+   "/ryogakyo-shikan#ryogakyo-shikan-01"
+  ],
+  [
+   "楞伽経（十巻本）段1",
+   "/ryogakyo-jikkan#ryogakyo-jikkan-01"
+  ],
+  [
+   "四分律 段1",
+   "/shibunritsu#shibunritsu-01"
+  ],
+  [
+   "増一阿含経 段1",
+   "/zoitsuagongyo#zoitsuagongyo-01"
+  ]
+ ]
 }

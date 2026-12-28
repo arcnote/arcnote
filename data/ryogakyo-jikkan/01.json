@@ -1,0 +1,64 @@
+{
+ "id": "ryogakyo-jikkan-01",
+ "sutra": "ryogakyo-jikkan",
+ "n": 1,
+ "no": 1,
+ "juan": "5",
+ "title": "一字も説かずとは、どういう意味か",
+ "heading": true,
+ "verse": false,
+ "taisho": {
+  "vol": "16",
+  "no": "0671",
+  "ref": "541c02–541c05"
+ },
+ "text": "大慧菩薩復白佛言、「世尊。如來說言、『我何等夜證大菩提、何等夜入般涅槃、我於中間不說一字。』佛言非言、世尊依何等義說如是語、佛語非語。」",
+ "verification": {
+  "stage": 0,
+  "label": "下書き",
+  "note": "書き下しは AI（Claude）の下書き（試作）。本文は CBETA 版のまま、照合前。"
+ },
+ "made": {
+  "text": "CBETA 版『大正新脩大藏經』の本文（句読点は CBETA 版により、新式の記号は句点・読点に改めた）。段は CBETA の段落をもとに AI（Claude）が分けた。",
+  "yomi": "AI（Claude）が下書き（2026-12-29）。他の書き下しとの突き合わせはしていない",
+  "readings": "他の書き下しとの突き合わせはない",
+  "variants": "大正蔵の脚注（CBETA 版）"
+ },
+ "kamon": "仏心品第四（巻第五）",
+ "yomi": "大慧菩薩、また仏に白してまうさく、「世尊。如来の説きてのたまはく、『われ何等《なんら》の夜に大菩提を証し、何等の夜に般涅槃に入る、われその中間において一字をも説かず』と。仏の言《みこと》は言にあらずと。世尊、何等の義によりてか、かくのごとき語を、仏の語は語にあらずと説きたまへる」と。",
+ "variants": [
+  "依何「等」義說（大正蔵）／「等」なし（宋・元・明・宮本）"
+ ],
+ "variant_pos": [
+  56
+ ],
+ "readings": [],
+ "memo": "",
+ "pages": {
+  "chushakuban": "",
+  "shinshu_seiten": ""
+ },
+ "dn": "四巻本の楞伽経（巻第三）と同じ所の訳。",
+ "rel": [
+  [
+   "金剛般若波羅蜜経 段21",
+   "/kongokyo#kongokyo-21"
+  ],
+  [
+   "楞伽経（四巻本）段1",
+   "/ryogakyo-shikan#ryogakyo-shikan-01"
+  ],
+  [
+   "四分律 段1",
+   "/shibunritsu#shibunritsu-01"
+  ],
+  [
+   "増一阿含経 段1",
+   "/zoitsuagongyo#zoitsuagongyo-01"
+  ],
+  [
+   "法華経 方便品 段19",
+   "/hokekyo-hoben#hokekyo-hoben-19"
+  ]
+ ]
+}
