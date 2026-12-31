@@ -164,7 +164,7 @@ TOC = [
          {'id': 'h-dogen', 'title': '道元禅師', 'sub': '', 'kinds': [(None, ['bendowa', 'shobogenzo'])]},
          {'id': 'h-ippen', 'title': '一遍上人', 'sub': '', 'kinds': [(None, ['ippengoroku'])]},
          {'id': 'h-hekigan', 'title': '禅の語録', 'sub': '', 'kinds': [(None, [('series', '碧巌録', '巻第一〜巻第十', ['hekiganroku-%d' % i for i in range(1, 11)], 'hekiganroku')])]},
-         {'id': 'h-myoe', 'title': '明恵上人', 'sub': '', 'kinds': [(None, ['zaijarin'])]},
+         {'id': 'h-myoe', 'title': '明恵上人', 'sub': '', 'kinds': [(None, [('series', '摧邪輪', '巻上・巻中・巻下', ['zaijarin-jo', 'zaijarin-chu', 'zaijarin-ge'], 'zaijarin')])]},
      ]},
 ]
 
@@ -1132,6 +1132,7 @@ ICON_TAGS = ('<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon
              '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
 OG_IMAGE = SITE_URL + 'og.png'
 DESC_STATIC = {
+    'zaijarin.html': '明恵上人高弁が法然聖人の『選択集』を批判した『摧邪輪』三巻の、巻の一覧と段の一覧。浄土真宗の聖教ではない、参考の典籍。',
     'shomyoden.html': '親鸞聖人の伝記『親鸞聖人正明伝』（伝 存覚上人）の巻の一覧と、段の一覧。作者も内容も確かでない、参考の書。',
     '404.html': '',
     'search.html': 'このノートに載せているすべての聖教の本文・書き下し（和文の書は現代仮名）・メモ・書き下しの比較を、まとめて探せます。',
@@ -1502,6 +1503,8 @@ def series_page(slug, name, sub, ids, ps):
     import wabun_page
     csut = dan_records(ids[0])[0] if ids else {}
     about = ('<!--CAUTION-->' + wabun_page.caution(csut) + '<!--/CAUTION-->\n<p>' + e(csut['about']) + '</p>\n') if csut.get('caution') else ''  # 2026-12-27 内容の確かでない書は、一覧にも説明と断り書きを出す
+    if csut.get('list_note'):  # 2026-12-31 真宗の聖教でないことなどを、一覧の頭でも断る書（摧邪輪）
+        about += '<p>' + e(csut['about']) + '</p>\n<p><strong>' + e(csut['list_note']) + '</strong></p>\n'
     badge = st_badge(state)
     page = ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">\n'
             '<title>' + e(name) + '</title>\n'

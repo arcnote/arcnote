@@ -688,7 +688,7 @@
     "date": "2026-12-12"
   },
   "index.html": {
-    "sha256": "7cc599641712d74ba4e0d930c526842a911ac31b6f4fe30c618b7ad76979fbbb",
+    "sha256": "08a9e6e41437aaced7041768e859639803b456b7bb4e4c6a02793382e65fe2ed",
     "date": "2026-12-31"
   },
   "ippengoroku.html": {
@@ -812,7 +812,7 @@
     "date": "2026-12-25"
   },
   "kenri.html": {
-    "sha256": "e4f736946fe30263ceb64096b4dec0160e124aec68e8779decf4aafc6a3f97cf",
+    "sha256": "414e55402d7997dfb264f8904bf180e48553d3099b45e5b91e2f976adc3cc6f3",
     "date": "2026-12-31"
   },
   "ketchisho.html": {
@@ -908,7 +908,7 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "925615280eb96fbb4be76f7e5de8141dbe91a6eea514b8a9dc891d8861bb0e0d",
+    "sha256": "1f26b3b90638d81c18dfa881d7e47b8c16c61ef69c1a954b4e74c0a601229040",
     "date": "2026-12-31"
   },
   "makashikan.html": {
@@ -1371,8 +1371,20 @@
     "sha256": "8620710a9f99a17c3bcec48beaae79a47b0437862eb06ba1ba499ee1b0d2ff72",
     "date": "2026-12-25"
   },
+  "zaijarin-chu.html": {
+    "sha256": "242607c34f0411e042ed5ceedf8391de722b2384d912d2cec3eaae2c9f9a40b7",
+    "date": "2026-12-31"
+  },
+  "zaijarin-ge.html": {
+    "sha256": "43453d6de04fd3c620210fd7c2ba4b72dd84e41fbf1b807c9dbad0e80cf85b97",
+    "date": "2026-12-31"
+  },
+  "zaijarin-jo.html": {
+    "sha256": "0fadcdbecb3af2eaa27627fb6217ba2674da759a4da7c239219f44608766f494",
+    "date": "2026-12-31"
+  },
   "zaijarin.html": {
-    "sha256": "075cef21e63bb03071158562684f8ef434480334e03d5530a68597d0b4966bb6",
+    "sha256": "1fc5a320d9340f8602ed64a1ca1144050a65cee6dee211ee0bf6dac5b04981d8",
     "date": "2026-12-31"
   },
   "zoagongyo.html": {

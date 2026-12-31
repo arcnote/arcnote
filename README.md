@@ -19,7 +19,7 @@
 - 本願寺の相承：覚如上人・存覚上人の書
 - 蓮如上人：帖内御文章 `gobunsho/`（八十通の一覧 `gobunsho/index.html`、一帖一ページ `gobunsho/1.html`〜`gobunsho/5.html`）、帖外御文章 `chogaigobunsho.html`、著述、聞書・言行録、蓮如上人が依用された書
 - 関係典籍（2026-12-11 に「史料」から改めた）：臨終行儀の関係資料、顕浄土真実教行証文類に引かれる書（引かれている所とその前後の抜き出し）、牛盗人の関係資料
-- 諸宗の典籍（2026-12-27）：浄土真宗の聖教ではない、ほかの宗派で大切にされている経と祖師方の書。いまは法華経の方便品・如来寿量品（`hokekyo`）、金剛般若波羅蜜経（`kongokyo`）、楞伽経の抜き出し（四巻本 `ryogakyo-shikan`・十巻本 `ryogakyo-jikkan`）、雑阿含経・増一阿含経・四分律の抜き出し（`zoagongyo`・`zoitsuagongyo`・`shibunritsu`）、末法灯明記（`mappotomyoki`）、摧邪輪（巻上）（`zaijarin`）、碧巌録（抜き出し）（`hekiganroku`）、一遍上人語録（`ippengoroku`）、正法眼蔵（抜き出し）（`shobogenzo`）、弁道話（`bendowa`）、立正安国論（`risshoankokuron`）。
+- 諸宗の典籍（2026-12-27）：浄土真宗の聖教ではない、ほかの宗派で大切にされている経と祖師方の書。いまは法華経の方便品・如来寿量品（`hokekyo`）、金剛般若波羅蜜経（`kongokyo`）、楞伽経の抜き出し（四巻本 `ryogakyo-shikan`・十巻本 `ryogakyo-jikkan`）、雑阿含経・増一阿含経・四分律の抜き出し（`zoagongyo`・`zoitsuagongyo`・`shibunritsu`）、末法灯明記（`mappotomyoki`）、摧邪輪（`zaijarin`）、碧巌録（抜き出し）（`hekiganroku`）、一遍上人語録（`ippengoroku`）、正法眼蔵（抜き出し）（`shobogenzo`）、弁道話（`bendowa`）、立正安国論（`risshoankokuron`）。
 - 学習ノート：`notes/`（編者個人の理解を書いた文章）
 - 検索 `search.html`（索引は `data/search.json` と `data/search-y.json`）、用語集 `glossary.html`、凡例 `hanrei.html`、開発ログ `log.html`、このノートについて `about.html`、見つからないページ `404.html`
 
