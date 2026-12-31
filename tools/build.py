@@ -357,6 +357,16 @@ def toc_html():
 
 # 2026-12-29 段の rel（並べて読む段へのリンク）と、書き下しの〔？〕（読みの確かでない所。赤字）。
 # ある書のページにだけ差し込む（ひな形を変えると、中身の変わらないページの更新日まで動くため）
+# 2026-12-31 書き下しを添えた抜き出しの書（honbun.tpl）。書き下しのある書のページにだけ差し込む（ひな形を直すと、ほかの書の更新日まで動くため）
+_HB_Y = [('.kan.empty{', '.yomi{font-family:var(--f-text);font-size:17px;line-height:2.4;margin:0}.yomi p{margin:0 0 .6em}.yomi .wn{font-size:.82em;color:var(--muted)}.hatena{color:#c0282d}.ylab{font-size:11.5px;color:var(--muted);letter-spacing:.08em;margin:6px 0 -6px}ul.yn{margin:0;padding-left:1.1em;font-size:13px;color:var(--muted);display:grid;gap:4px}ruby{position:relative;display:inline-block;line-height:1;text-indent:0}rt{font-family:var(--f-ui);font-size:.5em;color:var(--muted);letter-spacing:0}[data-mode="all"] .all .yomi{display:block}@media (max-width:520px){.yomi{font-size:16px}}\n.kan.empty{'),
+         ("const J=Object.keys(S.juans)", "const yh=s=>esc(s).replace(/(?:｜([^《｜]+)|([一-鿿㐀-䶿\\u{20000}-\\u{2a6df}々]+))《([^》]+)》/gu,(m,a,b,r)=>'<ruby>'+(a||b)+'<rt>'+r+'</rt></ruby>').replace(/｜/g,'').replace(/〔？〕/g,'<span class=\"hatena\">〔？〕</span>').replace(/〔([^〔〕？\\n]+)〕/g,'<span class=\"wn\">〔$1〕</span>').split('\\n').map(p=>'<p>'+p+'</p>').join('');\nconst J=Object.keys(S.juans)"),
+         ("""（大正蔵の本文にこの段に当たる文はありません）</p>')""", """（大正蔵の本文にこの段に当たる文はありません）</p>')
+    +(d.y?'<div class="ylab">書き下し（AI の下書き）</div><div class="yomi">'+yh(d.y)+'</div>'+(d.yn&&d.yn.length?'<div class="ylab">読みの注</div><ul class="yn">'+d.yn.map(x=>'<li>'+yh(x).replace(/<\\/?p>/g,'')+'</li>').join('')+'</ul>':''):'')"""),
+         ('<span class="st">本文のみ</span>', '<span class="st">本文・書き下し（下書き）</span>'),
+         ("+mk(d.text,d.hl)+'</p>';\n}", "+mk(d.text,d.hl)+'</p>'+(d.y?'<div class=\"yomi\">'+yh(d.y)+'</div>':'');\n}"),
+         ('状態：本文は CBETA 版のままで、編者による原典との照合はこれからです。', '状態：本文は CBETA 版のままで、編者による原典との照合はこれからです。書き下しは AI（Claude）の下書きで、ほかの書き下しとの突き合わせはしていません。')]
+
+
 _FULL_REL = [("(d.dn?'<p class=\"dnote\">'+esc(d.dn)+'</p>':'')+",
               "(d.dn?'<p class=\"dnote\">'+esc(d.dn)+'</p>':'')+(d.rel?'<p class=\"dnote drel\">並べて読む：'+d.rel.map(x=>'<a href=\"'+esc(x[1])+'\">'+esc(x[0])+'</a>').join('・')+'</p>':'')+")]
 _FULL_Q = [("const wn=s=>s.replace(/〔([^〔〕\\n]*)〕/g,'<span class=\"wn\">〔$1〕</span>');",
@@ -1564,12 +1574,20 @@ def main():
             for k in ('hl', 'ib'):  # 2026-12-10 引文の原典（抄）：引かれた所の印と、教行信証の段へのリンク
                 if r.get(k):
                     x[k] = r[k]
+            if r.get('yomi'):  # 2026-12-31 書き下し（_HB_Y）
+                x['y'] = r['yomi']
+                if r.get('yomi_notes'):
+                    x['yn'] = r['yomi_notes']
             D.append(x)
         meta = {k: sut[k] for k in ('id', 'title', 'full_title', 'translator', 'taisho', 'juans')}
         for k in ('juans_label', 'about', 'notices', 'colophon'):
             if sut.get(k):
                 meta[k] = sut[k]
-        page = htpl.replace('__CRUMB__', ('<a href="index.html#' + crumb_of(sut['id'])[0] + '">' + crumb_of(sut['id'])[1] + '</a>')).replace('__TITLE__', html.escape(sut['title'])).replace('__META__', json.dumps(meta, ensure_ascii=False)).replace('__DATA__', json.dumps(D, ensure_ascii=False))
+        hp = htpl
+        for a, z in (_HB_Y if any(x.get('y') for x in D) else []):
+            assert hp.count(a) == 1, (sid, a[:40])
+            hp = hp.replace(a, z)
+        page = hp.replace('__CRUMB__', ('<a href="index.html#' + crumb_of(sut['id'])[0] + '">' + crumb_of(sut['id'])[1] + '</a>')).replace('__TITLE__', html.escape(sut['title'])).replace('__META__', json.dumps(meta, ensure_ascii=False)).replace('__DATA__', json.dumps(D, ensure_ascii=False))
         write(sut['page'], apply_footer(sut['page'], page, upd), check, results)
     # 2026-10-27：本文先行の作品に書き下しなどを足したもの（kind: full）。ひな形は full.tpl
     ftpl = open(os.path.join(ROOT, 'tools', 'templates', 'full.tpl'), encoding='utf-8').read()
