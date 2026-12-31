@@ -48,8 +48,8 @@
     "date": "2026-12-27"
   },
   "benshoron.html": {
-    "sha256": "ee65eddbb53c874b252fe40d4b73bf96c2c4c7c0711dce330d22676d26744994",
-    "date": "2026-12-12"
+    "sha256": "a0f09e3145cd23a476d11f44257c732e8c9809998256afbc1a25f431ff7a10af",
+    "date": "2026-12-31"
   },
   "bonmokyo.html": {
     "sha256": "ebf65fe7f899dc8a01ed7de1394fddc82bb0118a801dbfb77615894dd836314a",
@@ -520,8 +520,8 @@
     "date": "2026-12-24"
   },
   "goehojisan.html": {
-    "sha256": "a0dba9cb9484bb988950f783d14bc94c6801613c2a1c6f8f26c9b8a13516f7ef",
-    "date": "2026-12-12"
+    "sha256": "8df73940d09d187919bf6f80bd10bdd064e83914e75c3dddbc84f4cf1a12c6fe",
+    "date": "2026-12-31"
   },
   "goseimonogatari.html": {
     "sha256": "17bc8b7014b60928f57cafa47b5b41623a374a8994f7278a338d3e182acfae5c",
@@ -756,8 +756,8 @@
     "date": "2026-12-22"
   },
   "jutsumonsan.html": {
-    "sha256": "e56f1df6995e386b7f0ce0e7356c3d9e5ffb06567f7b952387fedc4069504dda",
-    "date": "2026-12-12"
+    "sha256": "be99800469e32886586fe57aa749c811017910adbf78d1fd5511a7cc2f8fff9c",
+    "date": "2026-12-31"
   },
   "kangyo.html": {
     "sha256": "7b8ef5180ea10a556bcbbfe46e21ad02a746dfcd58dc714a6d11d3c1036aa381",
@@ -908,7 +908,7 @@
     "date": "2026-12-22"
   },
   "log.html": {
-    "sha256": "49df725125c89cabad3bf0dd6550fe95bb91bc95ea386b1afd9d132a9c92005c",
+    "sha256": "969e50c40c1fdef994481d513e9f2046d3b0bf91a7aa26afe8db2f925fa45175",
     "date": "2026-12-31"
   },
   "makashikan.html": {
